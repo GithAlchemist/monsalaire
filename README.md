@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Salaries in perspective.</b> Your Togo payslip, worked out as you type. By <a href="https://aconta.io">Aconta</a>.</p>
+<p align="center"><b>Salaries in perspective.</b> Your payslip in Togo and Benin, worked out as you type. By <a href="https://aconta.io">Aconta</a>.</p>
 
 <p align="center">
   <a href="https://monsalaire.aconta.io/en"><b>Open the simulator: monsalaire.aconta.io</b></a><br>
@@ -14,9 +14,10 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0d4f37?style=flat-square"></a>
-  <img alt="32 tests passing" src="https://img.shields.io/badge/tests-32%20passing-0d6b47?style=flat-square">
+  <img alt="94 tests passing" src="https://img.shields.io/badge/tests-94%20passing-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Rules checked on 4 November 2026" src="https://img.shields.io/badge/rules%20checked-2026--11--04-e9b730?style=flat-square"></a>
-  <a href="sources/README.md"><img alt="13 official texts, 706 pages" src="https://img.shields.io/badge/official%20texts-13%20%C2%B7%20706%20pages-c8102e?style=flat-square"></a>
+  <a href="sources/README.md"><img alt="21 official texts, 1,166 pages" src="https://img.shields.io/badge/official%20texts-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
+  <img alt="Togo and Benin" src="https://img.shields.io/badge/countries-Togo%20%C2%B7%20Benin-209b44?style=flat-square">
   <img alt="French and English" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN-14201a?style=flat-square">
 </p>
 
@@ -34,26 +35,27 @@
 
 ## Why
 
-In Togo, most people only find out what their salary is really worth when their first payslip arrives. Online calculators,
+In Togo and Benin, most people only find out what their salary is really worth when their first payslip arrives. Online calculators,
 where they exist, give a number without saying where it comes from, and often use another country's rates.
 
-**monsalaire** does the opposite: it is a complete payroll engine built solely from Togolese law, it runs in your
-browser, and it shows its working. Ask for 400,000 F net and it tells you the base salary to negotiate. Tap any line
+**monsalaire** does the opposite: it is a complete payroll engine built solely from each country's own law, it runs
+in your browser, and it shows its working. Ask for 400,000 F net and it tells you the base salary to negotiate. Tap any line
 and it tells you why, with the article and the page.
 
 ## What it does
 
 | | |
 |---|---|
-| **Live payslip** | Gross, CNSS, AMU, income tax (IRPP), net pay and employer cost, recalculated as you type. |
+| **Two countries** | Togo (`/`, `/en`) and Benin (`/benin`, `/en/benin`), each with its own rules, texts and pages. Pick the country in the calculation settings: your figures follow. Gabon, Senegal and Côte d'Ivoire come next. |
+| **Live payslip** | Gross, social contributions, income tax, net pay and employer cost, recalculated as you type. Togo: CNSS, AMU and IRPP. Benin: CNSS, the monthly wage tax (ITS), the ORTB levy and the employer payroll tax (VPS). |
 | **Gross to net, net to gross** | Enter the net pay you want and the engine finds the base salary to ask for, to the franc. |
-| **Everything on a real payslip** | Bonuses and allowances, benefits in kind, overtime at the five legal rates, 13th month taxed at the margin, seniority bonus, meal and travel allowances, advances. |
-| **The 2026 collective agreement** | Categories E1 to C4 with their minimum wages, seniority bonus based on the category minimum, a warning when pay falls below it. |
-| **Family and savings** | Spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. |
+| **Everything on a real payslip** | Bonuses and allowances, benefits in kind, overtime at the five legal rates, 13th month taxed as each country's law says, seniority bonus, meal and travel allowances (Togo), advances. |
+| **Togo's 2026 collective agreement** | Categories E1 to C4 with their minimum wages, seniority bonus based on the category minimum, a warning when pay falls below it. |
+| **Family and savings** | Togo: spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. Benin's wage tax has no allowance for dependants. |
 | **Explained** | A How it works page: where every franc goes, the tax step by step, and what contributions pay for. |
-| **Sourced** | 13 official texts archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`. |
+| **Sourced** | 21 official texts (13 for Togo, 8 for Benin) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
 | **Private by design** | No sign-up, no server, no cookies. The figures you type never leave the browser; only anonymous, cookie-free page views and load times are counted (Vercel Web Analytics and Speed Insights). Shareable links carry the simulation in the URL. |
-| **Articles** | Dated, sourced articles on pay in Togo and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
+| **Articles** | Dated, sourced articles on pay in Togo, Benin and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
 | **Bilingual** | French and English, site and payslip alike. Light and dark themes, built for phones first, print-ready. |
 
 <p align="center">
@@ -66,12 +68,12 @@ The law is data, not code. Three layers, kept apart so that a new finance law ne
 
 ```mermaid
 flowchart LR
-  A["sources/<br/>13 official PDFs<br/>+ page-by-page transcriptions"] -->|"cited by<br/>{ source, article, page }"| B["rules/tg/2026.json<br/>rates, brackets, floors,<br/>grids, validity dates"]
+  A["sources/<br/>21 official texts<br/>+ page-by-page transcriptions"] -->|"cited by<br/>{ source, article, page }"| B["rules/&lt;country&gt;/2026.json<br/>rates, brackets, floors,<br/>grids, validity dates"]
   B -->|"read by"| C["src/engine/<br/>computePayslip()<br/>baseForTargetNet()"]
   C --> D["Live payslip<br/>FR · EN"]
 ```
 
-A few of the rules, as checked on 4 November 2026 ([full table](sources/README.md)):
+A few of the rules ([full tables](sources/README.md)). Togo, checked on 4 November 2026:
 
 | Rule | Value | Where it comes from |
 |---|---|---|
@@ -80,6 +82,16 @@ A few of the rules, as checked on 4 November 2026 ([full table](sources/README.m
 | Income tax | 28% standard deduction, 10,000 F per dependant a month, brackets from 0 to 35% | Tax code 2025, art. 26, 72, 73, 74 |
 | Minimum wage | 52,500 F a month | Order 3790 of 31 December 2022 |
 | Overtime | +20%, +40%, +65%, +100%; hourly rate = (base + salary supplement) / 173.33 | Collective agreement 2026, art. 36 |
+
+Benin, checked on 13 December 2026:
+
+| Rule | Value | Where it comes from |
+|---|---|---|
+| CNSS | 3.6% employee; employer 6.4% pension, 9% family benefits, 1% to 4% occupational risks; no cap | CNSS rates page · 1996 draft code, art. 22 · Social Security Code, art. 22 |
+| Wage tax (ITS) | monthly bands: 0% up to 60,000 F, then 10%, 15%, 19%, 30% above 500,000 F; nothing deducted | Tax code 2025, art. 122 to 125 and 514 |
+| Employer payroll tax (VPS) | 4% (2% for private schools), same base as the ITS | Tax code 2025, art. 191 to 194 |
+| Minimum wage | 52,000 F a month | Decree 2022-692 of 7 December 2022 |
+| Overtime | at least +12%, +35%, +50%, +100% | Labour Code, art. 147 |
 
 Where the law is open to interpretation, the simulator says so and states its reading. Nothing is borrowed from
 another country's calculator.
@@ -91,7 +103,7 @@ git clone https://github.com/GithAlchemist/monsalaire.git
 cd monsalaire
 npm install
 npm run dev        # http://localhost:3150
-npm test           # 32 engine tests, checked against cases worked out from the law
+npm test           # 94 tests: cases worked out from the law in both countries, a Togo snapshot, the engine's shapes
 npm run build      # static site in dist/, ready for any host
 ```
 
@@ -102,17 +114,22 @@ import { computePayslip, rulesFor, emptyInput } from './src/engine';
 
 const slip = computePayslip(
   { ...emptyInput(), baseSalary: 300000, spouses: 1, children: 2 },
-  rulesFor('2026-11-04'),
+  rulesFor('2026-11-04', 'TG'),
   'en',
 );
-slip.netPay;   // 270255
-slip.irpp;     // 2745
+slip.netPay;      // 270255
+slip.incomeTax;   // 2745
+
+const benin = computePayslip({ ...emptyInput(), baseSalary: 80000 }, rulesFor('2026-12-13', 'BJ'), 'en');
+benin.netPay;     // 75120
+benin.incomeTax;  // 2000 (ITS)
 ```
 
 ## Project structure
 
 ```
-rules/tg/2026.json        the law as data: every value with its source, article and page
+rules/tg/2026.json        the law as data, Togo: every value with its source, article and page
+rules/bj/2026.json        the law as data, Benin
 sources/                  the legal library: originals/ (PDF), text/ (transcriptions), sources.json, tools/
 src/engine/               pure TypeScript payroll engine and its tests
 src/pages/                Astro routes, sitemap.xml, llms.txt and the articles' RSS feeds
@@ -125,18 +142,21 @@ src/assets/articles/      article covers and images (optimised at build time)
 ```
 
 The site has five sections, in both languages: `/` and `/en` (simulator), `/comprendre` and `/en/understand`,
-`/articles` and `/en/articles`, `/textes` and `/en/sources`, `/conditions` and `/en/terms`. How to publish an
+`/articles` and `/en/articles`, `/textes` and `/en/sources`, `/conditions` and `/en/terms`. Benin has its own
+simulator, How it works and Sources pages under `/benin` and `/en/benin`. Adding a country (in French):
+[`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md). How to publish an
 article (in French): [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 
 ## Roadmap
 
 - [x] Togo, private sector, general regime: CNSS, AMU, IRPP, collective agreement 2026
 - [x] Legal library: 13 official texts, transcribed page by page
+- [x] **Benin**, private sector, general regime: CNSS, ITS, ORTB levy, VPS (8 texts), and an engine that describes each country by its rules file
 - [x] French and English
 - [x] Articles: dated and sourced, with themes, RSS feeds and structured data for search engines and AI assistants
 - [ ] Civil servants (CRT pension, INAM health), the self-employed and informal workers
 - [ ] End-of-contract payments (retirement payments and severance pay)
-- [ ] **Other countries**: Benin, Senegal, Côte d'Ivoire, Burkina Faso, Ghana
+- [ ] **Other countries**: Gabon, Senegal, Côte d'Ivoire, then Burkina Faso and Ghana
 - [ ] **Compare countries**: the same income after tax, adjusted for the cost of living (purchasing power parity)
 
 ## Contributing
@@ -154,6 +174,8 @@ for your employer's payslip or professional advice.
 
 ## Licence
 
-[MIT](LICENSE). The archived legal texts are public documents of the Togolese Republic.
+[MIT](LICENSE). The archived legal texts are public documents of the Togolese Republic and the Republic of Benin;
+two Benin pages are kept as published by their sites (the CNSS rates page, and WageIndicator's copy of the 2005
+collective agreement).
 
 <p align="center"><sub>For everyone who has ever wondered where their pay went.</sub></p>
