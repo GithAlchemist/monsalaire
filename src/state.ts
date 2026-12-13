@@ -1,8 +1,11 @@
-import { emptyInput, type PayInput, type WorkerStatus } from './engine';
+import { DEFAULT_COUNTRY, countryOf, isLive, LIVE } from './countries';
+import { emptyInput, type MaritalStatus, type PayInput, type WorkerStatus } from './engine';
 
 export type Mode = 'gross' | 'net';
 
 export interface AppState {
+  /** Country of the simulation (ISO code). The address of a country page decides it; it is kept for the others. */
+  country: string;
   mode: Mode;
   status: WorkerStatus;
   base: number;
@@ -10,6 +13,7 @@ export interface AppState {
   spouses: number;
   children: number;
   otherDependents: number;
+  maritalStatus: MaritalStatus;
   category: string;
   echelon: number;
   seniorityYears: number;
@@ -23,9 +27,14 @@ export interface AppState {
   lifeInsurance: number;
   otherDeductions: number;
   workRisk: number;
+  /** Option chosen for each employer tax (Benin's VPS: 4 %, 2 %, exempt), by tax id. */
+  employerOptions: Record<string, number>;
+  /** Month of the payslip (1 to 12) for levies due in given months; 0 = another month. */
+  month: number;
 }
 
 export const defaultState = (): AppState => ({
+  country: DEFAULT_COUNTRY,
   mode: 'gross',
   status: 'employee',
   base: 250000,
@@ -33,6 +42,7 @@ export const defaultState = (): AppState => ({
   spouses: 0,
   children: 0,
   otherDependents: 0,
+  maritalStatus: 'single',
   category: '',
   echelon: 0,
   seniorityYears: 0,
@@ -45,6 +55,8 @@ export const defaultState = (): AppState => ({
   lifeInsurance: 0,
   otherDeductions: 0,
   workRisk: 0,
+  employerOptions: {},
+  month: 0,
 });
 
 export function toInput(s: AppState): PayInput {
@@ -63,19 +75,23 @@ export function toInput(s: AppState): PayInput {
     spouses: s.spouses,
     children: s.children,
     otherDependents: s.otherDependents,
+    maritalStatus: s.maritalStatus,
     voluntaryPension: s.voluntaryPension,
     lifeInsuranceAnnual: s.lifeInsurance,
     otherDeductions: s.otherDeductions,
     workRiskSurcharge: s.workRisk,
+    employerOptions: s.employerOptions,
+    month: s.month,
   };
 }
 
-/** Short, readable URL hash so a simulation can be shared: #b=250000&e=2&i.prime_transport=20000 */
+/** Short, readable URL hash so a simulation can be shared: #b=250000&e=2&i.prime_transport=20000 (&pays=bj outside Togo) */
 export function encode(s: AppState): string {
   const p = new URLSearchParams();
   const put = (k: string, v: number | string) => {
     if (v) p.set(k, String(v));
   };
+  if (s.country !== DEFAULT_COUNTRY) p.set('pays', countryOf(s.country).slug);
   if (s.mode === 'net') {
     p.set('m', 'net');
     p.set('n', String(s.targetNet));
@@ -97,12 +113,18 @@ export function encode(s: AppState): string {
   put('av', s.lifeInsurance);
   put('r', s.otherDeductions);
   put('rp', s.workRisk);
+  for (const [k, v] of Object.entries(s.employerOptions)) put(`o.${k}`, v);
+  put('mo', s.month);
+  if (s.maritalStatus !== 'single') p.set('sf', s.maritalStatus);
   return p.toString();
 }
 
 export function decode(hash: string): AppState {
   const s = defaultState();
   const p = new URLSearchParams(hash.replace(/^#/, ''));
+  const slug = p.get('pays');
+  const code = slug ? LIVE.find((c) => c.slug === slug)?.code : DEFAULT_COUNTRY;
+  if (isLive(code)) s.country = code;
   const num = (k: string, max = 999_999_999) => {
     const n = Number(p.get(k));
     return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0;
@@ -133,6 +155,10 @@ export function decode(hash: string): AppState {
   s.voluntaryPension = num('rv');
   s.lifeInsurance = num('av');
   s.otherDeductions = num('r');
-  s.workRisk = num('rp', 2);
+  s.workRisk = num('rp', 3);
+  for (const [k, v] of p.entries()) if (k.startsWith('o.')) s.employerOptions[k.slice(2)] = Math.min(Math.max(0, Math.floor(Number(v) || 0)), 9);
+  s.month = Math.floor(num('mo', 12));
+  const sf = p.get('sf');
+  if (sf === 'married' || sf === 'widowed' || sf === 'divorced') s.maritalStatus = sf;
   return s;
 }

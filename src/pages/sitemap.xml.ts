@@ -1,21 +1,29 @@
 import { allPosts, themeCounts } from '../blog/data';
 import { articlePath, isoDate, themePath } from '../blog/lib';
+import { LIVE } from '../countries';
 import { rulesFor } from '../engine';
-import { APP_PAGES, PATHS, type Lang } from '../i18n';
+import { APP_PAGES, COUNTRY_PAGES, PATHS, pathOf, type Lang } from '../i18n';
 import { SITE } from '../seo';
 
 type Alt = Partial<Record<Lang, string>>;
 
 /** Sitemap: every page with its other-language version (hreflang), the articles and the theme pages that have some. */
 export async function GET() {
-  const lastmod = rulesFor(new Date().toISOString().slice(0, 10)).verified_on;
+  const today = new Date().toISOString().slice(0, 10);
+  const lastmod = rulesFor(today).verified_on;
   const abs = (path: string) => SITE + (path === '/' ? '' : path);
   const posts = await allPosts();
   const latest = posts[0] ? isoDate(posts[0].entry.data.updated ?? posts[0].entry.data.date) : lastmod;
   const entries: { path: string; lastmod: string; alt: Alt }[] = [];
 
   for (const lang of ['fr', 'en'] as Lang[]) {
-    for (const page of APP_PAGES) entries.push({ path: PATHS[lang][page], lastmod, alt: { fr: PATHS.fr[page], en: PATHS.en[page] } });
+    for (const page of APP_PAGES) {
+      // Country pages once per live country (Togo at the root), with that country's rules date; the others once.
+      for (const c of COUNTRY_PAGES.includes(page) ? LIVE : LIVE.slice(0, 1)) {
+        const mod = COUNTRY_PAGES.includes(page) ? rulesFor(today, c.code).verified_on : lastmod;
+        entries.push({ path: pathOf(lang, page, c.code), lastmod: mod, alt: { fr: pathOf('fr', page, c.code), en: pathOf('en', page, c.code) } });
+      }
+    }
     entries.push({ path: PATHS[lang].articles, lastmod: latest, alt: { fr: PATHS.fr.articles, en: PATHS.en.articles } });
   }
   for (const p of posts) {

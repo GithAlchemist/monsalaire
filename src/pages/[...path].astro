@@ -1,22 +1,26 @@
 ---
 import App from '../App';
-import { APP_PAGES, PATHS, type Lang, type Page } from '../i18n';
+import { LIVE } from '../countries';
+import { APP_PAGES, COUNTRY_PAGES, pathOf, type Lang, type Page } from '../i18n';
 import Base from '../layouts/Base.astro';
 
 // One static page per address and language: /, /comprendre, /textes, /conditions, /en, /en/understand...
+// Every live country but Togo gets its own country pages: /benin, /benin/comprendre, /en/benin/sources...
 // The articles pages are built by src/pages/articles and src/pages/en/articles.
 export function getStaticPaths() {
   return (['fr', 'en'] as Lang[]).flatMap((lang) =>
-    APP_PAGES.map((page) => [page, PATHS[lang][page]] as [Page, string]).map(([page, path]) => ({
-      params: { path: path === '/' ? undefined : path.slice(1) },
-      props: { lang, page },
-    })),
+    APP_PAGES.flatMap((page: Page) =>
+      (COUNTRY_PAGES.includes(page) ? LIVE.map((c) => c.code) : ['TG']).map((country) => {
+        const path = pathOf(lang, page, country);
+        return { params: { path: path === '/' ? undefined : path.slice(1) }, props: { lang, page, country } };
+      }),
+    ),
   );
 }
 
-const { lang, page } = Astro.props as { lang: Lang; page: Page };
+const { lang, page, country } = Astro.props as { lang: Lang; page: Page; country: string };
 ---
 
-<Base lang={lang} page={page}>
-  <App client:load lang={lang} page={page} />
+<Base lang={lang} page={page} country={country}>
+  <App client:load lang={lang} page={page} country={country} />
 </Base>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccountButton } from './Account';
+import { COUNTRIES } from '../countries';
 import type { Rules } from '../engine';
 import { useFmt } from '../format';
 import { useTheme, type Theme } from '../hooks';
@@ -254,18 +255,20 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
           <div>
             <h3>{t('Pays', 'Countries')}</h3>
             <ul>
-              <li>
-                <Link to="home">Togo</Link> <span className="pill on">{t('en ligne', 'live')}</span>
-              </li>
-              <li>
-                {t('Bénin', 'Benin')} <span className="pill">{t('bientôt', 'coming soon')}</span>
-              </li>
-              <li>
-                {t('Sénégal', 'Senegal')} <span className="pill">{t('bientôt', 'coming soon')}</span>
-              </li>
-              <li>
-                Côte d'Ivoire <span className="pill">{t('bientôt', 'coming soon')}</span>
-              </li>
+              {COUNTRIES.map((c) =>
+                c.live ? (
+                  <li key={c.code}>
+                    <Link to="home" country={c.code}>
+                      {lang === 'en' ? c.name.en : c.name.fr}
+                    </Link>{' '}
+                    <span className="pill on">{t('en ligne', 'live')}</span>
+                  </li>
+                ) : (
+                  <li key={c.code}>
+                    {lang === 'en' ? c.name.en : c.name.fr} <span className="pill">{t('bientôt', 'coming soon')}</span>
+                  </li>
+                ),
+              )}
               <li>
                 <a href={issue('new-country.yml')} target="_blank" rel="noreferrer">
                   {t('Proposer un pays', 'Suggest a country')}

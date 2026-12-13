@@ -1,5 +1,13 @@
 import { REPO } from '../components/Chrome';
+import { LIVE } from '../countries';
 import { Link, useRoute } from '../i18n';
+
+/** "au Togo et au Bénin" / "in Togo and Benin": the live countries, in a sentence. */
+const join = (parts: string[], and: string) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} ${and} ${parts[parts.length - 1]}`);
+const countries = {
+  fr: join(LIVE.map((c) => c.in.fr), 'et'),
+  en: join(LIVE.map((c, i) => (i === 0 ? c.in.en : c.name.en)), 'and'),
+};
 
 export function Terms() {
   const { t } = useRoute();
@@ -16,8 +24,8 @@ export function Terms() {
         <h2>{t('Ce qu’est monsalaire', 'About monsalaire')}</h2>
         <p>
           {t(
-            'monsalaire est un simulateur gratuit et libre. Il calcule un bulletin de paie indicatif pour un salarié du secteur privé au Togo, au régime général, d’après les textes officiels listés sur la page',
-            'monsalaire is a free, open-source simulator. It computes an indicative payslip for a private-sector employee in Togo under the general regime, based on the official texts listed on the page',
+            `monsalaire est un simulateur gratuit et libre. Il calcule un bulletin de paie indicatif pour un salarié du secteur privé ${countries.fr}, au régime général, d’après les textes officiels listés sur la page`,
+            `monsalaire is a free, open-source simulator. It computes an indicative payslip for a private-sector employee ${countries.en} under the general regime, based on the official texts listed on the page`,
           )}{' '}
           <Link to="sources">{t('Les textes', 'Sources')}</Link>.
         </p>
@@ -25,8 +33,8 @@ export function Terms() {
         <h2>{t('Une simulation, pas un bulletin officiel', 'A simulation, not an official payslip')}</h2>
         <p>
           {t(
-            'Le résultat est une estimation. Il ne remplace ni le bulletin de votre employeur, ni l’avis d’un comptable, d’un juriste ou de l’administration (OTR, CNSS, inspection du travail). Les auteurs ne peuvent être tenus responsables d’une décision prise sur la base de ce calcul.',
-            'The result is an estimate. It is no substitute for your employer’s payslip or for advice from an accountant, a lawyer or the authorities (OTR, CNSS, labour inspectorate). The authors accept no liability for decisions made on the basis of this calculation.',
+            'Le résultat est une estimation. Il ne remplace ni le bulletin de votre employeur, ni l’avis d’un comptable, d’un juriste ou de l’administration (impôts, caisse de sécurité sociale, inspection du travail). Les auteurs ne peuvent être tenus responsables d’une décision prise sur la base de ce calcul.',
+            'The result is an estimate. It is no substitute for your employer’s payslip or for advice from an accountant, a lawyer or the authorities (tax office, social security fund, labour inspectorate). The authors accept no liability for decisions made on the basis of this calculation.',
           )}
         </p>
 

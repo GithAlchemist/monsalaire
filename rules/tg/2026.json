@@ -11,6 +11,11 @@
     "smig_monthly": 52500,
     "smig_hourly": 302.89,
     "valid_from": "2023-01-01",
+    "compare_base": "cnss",
+    "below": {
+      "fr": "Le salaire est inférieur au SMIG ({smig} par mois, arrêté 3790 du 31 décembre 2022). Les cotisations sont calculées sur le SMIG, qui est leur plancher légal.",
+      "en": "This salary is below the minimum wage ({smig} a month, Order 3790 of 31 December 2022). Contributions are calculated on the minimum wage, which is their legal floor."
+    },
     "ref": {
       "source": "arrete-3790-smig-2022",
       "article": "art. 1",
@@ -36,42 +41,97 @@
     },
     "status": "verified"
   },
-  "social": {
-    "cnss": {
-      "employee": [
+  "statuses": [
+    {
+      "id": "employee",
+      "label": {
+        "fr": "Salarié du privé",
+        "en": "Private-sector employee"
+      },
+      "payslip": {
+        "fr": "Salarié du secteur privé",
+        "en": "Private-sector employee"
+      }
+    },
+    {
+      "id": "apprentice",
+      "label": {
+        "fr": "Apprenti sous contrat",
+        "en": "Apprentice"
+      },
+      "payslip": {
+        "fr": "Apprenti sous contrat",
+        "en": "Apprentice under contract"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "cnss",
+      "label": "CNSS",
+      "label_en": "CNSS",
+      "base": "cnss",
+      "floor": "minimum_wage",
+      "ceiling": null,
+      "lines": [
         {
           "id": "cnss_pension_employee",
           "label": "CNSS, retraite (part salariale)",
-          "rate": 0.04,
-          "label_en": "CNSS, pension (employee share)"
-        }
-      ],
-      "employer": [
+          "label_en": "CNSS, pension (employee share)",
+          "employee_rate": 0.04,
+          "purpose": {
+            "fr": "Votre future pension de retraite",
+            "en": "Your future retirement pension"
+          },
+          "explain": {
+            "fr": "Votre part de la cotisation retraite, versée à la CNSS. Elle ouvre vos droits à la pension. Elle se calcule sur tout le brut, avantages en nature compris, jamais moins que le SMIG, sans plafond.",
+            "en": "Your share of the pension contribution, paid to the CNSS (National Social Security Fund). It builds up your pension entitlement. It’s calculated on your total gross pay, including benefits in kind, never below the minimum wage and with no cap."
+          }
+        },
         {
           "id": "cnss_family",
           "label": "CNSS, prestations familiales et maternité",
-          "rate": 0.03,
-          "label_en": "CNSS, family and maternity benefits"
+          "label_en": "CNSS, family and maternity benefits",
+          "employer_rate": 0.03,
+          "purpose": {
+            "fr": "Allocations familiales et congé de maternité",
+            "en": "Family allowances and maternity leave"
+          },
+          "explain": {
+            "fr": "Payée par l'employeur en plus du salaire brut. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+            "en": "Paid by the employer on top of your gross salary. It doesn’t reduce your net pay, but it’s part of what you cost them."
+          }
         },
         {
           "id": "cnss_work_risk",
           "label": "CNSS, risques professionnels",
-          "rate": 0.02,
-          "label_en": "CNSS, occupational risks"
+          "label_en": "CNSS, occupational risks",
+          "employer_rate": 0.02,
+          "work_risk": true,
+          "purpose": {
+            "fr": "Accidents du travail et maladies professionnelles",
+            "en": "Work accidents and occupational illness"
+          },
+          "explain": {
+            "fr": "Payée par l'employeur en plus du salaire brut. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+            "en": "Paid by the employer on top of your gross salary. It doesn’t reduce your net pay, but it’s part of what you cost them."
+          }
         },
         {
           "id": "cnss_pension_employer",
           "label": "CNSS, retraite (part patronale)",
-          "rate": 0.125,
-          "label_en": "CNSS, pension (employer share)"
+          "label_en": "CNSS, pension (employer share)",
+          "employer_rate": 0.125,
+          "purpose": {
+            "fr": "Votre future pension de retraite",
+            "en": "Your future retirement pension"
+          },
+          "explain": {
+            "fr": "Payée par l'employeur en plus du salaire brut. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+            "en": "Paid by the employer on top of your gross salary. It doesn’t reduce your net pay, but it’s part of what you cost them."
+          }
         }
       ],
-      "work_risk_surcharges": [
-        0.5,
-        1.0
-      ],
-      "floor": "smig_monthly",
-      "ceiling": null,
       "ref": {
         "source": "decret-2012-038-taux-cnss",
         "article": "art. 1 à 3",
@@ -82,18 +142,36 @@
         "article": "art. 12",
         "page": 4
       },
-      "ref_surcharge": {
-        "source": "arrete-2012-003-risques-professionnels",
-        "article": "art. 4 et 5",
-        "page": 1
-      },
       "status": "verified"
     },
-    "amu": {
-      "employee_rate": 0.05,
-      "employer_rate": 0.05,
-      "floor": "smig_monthly",
+    {
+      "id": "amu",
+      "label": "AMU",
+      "label_en": "AMU",
+      "base": "amu",
+      "floor": "minimum_wage",
       "ceiling": null,
+      "lines": [
+        {
+          "id": "amu",
+          "label": "Assurance maladie universelle (AMU)",
+          "label_en": "Universal health insurance (AMU)",
+          "employee_rate": 0.05,
+          "employer_rate": 0.05,
+          "purpose": {
+            "fr": "Vos soins de santé",
+            "en": "Your health care"
+          },
+          "explain": {
+            "fr": "Finance votre couverture santé : {total_rate} du salaire de base et des primes, moitié pour vous, moitié pour l'employeur.",
+            "en": "Funds your health cover: {total_rate} of the base salary and bonuses, half paid by you, half by the employer."
+          },
+          "explain_no_benefits": {
+            "fr": " Les avantages en nature ne sont pas soumis à l’AMU.",
+            "en": " Benefits in kind are not subject to AMU."
+          }
+        }
+      ],
       "valid_from": "2024-01-01",
       "ref": {
         "source": "decret-2023-096-taux-amu",
@@ -107,27 +185,136 @@
       },
       "status": "verified"
     }
+  ],
+  "work_risk": {
+    "mode": "surcharge",
+    "label": {
+      "fr": "Taux risques professionnels de l'employeur",
+      "en": "Employer’s occupational risk rate"
+    },
+    "hint": {
+      "fr": "Majoré quand l'employeur n'a pas corrigé les risques relevés lors d'un contrôle.",
+      "en": "Raised when the employer has not dealt with hazards found during an inspection."
+    },
+    "options": [
+      {
+        "label": {
+          "fr": "Normal",
+          "en": "Normal"
+        },
+        "value": 0
+      },
+      {
+        "label": {
+          "fr": "+50 %",
+          "en": "+50%"
+        },
+        "value": 0.5
+      },
+      {
+        "label": {
+          "fr": "+100 %",
+          "en": "+100%"
+        },
+        "value": 1.0
+      }
+    ],
+    "explain_raised": {
+      "fr": "Taux majoré de {pct} % : l'employeur n'a pas corrigé les risques relevés lors d'un contrôle de prévention.",
+      "en": "Rate raised by {pct}%: the employer did not deal with hazards found during a safety inspection."
+    },
+    "ref": {
+      "source": "arrete-2012-003-risques-professionnels",
+      "article": "art. 4 et 5",
+      "page": 1
+    }
   },
-  "irpp": {
-    "method": "annualized",
-    "pension_deduction_cap": 0.06,
-    "flat_allowance": {
-      "rate": 0.28,
-      "cap_income": 10000000
+  "employer_taxes": [],
+  "income_tax": {
+    "id": "irpp",
+    "short": "IRPP",
+    "label": {
+      "fr": "Impôt sur le revenu (IRPP)",
+      "en": "Income tax (IRPP)"
     },
-    "voluntary_pension_cap": 0.06,
-    "life_insurance": {
-      "base_cap": 200000,
-      "per_child": 30000,
-      "max_children": 6
-    },
-    "dependents": {
-      "amount_per_month": 10000,
-      "max": 6
-    },
-    "rounding": {
-      "taxable_income_down_to": 1000,
-      "tax_down_to": 10
+    "base": "tax",
+    "period": "annual",
+    "steps": [
+      {
+        "kind": "contributions",
+        "parts": [
+          {
+            "scheme": "cnss",
+            "cap_rate_of_gross": 0.06
+          },
+          {
+            "scheme": "amu"
+          }
+        ],
+        "label": {
+          "fr": "Cotisations CNSS et AMU",
+          "en": "CNSS and AMU contributions"
+        },
+        "note": {
+          "fr": "Déduites avant tout calcul",
+          "en": "Deducted first"
+        }
+      },
+      {
+        "kind": "percent",
+        "rate": 0.28,
+        "cap_income": 10000000,
+        "label": {
+          "fr": "Abattement forfaitaire de {rate}",
+          "en": "{rate} standard deduction"
+        },
+        "note": {
+          "fr": "Pour les frais professionnels, sur la part qui ne dépasse pas {cap}",
+          "en": "For work expenses, on income up to {cap}"
+        }
+      },
+      {
+        "kind": "voluntary_pension",
+        "cap_rate": 0.06,
+        "label": {
+          "fr": "Épargne retraite volontaire",
+          "en": "Voluntary pension savings"
+        },
+        "note": {
+          "fr": "Dans la limite de {cap} du revenu net",
+          "en": "Up to {cap} of net income"
+        }
+      },
+      {
+        "kind": "life_insurance",
+        "base_cap": 200000,
+        "per_child": 30000,
+        "max_children": 6,
+        "label": {
+          "fr": "Primes d’assurance vie",
+          "en": "Life insurance premiums"
+        },
+        "note": {
+          "fr": "{base_cap} au plus, plus {per_child} par enfant",
+          "en": "Up to {base_cap}, plus {per_child} per child"
+        }
+      },
+      {
+        "kind": "per_dependant",
+        "amount_per_month": 10000,
+        "max": 6,
+        "label": {
+          "fr": "Charges de famille ({n} {n|personne|personnes})",
+          "en": "Dependants ({n} {n|person|people})"
+        },
+        "note": {
+          "fr": "{amount} par personne et par mois, {max} au plus",
+          "en": "{amount} per person per month, up to {max}"
+        }
+      }
+    ],
+    "family": {
+      "method": "deduction"
     },
     "brackets": [
       {
@@ -163,7 +350,40 @@
         "rate": 0.35
       }
     ],
-    "apprentice_exempt": true,
+    "rounding": {
+      "base_down_to": 1000,
+      "tax_step": 10,
+      "tax_mode": "down"
+    },
+    "flat_taxes": [],
+    "levies": [],
+    "exempt_statuses": [
+      "apprentice"
+    ],
+    "exceptional": {
+      "method": "annual_marginal",
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 42",
+        "page": 39
+      },
+      "explain": {
+        "fr": "Versement ponctuel. Son impôt est calculé à part : on mesure ce qu'il ajoute à l'impôt de l'année, au lieu de le traiter comme s'il était touché douze fois.",
+        "en": "A one-off payment. Its tax is worked out separately, as the extra tax it adds to the year, rather than as if you received it every month."
+      }
+    },
+    "explain": {
+      "fr": "Retenu chaque mois par l'employeur et reversé à l'OTR avant le 15 du mois suivant. Il se calcule sur l'année : douze mois de salaire imposable, moins les cotisations, un abattement de 28 % et vos charges de famille, puis le barème par tranches, divisé par douze.",
+      "en": "Withheld by your employer every month and paid to the OTR (Togo’s revenue authority) by the 15th of the following month. It’s calculated on a yearly basis: twelve months of taxable pay, minus contributions, a 28% standard deduction and your dependants, run through the tax brackets, then divided by twelve."
+    },
+    "explain_exempt": {
+      "fr": "Les salaires des apprentis sous contrat d'apprentissage sont exonérés d'impôt sur le revenu.",
+      "en": "Apprentices on an apprenticeship contract pay no income tax."
+    },
+    "lead": {
+      "fr": "L'IRPP se calcule sur l'année, puis l'employeur en retient un douzième chaque mois. Le barème est progressif : chaque taux ne frappe que la part du revenu qui tombe dans sa tranche.",
+      "en": "IRPP is calculated on a yearly basis, and your employer withholds one twelfth of it each month. The rates are progressive: each rate applies only to the slice of income that falls within its bracket."
+    },
     "ref": {
       "source": "cgi-lpf-2025",
       "article": "art. 74",
@@ -179,7 +399,7 @@
       "article": "art. 72 et 73",
       "page": 40
     },
-    "ref_apprentice": {
+    "ref_exempt": {
       "source": "cgi-lpf-2025",
       "article": "art. 23-4",
       "page": 24
@@ -229,6 +449,18 @@
         "label_en": "Night on a Sunday or public holiday"
       }
     ],
+    "explain": {
+      "fr": "{label}. {hours} h au taux horaire de {hourly} (salaire de base{with} divisé par {monthly_hours} h), majoré de {pct} %.",
+      "en": "{label}. {hours} h at an hourly rate of {hourly} (base salary{with} divided by {monthly_hours} h), plus {pct}%."
+    },
+    "with_items": {
+      "fr": " et sursalaire",
+      "en": " and salary supplement"
+    },
+    "hint": {
+      "fr": "Heures du mois. Taux horaire : salaire de base et sursalaire divisés par {monthly_hours} h.",
+      "en": "Hours this month. Hourly rate: base salary and salary supplement divided by {monthly_hours} h."
+    },
     "ref": {
       "source": "ccit-2026",
       "article": "art. 36",
@@ -236,35 +468,36 @@
     },
     "status": "verified"
   },
-  "allowances": {
-    "meal": {
-      "hours_multiplier": 3,
-      "base_category": "E1",
-      "ref": {
-        "source": "ccit-2026",
-        "article": "art. 39",
-        "page": 37
-      }
-    },
-    "mission": {
-      "one_meal": 3,
-      "two_meals": 5,
-      "two_meals_and_night": 10,
-      "ref": {
-        "source": "ccit-2026",
-        "article": "art. 38",
-        "page": 37
-      }
-    },
-    "status": "verified"
-  },
   "seniority": {
     "base": "category_minimum",
-    "first_step_years": 2,
-    "first_step_rate": 0.02,
-    "yearly_from_year": 4,
-    "yearly_increment": 0.01,
+    "steps": [
+      {
+        "years": 2,
+        "rate": 0.02
+      }
+    ],
+    "increment": {
+      "from_year": 4,
+      "rate": 0.01,
+      "until_year": null
+    },
     "cap": 0.35,
+    "explain": {
+      "fr": "{rate} après {years} ans dans l'entreprise : 2 % à partir de deux ans, puis un point de plus chaque année dès la quatrième, 35 % au plus. ",
+      "en": "{rate} after {years} years with the company: 2% from year two, then one extra point a year from year four, up to 35%. "
+    },
+    "explain_category": {
+      "fr": "Elle se calcule sur le minimum de la catégorie {category} ({min}), pas sur le salaire réel.",
+      "en": "It’s based on the minimum pay for category {category} ({min}), not on your actual salary."
+    },
+    "explain_no_category": {
+      "fr": "Elle se calcule sur le minimum de votre catégorie : sans catégorie choisie, elle est estimée ici sur le salaire de base.",
+      "en": "It’s based on your category’s minimum pay; with no category selected, it’s estimated here from your base salary."
+    },
+    "hint": {
+      "fr": "prime dès 2 ans",
+      "en": "bonus after 2 years"
+    },
     "ref": {
       "source": "ccit-2026",
       "article": "art. 40",
@@ -285,6 +518,14 @@
       "page": 63
     },
     "status": "verified",
+    "label": {
+      "fr": "Catégorie (convention 2026)",
+      "en": "Category (2026 collective agreement)"
+    },
+    "hint": {
+      "fr": "De E1 (manœuvre, au SMIG) à C4 (doctorat, direction). La catégorie fixe votre salaire minimum et la base de la prime d’ancienneté.",
+      "en": "From E1 (labourer, at the minimum wage) to C4 (doctorate, management). The category sets your minimum pay and the basis for the seniority bonus."
+    },
     "groups": [
       {
         "id": "E",
@@ -403,160 +644,218 @@
       "C2": "Professional 4-year degree, research master",
       "C3": "Professional master, engineer, DESS",
       "C4": "Doctorate, expert, managing director"
+    },
+    "below_minimum": {
+      "fr": "Le salaire de base est inférieur au minimum de la catégorie {category} ({min}) fixé par la convention collective de 2026.",
+      "en": "The base salary is below the minimum for category {category} ({min}) set by the 2026 collective agreement."
     }
+  },
+  "allowances": {
+    "meal": {
+      "hours_multiplier": 3,
+      "base_category": "E1",
+      "explain": {
+        "fr": "Due après au moins six heures de travail de nuit, ou une longue journée prolongée. Elle vaut trois fois le salaire horaire du manœuvre ({amount}). Traitée ici comme un remboursement de frais de repas, sans impôt ni cotisation.",
+        "en": "Payable after at least six hours of night work or an unusually long day. It’s worth three times a labourer’s hourly wage ({amount}). Treated here as a reimbursed meal expense, so no tax or contributions."
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 39",
+        "page": 37
+      }
+    },
+    "mission": {
+      "base": "category_minimum",
+      "one_meal": 3,
+      "two_meals": 5,
+      "two_meals_and_night": 10,
+      "explain": {
+        "fr": "Barème minimum de la convention, sur le taux horaire de base de la catégorie ({hourly}) : 3 fois pour un repas, 5 fois pour deux repas, 10 fois pour deux repas et une nuit. Ce sont des frais, non imposés.",
+        "en": "Minimum rates under the collective agreement, based on the category’s hourly rate ({hourly}): 3 times for one meal, 5 times for two meals, 10 times for two meals and a night. These are expenses, so they’re tax-free."
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 38",
+        "page": 37
+      }
+    },
+    "status": "verified"
   },
   "pay_items": [
     {
       "id": "sursalaire",
       "label": "Sursalaire",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Salary supplement (sursalaire)"
+      "label_en": "Salary supplement (sursalaire)",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "prime_rendement",
       "label": "Prime de rendement",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Performance bonus"
+      "label_en": "Performance bonus",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "prime_fonction",
       "label": "Indemnité de fonction ou de responsabilité",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Position or responsibility allowance"
+      "label_en": "Position or responsibility allowance",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "prime_technicite",
       "label": "Prime de technicité",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Technical skill bonus"
+      "label_en": "Technical skill bonus",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "indemnite_logement",
       "label": "Indemnité de logement",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Housing allowance"
+      "label_en": "Housing allowance",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "prime_transport",
       "label": "Prime de transport",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Transport allowance"
+      "label_en": "Transport allowance",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "prime_risque",
       "label": "Prime de risque ou de pénibilité",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Risk or hardship bonus"
+      "label_en": "Risk or hardship bonus",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "prime_assiduite",
       "label": "Prime d'assiduité",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Attendance bonus"
+      "label_en": "Attendance bonus",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "commissions",
       "label": "Commissions",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Commissions"
+      "label_en": "Commissions",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "autre_prime",
       "label": "Autre prime ou indemnité",
-      "cnss": true,
-      "amu": true,
-      "irpp": true,
-      "cash": true,
-      "label_en": "Other bonus or allowance"
+      "label_en": "Other bonus or allowance",
+      "subject": [
+        "cnss",
+        "amu",
+        "tax"
+      ],
+      "cash": true
     },
     {
       "id": "frais_rembourses",
       "label": "Remboursement de frais réels",
-      "cnss": false,
-      "amu": false,
-      "irpp": false,
-      "cash": true,
-      "label_en": "Expenses reimbursed"
+      "label_en": "Expenses reimbursed",
+      "subject": [],
+      "cash": true
     },
     {
       "id": "aen_logement",
       "label": "Logement fourni",
-      "cnss": true,
-      "amu": false,
-      "irpp": true,
+      "label_en": "Housing provided",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
       "cash": false,
       "hint": "Valeur du loyer (CGI art. 20)",
-      "label_en": "Housing provided",
       "hint_en": "Rental value (CGI art. 20)"
     },
     {
       "id": "aen_vehicule",
       "label": "Véhicule de fonction",
-      "cnss": true,
-      "amu": false,
-      "irpp": true,
+      "label_en": "Company car",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
       "cash": false,
       "hint": "Un tiers des frais du véhicule (CGI art. 20)",
-      "label_en": "Company car",
       "hint_en": "One third of the car’s running costs (CGI art. 20)"
     },
     {
       "id": "aen_utilites",
       "label": "Eau, électricité, téléphone",
-      "cnss": true,
-      "amu": false,
-      "irpp": true,
-      "cash": false,
-      "label_en": "Water, electricity and phone"
+      "label_en": "Water, electricity and phone",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false
     },
     {
       "id": "aen_domesticite",
       "label": "Personnel de maison",
-      "cnss": true,
-      "amu": false,
-      "irpp": true,
-      "cash": false,
-      "label_en": "Domestic staff"
+      "label_en": "Domestic staff",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false
     },
     {
       "id": "aen_nourriture",
       "label": "Nourriture",
-      "cnss": true,
-      "amu": false,
-      "irpp": true,
-      "cash": false,
-      "label_en": "Food"
+      "label_en": "Food",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false
     }
   ],
   "pay_items_ref": {
-    "irpp": {
+    "tax": {
       "source": "cgi-lpf-2025",
       "article": "art. 19 et 20",
       "page": 22
@@ -577,6 +876,295 @@
       "page": 3
     }
   },
+  "texts": {
+    "base_salary": {
+      "fr": "Le salaire fixe du contrat pour un mois complet. Il ne peut pas être inférieur au minimum de votre catégorie, ni au SMIG.",
+      "en": "The fixed monthly salary in your contract for a full month’s work. It can’t be lower than your category’s minimum or the minimum wage (SMIG)."
+    },
+    "item_benefit": {
+      "fr": "Avantage en nature : il n'est pas versé en argent, mais il compte dans le brut. Il est imposé et soumis à la CNSS pour sa valeur réelle, puis retiré du net à payer.",
+      "en": "Benefit in kind: not paid in cash, but counted in gross pay. It’s taxed and subject to CNSS at its actual value, then deducted from net pay."
+    },
+    "item_reimbursement": {
+      "fr": "Les frais réellement engagés pour le travail et remboursés sur justificatifs ne sont ni imposés ni cotisés.",
+      "en": "Work expenses reimbursed against receipts are free of tax and contributions."
+    },
+    "item_earning": {
+      "fr": "Élément de salaire : il est imposé et soumis aux cotisations, comme le salaire de base.",
+      "en": "Part of your pay: taxed and subject to contributions, just like the base salary."
+    },
+    "voluntary_pension": {
+      "fr": "Versement volontaire à une retraite complémentaire, retenu sur le salaire. Il réduit l'impôt, dans la limite de 6 % du revenu net.",
+      "en": "A voluntary contribution to a private pension, deducted from your pay. It lowers your tax, up to 6% of net income."
+    },
+    "other_deductions": {
+      "fr": "Avances sur salaire, remboursement de prêt, mutuelle : seules les retenues prévues par le Code du travail sont permises, dans la limite de la quotité cessible.",
+      "en": "Salary advances, loan repayments, top-up health insurance: only deductions allowed by the Labour Code are permitted, and only up to the share of pay that can legally be withheld."
+    },
+    "tax_exempt_note": {
+      "fr": "Salaire d’apprenti sous contrat : exonéré",
+      "en": "Apprentice: exempt"
+    },
+    "dependants_hint": {
+      "fr": "Conjoint sans revenu, enfants de moins de 21 ans (25 s'ils étudient), parents invalides qui vivent chez vous.",
+      "en": "A spouse with no income, children under 21 (25 if in education) and disabled relatives living with you."
+    },
+    "exceptional_hint": {
+      "fr": "Imposé à part, sans le compter comme s'il était touché douze fois.",
+      "en": "Taxed on its own, not as if you received it every month."
+    },
+    "meal_aside": {
+      "fr": "3 × le taux horaire du manœuvre",
+      "en": "3 × the labourer's hourly rate"
+    },
+    "meal_hint": {
+      "fr": "Après six heures de travail de nuit ou une très longue journée.",
+      "en": "After six hours of night work or a very long day."
+    },
+    "mission_hint": {
+      "fr": "Barème minimum de la convention : 3, 5 ou 10 fois le taux horaire de votre catégorie. Non imposé.",
+      "en": "Minimum rates under the agreement: 3, 5 or 10 times your category's hourly rate. Tax-free."
+    },
+    "voluntary_pension_hint": {
+      "fr": "Retenue sur le salaire, elle réduit l'impôt dans la limite de 6 % du revenu net.",
+      "en": "Deducted from your pay; it lowers your tax, up to 6% of net income."
+    },
+    "life_insurance_hint": {
+      "fr": "Contrat d'au moins six ans. Déductible jusqu'à {cap} pour vous (200 000 F plus 30 000 F par enfant).",
+      "en": "Policies of six years or more. Deductible up to {cap} in your case (200,000 F plus 30,000 F per child)."
+    },
+    "disclaimer_scope": {
+      "fr": "C’est une simulation pour un salarié du secteur privé au régime général (CNSS, AMU et impôt sur le revenu), d’après les textes en vigueur au Togo, vérifiés le",
+      "en": "This is a simulation for a private-sector employee under the general regime (CNSS, AMU and income tax), based on the laws in force in Togo, last checked on"
+    },
+    "disclaimer_limits": {
+      "fr": "Ne sont pas couverts : agents publics, indépendants, indemnités de fin de contrat. Deux points des textes admettent deux lectures ; le choix retenu est indiqué.",
+      "en": "Not covered: civil servants, the self-employed and end-of-contract payments. Two points in the law are open to interpretation; the reading used is stated."
+    },
+    "tax_group": {
+      "fr": "Impôt sur le revenu",
+      "en": "Income tax"
+    },
+    "tax_title": {
+      "fr": "L'impôt sur le revenu, pas à pas",
+      "en": "Income tax, step by step"
+    },
+    "understand_employer": {
+      "fr": "Payées par l’employeur en plus du brut : retraite, famille, accidents du travail, santé.",
+      "en": "Paid by the employer on top of gross pay: pension, family benefits, workplace injury, health."
+    },
+    "understand_contributions": {
+      "fr": "Retenues sur votre brut pour votre retraite (CNSS) et votre santé (AMU).",
+      "en": "Withheld from your gross for your pension (CNSS) and your health (AMU)."
+    },
+    "understand_tax": {
+      "fr": "Retenu à la source chaque mois et reversé à l’OTR.",
+      "en": "Withheld at source each month and paid to the OTR."
+    },
+    "understand_cost": {
+      "fr": "Le brut plus les charges patronales (CNSS et AMU) et les remboursements de frais. C’est ce que votre poste coûte vraiment, et ce qu’il faut avoir en tête pour négocier.",
+      "en": "Gross pay plus employer contributions (CNSS and AMU) and reimbursed expenses. It’s what your job really costs, worth bearing in mind when you negotiate."
+    },
+    "contributions_lead": {
+      "fr": "Elles financent votre retraite, les prestations familiales, les accidents du travail et votre assurance maladie. Elles se calculent sur le brut, jamais en dessous du SMIG, sans plafond.",
+      "en": "They fund your pension, family benefits, workplace injury cover and health insurance. They’re calculated on gross pay, never below the minimum wage, with no cap."
+    },
+    "fact_overtime": {
+      "fr": "heures supplémentaires de jour, de la 41e à la 48e heure puis au-delà ; +65 % à +100 % la nuit et les jours fériés",
+      "en": "daytime overtime, from the 41st to the 48th hour, then beyond; +65% to +100% at night and on public holidays"
+    },
+    "fact_seniority": {
+      "fr": "prime d'ancienneté : 2 % à deux ans, {ten} à dix ans, sur le minimum de la catégorie",
+      "en": "seniority bonus: 2% at two years, {ten} at ten years, on the category minimum"
+    },
+    "sources_lead": {
+      "fr": "Chaque taux du simulateur vient d’un texte officiel.",
+      "en": "Every rate in the simulator comes from an official text."
+    },
+    "open_questions_lead": {
+      "fr": "Les textes admettent deux lectures. Le choix du simulateur est indiqué.",
+      "en": "These points of law are open to interpretation. The simulator’s reading is stated."
+    }
+  },
+  "refs": {
+    "base_salary": {
+      "source": "ccit-2026",
+      "article": "annexe II",
+      "page": 72
+    },
+    "other_deductions": {
+      "source": "code-travail-2021",
+      "article": "art. 173",
+      "page": 27
+    }
+  },
+  "checks": [
+    {
+      "what": {
+        "fr": "SMIG",
+        "en": "Minimum wage"
+      },
+      "value": {
+        "fr": "52 500 F par mois, 302,89 F de l’heure",
+        "en": "52,500 F a month, 302.89 F an hour"
+      },
+      "ref": {
+        "source": "arrete-3790-smig-2022",
+        "article": "art. 1",
+        "page": 1
+      }
+    },
+    {
+      "what": {
+        "fr": "Durée du travail",
+        "en": "Working week"
+      },
+      "value": {
+        "fr": "40 h par semaine",
+        "en": "40 h a week"
+      },
+      "ref": {
+        "source": "code-travail-2021",
+        "article": "art. 180",
+        "page": 29
+      }
+    },
+    {
+      "what": {
+        "fr": "Taux CNSS",
+        "en": "CNSS rates"
+      },
+      "value": {
+        "fr": "4 % salarié, 17,5 % employeur",
+        "en": "4% employee, 17.5% employer"
+      },
+      "ref": {
+        "source": "decret-2012-038-taux-cnss",
+        "article": "art. 1 à 3",
+        "page": 1
+      }
+    },
+    {
+      "what": {
+        "fr": "Assiette CNSS",
+        "en": "CNSS base"
+      },
+      "value": {
+        "fr": "tout le brut, plancher SMIG, sans plafond",
+        "en": "total gross pay, minimum wage floor, no cap"
+      },
+      "ref": {
+        "source": "code-securite-sociale-2011",
+        "article": "art. 12",
+        "page": 4
+      }
+    },
+    {
+      "what": {
+        "fr": "Taux AMU",
+        "en": "AMU rates"
+      },
+      "value": {
+        "fr": "5 % salarié, 5 % employeur",
+        "en": "5% employee, 5% employer"
+      },
+      "ref": {
+        "source": "decret-2023-096-taux-amu",
+        "article": "art. 12 et 29",
+        "page": 4
+      }
+    },
+    {
+      "what": {
+        "fr": "Déductions avant impôt",
+        "en": "Deductions before tax"
+      },
+      "value": {
+        "fr": "cotisations, 28 % jusqu’à 10 M, retraite volontaire, assurance vie",
+        "en": "contributions, 28% up to 10 M, voluntary pension, life insurance"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 26",
+        "page": 25
+      }
+    },
+    {
+      "what": {
+        "fr": "Charges de famille",
+        "en": "Dependants"
+      },
+      "value": {
+        "fr": "10 000 F par personne et par mois, 6 au plus",
+        "en": "10,000 F per person per month, up to 6"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 72 et 73",
+        "page": 40
+      }
+    },
+    {
+      "what": {
+        "fr": "Barème de l’IRPP",
+        "en": "Income tax brackets"
+      },
+      "value": {
+        "fr": "0 % à 35 %, par tranches annuelles",
+        "en": "0% to 35%, annual brackets"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 74",
+        "page": 41
+      }
+    },
+    {
+      "what": {
+        "fr": "Heures supplémentaires",
+        "en": "Overtime"
+      },
+      "value": {
+        "fr": "+20 %, +40 %, +65 %, +100 %",
+        "en": "+20%, +40%, +65%, +100%"
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 36",
+        "page": 35
+      }
+    },
+    {
+      "what": {
+        "fr": "Prime d’ancienneté",
+        "en": "Seniority bonus"
+      },
+      "value": {
+        "fr": "2 % à 2 ans, puis +1 point par an, 35 % au plus",
+        "en": "2% at 2 years, then +1 point a year, up to 35%"
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 40",
+        "page": 39
+      }
+    },
+    {
+      "what": {
+        "fr": "Grille des salaires",
+        "en": "Pay scale"
+      },
+      "value": {
+        "fr": "E1 52 500 F à C4 246 500 F",
+        "en": "E1 52,500 F to C4 246,500 F"
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "annexe II",
+        "page": 72
+      }
+    }
+  ],
   "not_modeled": [
     "Agents publics (CRT, INAM), travailleurs indépendants (21,5 %) et de l'économie informelle (19,5 %) : autres régimes, pas encore couverts.",
     "Indemnités de fin de contrat : départ à la retraite imposé pour moitié (CGI art. 21), licenciement imposé en partie (art. 22).",
@@ -584,10 +1172,22 @@
     "Taxe sur les salaires : elle n'existe pas dans le CGI de 2025. Aucune taxe sur la masse salariale n'est appliquée.",
     "Crédit d'impôt de 120 000 F par an pour l'embauche d'une personne handicapée (loi de finances 2026) : il réduit l'impôt de l'entreprise, pas le bulletin."
   ],
+  "not_modeled_en": [
+    "Civil servants (CRT, INAM), the self-employed (21.5%) and informal workers (19.5%): separate schemes, not covered yet.",
+    "End-of-contract payments: retirement payments taxed on half their amount (CGI art. 21), severance pay partly taxed (art. 22).",
+    "Mortgage interest on the main home and maintenance payments (CGI art. 26, items 5 to 7): rare on a payslip, not covered yet.",
+    "Payroll tax: there is none in the 2025 tax code, so none is applied.",
+    "Tax credit of 120,000 F a year for hiring a person with a disability (2026 finance law): it reduces the company's tax, not the payslip."
+  ],
   "open_questions": [
     "Prime d'ancienneté (CCIT 2026, art. 40) : la phrase « 1 % par année de présence à partir de la quatrième année » admet deux lectures. Le simulateur ajoute un point par an (3 % à 4 ans) ; l'autre lecture donne un taux égal au nombre d'années (4 % à 4 ans).",
     "Assiette AMU : le décret 2023-096 (art. 9) vise le salaire de base et les primes et indemnités imposables, sans citer les avantages en nature, que le Code de sécurité sociale (art. 12) inclut pour la CNSS. Le simulateur ne soumet pas les avantages en nature à l'AMU.",
     "Apprentis : le CGI (art. 23-4) exonère d'impôt les salaires des apprentis sous contrat. Le simulateur garde les cotisations CNSS et AMU, faute de texte qui les écarte."
+  ],
+  "open_questions_en": [
+    "Seniority bonus (CCIT 2026, art. 40): \"1% per year of presence from the fourth year\" is open to two readings. The simulator adds one point a year (3% at 4 years); the other reading gives a rate equal to the number of years (4% at 4 years).",
+    "AMU base: decree 2023-096 (art. 9) lists the base salary and taxable bonuses and allowances, not benefits in kind, which the Social Security Code (art. 12) includes for the CNSS. The simulator leaves benefits in kind out of the AMU.",
+    "Apprentices: the tax code (art. 23-4) exempts their wages from income tax. The simulator still applies CNSS and AMU contributions, since no text exempts them."
   ],
   "sources": {
     "cgi-lpf-2025": {
@@ -645,16 +1245,36 @@
       "title_en": "Order 3790 on the minimum wage"
     }
   },
-  "not_modeled_en": [
-    "Civil servants (CRT, INAM), the self-employed (21.5%) and informal workers (19.5%): separate schemes, not covered yet.",
-    "End-of-contract payments: retirement payments taxed on half their amount (CGI art. 21), severance pay partly taxed (art. 22).",
-    "Mortgage interest on the main home and maintenance payments (CGI art. 26, items 5 to 7): rare on a payslip, not covered yet.",
-    "Payroll tax: there is none in the 2025 tax code, so none is applied.",
-    "Tax credit of 120,000 F a year for hiring a person with a disability (2026 finance law): it reduces the company's tax, not the payslip."
-  ],
-  "open_questions_en": [
-    "Seniority bonus (CCIT 2026, art. 40): \"1% per year of presence from the fourth year\" is open to two readings. The simulator adds one point a year (3% at 4 years); the other reading gives a rate equal to the number of years (4% at 4 years).",
-    "AMU base: decree 2023-096 (art. 9) lists the base salary and taxable bonuses and allowances, not benefits in kind, which the Social Security Code (art. 12) includes for the CNSS. The simulator leaves benefits in kind out of the AMU.",
-    "Apprentices: the tax code (art. 23-4) exempts their wages from income tax. The simulator still applies CNSS and AMU contributions, since no text exempts them."
+  "facts": [
+    {
+      "k": {
+        "fr": "28 %",
+        "en": "28%"
+      },
+      "l": {
+        "fr": "abattement pour frais professionnels avant l’impôt, sur la part jusqu’à 10 M par an",
+        "en": "standard deduction for work expenses before tax, on income up to 10 M a year"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 26",
+        "page": 25
+      }
+    },
+    {
+      "k": {
+        "fr": "10 000 F",
+        "en": "10,000 F"
+      },
+      "l": {
+        "fr": "de revenu en moins par personne à charge et par mois, six au plus",
+        "en": "less taxable income per dependant per month, up to six"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 72 et 73",
+        "page": 40
+      }
+    }
   ]
 }

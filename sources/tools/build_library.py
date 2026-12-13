@@ -4,14 +4,19 @@ Build the legal library: download each source listed in sources/sources.json (wh
 and write a full Markdown transcription in sources/text/<id>.md, page by page.
 
 Text PDFs are transcribed with pdftotext (poppler). Scanned PDFs are read with the macOS Vision OCR tool in
-tools/ocr.swift (compiled on first use). Transcriptions are faithful to the document: no rewording, page breaks
-kept, so a rule can cite "page N" and anyone can check it against the original.
+tools/ocr.swift (compiled on first use). Official web pages (method "html") are kept as the HTML that was served,
+in originals/<id>.html, and transcribed as one page of text. Transcriptions are faithful to the document: no
+rewording, page breaks kept, so a rule can cite "page N" and anyone can check it against the original.
+
+Each entry of sources.json carries a "country" (ISO code, e.g. TG, BJ): the site shows a country's texts only.
 
 Usage: python3 sources/tools/build_library.py [--force] [id ...]
 Requires: curl, poppler (pdftotext, pdftoppm, pdfinfo); swiftc on macOS for scanned documents.
 """
 import hashlib
+import html
 import json
+import re
 import pathlib
 import subprocess
 import sys
@@ -61,6 +66,16 @@ def ocr_pages(pdf: pathlib.Path) -> list[str]:
     return [c.split(">>>\n", 1)[1] if ">>>\n" in c else "" for c in chunks]
 
 
+def html_pages(page: pathlib.Path) -> list[str]:
+    """The visible text of a saved web page, scripts and styles left out, as a single page."""
+    raw = page.read_text(encoding="utf-8", errors="replace")
+    raw = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", "", raw)
+    raw = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|section|article)>", "\n", raw)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+    lines = [re.sub(r"[ \t\u00a0]+", " ", l).strip() for l in text.splitlines()]
+    return ["\n".join(l for l in lines if l)]
+
+
 def clean(page: str) -> str:
     lines = [l.rstrip() for l in page.replace("\f", "").splitlines()]
     out, blank = [], 0
@@ -72,24 +87,29 @@ def clean(page: str) -> str:
 
 
 def build(src: dict, force: bool) -> dict:
-    pdf = ORIGINALS / f"{src['id']}.pdf"
+    ext = "html" if src["method"] == "html" else "pdf"
+    pdf = ORIGINALS / f"{src['id']}.{ext}"
     if not pdf.exists():
         print(f"  downloading {src['download_url']}")
         sh("curl", "-sSL", "-m", "300", "-A", "Mozilla/5.0", "-o", str(pdf), src["download_url"])
     digest = sha256(pdf)
     md = TEXT / f"{src['id']}.md"
-    n = pages(pdf)
+    n = 1 if ext == "html" else pages(pdf)
     if md.exists() and not force and digest[:16] in md.read_text(encoding="utf-8")[:2000]:
         return {"sha256": digest, "pages": n}
-    body = ocr_pages(pdf) if src["method"] == "ocr" else text_pages(pdf, n)
+    body = html_pages(pdf) if ext == "html" else ocr_pages(pdf) if src["method"] == "ocr" else text_pages(pdf, n)
+    method = {
+        "ocr": "OCR (macOS Vision), check figures against the original page",
+        "html": "visible text of the web page as served on the download date (scripts and styles left out)",
+    }.get(src["method"], "text layer of the PDF (pdftotext)")
     head = [
         f"# {src['title']}",
         "",
         f"- Publisher: {src['publisher']}",
         f"- Date: {src['date']}",
-        f"- Original: [`originals/{pdf.name}`](../originals/{pdf.name}), {n} pages, SHA-256 `{digest}`",
-        f"- Downloaded from: {src['download_url']}",
-        f"- Transcription: {'OCR (macOS Vision), check figures against the original page' if src['method'] == 'ocr' else 'text layer of the PDF (pdftotext)'}",
+        f"- Original: [`originals/{pdf.name}`](../originals/{pdf.name}), {n} page{'s' if n > 1 else ''}, SHA-256 `{digest}`",
+        f"- Downloaded from: {src['download_url']}" + (f" on {src['downloaded_on']}" if src.get("downloaded_on") else ""),
+        f"- Transcription: {method}",
         "",
         "Faithful transcription, page by page, without rewording. Tables may lose their layout: the original PDF is",
         "the reference.",
@@ -97,7 +117,7 @@ def build(src: dict, force: bool) -> dict:
     ]
     parts = [f"## Page {i}\n\n```text\n{clean(t)}\n```\n" for i, t in enumerate(body, 1)]
     md.write_text("\n".join(head) + "\n" + "\n".join(parts), encoding="utf-8")
-    print(f"  wrote {md.relative_to(ROOT.parent)} ({n} pages, {src['method']})")
+    print(f"  wrote {md.relative_to(ROOT.parent)} ({n} page{'s' if n > 1 else ''}, {src['method']})")
     return {"sha256": digest, "pages": n}
 
 

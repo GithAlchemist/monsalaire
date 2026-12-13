@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { baseForTargetNet, computePayslip, emptyInput, rulesFor, seniorityRate, type PayInput } from './index';
 
-const rules = rulesFor('2026-11-01');
+const rules = rulesFor('2026-11-01', 'TG');
 const slip = (baseSalary: number, extra: Partial<PayInput> = {}) => computePayslip({ ...emptyInput(), baseSalary, ...extra }, rules);
 const line = (s: ReturnType<typeof slip>, id: string) => s.lines.find((l) => l.id === id);
 
@@ -10,47 +10,47 @@ describe('IRPP on wages (CGI art. 26, 72 to 74)', () => {
   it('150 000 F, no dependent: 8 370 F a year', () => {
     // 1 800 000 - 72 000 (CNSS) - 90 000 (AMU) = 1 638 000; - 28 % = 1 179 360 -> 1 179 000; (1 179 000 - 900 000) x 3 %
     const s = slip(150000);
-    expect(s.irppAnnual).toBe(8370);
-    expect(s.irpp).toBe(698);
+    expect(s.incomeTaxAnnual).toBe(8370);
+    expect(s.incomeTax).toBe(698);
     expect(s.employeeContributions).toBe(13500);
     expect(s.netPay).toBe(150000 - 13500 - 698);
   });
 
   it('300 000 F, married with 2 children: 32 940 F a year, 2 745 F a month', () => {
     const s = slip(300000, { spouses: 1, children: 2 });
-    expect(s.irppAnnual).toBe(32940);
-    expect(s.irpp).toBe(2745);
+    expect(s.incomeTaxAnnual).toBe(32940);
+    expect(s.incomeTax).toBe(2745);
     expect(s.netPay).toBe(270255);
   });
 
   it('800 000 F, married with 3 children: 343 900 F a year', () => {
     const s = slip(800000, { spouses: 1, children: 3 });
-    expect(s.irppAnnual).toBe(343900);
-    expect(s.irpp).toBe(28658);
+    expect(s.incomeTaxAnnual).toBe(343900);
+    expect(s.incomeTax).toBe(28658);
   });
 
   it('caps dependents at 6', () => {
-    expect(slip(500000, { children: 9 }).irpp).toBe(slip(500000, { children: 6 }).irpp);
+    expect(slip(500000, { children: 9 }).incomeTax).toBe(slip(500000, { children: 6 }).incomeTax);
     expect(slip(500000, { spouses: 1, children: 4, otherDependents: 3 }).dependents).toBe(6);
   });
 
   it('applies the 28 % allowance only up to 10 M a year', () => {
     const s = slip(5000000);
-    expect(s.irppSteps.find((x) => x.label.startsWith('Abattement'))!.amount).toBe(2800000);
+    expect(s.taxSteps.find((x) => x.label.startsWith('Abattement'))!.amount).toBe(2800000);
   });
 
   it('deducts life insurance within 200 000 F + 30 000 F per child', () => {
     const a = slip(600000, { children: 2 });
     const b = slip(600000, { children: 2, lifeInsuranceAnnual: 1000000 });
     const capped = 200000 + 2 * 30000;
-    const step = b.irppSteps.find((x) => x.label.includes('assurance vie'))!;
+    const step = b.taxSteps.find((x) => x.label.includes('assurance vie'))!;
     expect(step.amount).toBe(capped);
-    expect(a.irppAnnual - b.irppAnnual).toBeGreaterThan(0);
+    expect(a.incomeTaxAnnual - b.incomeTaxAnnual).toBeGreaterThan(0);
   });
 
   it('caps voluntary pension savings at 6 % of net income', () => {
     const s = slip(400000, { voluntaryPension: 100000 });
-    const step = s.irppSteps.find((x) => x.label.includes('retraite volontaire'))!;
+    const step = s.taxSteps.find((x) => x.label.includes('retraite volontaire'))!;
     const afterAllowance = (4800000 - 4800000 * 0.09) * 0.72;
     expect(step.amount).toBe(Math.round(afterAllowance * 0.06));
     expect(line(s, 'voluntary_pension')!.employee).toBe(100000);
@@ -58,7 +58,7 @@ describe('IRPP on wages (CGI art. 26, 72 to 74)', () => {
 
   it('exempts apprentices from IRPP but keeps contributions (CGI art. 23-4)', () => {
     const s = slip(300000, { status: 'apprentice' });
-    expect(s.irpp).toBe(0);
+    expect(s.incomeTax).toBe(0);
     expect(s.employeeContributions).toBe(27000);
   });
 });
@@ -70,8 +70,8 @@ describe('social contributions (decree 2012-038, decree 2023-096)', () => {
 
   it('never goes below the SMIG base', () => {
     const s = slip(40000);
-    expect(s.cnssBase).toBe(52500);
-    expect(s.amuBase).toBe(52500);
+    expect(s.bases.cnss).toBe(52500);
+    expect(s.bases.amu).toBe(52500);
     expect(s.warnings.length).toBeGreaterThan(0);
   });
 
@@ -79,16 +79,16 @@ describe('social contributions (decree 2012-038, decree 2023-096)', () => {
     const a = slip(300000);
     const b = slip(300000, { items: { aen_logement: 50000 } });
     expect(b.grossTotal).toBe(350000);
-    expect(b.cnssBase).toBe(350000);
-    expect(b.amuBase).toBe(300000);
-    expect(b.irpp).toBeGreaterThan(a.irpp);
+    expect(b.bases.cnss).toBe(350000);
+    expect(b.bases.amu).toBe(300000);
+    expect(b.incomeTax).toBeGreaterThan(a.incomeTax);
     expect(b.netPay).toBeLessThan(a.netPay);
   });
 
   it('leaves expense reimbursements out of tax and contributions', () => {
     const a = slip(300000);
     const b = slip(300000, { items: { frais_rembourses: 30000 } });
-    expect(b.irpp).toBe(a.irpp);
+    expect(b.incomeTax).toBe(a.incomeTax);
     expect(b.employeeContributions).toBe(a.employeeContributions);
     expect(b.netPay).toBe(a.netPay + 30000);
   });
@@ -129,7 +129,7 @@ describe('allowances (CCIT 2026, art. 38 and 39)', () => {
   it('pays meal allowances at 3 times the E1 hourly wage, tax free', () => {
     const s = slip(200000, { mealAllowances: 4 });
     expect(line(s, 'meal')!.employee).toBe(Math.round(4 * 3 * (52500 / 173.33)));
-    expect(s.irpp).toBe(slip(200000).irpp);
+    expect(s.incomeTax).toBe(slip(200000).incomeTax);
   });
 
   it('pays missions on the category hourly rate', () => {
@@ -142,8 +142,8 @@ describe('13th month', () => {
   it('taxes the one-off payment at the margin, not as twelve payments', () => {
     const a = slip(300000);
     const b = slip(300000, { exceptional: 300000 });
-    expect(b.irpp).toBeGreaterThan(a.irpp);
-    expect(b.irpp - a.irpp).toBeLessThan(300000 * 0.1);
+    expect(b.incomeTax).toBeGreaterThan(a.incomeTax);
+    expect(b.incomeTax - a.incomeTax).toBeLessThan(300000 * 0.1);
   });
 });
 
@@ -158,7 +158,7 @@ describe('net to gross', () => {
 
 describe('rules file', () => {
   it('cites a source, an article and a page for every verified block', () => {
-    const refs = [rules.minimum_wage.ref, rules.social.cnss.ref, rules.social.amu.ref, rules.irpp.ref, rules.overtime.ref, rules.seniority.ref, rules.categories.ref];
+    const refs = [rules.minimum_wage.ref, ...rules.contributions.map((c) => c.ref), rules.income_tax.ref, rules.overtime.ref, rules.seniority!.ref, rules.categories!.ref];
     for (const r of refs) {
       expect(r.source).toBeTruthy();
       expect(r.article).toBeTruthy();

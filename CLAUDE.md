@@ -1,6 +1,6 @@
 # monsalaire
 
-Open-source payslip simulator for Togo (public repo `GithAlchemist/monsalaire`, MIT). The payslip updates live as
+Open-source payslip simulator for Togo and Benin (public repo `GithAlchemist/monsalaire`, MIT). The payslip updates live as
 the user types; every line is explained and linked to its legal source. Long-term goal: compare net pay across
 countries for similar incomes, corrected for the cost of living.
 
@@ -23,7 +23,8 @@ then `src/App.tsx` hydrates and restores the simulation from the hash or localSt
 - `npm run dev` (or the `monsalaire-dev` config in Codebase `.claude/launch.json`, port 3150)
 - `npm test` (vitest, engine only), `npm run build` (inside the command sandbox, prefix with
   `ASTRO_TELEMETRY_DISABLED=1`: Astro's telemetry writes to `~/Library/Preferences/astro`)
-- Layout: `src/pages/[...path].astro` builds the 8 simulator addresses from `APP_PAGES`/`PATHS` (`src/i18n.tsx`); head, hreflang, Open Graph
+- Layout: `src/pages/[...path].astro` builds the simulator addresses from `APP_PAGES`, `COUNTRY_PAGES` and `pathOf`
+  (`src/i18n.tsx`): Togo at the root, every other live country (`src/countries.ts`) under `/<slug>`; head, hreflang, Open Graph
   and JSON-LD in `src/layouts/Base.astro`; titles and descriptions in `src/seo.ts`; `sitemap.xml` and `llms.txt`
   (key figures generated from the rules file) are endpoints in `src/pages/`; React views in `src/views/`.
 - Social previews `public/og-fr.png`, `og-en.png`: `docs/brand/og/render.sh` (headless Chrome, outside the sandbox).
@@ -44,7 +45,8 @@ then `src/App.tsx` hydrates and restores the simulation from the hash or localSt
 - Pages: `/`, `/comprendre`, `/textes`, `/conditions` in French; `/en`, `/en/understand`, `/en/sources`,
   `/en/terms` in English (`src/i18n.tsx`). The home page stops at the payslip, then the site footer.
 - Legal parameters live only in `rules/<country>/<year>.json`, each with `source`, `article`, `status`. Never
-  hard-code a rate in the engine.
+  hard-code a rate, nor any country's sentence, in the engine. Adding a country: `docs/AJOUTER_UN_PAYS.md`. The Togo
+  snapshot (`src/engine/togo-snapshot.test.ts`) is never updated to make a test pass.
 - Every rule change comes with a test case in `src/engine/payroll.test.ts` worked out from the legal text.
 - `status: to_verify` is shown as such; never invent a ceiling or a rate found in only one unsourced guide.
 - Published by Aconta: "par Aconta" signature in the header, "Autres projets" in the footer, links built with

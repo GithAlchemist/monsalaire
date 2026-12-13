@@ -1,32 +1,41 @@
 /**
  * Types shared by the payroll engine. The engine is pure: rules (data) + input -> payslip.
- * Legal parameters live in /rules/<country>/<year>.json, never in this code.
+ *
+ * Every country is described by data only, in /rules/<country>/<year>.json: rates, ceilings, tax scales, the order of
+ * the tax computation, and every sentence that names a law, an institution or a figure of that country. The engine
+ * holds no country constant: adding a country means adding a rules file (see docs/AJOUTER_UN_PAYS.md).
  */
 
-/** Where a value comes from: a source id from /sources, the article and the page of the original PDF. */
+/** Where a value comes from: a source id from /sources, the article and the page of the original document. */
 export interface Ref {
   source: string;
   article: string;
   page?: number;
 }
 
+export type Lang = 'fr' | 'en';
+
+/** A text in both languages. Templates may hold {name} placeholders and {n|singular|plural} choices. */
+export interface Text {
+  fr: string;
+  en: string;
+}
+
+/** Rule status: verified against an official text, or published but still to be checked (shown as such). */
+export type Status = 'verified' | 'to_verify';
+
 export interface Bracket {
+  /** Upper bound of the bracket (same period as the scale), null for the last one. */
   up_to: number | null;
   rate: number;
 }
-
-export type Lang = 'fr' | 'en';
 
 export interface PayItemRule {
   id: string;
   label: string;
   label_en?: string;
-  /** Subject to CNSS contributions. */
-  cnss: boolean;
-  /** Subject to AMU contributions. */
-  amu: boolean;
-  /** Subject to income tax (IRPP). */
-  irpp: boolean;
+  /** Bases this item counts in: contribution scheme bases and the income tax base (ids from `bases`). */
+  subject: string[];
   /** Paid in cash (false = benefit in kind: counted, not paid). */
   cash: boolean;
   hint?: string;
@@ -47,7 +56,263 @@ export interface SourceRef {
   url: string;
 }
 
+/** One line of a contribution scheme: an employee share, an employer share, or both. */
+export interface ContributionLine {
+  id: string;
+  label: string;
+  label_en?: string;
+  employee_rate?: number;
+  employer_rate?: number;
+  /** Fixed monthly amounts, on top of (or instead of) the rates. */
+  employee_flat?: number;
+  employer_flat?: number;
+  /** Ceiling of this line when it differs from the scheme's. */
+  ceiling?: number | null;
+  /** This line's rate follows the work-risk option chosen by the user (see Rules.work_risk). */
+  work_risk?: boolean;
+  /** What the line pays for, shown on How it works. */
+  purpose?: Text;
+  explain: Text;
+  /** Sentence added when there are benefits in kind and the scheme's base leaves them out. */
+  explain_no_benefits?: Text;
+  ref?: Ref;
+}
+
+/** A social security scheme (CNSS, AMU, IPRES, CNPS...): its base, floor, ceiling and lines. */
+export interface ContributionScheme {
+  id: string;
+  label: string;
+  label_en?: string;
+  /** Id of the base the scheme is charged on; pay items list it in `subject`. */
+  base: string;
+  /** Monthly floor: a number, or "minimum_wage" for the SMIG. */
+  floor: number | 'minimum_wage' | null;
+  /** Monthly ceiling of the base, null when there is none. */
+  ceiling: number | null;
+  lines: ContributionLine[];
+  ref: Ref;
+  ref_base: Ref;
+  status: Status;
+}
+
+/** Work-risk rate choice: a surcharge multiplying the line's rate (Togo), or a rate per risk class (Benin). */
+export interface WorkRisk {
+  mode: 'surcharge' | 'rate';
+  options: { label: Text; value: number }[];
+  label: Text;
+  hint: Text;
+  /** Explanation of the line when the option is not the first one (surcharge mode). */
+  explain_raised?: Text;
+  ref?: Ref;
+}
+
+/** A tax paid by the employer on the payroll (VPS in Benin, FDFP in Côte d'Ivoire...), outside social security. */
+export interface EmployerTax {
+  id: string;
+  /** What it pays for, shown on How it works. */
+  purpose?: Text;
+  label: string;
+  label_en?: string;
+  /** Base id: usually the income tax base. */
+  base: string;
+  /** Rate options; the user picks one (index 0 by default). */
+  options: { label: Text; rate: number; hint?: Text }[];
+  rounding?: Rounding;
+  explain: Text;
+  ref: Ref;
+  status: Status;
+}
+
+export interface Rounding {
+  /** Taxable income rounded down to this step (1 = no rounding). */
+  base_down_to: number;
+  /** Tax rounded to this step... */
+  tax_step: number;
+  /** ...down, or to the nearest. */
+  tax_mode: 'down' | 'nearest';
+}
+
+/** One step of the income tax computation, applied in order to the gross taxable income of the period. */
+export type TaxStep =
+  | {
+      /** Employee contributions withheld: sum of the employee rates of the listed schemes, each part optionally capped. */
+      kind: 'contributions';
+      parts: { scheme: string; cap_rate_of_gross?: number }[];
+      label: Text;
+      note?: Text;
+    }
+  | {
+      /** A percentage of what is left, on the part up to cap_income, at most cap_amount. */
+      kind: 'percent';
+      rate: number;
+      cap_income?: number | null;
+      cap_amount?: number | null;
+      label: Text;
+      note?: Text;
+    }
+  | {
+      /** Voluntary pension savings entered by the user, within a share of what is left. */
+      kind: 'voluntary_pension';
+      cap_rate: number;
+      label: Text;
+      note?: Text;
+    }
+  | {
+      /** Life insurance premiums entered by the user, within a cap plus an amount per child. */
+      kind: 'life_insurance';
+      base_cap: number;
+      per_child: number;
+      max_children: number;
+      label: Text;
+      note?: Text;
+    }
+  | {
+      /** A fixed amount per dependant per month (Togo). */
+      kind: 'per_dependant';
+      amount_per_month: number;
+      max: number;
+      label: Text;
+      note?: Text;
+    };
+
+/** Family charges that act on the tax itself, not on the income: parts (quotient) or a reduction per parts. */
+export interface Parts {
+  single: number;
+  married: number;
+  /** Parts for a widowed or divorced person, when they differ from single. */
+  widowed?: number;
+  divorced?: number;
+  per_child: number;
+  /** Extra half-part for a single parent with children, when the law grants one. */
+  single_parent_extra?: number;
+  max: number;
+}
+
+export type Family =
+  | { method: 'none' }
+  /** Dependants reduce the income through a `per_dependant` tax step (Togo). */
+  | { method: 'deduction' }
+  /** Family quotient (Senegal, Gabon): tax = parts × scale(income / parts), the gain per half-part optionally capped. */
+  | { method: 'quotient'; parts: Parts; cap_per_half_part?: number | null; ref: Ref }
+  /** Reduction of the tax by number of parts (Côte d'Ivoire): a fixed amount, or a rate with a floor and a ceiling. */
+  | { method: 'reduction'; parts: Parts; table: { parts: number; amount?: number; rate?: number; min?: number; max?: number }[]; ref: Ref };
+
+/** A flat tax by income bracket (Senegal's TRIMF...): the amount of the first bracket the income falls in. */
+export interface FlatTax {
+  id: string;
+  label: string;
+  label_en?: string;
+  /** Period of the bracket bounds and amounts. */
+  period: 'monthly' | 'annual';
+  brackets: { up_to: number | null; amount: number }[];
+  explain: Text;
+  ref: Ref;
+}
+
+/** A fixed levy added to the tax in given months (Benin's ORTB levy in March and June). */
+export interface Levy {
+  id: string;
+  label: string;
+  label_en?: string;
+  month: number;
+  amount: number;
+  /** Not due when the taxable income stays in the scale's first bracket. */
+  exempt_in_first_bracket: boolean;
+  explain: Text;
+  ref: Ref;
+}
+
+export interface IncomeTax {
+  /** Id of the payslip line: irpp, its... */
+  id: string;
+  /** Short name used on the payslip and the charts: IRPP, ITS... */
+  short: string;
+  label: Text;
+  /** Id of the base the tax is charged on; pay items list it in `subject`. */
+  base: string;
+  /** Period of the scale: annual (the yearly tax is divided by twelve) or monthly. */
+  period: 'annual' | 'monthly';
+  steps: TaxStep[];
+  family: Family;
+  brackets: Bracket[];
+  rounding: Rounding;
+  flat_taxes: FlatTax[];
+  levies: Levy[];
+  /** Worker statuses exempt from the tax. */
+  exempt_statuses: string[];
+  /** One-off payments (13th month): extra tax on the year (Togo) or average rate of the last twelve months (Benin). */
+  exceptional: { method: 'annual_marginal' | 'average_rate'; explain: Text; ref?: Ref; note?: Text };
+  explain: Text;
+  explain_exempt?: Text;
+  /** Lead paragraph of the tax section of How it works. */
+  lead: Text;
+  ref: Ref;
+  ref_deductions?: Ref;
+  ref_dependents?: Ref;
+  ref_exempt?: Ref;
+  ref_withholding?: Ref;
+  /** Rounding rule of the tax (Benin: CGI art. 514). */
+  ref_rounding?: Ref;
+  /** Finance law of the year, checked for changes to the wage tax. */
+  ref_2026?: Ref;
+  status: Status;
+}
+
+export interface Seniority {
+  /** What the rate applies to: the category minimum (Togo) or the base salary (Benin). */
+  base: 'category_minimum' | 'base_salary';
+  /** Rates reached after a number of years, in order. */
+  steps: { years: number; rate: number }[];
+  /** One more increment a year from `from_year`, until `until_year` included (null: no end). */
+  increment: { from_year: number; rate: number; until_year: number | null } | null;
+  cap: number;
+  explain: Text;
+  /** Sentence added when the rate is taken on the category minimum, or estimated without a category. */
+  explain_category?: Text;
+  explain_no_category?: Text;
+  /** Short summary for the field ("bonus after 2 years"). */
+  hint: Text;
+  ref: Ref;
+  interpretation?: string;
+  status: Status;
+}
+
+export interface Categories {
+  ref: Ref;
+  ref_definitions: Ref;
+  status: Status;
+  label: Text;
+  hint: Text;
+  groups: { id: string; label: string; label_en?: string }[];
+  grid: Record<string, number[]>;
+  examples: Record<string, string>;
+  examples_en?: Record<string, string>;
+  below_minimum: Text;
+}
+
+export interface Allowances {
+  meal: { hours_multiplier: number; base_category: string; explain: Text; ref: Ref } | null;
+  mission: {
+    base: 'category_minimum' | 'base_salary';
+    one_meal: number | null;
+    two_meals: number | null;
+    two_meals_and_night: number | null;
+    explain: Text;
+    ref: Ref;
+  } | null;
+  status: Status;
+}
+
+/** A sentence of the "Before you rely on this figure" box, or a line of the verification table. */
+export interface Check {
+  what: Text;
+  value: Text;
+  ref: Ref;
+  status?: Status;
+}
+
 export interface Rules {
+  /** ISO country code: TG, BJ... */
   country: string;
   currency: string;
   version: string;
@@ -56,77 +321,36 @@ export interface Rules {
   status: string;
   verified_on: string;
   notes: string;
-  minimum_wage: { smig_monthly: number; smig_hourly: number; valid_from: string; ref: Ref; status: string };
-  working_time: { weekly_hours: number; monthly_hours: number; hourly_base_items: string[]; ref: Ref; ref_hours: Ref; status: string };
-  social: {
-    cnss: {
-      employee: RateLine[];
-      employer: RateLine[];
-      work_risk_surcharges: number[];
-      floor: string | null;
-      ceiling: number | null;
-      ref: Ref;
-      ref_base: Ref;
-      ref_surcharge: Ref;
-      status: string;
-    };
-    amu: {
-      employee_rate: number;
-      employer_rate: number;
-      floor: string | null;
-      ceiling: number | null;
-      valid_from: string;
-      ref: Ref;
-      ref_base: Ref;
-      status: string;
-    };
-  };
-  irpp: {
-    method: string;
-    pension_deduction_cap: number;
-    flat_allowance: { rate: number; cap_income: number };
-    voluntary_pension_cap: number;
-    life_insurance: { base_cap: number; per_child: number; max_children: number };
-    dependents: { amount_per_month: number; max: number };
-    rounding: { taxable_income_down_to: number; tax_down_to: number };
-    brackets: Bracket[];
-    apprentice_exempt: boolean;
+  minimum_wage: {
+    smig_monthly: number;
+    smig_hourly?: number;
+    valid_from: string;
+    /** Base compared with the SMIG to warn about a salary below it (and floored when a scheme says so). */
+    compare_base: string;
+    below: Text;
     ref: Ref;
-    ref_deductions: Ref;
-    ref_dependents: Ref;
-    ref_apprentice: Ref;
-    ref_withholding: Ref;
-    ref_2026: Ref;
-    status: string;
+    status: Status;
   };
-  overtime: { rates: RateLine[]; ref: Ref; status: string };
-  allowances: {
-    meal: { hours_multiplier: number; base_category: string; ref: Ref };
-    mission: { one_meal: number; two_meals: number; two_meals_and_night: number; ref: Ref };
-    status: string;
-  };
-  seniority: {
-    base: string;
-    first_step_years: number;
-    first_step_rate: number;
-    yearly_from_year: number;
-    yearly_increment: number;
-    cap: number;
-    ref: Ref;
-    interpretation: string;
-    status: string;
-  };
-  categories: {
-    ref: Ref;
-    ref_definitions: Ref;
-    status: string;
-    groups: { id: string; label: string; label_en?: string }[];
-    grid: Record<string, number[]>;
-    examples: Record<string, string>;
-    examples_en?: Record<string, string>;
-  };
+  working_time: { weekly_hours: number; monthly_hours: number; hourly_base_items: string[]; ref: Ref; ref_hours: Ref; status: Status };
+  /** Worker statuses offered (the first is the default). */
+  statuses: { id: WorkerStatus; label: Text; payslip: Text }[];
+  contributions: ContributionScheme[];
+  work_risk: WorkRisk | null;
+  employer_taxes: EmployerTax[];
+  income_tax: IncomeTax;
+  overtime: { rates: RateLine[]; explain: Text; with_items?: Text; hint: Text; ref: Ref; status: Status };
+  seniority: Seniority | null;
+  categories: Categories | null;
+  allowances: Allowances;
   pay_items: PayItemRule[];
-  pay_items_ref: { irpp: Ref; exempt: Ref; cnss: Ref; amu: Ref };
+  pay_items_ref: { tax: Ref; exempt: Ref };
+  /** Country-specific sentences of the payslip and the pages (keys listed in docs/AJOUTER_UN_PAYS.md). */
+  texts: Record<string, Text>;
+  /** Refs used by some texts (other deductions...). */
+  refs: Record<string, Ref>;
+  checks: Check[];
+  /** Key figures of How it works, after the SMIG, hours, overtime and seniority ones built from the data. */
+  facts?: { k: Text; l: Text; ref: Ref }[];
   not_modeled: string[];
   not_modeled_en?: string[];
   open_questions: string[];
@@ -135,12 +359,13 @@ export interface Rules {
 }
 
 export type WorkerStatus = 'employee' | 'apprentice';
+export type MaritalStatus = 'single' | 'married' | 'widowed' | 'divorced';
 
 export interface PayInput {
   status: WorkerStatus;
   /** Monthly base salary (salaire de base), FCFA. */
   baseSalary: number;
-  /** CCIT category, e.g. "M2". Optional. */
+  /** Collective agreement category, e.g. "M2". Optional. */
   category?: string | null;
   /** Echelon index in the category (0 = A, 1 = B, 2 = C). */
   echelon?: number;
@@ -156,21 +381,27 @@ export interface PayInput {
   missions: { oneMeal: number; twoMeals: number; night: number };
   /** One-off taxable payment this month (13th month, exceptional bonus). */
   exceptional: number;
-  /** Dependents for IRPP (CGI art. 72): spouse(s) without income, children, other dependents. */
+  /** Dependants: spouse(s) without income, children, other dependants. */
   spouses: number;
   children: number;
   otherDependents: number;
-  /** Voluntary retirement savings withheld each month (CGI art. 26-8). */
+  /** Family situation, for countries that count parts (quotient or reduction). */
+  maritalStatus?: MaritalStatus;
+  /** Voluntary retirement savings withheld each month. */
   voluntaryPension: number;
-  /** Life insurance premiums paid over the year (CGI art. 26-9). */
+  /** Life insurance premiums paid over the year. */
   lifeInsuranceAnnual: number;
   /** Advances, loan repayments and other deductions taken from the net. */
   otherDeductions: number;
-  /** Work-risk rate surcharge applied to the employer (0 = none, 1 = +50 %, 2 = +100 %). */
+  /** Index of the work-risk option of the rules (Togo: surcharge level; Benin: rate class). */
   workRiskSurcharge: number;
+  /** Index of the option chosen for each employer tax, by tax id (0 by default). */
+  employerOptions?: Record<string, number>;
+  /** Month of the payslip (1 to 12), for levies due in given months; 0 = another month. */
+  month?: number;
 }
 
-export type LineKind = 'earning' | 'benefit' | 'reimbursement' | 'contribution' | 'tax' | 'deduction';
+export type LineKind = 'earning' | 'benefit' | 'reimbursement' | 'contribution' | 'employer_tax' | 'tax' | 'deduction';
 
 export interface PayLine {
   id: string;
@@ -187,21 +418,25 @@ export interface PayLine {
   unit?: string;
   /** Amount added to the employee's pay (earnings) or withheld (contributions, tax, deductions). */
   employee: number;
-  /** Amount paid by the employer on top of gross (employer contributions). */
+  /** Amount paid by the employer on top of gross (employer contributions and taxes). */
   employer: number;
   /** Plain-language explanation of this line. */
   explain: string;
   ref?: Ref;
+  /** What the line pays for (contributions), for How it works. */
+  purpose?: string;
+  /** Status of the rule behind the line: "to_verify" is shown as such on the payslip. */
+  status?: Status;
 }
 
-export interface IrppStep {
+export interface TaxStepView {
   label: string;
   amount: number;
   note?: string;
   kind: 'base' | 'minus' | 'result';
 }
 
-export interface IrppBracketUse {
+export interface BracketUse {
   from: number;
   to: number | null;
   rate: number;
@@ -210,6 +445,7 @@ export interface IrppBracketUse {
 }
 
 export interface Payslip {
+  country: string;
   rulesVersion: string;
   lines: PayLine[];
   /** Everything earned this month, cash and benefits in kind (salaire brut). */
@@ -217,27 +453,35 @@ export interface Payslip {
   grossCash: number;
   benefitsInKind: number;
   reimbursements: number;
-  cnssBase: number;
-  amuBase: number;
+  /** Base of each contribution scheme this month, by scheme id. */
+  bases: Record<string, number>;
   taxableMonthly: number;
   employeeContributions: number;
   employerContributions: number;
-  irpp: number;
-  irppAnnual: number;
-  irppSteps: IrppStep[];
-  irppBrackets: IrppBracketUse[];
-  irppExempt: boolean;
-  /** IRPP as a share of gross. */
-  irppEffectiveRate: number;
+  /** Employer payroll taxes (VPS...), outside social security. */
+  employerTaxes: number;
+  /** Income tax withheld this month (main scale). */
+  incomeTax: number;
+  /** Tax of the year (annual scale), or twelve times the month (monthly scale). */
+  incomeTaxAnnual: number;
+  /** Flat taxes and levies withheld this month, on top of the income tax. */
+  otherTaxes: number;
+  taxSteps: TaxStepView[];
+  taxBrackets: BracketUse[];
+  taxExempt: boolean;
+  /** Income tax as a share of gross. */
+  taxEffectiveRate: number;
   marginalRate: number;
   voluntaryPension: number;
   otherDeductions: number;
   /** Money actually paid to the employee (net à payer). */
   netPay: number;
-  /** Gross minus employee contributions and tax: the usual "salaire net". */
+  /** Gross minus employee contributions and taxes: the usual "salaire net". */
   netSalary: number;
   employerCost: number;
+  /** Dependants counted (per-dependant deduction), or parts (quotient and reduction), 0 when the tax ignores family. */
   dependents: number;
+  parts: number;
   seniority: { rate: number; base: number; amount: number; approximate: boolean };
   hourlyRate: number;
   warnings: string[];

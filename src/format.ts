@@ -37,10 +37,15 @@ export function refUrl(rules: Rules, ref?: Ref): string | null {
   return ref.page ? `${src.url}#page-${ref.page}` : src.url;
 }
 
+/** Article references are stored in French ("art. 122 à 124"); English pages read "art. 122 to 124". */
+export function articleLabel(article: string, lang: Lang): string {
+  return lang === 'en' ? article.replace(/\s+à\s+/g, ' to ') : article;
+}
+
 export function refLabel(rules: Rules, lang: Lang, ref?: Ref): string | null {
   if (!ref) return null;
   const src = rules.sources[ref.source];
   if (!src) return null;
   const title = lang === 'en' && src.title_en ? src.title_en : src.title;
-  return `${title}, ${ref.article}${ref.page ? `, p. ${ref.page}` : ''}`;
+  return `${title}, ${articleLabel(ref.article, lang)}${ref.page ? `, p. ${ref.page}` : ''}`;
 }

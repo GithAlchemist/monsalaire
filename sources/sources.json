@@ -1,6 +1,8 @@
 [
   {
     "id": "cgi-lpf-2025",
+    "country": "TG",
+    "topic": "tax",
     "title": "Code général des impôts et Livre des procédures fiscales, mis à jour septembre 2025",
     "publisher": "Office Togolais des Recettes (OTR)",
     "date": "2025-09-18",
@@ -21,6 +23,8 @@
   },
   {
     "id": "otr-cahier-fiscal-2026",
+    "country": "TG",
+    "topic": "tax",
     "title": "Cahier fiscal : principales dispositions de la loi de finances 2026",
     "publisher": "Office Togolais des Recettes (OTR)",
     "date": "2026-10-30",
@@ -39,6 +43,8 @@
   },
   {
     "id": "ccit-2026",
+    "country": "TG",
+    "topic": "labour",
     "title": "Convention collective interprofessionnelle du Togo (2026), déposée au greffe du Tribunal du travail de Lomé le 19 mai 2026 sous le n° 001",
     "publisher": "Partenaires sociaux, Direction générale du travail",
     "date": "2026-05-19",
@@ -63,6 +69,8 @@
   },
   {
     "id": "ccit-2011",
+    "country": "TG",
+    "topic": "labour",
     "title": "Convention collective interprofessionnelle du Togo (2011), remplacée le 20 mai 2026",
     "publisher": "Partenaires sociaux",
     "date": "2011-12-12",
@@ -80,6 +88,8 @@
   },
   {
     "id": "code-securite-sociale-2011",
+    "country": "TG",
+    "topic": "social",
     "title": "Loi n° 2011-006 du 21 février 2011 portant Code de sécurité sociale au Togo",
     "publisher": "CNSS",
     "date": "2011-02-21",
@@ -101,6 +111,8 @@
   },
   {
     "id": "decret-2012-038-taux-cnss",
+    "country": "TG",
+    "topic": "social",
     "title": "Décret n° 2012-038/PR du 27 juin 2012 portant révision des taux de cotisations à la CNSS (JORT du 21 septembre 2012)",
     "publisher": "Journal officiel de la République togolaise",
     "date": "2012-06-27",
@@ -119,6 +131,8 @@
   },
   {
     "id": "arrete-2012-003-risques-professionnels",
+    "country": "TG",
+    "topic": "social",
     "title": "Arrêté n° 003/2012/MTESS/CAB/DGTLS du 19 janvier 2012 : majoration du taux de la branche risques professionnels",
     "publisher": "Ministère du Travail (CNSS)",
     "date": "2012-01-19",
@@ -137,6 +151,8 @@
   },
   {
     "id": "arrete-2012-002-application-css",
+    "country": "TG",
+    "topic": "social",
     "title": "Arrêté n° 002/2012/MTESS d'application du Code de sécurité sociale",
     "publisher": "Ministère du Travail (CNSS)",
     "date": "2012",
@@ -155,6 +171,8 @@
   },
   {
     "id": "loi-2021-022-amu",
+    "country": "TG",
+    "topic": "social",
     "title": "Loi n° 2021-022 du 18 octobre 2021 instituant l'assurance maladie universelle",
     "publisher": "Assemblée nationale (copie CNSS)",
     "date": "2021-10-18",
@@ -173,6 +191,8 @@
   },
   {
     "id": "decret-2023-096-taux-amu",
+    "country": "TG",
+    "topic": "social",
     "title": "Décret n° 2023-096/PR du 4 octobre 2023 fixant les taux, montants et modalités de recouvrement des cotisations AMU (JORT du 25 novembre 2023)",
     "publisher": "Journal officiel de la République togolaise",
     "date": "2023-10-04",
@@ -196,6 +216,8 @@
   },
   {
     "id": "decret-2023-097-gestion-amu",
+    "country": "TG",
+    "topic": "social",
     "title": "Décret n° 2023-097/PR confiant la gestion de l'AMU à l'INAM et à la CNSS",
     "publisher": "CNSS",
     "date": "2023-10-04",
@@ -214,6 +236,8 @@
   },
   {
     "id": "code-travail-2021",
+    "country": "TG",
+    "topic": "labour",
     "title": "Loi n° 2021-012 du 18 juin 2021 portant Code du travail (JORT du 18 juin 2021)",
     "publisher": "Journal officiel de la République togolaise",
     "date": "2021-06-18",
@@ -236,6 +260,8 @@
   },
   {
     "id": "arrete-3790-smig-2022",
+    "country": "TG",
+    "topic": "labour",
     "title": "Arrêté n° 3790/MFPTDS/DGT du 31 décembre 2022 portant révision du SMIG et du SMAG",
     "publisher": "Ministère de la Fonction publique, du Travail et du Dialogue social",
     "date": "2022-12-31",
@@ -251,5 +277,184 @@
     "use_fr": "52 500 F par mois depuis 2023",
     "short_en": "Order 3790 on the minimum wage",
     "use_en": "52,500 F a month since 2023"
+  },
+  {
+    "id": "bj-cgi-2025",
+    "country": "BJ",
+    "topic": "tax",
+    "title": "Code général des impôts de la République du Bénin, édition officielle 2025",
+    "publisher": "Ministère de l'Économie et des Finances, Direction générale des impôts",
+    "date": "2025-01-01",
+    "official_page": "https://finances.bj",
+    "download_url": "https://finances.bj/wp-content/uploads/2025/01/Benin-Code-General-des-Impots-2025.pdf",
+    "download_note": "Official 2025 edition published by the Ministry of Finance (PDF titled \"Benin - CGI 2025 officiel\"). The DGI's 2026 edition (api.impots.bj) could not be downloaded on 13/12/2026: its host does not resolve. The 2026 finance law (bj-loi-finances-2026) changes none of the wage tax articles, so the 2025 text is the one in force.",
+    "downloaded_on": "2026-12-13",
+    "method": "text",
+    "used_for": [
+      "Wage tax (ITS): art. 119 to 129",
+      "Employer payroll tax (VPS): art. 191 to 195",
+      "Rounding of bases and taxes: art. 514"
+    ],
+    "short_fr": "Code général des impôts 2025",
+    "use_fr": "Impôt sur les salaires (ITS) et versement patronal (VPS)",
+    "short_en": "Benin tax code 2025",
+    "use_en": "Wage tax (ITS) and employer payroll tax (VPS)",
+    "sha256": "c34a3539c25e4aab577508a2e7e95076360b2ebca6cc2403026d315805f4b0ba",
+    "pages": 291
+  },
+  {
+    "id": "bj-loi-finances-2026",
+    "country": "BJ",
+    "topic": "tax",
+    "title": "Loi n° 2025-22 du 8 décembre 2025 portant loi de finances pour la gestion 2026",
+    "publisher": "Présidence de la République, publiée par la Direction générale du budget",
+    "date": "2025-12-08",
+    "official_page": "https://budgetbenin.bj/loi-de-finances-gestion-2026/",
+    "download_url": "https://budgetbenin.bj/storage/2025/12/Loi-des-finances-2026.pdf",
+    "downloaded_on": "2026-12-13",
+    "method": "ocr",
+    "used_for": [
+      "Check that 2026 changes no wage tax article: it amends only CGI art. 64, 156, 247 and 254 (art. 14 to 17)"
+    ],
+    "short_fr": "Loi de finances 2026",
+    "use_fr": "Vérifie que 2026 ne change rien à l’impôt sur les salaires",
+    "short_en": "2026 finance law",
+    "use_en": "Confirms 2026 brings no change to tax on wages",
+    "sha256": "ff575a6c6a6425d69f5270168a302f34314ddc971b5f4dd519d18eaa80272264",
+    "pages": 15
+  },
+  {
+    "id": "bj-code-securite-sociale-2003",
+    "country": "BJ",
+    "topic": "social",
+    "title": "Loi n° 98-019 du 21 mars 2003 portant code de sécurité sociale en République du Bénin",
+    "publisher": "Secrétariat général du Gouvernement",
+    "date": "2003-03-21",
+    "official_page": "https://sgg.gouv.bj",
+    "download_url": "https://sgg.gouv.bj/doc/loi-98-019/download",
+    "downloaded_on": "2026-12-13",
+    "method": "ocr",
+    "used_for": [
+      "Contribution base: art. 22",
+      "Rates fixed by decree: art. 24",
+      "Who pays which branch: art. 25"
+    ],
+    "short_fr": "Code de sécurité sociale (loi 98-019)",
+    "use_fr": "Assiette des cotisations CNSS, partage salarié et employeur",
+    "short_en": "Social Security Code (law 98-019)",
+    "use_en": "What CNSS contributions are charged on, who pays them",
+    "sha256": "b1ca0340a962bd46ffc22d8f7144cc4405cbf4335d80665c6d2944d72c822ac6",
+    "pages": 44
+  },
+  {
+    "id": "bj-cnss-taux",
+    "country": "BJ",
+    "topic": "social",
+    "title": "CNSS du Bénin : procédure de recouvrement des cotisations (taux de cotisation)",
+    "publisher": "Caisse nationale de sécurité sociale du Bénin",
+    "date": "2026-12-13",
+    "official_page": "https://cnss.bj",
+    "download_url": "https://cnss.bj/procedure-de-recouvrement-des-cotisations/",
+    "download_note": "Official page of the CNSS, kept as the HTML it served on 13/12/2026. The decree that sets the rates (Social Security Code, art. 24) was not found online; the rates on this page match those of the draft code (bj-projet-code-securite-sociale-1996, art. 22).",
+    "downloaded_on": "2026-12-13",
+    "method": "html",
+    "used_for": [
+      "CNSS rates: family benefits 9 %, occupational risks 1 to 4 %, pension 6.4 % employer and 3.6 % employee"
+    ],
+    "short_fr": "CNSS : taux de cotisation",
+    "use_fr": "Taux CNSS publiés par la Caisse",
+    "short_en": "CNSS: contribution rates",
+    "use_en": "CNSS rates as published by the fund",
+    "sha256": "7bdb1b5ba2bf56671ac2b7ad0a46bced8ce7bb58d6d6b76ac6c054f9ae206233",
+    "pages": 1
+  },
+  {
+    "id": "bj-projet-code-securite-sociale-1996",
+    "country": "BJ",
+    "topic": "social",
+    "title": "Décret n° 96-488 du 30 octobre 1996 portant transmission à l'Assemblée nationale du projet de code de sécurité sociale",
+    "publisher": "Secrétariat général du Gouvernement",
+    "date": "1996-10-30",
+    "official_page": "https://sgg.gouv.bj",
+    "download_url": "https://sgg.gouv.bj/doc/decret-1996-488/download",
+    "downloaded_on": "2026-12-13",
+    "method": "ocr",
+    "used_for": [
+      "Rates as written in the draft code (art. 22): the adopted code leaves them to a decree"
+    ],
+    "short_fr": "Projet de code de sécurité sociale (1996)",
+    "use_fr": "Les taux CNSS tels qu’écrits dans le projet de code",
+    "short_en": "Draft Social Security Code (1996)",
+    "use_en": "CNSS rates as written in the draft code",
+    "sha256": "3e17e663c54382d90a654a9e6361556f4aab05aaa50e3446bf475dbca12a0739",
+    "pages": 45
+  },
+  {
+    "id": "bj-decret-2022-692-smig",
+    "country": "BJ",
+    "topic": "labour",
+    "title": "Décret n° 2022-692 du 7 décembre 2022 portant relèvement du salaire minimum interprofessionnel garanti",
+    "publisher": "Secrétariat général du Gouvernement",
+    "date": "2022-12-07",
+    "official_page": "https://sgg.gouv.bj",
+    "download_url": "https://sgg.gouv.bj/doc/decret-2022-692/download",
+    "downloaded_on": "2026-12-13",
+    "method": "ocr",
+    "used_for": [
+      "SMIG: 52 000 F a month from 1 January 2023 (art. 1)"
+    ],
+    "short_fr": "Décret 2022-692 sur le SMIG",
+    "use_fr": "SMIG à 52 000 F par mois",
+    "short_en": "Decree 2022-692 on the minimum wage",
+    "use_en": "Minimum wage of 52,000 F a month",
+    "sha256": "b32d6c7b9cae14d1872909bca331451af8d880cb6dd05d7a8083cbd609d2321f",
+    "pages": 2
+  },
+  {
+    "id": "bj-code-travail-1998",
+    "country": "BJ",
+    "topic": "labour",
+    "title": "Loi n° 98-004 du 27 janvier 1998 portant code du travail en République du Bénin",
+    "publisher": "Secrétariat général du Gouvernement",
+    "date": "1998-01-27",
+    "official_page": "https://sgg.gouv.bj",
+    "download_url": "https://sgg.gouv.bj/doc/loi-98-004/download",
+    "downloaded_on": "2026-12-13",
+    "method": "ocr",
+    "used_for": [
+      "Legal working week, 40 h: art. 142",
+      "Minimum overtime rates: art. 147",
+      "No wage below the SMIG: art. 210"
+    ],
+    "short_fr": "Code du travail (loi 98-004)",
+    "use_fr": "40 heures, heures supplémentaires, SMIG",
+    "short_en": "Labour Code (law 98-004)",
+    "use_en": "40-hour week, overtime, minimum wage",
+    "sha256": "5c08f0dc8f303ef0b400f80aea7b7afc967a6507233e7ecc39b47fe224f84888",
+    "pages": 61
+  },
+  {
+    "id": "bj-ccgt-2005",
+    "country": "BJ",
+    "topic": "labour",
+    "title": "Convention collective générale du travail du 30 décembre 2005 applicable aux entreprises des secteurs privé et parapublic",
+    "publisher": "Conseil national du patronat et centrales syndicales, approuvée par le Ministre du Travail ; copie publiée par WageIndicator",
+    "date": "2005-12-30",
+    "official_page": "https://wageindicator.org/fr-bj/travail-au-benin/convention-collective/benin---convention-collective-generale-du-travail",
+    "download_url": "https://wageindicator.org/fr-bj/travail-au-benin/convention-collective/benin---convention-collective-generale-du-travail",
+    "download_note": "No official PDF of the agreement was found online: this is the full text as published by WageIndicator, kept as the HTML it served on 13/12/2026. Rules taken only from it are marked to_verify.",
+    "downloaded_on": "2026-12-13",
+    "method": "html",
+    "used_for": [
+      "Seniority bonus: art. 65",
+      "Overtime and hourly rate (173.33 h): art. 66",
+      "Travel allowance: art. 67"
+    ],
+    "short_fr": "Convention collective générale de 2005",
+    "use_fr": "Prime d’ancienneté, taux horaire, déplacements",
+    "short_en": "2005 general collective agreement",
+    "use_en": "Seniority bonus, hourly rate, travel allowances",
+    "sha256": "c57f9ce1c41cecf219733c185cccabd0e036bc1a7e274afd98fe1d31d3b44135",
+    "pages": 1
   }
 ]

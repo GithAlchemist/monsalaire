@@ -3,21 +3,23 @@ import { Controls } from '../components/Controls';
 import { Icon } from '../components/fields';
 import { AccountOffer } from '../components/Account';
 import { Amount, Payslip } from '../components/Payslip';
-import { categoryMinimum, type Payslip as Slip, type Rules } from '../engine';
+import { categoryMinimum, fill, pick, type Payslip as Slip, type Rules } from '../engine';
 import { useFmt } from '../format';
 import { useTweened } from '../hooks';
 import { Link, useRoute } from '../i18n';
 import type { AppState } from '../state';
 
 export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppState; set: (p: Partial<AppState>) => void; rules: Rules; slip: Slip; computedBase: number; shareUrl: string }) {
-  const { t } = useRoute();
+  const { t, lang } = useRoute();
   const { fcfa, pct } = useFmt();
   const [period, setPeriod] = useState<'month' | 'year'>('month');
   const [dockHidden, setDockHidden] = useState(false);
   const k = period === 'year' ? 12 : 1;
   const netShown = useTweened(slip.netPay * k);
   const catMin = categoryMinimum(rules, s.category, s.echelon);
-  const categoryText = s.category ? `${s.category}${(rules.categories.grid[s.category]?.length ?? 0) > 1 ? ` ${t('échelon', 'step')} ${'ABC'[s.echelon]}` : ''}` : '';
+  const grid = rules.categories?.grid;
+  const categoryText = grid && grid[s.category] ? `${s.category}${grid[s.category].length > 1 ? ` ${t('échelon', 'step')} ${'ABC'[s.echelon]}` : ''}` : '';
+  const status = rules.statuses.find((st) => st.id === s.status) ?? rules.statuses[0];
 
   useEffect(() => {
     const on = () => {
@@ -87,7 +89,14 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
               <div className="k-value">
                 <Amount value={slip.employerCost * k} />
               </div>
-              <div className="k-sub">{t(`dont ${fcfa(slip.employerContributions * k)} de charges`, `incl. ${fcfa(slip.employerContributions * k)} in contributions`)}</div>
+              <div className="k-sub">
+                {slip.employerTaxes > 0
+                  ? t(
+                      `dont ${fcfa(slip.employerContributions * k)} de cotisations et ${fcfa(slip.employerTaxes * k)} de taxe`,
+                      `incl. ${fcfa(slip.employerContributions * k)} in contributions and ${fcfa(slip.employerTaxes * k)} in payroll tax`,
+                    )
+                  : t(`dont ${fcfa(slip.employerContributions * k)} de charges`, `incl. ${fcfa(slip.employerContributions * k)} in contributions`)}
+              </div>
             </div>
           </div>
 
@@ -100,7 +109,14 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
             </div>
           ))}
 
-          <Payslip slip={slip} rules={rules} statusLabel={s.status === 'apprentice' ? t('Apprenti sous contrat', 'Apprentice under contract') : t('Salarié du secteur privé', 'Private-sector employee')} category={categoryText} shareUrl={shareUrl} />
+          <Payslip
+            slip={slip}
+            rules={rules}
+            statusLabel={pick(status.payslip, lang)}
+            category={categoryText}
+            shareUrl={shareUrl}
+            month={rules.income_tax.levies.some((l) => l.month === s.month) ? s.month : 0}
+          />
 
           <Link to="understand" className="next-link">
             <span>
@@ -128,7 +144,7 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
 
 /** One line by default; opens on what to know before trusting the figure. */
 function Disclaimer({ rules }: { rules: Rules }) {
-  const { t } = useRoute();
+  const { t, lang } = useRoute();
   const { date } = useFmt();
   return (
     <details className="disclaimer">
@@ -142,11 +158,7 @@ function Disclaimer({ rules }: { rules: Rules }) {
       <div className="d-body">
         <ul>
           <li>
-            {t(
-              'C’est une simulation pour un salarié du secteur privé au régime général (CNSS, AMU et impôt sur le revenu), d’après les textes en vigueur au Togo, vérifiés le',
-              'This is a simulation for a private-sector employee under the general regime (CNSS, AMU and income tax), based on the laws in force in Togo, last checked on',
-            )}{' '}
-            {date(rules.verified_on)}.
+            {fill(pick(rules.texts.disclaimer_scope, lang))} {date(rules.verified_on)}.
           </li>
           <li>
             {t(
@@ -154,12 +166,7 @@ function Disclaimer({ rules }: { rules: Rules }) {
               'Your actual payslip may differ by a few francs: employers round differently, adjust tax during the year and sometimes apply a more generous industry agreement.',
             )}
           </li>
-          <li>
-            {t(
-              'Ne sont pas couverts : agents publics, indépendants, indemnités de fin de contrat. Deux points des textes admettent deux lectures ; le choix retenu est indiqué.',
-              'Not covered: civil servants, the self-employed and end-of-contract payments. Two points in the law are open to interpretation; the reading used is stated.',
-            )}
-          </li>
+          <li>{pick(rules.texts.disclaimer_limits, lang)}</li>
           <li>
             {t('Ce calcul ne remplace ni le bulletin de votre employeur, ni l’avis d’un professionnel.', 'This calculation is no substitute for your employer’s payslip or professional advice.')}{' '}
             <Link to="sources">{t('Voir les textes et les limites', 'See the sources and limitations')}</Link>.

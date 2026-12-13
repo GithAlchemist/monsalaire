@@ -1,11 +1,11 @@
 # monsalaire: where the project stands
 
-Last update: 4 November 2026 (articles section, on a branch with a PR). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+Last update: 13 December 2026 (Benin and the multi-country engine, branch `claude/pays-benin-177b2e`, PR to `main`). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
 
-Free, open-source payslip simulator for Togo, published as "the open-source salary tool by Aconta" on
+Free, open-source payslip simulator for Togo and Benin (Gabon, Senegal and Côte d'Ivoire next), published as "the open-source salary tool by Aconta" on
 `monsalaire.aconta.io` (not deployed yet). The user types a salary; the payslip (gross, CNSS, AMU, IRPP, net,
 employer cost) updates live, and every line opens its explanation and a link to the article and page of the official
 text. Public repo `GithAlchemist/monsalaire` (MIT), owner Kévin. Long-term goal: compare the net of
@@ -104,6 +104,27 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   Note: polling production too often from one address triggers Vercel's automatic challenge (403, `x-vercel-mitigated:
   challenge`) for that address only; other clients are not affected.
 
+- Benin and the multi-country engine (13 December 2026, branch `claude/pays-benin-177b2e`, PR to `main`, merged by
+  the master session). Engine: every country is described by its rules file (`src/engine/types.ts`, `Rules`):
+  contribution schemes as a list (base, floor, ceiling, lines with employee and employer rates or flat amounts,
+  work-risk options), employer payroll taxes, an income tax made of typed steps, family charges by deduction,
+  quotient or reduction by parts, flat taxes by bracket, levies of given months, monthly or annual scale, rounding,
+  two methods for one-off payments; every country sentence is a bilingual template in the rules file. Togo was
+  converted with the same values: `src/engine/togo-snapshot.test.ts` (15 payslips, 4 net-to-gross searches,
+  recorded before the change) and the 32 older tests pass unchanged; the built Togo pages show the same text as
+  `main` apart from the country picker, the footer and the Terms. 95 tests in all.
+  Benin (`rules/bj/2026.json`, version 2026.1): CNSS 3.6 % employee, 6.4 % + 9 % + 1 to 4 % employer, no floor or
+  ceiling; ITS monthly scale (0, 10, 15, 19, 30 %) on gross with nothing deducted, base rounded to the thousand,
+  tax to the nearest ten; ORTB levy in March and June; 13th month at the average rate (CGI art. 126); VPS 4 % (2 %,
+  exempt); SMIG 52 000 F; overtime +12/35/50/100 %; seniority from the 2005 agreement (to_verify). Library: 8 texts,
+  460 pages (`sources/`, ids `bj-...`, field `country`). Pages `/benin`, `/benin/comprendre`, `/benin/textes` and
+  `/en/benin...`; country picker (drawn list) in the calculation settings; the country is in the hash (`pays=benin`)
+  and localStorage. Method for the next countries: `docs/AJOUTER_UN_PAYS.md`.
+  Open on Benin: the CNSS rates decree (Social Security Code art. 24) was not found online, the rates come from the
+  CNSS's own page and the 1996 draft code; the 2005 collective agreement was found only in WageIndicator's copy; no
+  official text found for a health contribution on private payslips; the DGI's 2026 CGI edition could not be
+  downloaded (host does not resolve), the 2025 edition plus the 2026 finance law are used.
+
 ## Decisions taken with Kévin (do not reopen without asking him)
 
 - Name `monsalaire` (not "Togolet"): the tool will compare countries.
@@ -123,15 +144,27 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   African countries, minimum wage corrected for the cost of living...) gets a durable, sourced data page and a dated
   article here. Aim: become the reference source on salaries, cited by search engines and AI assistants.
 - Home: no "laws in force" badge above the title (the date is in the disclaimer); title on one line at every width,
-  subtitle on one line from 700 px. Later: a country selector inside the calculation controls (Kévin).
+  subtitle on one line from 700 px. A country selector inside the calculation controls (Kévin; built 13/12/2026).
+- Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
+  master session. One page per country: Togo stays on `/` and `/en`, the others on `/<country>` and `/en/<country>`
+  (real prerendered pages with their own title, description, canonical, hreflang, JSON-LD, sitemap entry and
+  llms.txt figures). A country opens when its core rests on official texts (social contributions, wage tax base and
+  scale, SMIG, working time); anything else may be published as `to_verify`, shown as such with its open question;
+  a rate found in a single unsourced guide is never a rule.
 
 ## Next steps
 
 1. Have a Togolese labour lawyer or payroll firm settle the reading of CCIT art. 40 (seniority).
 2. Other regimes: civil servants (CRT pension, INAM health), self-employed (21.5 % CNSS), informal economy (19.5 %).
 3. End-of-contract payments (CGI art. 21 and 22), mortgage interest deduction (art. 26-5).
-4. Country selector in the calculation controls, then country comparison: one rules file per country (`rules/<cc>/<year>.json`, the engine already keys rules by
-   country), then a purchasing-power correction (World Bank PPP conversion factors).
+4. Next countries, in this order: Gabon, Senegal, Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
+   already has the shapes they need). Then the country comparison with a purchasing-power correction (World Bank PPP
+   conversion factors).
+4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
+   agreement; check whether a health contribution (ARCH) applies to private payslips; replace `bj-cgi-2025` by the
+   DGI's 2026 edition when api.impots.bj answers. Each January: the new finance law (sgg.gouv.bj, budgetbenin.bj).
+4c. The category, step and "add a bonus" lists of the controls are still native selects (Kévin's rule: lists drawn
+   by the page); only the country picker is drawn so far.
 5. Every January: fetch the new finance law and the OTR "Cahier fiscal", check CGI art. 17 to 26 and 72 to 74, add
    `rules/tg/<year>.json` with its `valid_from` if anything changed, and a test.
 6. After the Cloudflare CNAME is in place: check https://monsalaire.aconta.io, then Google Search Console (a domain property on aconta.io covers the subdomains) and

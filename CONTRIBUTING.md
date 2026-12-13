@@ -41,9 +41,15 @@ House rules:
 
 ## Add a country
 
-1. Build its legal library in `sources/` (official texts only, transcribed page by page).
-2. Write `rules/<cc>/<year>.json` with the same structure, every value referenced.
-3. Add worked cases to the tests, then the country to the interface and the footer.
+The full method, step by step, is in [`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md) (in French). In short:
+
+1. Build its legal library in `sources/` (official texts only, `"country"` set in `sources.json`, transcribed page
+   by page, every OCR figure checked on the page image).
+2. Write `rules/<cc>/<year>.json` in the shape of `src/engine/types.ts` (`Rules`), every value referenced and given
+   a `status`; the engine needs no change for the shapes it already knows (ceilings, flat amounts, family quotient,
+   reductions by parts, flat taxes, levies, monthly or annual scales).
+3. Register it in `src/engine/index.ts`, mark the country live in `src/countries.ts`, add its titles to `src/seo.ts`.
+4. Add hand-worked cases to the tests, then check its pages in both languages, on a phone and in dark mode.
 
 ---
 
@@ -68,5 +74,5 @@ règle.
 
 ### Nouvelle année, nouveau pays
 
-Voir les étapes en anglais ci-dessus : ajouter les textes à la bibliothèque, les lire, créer le fichier de règles
-de l'année ou du pays avec ses références, puis les tests.
+Nouvelle année : ajouter les textes à la bibliothèque, les lire, créer le fichier de règles de l'année avec ses
+références, puis les tests. Nouveau pays : suivre [`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md), pas à pas.

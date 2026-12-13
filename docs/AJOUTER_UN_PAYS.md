@@ -1,0 +1,100 @@
+# Ajouter un pays à monsalaire
+
+Méthode suivie pour le Bénin (13/12/2026), à reprendre telle quelle pour le Gabon, le Sénégal et la Côte d'Ivoire.
+Un pays ouvre quand son cœur repose sur des textes officiels : cotisations salarié et employeur, assiette et barème
+de l'impôt sur salaire, SMIG, durée du travail. Le reste peut être publié avec `status: "to_verify"`, affiché comme
+tel, avec sa question ouverte. Un taux trouvé dans un seul guide non sourcé n'est jamais une règle.
+
+Code du pays : ISO à deux lettres (`GA`, `SN`, `CI`). Adresse : `/gabon`, `/senegal`, `/cote-divoire` et `/en/...`.
+
+## 1. Les textes (`sources/`)
+
+1. Chercher les textes officiels en vigueur à la date du jour : code général des impôts et loi de finances de l'année
+   (impôt sur salaire, taxes patronales), code de sécurité sociale et décret des taux (plafonds, risques
+   professionnels), assurance maladie, décret du SMIG, code du travail (durée, heures supplémentaires), convention
+   collective si elle fixe une grille ou l'ancienneté. Préférer, dans l'ordre : le site du gouvernement (secrétariat
+   général du gouvernement, Journal officiel), le ministère ou l'administration concernée, puis une copie identique.
+   Une édition consolidée officielle du CGI (ministère des Finances) vaut mieux que la loi d'origine scannée.
+2. Pièges vus au Bénin : un hôte officiel qui ne répond pas (`api.impots.bj`), un site qui renvoie une page HTML au
+   lieu du PDF (vérifier avec `file`), des pages dont le contenu se charge en JavaScript (garder alors le HTML servi,
+   méthode `html`). Les téléchargements et l'OCR se lancent hors du bac à sable.
+3. Ajouter chaque texte à `sources/sources.json` : `id` préfixé du code pays en minuscules (`ga-cgi-2026`),
+   `country` (`"GA"`), `topic` (`tax`, `labour` ou `social`, pour la couleur sur la page Les textes), titre, éditeur,
+   date, `download_url`, `downloaded_on`, `method` (`text`, `ocr` ou `html`), `used_for`, et les libellés courts
+   `short_fr`, `use_fr`, `short_en`, `use_en`. Une note `download_note` dit d'où vient une copie et pourquoi.
+4. Lancer `python3 sources/tools/build_library.py <ids>` hors du bac à sable : il télécharge ce qui manque, note
+   l'empreinte SHA-256 et écrit la transcription page par page dans `sources/text/<id>.md`.
+5. Lire les articles utiles dans la transcription, relever la page (`## Page N`), et **vérifier chaque chiffre lu par
+   OCR sur l'image de la page** (`pdftoppm -r 200 -png -f N -l N`, puis regarder l'image).
+6. Vérifier la loi de finances de l'année : quels articles du CGI elle modifie (au Bénin, aucun article de l'ITS).
+7. Mettre à jour `sources/README.md` : la liste des textes du pays et le tableau « ce qui a été vérifié, et où ».
+
+## 2. Les règles (`rules/<cc>/<année>.json`)
+
+La forme est celle du type `Rules` de `src/engine/types.ts`, commentée champ par champ. Partir de
+`rules/bj/2026.json` (plus simple) ou de `rules/tg/2026.json` (étapes d'impôt, catégories, indemnités).
+
+- **Tout est une donnée** : taux, plafonds, barèmes, ordre des étapes de l'impôt, et chaque phrase qui nomme une loi,
+  une institution ou un chiffre du pays (`texts`, `explain`, `label`, `hint`), en paires `{ "fr", "en" }`. Le moteur
+  ne doit jamais contenir une constante de pays. Anglais britannique naturel, jamais traduit mot à mot.
+- Chaque bloc cite `ref: { source, article, page }` et porte `status` (`verified` ou `to_verify`). Chaque libellé a
+  son `label_en`. Les questions ouvertes vont dans `open_questions` et `open_questions_en`, ce qui n'est pas
+  modélisé dans `not_modeled` et `not_modeled_en`.
+- `checks` : les lignes du tableau de vérification de la page Les textes ; `facts` : les chiffres clés de la page
+  Comprendre (le SMIG, les heures, les heures supplémentaires et l'ancienneté sont construits par le moteur).
+
+Formes que le moteur sait déjà calculer (testées dans `src/engine/shapes.test.ts` sur des règles fictives) :
+
+| Besoin | Où l'écrire |
+|---|---|
+| Plusieurs caisses (CNSS, IPRES, CSS, CNPS, CNAMGS...) | `contributions[]`, une par caisse, avec `base`, `floor`, `ceiling` |
+| Un plafond différent pour une branche (prestations familiales plafonnées plus bas) | `ceiling` sur la ligne |
+| Un montant fixe par mois | `employee_flat`, `employer_flat` sur la ligne |
+| Un taux de risque professionnel à choisir | `work_risk` (`mode: "rate"` pour des classes, `"surcharge"` pour une majoration) et `"work_risk": true` sur la ligne |
+| Une taxe patronale (VPS, CFCE, FDFP, taxe d'apprentissage...) | `employer_taxes[]`, avec ses options de taux |
+| Barème mensuel ou annuel | `income_tax.period` |
+| Abattement en pourcentage, plafonné en revenu ou en montant | étape `percent` avec `cap_income` ou `cap_amount` |
+| Déduction des cotisations, éventuellement plafonnée | étape `contributions` |
+| Charges de famille par personne (Togo) | `family: { method: "deduction" }` et étape `per_dependant` |
+| Quotient familial en parts (Sénégal, Gabon) | `family: { method: "quotient", parts, cap_per_half_part }` |
+| Réduction d'impôt par nombre de parts (Côte d'Ivoire, Sénégal) | `family: { method: "reduction", parts, table }` |
+| Impôt forfaitaire par tranche de revenu (TRIMF...) | `income_tax.flat_taxes[]` |
+| Redevance d'un mois donné (ORTB au Bénin) | `income_tax.levies[]` |
+| Arrondis de la base et de l'impôt | `income_tax.rounding` |
+| Treizième mois | `exceptional.method` : `annual_marginal` (Togo) ou `average_rate` (Bénin) |
+
+Si un pays demande une forme nouvelle, l'ajouter au moteur de façon générale (jamais `if (country === ...)`), avec
+un test dans `shapes.test.ts`, et relancer l'instantané du Togo : il ne doit jamais changer.
+
+## 3. Le moteur et les tests
+
+1. Déclarer le fichier dans `RULESETS` (`src/engine/index.ts`).
+2. Écrire `src/engine/<pays>.test.ts` : au moins trois bulletins calculés à la main depuis les textes (salaire bas,
+   moyen, haut ; avec et sans charges de famille), le calcul détaillé en commentaire, puis les cas particuliers
+   (arrondis, plafonds, treizième mois, options), un test « aucun libellé d'un autre pays » et un test du fichier de
+   règles (source, article, page, statut pour chaque bloc).
+3. `npm test` : les tests du Togo, dont l'instantané `togo-snapshot.test.ts`, doivent rester verts sans qu'aucune
+   valeur attendue change. Ne jamais mettre à jour le fichier d'instantané pour faire passer un test.
+
+## 4. Les pages
+
+1. `src/countries.ts` : passer le pays à `live: true` (son `slug` et ses noms existent déjà). Les pages
+   `/<slug>`, `/<slug>/comprendre`, `/<slug>/textes` et leurs versions anglaises se construisent seules, avec leur
+   canonical, leur hreflang, leur JSON-LD, leur entrée dans `sitemap.xml` et leurs chiffres clés dans `llms.txt`.
+2. `src/seo.ts` : ajouter le titre et la description des trois pages du pays dans `COUNTRY_META`, en français et en
+   anglais (sinon la page reprend ceux du Togo).
+3. Les champs de saisie s'affichent selon les règles : personnes à charge si étape `per_dependant`, situation de
+   famille si quotient ou réduction, statut s'il y en a plusieurs, catégories si `categories`, épargne si les étapes
+   existent, mois du bulletin s'il y a des redevances. Rien à toucher dans `Controls.tsx` pour une forme connue.
+4. Mettre à jour les README (`README.md` et `README.fr.md`, ensemble), la page Conditions se met à jour seule.
+
+## 5. Vérifier avant la PR
+
+1. `npm test`, puis `ASTRO_TELEMETRY_DISABLED=1 npm run build`.
+2. Navigateur intégré, serveur lancé depuis le worktree sur un port libre (`npx astro dev --port 3151`, via un
+   `.claude/launch.json` local non commité) : bureau, téléphone 375 px, thème sombre, français et anglais. Aucune page
+   plus large que l'écran, aucun libellé d'un autre pays sur les pages du pays, sélecteur de pays au clavier.
+3. Togo inchangé : construire `main` à part et comparer le texte des pages togolaises construites.
+4. Revue de code (`code-review` au niveau high) sur le diff, corriger ce qu'elle confirme.
+5. PR vers `main` qui dit explicitement ce qui a été vérifié et ce qui ne l'a pas été. Ne pas fusionner soi-même si
+   une session maîtresse s'en charge.
