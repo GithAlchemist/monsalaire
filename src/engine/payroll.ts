@@ -1,5 +1,6 @@
-import { annualIrpp, type AnnualIrpp } from './irpp';
-import type { IrppStep, Lang, PayInput, PayLine, Payslip, Rules } from './types';
+import { partsOf, periodTax, progressiveTax, roundBase, roundTax, type PeriodTax, type PeriodTaxInput } from './tax';
+import { fill, formats, pick } from './text';
+import type { ContributionScheme, Lang, PayInput, PayLine, Payslip, Rules, TaxStepView } from './types';
 
 const round = (n: number) => Math.round(n);
 const pos = (n: number | undefined) => Math.max(0, n || 0);
@@ -18,43 +19,70 @@ export const emptyInput = (): PayInput => ({
   spouses: 0,
   children: 0,
   otherDependents: 0,
+  maritalStatus: 'single',
   voluntaryPension: 0,
   lifeInsuranceAnnual: 0,
   otherDeductions: 0,
   workRiskSurcharge: 0,
+  employerOptions: {},
+  month: 0,
 });
 
-/** Seniority bonus rate (CCIT 2026, art. 40): 2 % after 2 years, then one more point each year from the 4th, capped. */
+/**
+ * Seniority bonus rate from the rules: the rate of the last step reached, then one increment a year from
+ * `increment.from_year` (until `until_year`), capped. Togo: 2 % at 2 years, +1 point a year from the 4th, 35 % at most.
+ */
 export function seniorityRate(years: number, rules: Rules): number {
   const s = rules.seniority;
+  if (!s) return 0;
   const y = Math.floor(Math.max(0, years));
-  if (y < s.first_step_years) return 0;
-  if (y < s.yearly_from_year) return s.first_step_rate;
-  const rate = s.first_step_rate + (y - s.yearly_from_year + 1) * s.yearly_increment;
+  const stepRate = (at: number) => s.steps.reduce((r, st) => (at >= st.years ? st.rate : r), 0);
+  let rate = stepRate(y);
+  const inc = s.increment;
+  if (inc && y >= inc.from_year) {
+    const last = inc.until_year === null ? y : Math.min(y, inc.until_year);
+    rate = stepRate(inc.from_year - 1) + (last - inc.from_year + 1) * inc.rate;
+  }
   return Math.min(s.cap, Math.round(rate * 10000) / 10000);
 }
 
 export function categoryMinimum(rules: Rules, category?: string | null, echelon = 0): number | null {
-  if (!category) return null;
+  if (!category || !rules.categories) return null;
   const steps = rules.categories.grid[category];
   if (!steps) return null;
   return steps[Math.min(Math.max(0, echelon), steps.length - 1)];
 }
 
+/** Dependants counted by a per-dependant deduction (spouses, children and others, capped), 0 when the tax has none. */
 export function dependentsCount(input: Pick<PayInput, 'spouses' | 'children' | 'otherDependents'>, rules: Rules): number {
-  return Math.min(pos(input.spouses) + pos(input.children) + pos(input.otherDependents), rules.irpp.dependents.max);
+  const step = rules.income_tax.steps.find((s) => s.kind === 'per_dependant');
+  if (!step || step.kind !== 'per_dependant') return 0;
+  return Math.min(pos(input.spouses) + pos(input.children) + pos(input.otherDependents), step.max);
+}
+
+/** Parts of the household for countries that count parts (quotient or reduction), 0 otherwise. */
+export function partsCount(input: Pick<PayInput, 'maritalStatus' | 'children'>, rules: Rules): number {
+  const f = rules.income_tax.family;
+  return f.method === 'quotient' || f.method === 'reduction' ? partsOf(f.parts, input.maritalStatus, pos(input.children)) : 0;
 }
 
 /** Label of a rule entry in the requested language (French is the reference text). */
 export const labelOf = (o: { label: string; label_en?: string }, lang: Lang) => (lang === 'en' && o.label_en ? o.label_en : o.label);
 
+/** Contribution base of a scheme: floored at the SMIG or a fixed amount, capped by the ceiling, 0 without a base salary. */
+function schemeBase(scheme: ContributionScheme, value: number, hasBase: boolean, rules: Rules): number {
+  if (!hasBase) return 0;
+  const floor = scheme.floor === 'minimum_wage' ? rules.minimum_wage.smig_monthly : (scheme.floor ?? 0);
+  return Math.max(value, floor);
+}
+
 /** Compute a full monthly payslip from the input and the rules in force. Texts are written in `lang`. */
 export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr'): Payslip {
   const en = lang === 'en';
   const tr = (fr: string, e: string) => (en ? e : fr);
-  const loc = en ? 'en-GB' : 'fr-FR';
-  const pct = (r: number) => `${(r * 100).toLocaleString(loc, { maximumFractionDigits: 2 })}${lang === 'en' ? '' : '\u00a0'}%`;
-  const fcfa = (n: number) => `${Math.round(n).toLocaleString(loc)} F`;
+  const { pct, fcfa } = formats(lang);
+  const say = (t: Parameters<typeof pick>[0], vars?: Record<string, string | number>) => fill(pick(t, lang), vars);
+  const text = (key: string, vars?: Record<string, string | number>) => say(rules.texts[key], vars);
 
   const lines: PayLine[] = [];
   const warnings: string[] = [];
@@ -63,7 +91,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   const wt = rules.working_time;
   const hourlyBase = base + wt.hourly_base_items.reduce((s, id) => s + pos(items[id]), 0);
   const hourlyRate = hourlyBase / wt.monthly_hours;
-  const apprentice = input.status === 'apprentice';
+  const it = rules.income_tax;
+  const status = rules.statuses.some((s) => s.id === input.status) ? input.status : rules.statuses[0].id;
 
   // 1. Earnings -------------------------------------------------------------------------------------------------
   lines.push({
@@ -72,19 +101,23 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     kind: 'earning',
     employee: round(base),
     employer: 0,
-    explain: tr(
-      'Le salaire fixe du contrat pour un mois complet. Il ne peut pas être inférieur au minimum de votre catégorie, ni au SMIG.',
-      'The fixed monthly salary in your contract for a full month’s work. It can’t be lower than your category’s minimum or the minimum wage (SMIG).',
-    ),
-    ref: rules.categories.ref,
+    explain: text('base_salary'),
+    ref: rules.refs.base_salary,
   });
 
   const catMin = categoryMinimum(rules, input.category, input.echelon);
+  const sen = rules.seniority;
   const senRate = seniorityRate(input.seniorityYears, rules);
-  const senBase = catMin ?? base;
+  const senBase = sen?.base === 'category_minimum' ? (catMin ?? base) : base;
   const seniorityAmount = round(senBase * senRate);
-  if (senRate > 0) {
+  if (sen && senRate > 0) {
     const years = Math.floor(input.seniorityYears);
+    const tail =
+      sen.base !== 'category_minimum'
+        ? ''
+        : catMin
+          ? say(sen.explain_category, { category: input.category ?? '', min: fcfa(catMin) })
+          : say(sen.explain_no_category);
     lines.push({
       id: 'seniority',
       label: tr("Prime d'ancienneté", 'Seniority bonus'),
@@ -93,21 +126,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       rate: senRate,
       employee: seniorityAmount,
       employer: 0,
-      explain:
-        tr(
-          `${pct(senRate)} après ${years} ans dans l'entreprise : 2 % à partir de deux ans, puis un point de plus chaque année dès la quatrième, 35 % au plus. `,
-          `${pct(senRate)} after ${years} years with the company: 2% from year two, then one extra point a year from year four, up to 35%. `,
-        ) +
-        (catMin
-          ? tr(
-              `Elle se calcule sur le minimum de la catégorie ${input.category} (${fcfa(catMin)}), pas sur le salaire réel.`,
-              `It’s based on the minimum pay for category ${input.category} (${fcfa(catMin)}), not on your actual salary.`,
-            )
-          : tr(
-              'Elle se calcule sur le minimum de votre catégorie : sans catégorie choisie, elle est estimée ici sur le salaire de base.',
-              'It’s based on your category’s minimum pay; with no category selected, it’s estimated here from your base salary.',
-            )),
-      ref: rules.seniority.ref,
+      explain: say(sen.explain, { rate: pct(senRate), years }) + tail,
+      ref: sen.ref,
     });
   }
 
@@ -117,7 +137,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     if (!hours) continue;
     const amount = round(hours * hourlyRate * (1 + ot.rate));
     overtimeTotal += amount;
-    const withSur = wt.hourly_base_items.some((id) => items[id]);
+    const withItems = wt.hourly_base_items.some((id) => items[id]);
     lines.push({
       id: ot.id,
       label: tr(`Heures supplémentaires +${Math.round(ot.rate * 100)} %`, `Overtime +${Math.round(ot.rate * 100)}%`),
@@ -128,27 +148,28 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       rate: 1 + ot.rate,
       employee: amount,
       employer: 0,
-      explain: tr(
-        `${labelOf(ot, lang)}. ${hours} h au taux horaire de ${fcfa(hourlyRate)} (salaire de base${withSur ? ' et sursalaire' : ''} divisé par ${wt.monthly_hours} h), majoré de ${Math.round(ot.rate * 100)} %.`,
-        `${labelOf(ot, lang)}. ${hours} h at an hourly rate of ${fcfa(hourlyRate)} (base salary${withSur ? ' and salary supplement': ''} divided by ${wt.monthly_hours} h), plus ${Math.round(ot.rate * 100)}%.`,
-      ),
+      explain: say(rules.overtime.explain, {
+        label: labelOf(ot, lang),
+        hours,
+        hourly: fcfa(hourlyRate),
+        with: withItems ? say(rules.overtime.with_items) : '',
+        monthly_hours: wt.monthly_hours,
+        pct: Math.round(ot.rate * 100),
+      }),
       ref: rules.overtime.ref,
     });
   }
 
-  let cnssExtra = 0;
-  let amuExtra = 0;
-  let taxableExtra = 0;
+  // Pay items, counted in each base they are subject to.
+  const extra: Record<string, number> = {};
   let cashExtra = 0;
   let benefitsInKind = 0;
   let reimbursements = 0;
   for (const item of rules.pay_items) {
     const amount = round(pos(items[item.id]));
     if (!amount) continue;
-    const kind = !item.cash ? 'benefit' : !item.cnss && !item.irpp ? 'reimbursement' : 'earning';
-    if (item.cnss) cnssExtra += amount;
-    if (item.amu) amuExtra += amount;
-    if (item.irpp) taxableExtra += amount;
+    const kind = !item.cash ? 'benefit' : item.subject.length === 0 ? 'reimbursement' : 'earning';
+    for (const b of item.subject) extra[b] = (extra[b] ?? 0) + amount;
     if (item.cash && kind === 'earning') cashExtra += amount;
     if (kind === 'benefit') benefitsInKind += amount;
     if (kind === 'reimbursement') reimbursements += amount;
@@ -158,30 +179,16 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       kind,
       employee: amount,
       employer: 0,
-      explain:
-        kind === 'benefit'
-          ? tr(
-              "Avantage en nature : il n'est pas versé en argent, mais il compte dans le brut. Il est imposé et soumis à la CNSS pour sa valeur réelle, puis retiré du net à payer.",
-              'Benefit in kind: not paid in cash, but counted in gross pay. It’s taxed and subject to CNSS at its actual value, then deducted from net pay.',
-            )
-          : kind === 'reimbursement'
-            ? tr(
-                'Les frais réellement engagés pour le travail et remboursés sur justificatifs ne sont ni imposés ni cotisés.',
-                'Work expenses reimbursed against receipts are free of tax and contributions.',
-              )
-            : tr(
-                'Élément de salaire : il est imposé et soumis aux cotisations, comme le salaire de base.',
-                'Part of your pay: taxed and subject to contributions, just like the base salary.',
-              ),
-      ref: kind === 'reimbursement' ? rules.pay_items_ref.exempt : rules.pay_items_ref.irpp,
+      explain: text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
+      ref: kind === 'reimbursement' ? rules.pay_items_ref.exempt : rules.pay_items_ref.tax,
     });
   }
 
-  // CCIT allowances computed from the grid: meal allowance and mission costs (expense allowances, not taxed).
+  // Allowances computed from the collective agreement (expense allowances, not taxed).
   const al = rules.allowances;
-  const e1Hourly = (rules.categories.grid[al.meal.base_category]?.[0] ?? 0) / wt.monthly_hours;
   const meals = pos(input.mealAllowances);
-  if (meals) {
+  if (al.meal && meals) {
+    const e1Hourly = (rules.categories?.grid[al.meal.base_category]?.[0] ?? 0) / wt.monthly_hours;
     const amount = round(meals * al.meal.hours_multiplier * e1Hourly);
     reimbursements += amount;
     lines.push({
@@ -193,34 +200,31 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       base: round(al.meal.hours_multiplier * e1Hourly),
       employee: amount,
       employer: 0,
-      explain: tr(
-        `Due après au moins six heures de travail de nuit, ou une longue journée prolongée. Elle vaut trois fois le salaire horaire du manœuvre (${fcfa(al.meal.hours_multiplier * e1Hourly)}). Traitée ici comme un remboursement de frais de repas, sans impôt ni cotisation.`,
-        `Payable after at least six hours of night work or an unusually long day. It’s worth three times a labourer’s hourly wage (${fcfa(al.meal.hours_multiplier * e1Hourly)}). Treated here as a reimbursed meal expense, so no tax or contributions.`,
-      ),
+      explain: say(al.meal.explain, { amount: fcfa(al.meal.hours_multiplier * e1Hourly) }),
       ref: al.meal.ref,
     });
   }
-  const catHourly = (catMin ?? base) / wt.monthly_hours;
+  const mission = al.mission;
   const m = input.missions ?? { oneMeal: 0, twoMeals: 0, night: 0 };
-  const missionAmount = round(
-    (pos(m.oneMeal) * al.mission.one_meal + pos(m.twoMeals) * al.mission.two_meals + pos(m.night) * al.mission.two_meals_and_night) * catHourly,
-  );
-  if (missionAmount) {
-    reimbursements += missionAmount;
-    lines.push({
-      id: 'mission',
-      label: tr('Frais de mission', 'Travel allowances'),
-      kind: 'reimbursement',
-      quantity: pos(m.oneMeal) + pos(m.twoMeals) + pos(m.night),
-      unit: 'j',
-      employee: missionAmount,
-      employer: 0,
-      explain: tr(
-        `Barème minimum de la convention, sur le taux horaire de base de la catégorie (${fcfa(catHourly)}) : 3 fois pour un repas, 5 fois pour deux repas, 10 fois pour deux repas et une nuit. Ce sont des frais, non imposés.`,
-        `Minimum rates under the collective agreement, based on the category’s hourly rate (${fcfa(catHourly)}): 3 times for one meal, 5 times for two meals, 10 times for two meals and a night. These are expenses, so they’re tax-free.`,
-      ),
-      ref: al.mission.ref,
-    });
+  if (mission) {
+    const missionHourly = (mission.base === 'category_minimum' ? (catMin ?? base) : base) / wt.monthly_hours;
+    const missionAmount = round(
+      (pos(m.oneMeal) * (mission.one_meal ?? 0) + pos(m.twoMeals) * (mission.two_meals ?? 0) + pos(m.night) * (mission.two_meals_and_night ?? 0)) * missionHourly,
+    );
+    if (missionAmount) {
+      reimbursements += missionAmount;
+      lines.push({
+        id: 'mission',
+        label: tr('Frais de mission', 'Travel allowances'),
+        kind: 'reimbursement',
+        quantity: pos(m.oneMeal) + pos(m.twoMeals) + pos(m.night),
+        unit: 'j',
+        employee: missionAmount,
+        employer: 0,
+        explain: say(mission.explain, { hourly: fcfa(missionHourly) }),
+        ref: mission.ref,
+      });
+    }
   }
 
   const exceptional = round(pos(input.exceptional));
@@ -231,210 +235,282 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       kind: 'earning',
       employee: exceptional,
       employer: 0,
-      explain: tr(
-        "Versement ponctuel. Son impôt est calculé à part : on mesure ce qu'il ajoute à l'impôt de l'année, au lieu de le traiter comme s'il était touché douze fois.",
-        'A one-off payment. Its tax is worked out separately, as the extra tax it adds to the year, rather than as if you received it every month.',
-      ),
-      ref: { source: 'ccit-2026', article: 'art. 42', page: 39 },
+      explain: say(it.exceptional.explain),
+      ref: it.exceptional.ref,
     });
   }
 
   // 2. Gross ----------------------------------------------------------------------------------------------------
   const regular = base + seniorityAmount + overtimeTotal;
-  const regularCnss = round(regular + cnssExtra);
-  const regularAmu = round(regular + amuExtra);
-  const regularTaxable = round(regular + taxableExtra);
+  /** Regular pay of the month in a base (without the one-off payment). */
+  const regularIn = (b: string) => round(regular + (extra[b] ?? 0));
+  const regularTaxable = regularIn(it.base);
   const grossCash = round(regular + cashExtra + exceptional);
   const grossTotal = grossCash + benefitsInKind;
 
   // 3. Social contributions --------------------------------------------------------------------------------------
   const smig = rules.minimum_wage.smig_monthly;
-  const floor = (v: number) => (base > 0 ? Math.max(v, smig) : 0);
-  const cnssBase = floor(regularCnss + exceptional);
-  const amuBase = floor(regularAmu + exceptional);
-  if (base > 0 && regularCnss + exceptional < smig) {
-    warnings.push(
-      tr(
-        `Le salaire est inférieur au SMIG (${fcfa(smig)} par mois, arrêté 3790 du 31 décembre 2022). Les cotisations sont calculées sur le SMIG, qui est leur plancher légal.`,
-        `This salary is below the minimum wage (${fcfa(smig)} a month, Order 3790 of 31 December 2022). Contributions are calculated on the minimum wage, which is their legal floor.`,
-      ),
-    );
+  if (base > 0 && regularIn(rules.minimum_wage.compare_base) + exceptional < smig) {
+    warnings.push(say(rules.minimum_wage.below, { smig: fcfa(smig) }));
   }
-  if (catMin && base > 0 && base < catMin) {
-    warnings.push(
-      tr(
-        `Le salaire de base est inférieur au minimum de la catégorie ${input.category} (${fcfa(catMin)}) fixé par la convention collective de 2026.`,
-        `The base salary is below the minimum for category ${input.category} (${fcfa(catMin)}) set by the 2026 collective agreement.`,
-      ),
-    );
+  if (catMin && base > 0 && base < catMin && rules.categories) {
+    warnings.push(say(rules.categories.below_minimum, { category: input.category ?? '', min: fcfa(catMin) }));
   }
 
-  const cnss = rules.social.cnss;
-  const surcharge = [0, ...cnss.work_risk_surcharges][Math.min(Math.max(0, input.workRiskSurcharge || 0), cnss.work_risk_surcharges.length)];
+  const wr = rules.work_risk;
+  const wrIndex = wr ? Math.min(Math.max(0, input.workRiskSurcharge || 0), wr.options.length - 1) : 0;
+  const bases: Record<string, number> = {};
+  /** Employee rate of each scheme, for the income tax deduction of contributions. */
+  const employeeRate: Record<string, number> = {};
   let employeeContributions = 0;
   let employerContributions = 0;
-  for (const c of cnss.employee) {
-    const amount = round(cnssBase * c.rate);
-    employeeContributions += amount;
-    lines.push({
-      id: c.id,
-      label: labelOf(c, lang),
-      kind: 'contribution',
-      base: cnssBase,
-      rate: c.rate,
-      employee: amount,
-      employer: 0,
-      explain: tr(
-        'Votre part de la cotisation retraite, versée à la CNSS. Elle ouvre vos droits à la pension. Elle se calcule sur tout le brut, avantages en nature compris, jamais moins que le SMIG, sans plafond.',
-        'Your share of the pension contribution, paid to the CNSS (National Social Security Fund). It builds up your pension entitlement. It’s calculated on your total gross pay, including benefits in kind, never below the minimum wage and with no cap.',
-      ),
-      ref: cnss.ref,
-    });
+  for (const sc of rules.contributions) {
+    const b = schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules);
+    bases[sc.id] = b;
+    employeeRate[sc.id] = sc.lines.reduce((s, l) => s + (l.employee_rate ?? 0), 0);
+    for (const l of sc.lines) {
+      const ceiling = l.ceiling !== undefined ? l.ceiling : sc.ceiling;
+      const lineBase = ceiling === null ? b : Math.min(b, ceiling);
+      let erRate = l.employer_rate;
+      let raised = false;
+      if (l.work_risk && wr && erRate !== undefined) {
+        const opt = wr.options[wrIndex];
+        if (wr.mode === 'surcharge') {
+          erRate = erRate * (1 + opt.value);
+          raised = opt.value > 0;
+        } else erRate = opt.value;
+      }
+      const emp = l.employee_rate !== undefined ? round(lineBase * l.employee_rate) : 0;
+      const er = erRate !== undefined ? round(lineBase * erRate) : 0;
+      const employee = emp + (l.employee_flat ?? 0);
+      const employer = er + (l.employer_flat ?? 0);
+      employeeContributions += employee;
+      employerContributions += employer;
+      const vars = {
+        employee_rate: pct(l.employee_rate ?? 0),
+        employer_rate: pct(erRate ?? 0),
+        total_rate: pct((l.employee_rate ?? 0) + (erRate ?? 0)),
+        pct: wr && raised ? Math.round(wr.options[wrIndex].value * 100) : 0,
+      };
+      lines.push({
+        id: l.id,
+        label: labelOf(l, lang),
+        kind: 'contribution',
+        base: lineBase,
+        rate: l.employee_rate,
+        employerRate: erRate,
+        employee,
+        employer,
+        explain: raised && wr?.explain_raised ? say(wr.explain_raised, vars) : say(l.explain, vars),
+        ref: raised && wr?.ref ? wr.ref : (l.ref ?? sc.ref),
+        purpose: l.purpose ? pick(l.purpose, lang) : undefined,
+      });
+    }
   }
-  for (const c of cnss.employer) {
-    const rate = c.id === 'cnss_work_risk' ? c.rate * (1 + surcharge) : c.rate;
-    const amount = round(cnssBase * rate);
-    employerContributions += amount;
-    lines.push({
-      id: c.id,
-      label: labelOf(c, lang),
-      kind: 'contribution',
-      base: cnssBase,
-      employerRate: rate,
-      employee: 0,
-      employer: amount,
-      explain:
-        c.id === 'cnss_work_risk' && surcharge
-          ? tr(
-              `Taux majoré de ${Math.round(surcharge * 100)} % : l'employeur n'a pas corrigé les risques relevés lors d'un contrôle de prévention.`,
-              `Rate raised by ${Math.round(surcharge * 100)}%: the employer did not deal with hazards found during a safety inspection.`,
-            )
-          : tr(
-              "Payée par l'employeur en plus du salaire brut. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
-              'Paid by the employer on top of your gross salary. It doesn’t reduce your net pay, but it’s part of what you cost them.',
-            ),
-      ref: c.id === 'cnss_work_risk' && surcharge ? cnss.ref_surcharge : cnss.ref,
-    });
-  }
-  const amu = rules.social.amu;
-  const amuEmployee = round(amuBase * amu.employee_rate);
-  const amuEmployer = round(amuBase * amu.employer_rate);
-  employeeContributions += amuEmployee;
-  employerContributions += amuEmployer;
-  lines.push({
-    id: 'amu',
-    label: tr('Assurance maladie universelle (AMU)', 'Universal health insurance (AMU)'),
-    kind: 'contribution',
-    base: amuBase,
-    rate: amu.employee_rate,
-    employerRate: amu.employer_rate,
-    employee: amuEmployee,
-    employer: amuEmployer,
-    explain:
-      tr(
-        `Finance votre couverture santé : ${pct(amu.employee_rate + amu.employer_rate)} du salaire de base et des primes, moitié pour vous, moitié pour l'employeur.`,
-        `Funds your health cover: ${pct(amu.employee_rate + amu.employer_rate)} of the base salary and bonuses, half paid by you, half by the employer.`,
-      ) + (benefitsInKind ? tr(' Les avantages en nature ne sont pas soumis à l’AMU.', ' Benefits in kind are not subject to AMU.') : ''),
-    ref: amu.ref,
-  });
-
-  // 4. IRPP -------------------------------------------------------------------------------------------------------
-  const cnssEmpRate = cnss.employee.reduce((s, c) => s + c.rate, 0);
-  const regPension = round(floor(regularCnss) * cnssEmpRate) * 12;
-  const regSocial = round(floor(regularAmu) * amu.employee_rate) * 12;
-  const voluntaryPension = round(pos(input.voluntaryPension));
-  const children = pos(input.children);
-  const dependents = dependentsCount(input, rules);
-  const annualInput = {
-    grossTaxable: regularTaxable * 12,
-    pension: regPension,
-    social: regSocial,
-    voluntaryPension: voluntaryPension * 12,
-    lifeInsurance: pos(input.lifeInsuranceAnnual),
-    dependents,
-    children,
-  };
-  const ir = rules.irpp;
-  const exempt = apprentice && ir.apprentice_exempt;
-  const regularYear = annualIrpp(annualInput, rules);
-  let display: AnnualIrpp = regularYear;
-  let irppAnnual = exempt ? 0 : regularYear.tax;
-  let irpp = exempt ? 0 : round(regularYear.tax / 12);
-  if (exceptional) {
-    const withExc = annualIrpp(
-      {
-        ...annualInput,
-        grossTaxable: annualInput.grossTaxable + exceptional,
-        pension: regPension + round(exceptional * cnssEmpRate),
-        social: regSocial + round(exceptional * amu.employee_rate),
-      },
-      rules,
-    );
-    display = withExc;
-    if (!exempt) {
-      irpp += withExc.tax - regularYear.tax;
-      irppAnnual = withExc.tax;
+  // Sentence added to a line when there are benefits in kind and its scheme leaves them out of its base.
+  if (benefitsInKind) {
+    for (const sc of rules.contributions) {
+      for (const l of sc.lines) {
+        const line = lines.find((x) => x.id === l.id);
+        if (l.explain_no_benefits && line) line.explain += pick(l.explain_no_benefits, lang);
+      }
     }
   }
 
-  const irppSteps: IrppStep[] = [
-    {
-      kind: 'base',
-      label: tr('Revenu imposable de l’année', 'Annual taxable income'),
-      amount: display.grossTaxable,
-      note: exceptional
-        ? tr('Salaire imposable du mois × 12, plus le versement exceptionnel', 'Monthly taxable pay × 12, plus the one-off payment')
-        : tr('Salaire imposable du mois × 12, avantages en nature compris', 'Monthly taxable pay × 12, including benefits in kind'),
-    },
-    { kind: 'minus', label: tr('Cotisations CNSS et AMU', 'CNSS and AMU contributions'), amount: display.pension + display.social, note: tr('Déduites avant tout calcul', 'Deducted first') },
-    {
-      kind: 'minus',
-      label: tr(`Abattement forfaitaire de ${pct(ir.flat_allowance.rate)}`, `${pct(ir.flat_allowance.rate)} standard deduction`),
-      amount: round(display.flatAllowance),
-      note: tr(`Pour les frais professionnels, sur la part qui ne dépasse pas ${fcfa(ir.flat_allowance.cap_income)}`, `For work expenses, on income up to ${fcfa(ir.flat_allowance.cap_income)}`),
-    },
-  ];
-  if (display.voluntaryPension)
-    irppSteps.push({ kind: 'minus', label: tr('Épargne retraite volontaire', 'Voluntary pension savings'), amount: round(display.voluntaryPension), note: tr(`Dans la limite de ${pct(ir.voluntary_pension_cap)} du revenu net`, `Up to ${pct(ir.voluntary_pension_cap)} of net income`) });
-  if (display.lifeInsurance)
-    irppSteps.push({
-      kind: 'minus',
-      label: tr('Primes d’assurance vie', 'Life insurance premiums'),
-      amount: round(display.lifeInsurance),
-      note: tr(`${fcfa(ir.life_insurance.base_cap)} au plus, plus ${fcfa(ir.life_insurance.per_child)} par enfant`, `Up to ${fcfa(ir.life_insurance.base_cap)}, plus ${fcfa(ir.life_insurance.per_child)} per child`),
+  // Employer payroll taxes (outside social security).
+  let employerTaxes = 0;
+  for (const et of rules.employer_taxes) {
+    const idx = Math.min(Math.max(0, input.employerOptions?.[et.id] ?? 0), et.options.length - 1);
+    const opt = et.options[idx];
+    const r = et.rounding ?? { base_down_to: 1, tax_step: 1, tax_mode: 'nearest' as const };
+    const etBase = roundBase(regularIn(et.base) + exceptional, r);
+    const amount = roundTax(etBase * opt.rate, r);
+    employerTaxes += amount;
+    lines.push({
+      id: et.id,
+      label: labelOf(et, lang),
+      kind: 'employer_tax',
+      base: etBase,
+      employerRate: opt.rate,
+      employee: 0,
+      employer: amount,
+      explain: say(et.explain, { rate: pct(opt.rate), option: pick(opt.label, lang) }),
+      ref: et.ref,
     });
-  irppSteps.push(
-    {
-      kind: 'minus',
-      label: tr(`Charges de famille (${dependents} personne${dependents > 1 ? 's' : ''})`, `Dependants (${dependents} ${dependents > 1 ? 'people': 'person'})`),
-      amount: display.dependentsDeduction,
-      note: tr(`${fcfa(ir.dependents.amount_per_month)} par personne et par mois, ${ir.dependents.max} au plus`, `${fcfa(ir.dependents.amount_per_month)} per person per month, up to ${ir.dependents.max}`),
-    },
-    { kind: 'result', label: tr('Revenu net imposable', 'Net taxable income'), amount: display.taxableIncome, note: tr('Arrondi au millier inférieur', 'Rounded down to the nearest thousand') },
-    {
+  }
+
+  // 4. Income tax -------------------------------------------------------------------------------------------------
+  const annual = it.period === 'annual';
+  const months = annual ? 12 : 1;
+  const voluntaryPension = round(pos(input.voluntaryPension));
+  const children = pos(input.children);
+  const dependents = dependentsCount(input, rules);
+  const parts = partsCount(input, rules);
+  const marital = input.maritalStatus ?? 'single';
+
+  /** Employee contributions of the regular month in a scheme, as withheld (floor, ceiling, rounding). */
+  const regularContribution = (sc: ContributionScheme) => round(schemeBase(sc, regularIn(sc.base), base > 0, rules) * employeeRate[sc.id]);
+  /** What the one-off payment adds to a scheme's employee contributions (within its ceiling). */
+  const exceptionalContribution = (sc: ContributionScheme) => {
+    if (sc.ceiling === null) return round(exceptional * employeeRate[sc.id]);
+    const before = Math.min(schemeBase(sc, regularIn(sc.base), base > 0, rules), sc.ceiling);
+    const after = Math.min(schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules), sc.ceiling);
+    return round((after - before) * employeeRate[sc.id]);
+  };
+  const contributions: Record<string, number> = {};
+  for (const sc of rules.contributions) contributions[sc.id] = regularContribution(sc) * months;
+
+  const periodInput: PeriodTaxInput = {
+    grossTaxable: regularTaxable * months,
+    contributions,
+    voluntaryPension: voluntaryPension * months,
+    lifeInsurance: annual ? pos(input.lifeInsuranceAnnual) : pos(input.lifeInsuranceAnnual) / 12,
+    dependents,
+    children,
+    parts,
+    marital,
+  };
+  const exempt = it.exempt_statuses.includes(status);
+  const regularPeriod = periodTax(periodInput, it);
+  let display: PeriodTax = regularPeriod;
+  let incomeTax = exempt ? 0 : round(regularPeriod.tax / months);
+  let incomeTaxAnnual = exempt ? 0 : annual ? regularPeriod.tax : regularPeriod.tax * 12;
+  const averageSteps: TaxStepView[] = [];
+  if (exceptional) {
+    if (it.exceptional.method === 'annual_marginal') {
+      // The one-off payment is added to the year: its tax is what it adds to the tax of the year.
+      const exc: Record<string, number> = {};
+      for (const sc of rules.contributions) exc[sc.id] = contributions[sc.id] + exceptionalContribution(sc);
+      const withExc = periodTax(
+        { ...periodInput, grossTaxable: periodInput.grossTaxable + exceptional, contributions: exc },
+        it,
+      );
+      display = withExc;
+      if (!exempt) {
+        incomeTax += withExc.tax - regularPeriod.tax;
+        incomeTaxAnnual = annual ? withExc.tax : incomeTaxAnnual + withExc.tax - regularPeriod.tax;
+      }
+    } else if (regularTaxable > 0) {
+      // Average rate: the tax on the average monthly pay of the last twelve months (taken here as this month's
+      // regular pay) is multiplied by the ratio of this month's total pay to that average.
+      const average = regularPeriod.tax / (annual ? 12 : 1);
+      const ratio = (regularTaxable + exceptional) / regularTaxable;
+      const withExc = roundTax(average * ratio, it.rounding);
+      if (!exempt) {
+        incomeTax = withExc;
+        incomeTaxAnnual = round(average) * 11 + withExc;
+      }
+      averageSteps.push(
+        { kind: 'result', label: tr('Impôt sur le salaire moyen', 'Tax on the average pay'), amount: round(average), note: tr('Le salaire du mois sans le versement exceptionnel tient lieu de salaire moyen des douze derniers mois', 'This month’s pay without the one-off payment stands for the average pay of the last twelve months') },
+        {
+          kind: 'result',
+          label: tr('Impôt du mois', 'Tax for the month'),
+          amount: exempt ? 0 : withExc,
+          note: tr(
+            `Impôt moyen × ${(ratio).toLocaleString('fr-FR', { maximumFractionDigits: 3 })} (salaire du mois et versement exceptionnel, divisés par le salaire moyen)`,
+            `Average tax × ${ratio.toLocaleString('en-GB', { maximumFractionDigits: 3 })} (this month’s pay and the one-off payment, divided by the average pay)`,
+          ),
+        },
+      );
+    }
+  }
+
+  // Steps shown on How it works.
+  const stepVars = (s: (typeof it.steps)[number]): Record<string, string | number> => {
+    switch (s.kind) {
+      case 'percent':
+        return { rate: pct(s.rate), cap: fcfa(s.cap_income ?? 0), cap_amount: fcfa(s.cap_amount ?? 0) };
+      case 'voluntary_pension':
+        return { cap: pct(s.cap_rate) };
+      case 'life_insurance':
+        return { base_cap: fcfa(s.base_cap), per_child: fcfa(s.per_child) };
+      case 'per_dependant':
+        return { n: dependents, amount: fcfa(s.amount_per_month), max: s.max };
+      default:
+        return {};
+    }
+  };
+  const taxSteps: TaxStepView[] = [
+    annual
+      ? {
+          kind: 'base',
+          label: tr('Revenu imposable de l’année', 'Annual taxable income'),
+          amount: display.grossTaxable,
+          note: exceptional
+            ? tr('Salaire imposable du mois × 12, plus le versement exceptionnel', 'Monthly taxable pay × 12, plus the one-off payment')
+            : tr('Salaire imposable du mois × 12, avantages en nature compris', 'Monthly taxable pay × 12, including benefits in kind'),
+        }
+      : {
+          kind: 'base',
+          label: tr('Salaire imposable du mois', 'Taxable pay this month'),
+          amount: display.grossTaxable,
+          note: exceptional && it.exceptional.method === 'average_rate' ? tr('Sans le versement exceptionnel, imposé à part', 'Without the one-off payment, taxed separately') : say(rules.texts.tax_base_note),
+        },
+  ];
+  for (const { step, amount } of display.steps) {
+    const optional = step.kind === 'voluntary_pension' || step.kind === 'life_insurance';
+    if (optional && !amount) continue;
+    const vars = stepVars(step);
+    // Contributions are shown as withheld (a cap of 6 % of gross may leave cents); allowances are rounded to the franc.
+    taxSteps.push({ kind: 'minus', label: say(step.label, vars), amount: step.kind === 'contributions' ? amount : round(amount), note: step.note ? say(step.note, vars) : undefined });
+  }
+  const r = it.rounding;
+  const baseNote =
+    r.base_down_to === 1000 ? tr('Arrondi au millier inférieur', 'Rounded down to the nearest thousand') : r.base_down_to > 1 ? tr(`Arrondi à ${fcfa(r.base_down_to)} près, vers le bas`, `Rounded down to the nearest ${fcfa(r.base_down_to)}`) : undefined;
+  const taxRounding =
+    r.tax_step === 10
+      ? r.tax_mode === 'down'
+        ? tr('arrondi à la dizaine inférieure', 'rounded down to the nearest 10')
+        : tr('arrondi à la dizaine la plus proche', 'rounded to the nearest 10')
+      : '';
+  taxSteps.push({ kind: 'result', label: annual ? tr('Revenu net imposable', 'Net taxable income') : tr('Base imposable du mois', 'Taxable base for the month'), amount: display.taxableIncome, note: baseNote });
+  if (display.familyReduction > 0)
+    taxSteps.push({ kind: 'minus', label: say(rules.texts.family_reduction, { parts }), amount: round(display.familyReduction) });
+  if (averageSteps.length) taxSteps.push(...averageSteps);
+  else
+    taxSteps.push({
       kind: 'result',
-      label: tr('Impôt de l’année', 'Tax for the year'),
-      amount: irppAnnual,
-      note: exempt ? tr('Salaire d’apprenti sous contrat : exonéré', 'Apprentice: exempt') : tr('Barème par tranches, arrondi à la dizaine inférieure', 'Tax brackets, rounded down to the nearest 10'),
-    },
-  );
+      label: annual ? tr('Impôt de l’année', 'Tax for the year') : tr('Impôt du mois', 'Tax for the month'),
+      amount: annual ? incomeTaxAnnual : incomeTax,
+      note: exempt
+        ? say(rules.texts.tax_exempt_note)
+        : annual
+          ? tr(`Barème par tranches, ${taxRounding}`, `Tax brackets, ${taxRounding}`)
+          : tr(`Barème mensuel par tranches, ${taxRounding}`, `Monthly tax brackets, ${taxRounding}`),
+    });
 
   const taxableMonthly = regularTaxable + exceptional;
   lines.push({
-    id: 'irpp',
-    label: tr('Impôt sur le revenu (IRPP)', 'Income tax (IRPP)'),
+    id: it.id,
+    label: say(it.label),
     kind: 'tax',
     base: taxableMonthly,
-    employee: irpp,
+    employee: incomeTax,
     employer: 0,
-    explain: exempt
-      ? tr("Les salaires des apprentis sous contrat d'apprentissage sont exonérés d'impôt sur le revenu.", 'Apprentices on an apprenticeship contract pay no income tax.')
-      : tr(
-          "Retenu chaque mois par l'employeur et reversé à l'OTR avant le 15 du mois suivant. Il se calcule sur l'année : douze mois de salaire imposable, moins les cotisations, un abattement de 28 % et vos charges de famille, puis le barème par tranches, divisé par douze.",
-          'Withheld by your employer every month and paid to the OTR (Togo’s revenue authority) by the 15th of the following month. It’s calculated on a yearly basis: twelve months of taxable pay, minus contributions, a 28% standard deduction and your dependants, run through the tax brackets, then divided by twelve.',
-        ),
-    ref: exempt ? ir.ref_apprentice : ir.ref,
+    explain: exempt ? say(it.explain_exempt) : say(it.explain),
+    ref: exempt ? it.ref_exempt : it.ref,
   });
+
+  // Flat taxes by income bracket and levies of given months, withheld with the income tax.
+  let otherTaxes = 0;
+  if (!exempt) {
+    for (const ft of it.flat_taxes) {
+      const income = ft.period === 'annual' ? regularTaxable * 12 : regularTaxable;
+      const row = ft.brackets.find((b) => b.up_to === null || income <= b.up_to);
+      const amount = row ? round(ft.period === 'annual' ? row.amount / 12 : row.amount) : 0;
+      if (!amount) continue;
+      otherTaxes += amount;
+      lines.push({ id: ft.id, label: labelOf(ft, lang), kind: 'tax', employee: amount, employer: 0, explain: say(ft.explain), ref: ft.ref });
+    }
+    const firstBracketTop = it.brackets[0]?.up_to ?? Infinity;
+    const monthlyTaxable = annual ? display.taxableIncome / 12 : display.taxableIncome;
+    for (const lv of it.levies) {
+      if (lv.month !== input.month) continue;
+      if (lv.exempt_in_first_bracket && monthlyTaxable <= (annual ? firstBracketTop / 12 : firstBracketTop)) continue;
+      otherTaxes += lv.amount;
+      lines.push({ id: lv.id, label: labelOf(lv, lang), kind: 'tax', employee: lv.amount, employer: 0, explain: say(lv.explain), ref: lv.ref });
+    }
+  }
 
   // 5. Net ---------------------------------------------------------------------------------------------------------
   if (voluntaryPension) {
@@ -444,11 +520,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       kind: 'deduction',
       employee: voluntaryPension,
       employer: 0,
-      explain: tr(
-        "Versement volontaire à une retraite complémentaire, retenu sur le salaire. Il réduit l'impôt, dans la limite de 6 % du revenu net.",
-        'A voluntary contribution to a private pension, deducted from your pay. It lowers your tax, up to 6% of net income.',
-      ),
-      ref: ir.ref_deductions,
+      explain: text('voluntary_pension'),
+      ref: it.ref_deductions,
     });
   }
   if (benefitsInKind) {
@@ -472,36 +545,35 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       kind: 'deduction',
       employee: otherDeductions,
       employer: 0,
-      explain: tr(
-        'Avances sur salaire, remboursement de prêt, mutuelle : seules les retenues prévues par le Code du travail sont permises, dans la limite de la quotité cessible.',
-        'Salary advances, loan repayments, top-up health insurance: only deductions allowed by the Labour Code are permitted, and only up to the share of pay that can legally be withheld.',
-      ),
-      ref: { source: 'code-travail-2021', article: 'art. 173', page: 27 },
+      explain: text('other_deductions'),
+      ref: rules.refs.other_deductions,
     });
   }
 
-  const netSalary = grossTotal - employeeContributions - irpp;
+  const netSalary = grossTotal - employeeContributions - incomeTax - otherTaxes;
   const netPay = netSalary - benefitsInKind - voluntaryPension + reimbursements - otherDeductions;
-  const employerCost = grossTotal + reimbursements + employerContributions;
+  const employerCost = grossTotal + reimbursements + employerContributions + employerTaxes;
 
   return {
+    country: rules.country,
     rulesVersion: rules.version,
     lines,
     grossTotal,
     grossCash,
     benefitsInKind,
     reimbursements,
-    cnssBase,
-    amuBase,
+    bases,
     taxableMonthly,
     employeeContributions,
     employerContributions,
-    irpp,
-    irppAnnual,
-    irppSteps,
-    irppBrackets: display.uses,
-    irppExempt: exempt,
-    irppEffectiveRate: grossTotal > 0 ? irpp / grossTotal : 0,
+    employerTaxes,
+    incomeTax,
+    incomeTaxAnnual,
+    otherTaxes,
+    taxSteps,
+    taxBrackets: display.uses,
+    taxExempt: exempt,
+    taxEffectiveRate: grossTotal > 0 ? incomeTax / grossTotal : 0,
     marginalRate: exempt ? 0 : display.marginal,
     voluntaryPension,
     otherDeductions,
@@ -509,7 +581,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     netSalary,
     employerCost,
     dependents,
-    seniority: { rate: senRate, base: senBase, amount: seniorityAmount, approximate: !catMin },
+    parts,
+    seniority: { rate: senRate, base: senBase, amount: seniorityAmount, approximate: sen?.base === 'category_minimum' && !catMin },
     hourlyRate,
     warnings,
   };
@@ -532,3 +605,5 @@ export function baseForTargetNet(target: number, input: PayInput, rules: Rules):
   }
   return hi;
 }
+
+export { progressiveTax };
