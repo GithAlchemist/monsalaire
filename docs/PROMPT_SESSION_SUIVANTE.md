@@ -1,7 +1,7 @@
 # Prompt de la session suivante : monsalaire
 
 Tu reprends **monsalaire** (`~/Codebase/monsalaire`, dépôt public `GithAlchemist/monsalaire`, licence MIT), le
-simulateur de bulletin de paie au Togo de Kévin. Slogan : « Les salaires en perspective. » / « Salaries in
+simulateur de bulletin de paie de Kévin, au Togo et au Bénin (le Gabon, le Sénégal et la Côte d'Ivoire suivent). Slogan : « Les salaires en perspective. » / « Salaries in
 perspective. ». Kévin travaille avec deux comptes Claude sur le même Mac et n'est pas sûr de garder l'abonnement perso :
 cette session doit pouvoir être reprise à tout moment, par n'importe lequel des deux.
 
@@ -41,7 +41,19 @@ Lis d'abord, dans cet ordre : `CLAUDE.md`, `docs/STATUS.md` (état, décisions, 
   la construction, article d'exemple sur le SMIG. **Pour publier un article : `docs/PUBLIER_UN_ARTICLE.md`.** On ne
   pousse plus sur `main` directement (chaque push part en production) : branche, PR, puis fusion.
 
+- **Bénin et moteur multi-pays** (13/12/2026, branche `claude/pays-benin-177b2e`, PR vers `main` fusionnée par la
+  session maîtresse) : chaque pays est décrit par son fichier de règles (`rules/<cc>/<année>.json`, forme dans
+  `src/engine/types.ts`), le moteur ne contient plus aucune constante de pays. Le Togo est identique au franc
+  (instantané `src/engine/togo-snapshot.test.ts`, à ne jamais mettre à jour pour faire passer un test). Bénin :
+  CNSS, ITS mensuel, redevance ORTB, VPS, SMIG 52 000 F, 8 textes dans `sources/` (identifiants `bj-...`). Pages
+  `/benin` et `/en/benin`, sélecteur de pays dans les paramètres du calcul. **Pour ajouter un pays :
+  `docs/AJOUTER_UN_PAYS.md`, pas à pas.**
+
 ## À faire ensuite, par ordre de valeur
+
+00. **Pays suivants, dans l'ordre : Gabon, Sénégal, Côte d'Ivoire**, une session chacun, en suivant
+   `docs/AJOUTER_UN_PAYS.md`. Bénin, à compléter : décret des taux CNSS (Code de sécurité sociale art. 24), copie
+   officielle de la convention collective de 2005, cotisation santé (ARCH) éventuelle, édition 2026 du CGI de la DGI.
 
 0. **En ligne depuis le 04/11** : projet Vercel `monsalaire`, branché sur GitHub (chaque push sur `main` part en
    production), https://monsalaire-aconta.vercel.app. `monsalaire.aconta.io` attend l'enregistrement CNAME chez
@@ -78,7 +90,8 @@ Lis d'abord, dans cet ordre : `CLAUDE.md`, `docs/STATUS.md` (état, décisions, 
 - Vérifier chaque changement visible dans le navigateur intégré (bureau, téléphone 375 px, thème sombre, les deux
   langues) avant de dire que c'est fait. Serveur : configuration `monsalaire-dev` de `~/Codebase/.claude/launch.json`
   (port 3150).
-- En fin de travail : `docs/STATUS.md` et ce fichier à jour, commit et push sur `main`, fiche mémoire à jour.
+- En fin de travail : `docs/STATUS.md` et ce fichier à jour, commit et push d'une branche, PR vers `main` (chaque
+  push sur `main` part en production), fiche mémoire à jour.
 
 ## Outils et pièges
 
