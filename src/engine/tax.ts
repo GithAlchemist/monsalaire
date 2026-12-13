@@ -28,7 +28,7 @@ export const roundTax = (tax: number, r: Rounding) =>
 export function partsOf(p: Parts, marital: MaritalStatus = 'single', children = 0): number {
   const base =
     marital === 'married' ? p.married : marital === 'widowed' ? (p.widowed ?? p.single) : marital === 'divorced' ? (p.divorced ?? p.single) : p.single;
-  const kids = Math.max(0, Math.floor(children));
+  const kids = Math.min(Math.max(0, Math.floor(children)), p.max_children ?? Infinity);
   const extra = marital !== 'married' && kids > 0 ? (p.single_parent_extra ?? 0) : 0;
   return Math.min(base + kids * p.per_child + extra, p.max);
 }
@@ -44,6 +44,10 @@ export interface PeriodTaxInput {
   children: number;
   parts: number;
   marital: MaritalStatus;
+  /** Bonuses exempt within the yearly cap, over the period. */
+  exemptBonuses?: number;
+  /** Other wage taxes withheld over the period, by id (deductible when a step says so). */
+  wageTaxes?: Record<string, number>;
 }
 
 export interface PeriodTax {
@@ -96,6 +100,14 @@ export function periodTax(i: PeriodTaxInput, t: IncomeTax): PeriodTax {
         amount = Math.min(Math.max(0, Math.floor(i.dependents)), s.max) * s.amount_per_month * months;
         v -= amount;
         break;
+      case 'exempt_bonuses':
+        amount = Math.min(v, Math.max(0, i.exemptBonuses ?? 0));
+        v -= amount;
+        break;
+      case 'wage_tax':
+        amount = Math.min(v, Math.max(0, i.wageTaxes?.[s.tax] ?? 0));
+        v -= amount;
+        break;
     }
     steps.push({ step: s, amount });
   }
@@ -110,7 +122,8 @@ export function periodTax(i: PeriodTaxInput, t: IncomeTax): PeriodTax {
     const parts = Math.max(1, i.parts);
     const perPart = progressiveTax(taxableIncome / parts, t.brackets);
     scaleTax = perPart.tax * parts;
-    uses = perPart.uses.map((u) => ({ ...u, taxed: u.taxed * parts, tax: u.tax * parts }));
+    // The brackets apply to one part: their uses are shown for one part, the tax is then multiplied by the parts.
+    uses = perPart.uses;
     marginal = perPart.marginal;
     if (f.cap_per_half_part != null) {
       const baseParts = i.marital === 'married' ? f.parts.married : f.parts.single;

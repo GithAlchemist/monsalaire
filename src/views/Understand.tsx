@@ -39,7 +39,7 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
       <Section n="01" title={t('Le chemin de l’argent', 'Where the money goes')} lead={t("Chaque barre part de la précédente : ce que l'employeur dépense, puis ce que chacun prélève en route.", 'Each bar starts where the previous one ends: what the employer spends, then what gets taken out along the way.')}>
         <div className="u-split">
           <div className="u-card">
-            <Waterfall slip={slip} taxName={rules.income_tax.short} />
+            <Waterfall slip={slip} taxName={[rules.income_tax.short, ...(rules.income_tax.wage_taxes ?? []).map((w) => w.short ?? w.id.toUpperCase())].join(', ')} />
             <div className="read-notes">
               <p>
                 <b>{t('Charges patronales.', 'Employer contributions.')}</b> {say(rules.texts.understand_employer)}
@@ -117,7 +117,7 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
           <div className="u-card">
             <h3 className="u-h3">{t('Le barème, tranche par tranche', 'Bracket by bracket')}</h3>
             <TaxStairs slip={slip} />
-            <Brackets slip={slip} monthly={rules.income_tax.period === 'monthly'} />
+            <Brackets slip={slip} monthly={rules.income_tax.period === 'monthly'} perPart={rules.income_tax.family.method === 'quotient'} />
           </div>
         </div>
       </Section>
@@ -214,15 +214,20 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
   );
 }
 
-function Brackets({ slip, monthly }: { slip: Payslip; monthly: boolean }) {
-  const { t } = useRoute();
+function Brackets({ slip, monthly, perPart }: { slip: Payslip; monthly: boolean; perPart: boolean }) {
+  const { t, lang } = useRoute();
+  const parts = slip.parts.toLocaleString(lang === 'en' ? 'en-GB' : 'fr-FR');
+  const perPartTax = slip.taxBrackets.reduce((sum, b) => sum + b.tax, 0);
   const { money, pct, fcfa } = useFmt();
   return (
     <div className="table-wrap">
     <table className="u-table compact">
       <thead>
         <tr>
-          <th>{monthly ? t('Tranche mensuelle', 'Monthly band') : t('Tranche annuelle', 'Annual bracket')}</th>
+          <th>
+            {monthly ? t('Tranche mensuelle', 'Monthly band') : t('Tranche annuelle', 'Annual bracket')}
+            {perPart ? t(', pour une part', ', per part') : ''}
+          </th>
           <th className="r">{t('Taux', 'Rate')}</th>
           <th className="r">{t('Votre part', 'Your income in it')}</th>
           <th className="r">{t('Impôt', 'Tax')}</th>
@@ -237,6 +242,12 @@ function Brackets({ slip, monthly }: { slip: Payslip; monthly: boolean }) {
             <td className="r num">{b.tax ? money(b.tax) : '·'}</td>
           </tr>
         ))}
+        {perPart && (
+          <tr>
+            <td colSpan={3}>{t(`Impôt d’une part, × ${parts} parts`, `Tax on one part, × ${parts} parts`)}</td>
+            <td className="r num">{money(Math.round(perPartTax * slip.parts))}</td>
+          </tr>
+        )}
         <tr className="sum">
           <td colSpan={3}>{t('Impôt du mois', 'Tax for the month')}</td>
           <td className="r num">{fcfa(slip.incomeTax)}</td>
@@ -263,8 +274,9 @@ function Facts({ rules }: { rules: Rules }) {
       ref: mw.ref,
     },
     { k: `${rules.working_time.weekly_hours} h`, l: t(`par semaine ; le taux horaire divise le salaire par ${rules.working_time.monthly_hours} h`, `a week; the hourly rate is the monthly salary divided by ${rules.working_time.monthly_hours} h`), ref: rules.working_time.ref_hours },
-    { k: ot.slice(0, 2).map((r) => t(`+${Math.round(r.rate * 100)} %`, `+${Math.round(r.rate * 100)}%`)).join(' · '), l: pick(rules.texts.fact_overtime, lang), ref: rules.overtime.ref },
   ];
+  // Overtime rates, when the rules carry any (Gabon leaves them to collective agreements).
+  if (ot.length) facts.push({ k: ot.slice(0, 2).map((r) => t(`+${Math.round(r.rate * 100)} %`, `+${Math.round(r.rate * 100)}%`)).join(' · '), l: pick(rules.texts.fact_overtime, lang), ref: rules.overtime.ref });
   if (sen) facts.push({ k: `${pct(sen.steps[0]?.rate ?? 0, 0)} → ${pct(sen.cap, 0)}`, l: fill(pick(rules.texts.fact_seniority, lang), { ten: pct(seniorityRate(10, rules), 0) }), ref: sen.ref });
   for (const f of rules.facts ?? []) facts.push({ k: pick(f.k, lang), l: pick(f.l, lang), ref: f.ref });
   return (

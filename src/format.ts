@@ -38,8 +38,18 @@ export function refUrl(rules: Rules, ref?: Ref): string | null {
 }
 
 /** Article references are stored in French ("art. 122 à 124"); English pages read "art. 122 to 124". */
+/** French words that article references may carry, and their English (the rules files write references in French). */
+const ARTICLE_EN: [RegExp, string][] = [
+  [/\s+à\s+/g, ' to '],
+  [/Code de sécurité sociale/g, 'Social Security Code'],
+  [/loi de finances (\d{4})/g, '$1 finance law'],
+  [/taux au 1er janvier (\d{4})/g, 'rates at 1 January $1'],
+  [/Ministère des Affaires sociales/g, 'Ministry of Social Affairs'],
+  [/^CGI /, 'tax code '],
+];
+
 export function articleLabel(article: string, lang: Lang): string {
-  return lang === 'en' ? article.replace(/\s+à\s+/g, ' to ') : article;
+  return lang === 'en' ? ARTICLE_EN.reduce((s, [re, to]) => s.replace(re, to), article) : article;
 }
 
 export function refLabel(rules: Rules, lang: Lang, ref?: Ref): string | null {

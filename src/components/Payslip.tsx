@@ -157,7 +157,7 @@ export function Payslip({
             <div>
               <dt>{t('Parts, taux horaire', 'Tax parts, hourly rate')}</dt>
               <dd className="num">
-                {slip.parts} · {money(slip.hourlyRate)} F/h
+                {slip.parts.toLocaleString(lang === 'en' ? 'en-GB' : 'fr-FR')} · {money(slip.hourlyRate)} F/h
               </dd>
             </div>
           ) : (

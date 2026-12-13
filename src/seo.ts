@@ -111,6 +111,42 @@ export const COUNTRY_META: Record<string, Record<Lang, Partial<Record<Page, Meta
       },
     },
   },
+  GA: {
+    fr: {
+      home: {
+        title: 'monsalaire · calcul du salaire net au Gabon (IRPP, TCTS, CNSS, CNAMGS)',
+        description:
+          'Simulateur gratuit de bulletin de paie au Gabon : du brut au net, IRPP au quotient familial, TCTS, CNSS, CNAMGS et coût employeur calculés sous vos yeux. Chaque ligne cite l’article et la page du texte officiel.',
+      },
+      understand: {
+        title: 'Comprendre le calcul du salaire au Gabon · monsalaire',
+        description:
+          'Comment passe-t-on du brut au net au Gabon ? Cotisations CNSS et CNAMGS, TCTS, IRPP par parts, primes exonérées et coût employeur, expliqués pas à pas avec un exemple chiffré.',
+      },
+      sources: {
+        title: 'Les textes officiels de la paie au Gabon · monsalaire',
+        description:
+          'Code général des impôts, lois de finances 2026, Code de sécurité sociale, décret de la CNAMGS, Code du travail, décret sur le SMIG : les textes archivés et la page où se trouve chaque règle.',
+      },
+    },
+    en: {
+      home: {
+        title: 'monsalaire · Gabon net salary calculator (IRPP, TCTS, CNSS, CNAMGS)',
+        description:
+          'Free payslip calculator for Gabon: gross to net pay, income tax with the family quotient, the TCTS, CNSS, CNAMGS and employer cost, worked out as you type. Every line cites the article and page of the official text.',
+      },
+      understand: {
+        title: 'How pay is calculated in Gabon · monsalaire',
+        description:
+          'How does gross pay become net pay in Gabon? CNSS and CNAMGS contributions, the TCTS, income tax by parts, exempt bonuses and employer cost, explained step by step with a worked example.',
+      },
+      sources: {
+        title: 'Official texts behind payroll in Gabon · monsalaire',
+        description:
+          'Tax code, 2026 finance laws, social security code, health insurance decree, labour code and minimum wage decree: the texts, archived, and the page where each rule is found.',
+      },
+    },
+  },
 };
 
 /** Title and description of a page: the country's own for its country pages, the site's for the others (and Togo). */

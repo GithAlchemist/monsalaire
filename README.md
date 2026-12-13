@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Salaries in perspective.</b> Your payslip in Togo and Benin, worked out as you type. By <a href="https://aconta.io">Aconta</a>.</p>
+<p align="center"><b>Salaries in perspective.</b> Your payslip in Togo, Benin and Gabon, worked out as you type. By <a href="https://aconta.io">Aconta</a>.</p>
 
 <p align="center">
   <a href="https://monsalaire.aconta.io/en"><b>Open the simulator: monsalaire.aconta.io</b></a><br>
@@ -14,10 +14,10 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0d4f37?style=flat-square"></a>
-  <img alt="94 tests passing" src="https://img.shields.io/badge/tests-94%20passing-0d6b47?style=flat-square">
+  <img alt="118 tests passing" src="https://img.shields.io/badge/tests-118%20passing-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Rules checked on 4 November 2026" src="https://img.shields.io/badge/rules%20checked-2026--11--04-e9b730?style=flat-square"></a>
   <a href="sources/README.md"><img alt="21 official texts, 1,166 pages" src="https://img.shields.io/badge/official%20texts-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
-  <img alt="Togo and Benin" src="https://img.shields.io/badge/countries-Togo%20%C2%B7%20Benin-209b44?style=flat-square">
+  <img alt="Togo, Benin and Gabon" src="https://img.shields.io/badge/countries-Togo%20%C2%B7%20Benin%20%C2%B7%20Gabon-209b44?style=flat-square">
   <img alt="French and English" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN-14201a?style=flat-square">
 </p>
 
@@ -35,7 +35,7 @@
 
 ## Why
 
-In Togo and Benin, most people only find out what their salary is really worth when their first payslip arrives. Online calculators,
+In Togo, Benin and Gabon, most people only find out what their salary is really worth when their first payslip arrives. Online calculators,
 where they exist, give a number without saying where it comes from, and often use another country's rates.
 
 **monsalaire** does the opposite: it is a complete payroll engine built solely from each country's own law, it runs
@@ -46,16 +46,16 @@ and it tells you why, with the article and the page.
 
 | | |
 |---|---|
-| **Two countries** | Togo (`/`, `/en`) and Benin (`/benin`, `/en/benin`), each with its own rules, texts and pages. Pick the country in the calculation settings: your figures follow. Gabon, Senegal and Côte d'Ivoire come next. |
-| **Live payslip** | Gross, social contributions, income tax, net pay and employer cost, recalculated as you type. Togo: CNSS, AMU and IRPP. Benin: CNSS, the monthly wage tax (ITS), the ORTB levy and the employer payroll tax (VPS). |
+| **Three countries** | Togo (`/`, `/en`), Benin (`/benin`, `/en/benin`) and Gabon (`/gabon`, `/en/gabon`), each with its own rules, texts and pages. Pick the country in the calculation settings: your figures follow. Senegal and Côte d'Ivoire come next. |
+| **Live payslip** | Gross, social contributions, income tax, net pay and employer cost, recalculated as you type. Togo: CNSS, AMU and IRPP. Benin: CNSS, the monthly wage tax (ITS), the ORTB levy and the employer payroll tax (VPS). Gabon: CNSS, CNAMGS, the supplementary wage tax (TCTS), IRPP with the family quotient, and the FNH and CFP employer levies. |
 | **Gross to net, net to gross** | Enter the net pay you want and the engine finds the base salary to ask for, to the franc. |
 | **Everything on a real payslip** | Bonuses and allowances, benefits in kind, overtime at the five legal rates, 13th month taxed as each country's law says, seniority bonus, meal and travel allowances (Togo), advances. |
 | **Togo's 2026 collective agreement** | Categories E1 to C4 with their minimum wages, seniority bonus based on the category minimum, a warning when pay falls below it. |
-| **Family and savings** | Togo: spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. Benin's wage tax has no allowance for dependants. |
+| **Family and savings** | Togo: spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. Benin's wage tax has no allowance for dependants. Gabon: family quotient in parts, six children at most, and bonuses exempt up to 4,000,000 F a year. |
 | **Explained** | A How it works page: where every franc goes, the tax step by step, and what contributions pay for. |
-| **Sourced** | 21 official texts (13 for Togo, 8 for Benin) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
+| **Sourced** | 30 official texts and public-body pages (13 for Togo, 8 for Benin, 9 for Gabon) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
 | **Private by design** | No sign-up, no server, no cookies. The figures you type never leave the browser; only anonymous, cookie-free page views and load times are counted (Vercel Web Analytics and Speed Insights). Shareable links carry the simulation in the URL. |
-| **Articles** | Dated, sourced articles on pay in Togo, Benin and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
+| **Articles** | Dated, sourced articles on pay in Togo, Benin, Gabon and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
 | **Bilingual** | French and English, site and payslip alike. Light and dark themes, built for phones first, print-ready. |
 
 <p align="center">
@@ -93,6 +93,18 @@ Benin, checked on 13 December 2026:
 | Minimum wage | 52,000 F a month | Decree 2022-692 of 7 December 2022 |
 | Overtime | at least +12%, +35%, +50%, +100% | Labour Code, art. 147 |
 
+Gabon, checked on 13 December 2026 (amounts in Central African CFA francs, XAF):
+
+| Rule | Value | Where it comes from |
+|---|---|---|
+| CNSS | 5% employee; employer 11% pension, 5% family benefits, 2% occupational risks; capped at 1,500,000 F a month (to be checked against the December 2025 decree) | CLEISS · Council of Ministers, 4 December 2025 · Social Security Code, art. 26 |
+| CNAMGS (health) | 2% employee, 4.1% employer; capped at 2,500,000 F; nothing at or below the minimum wage | Decree 578 of 2016, art. 2 to 6 |
+| Supplementary wage tax (TCTS) | 5% of monthly pay after contributions above 150,000 F | Tax code 2025, art. 346 to 351 |
+| Income tax (IRPP) | yearly; minus contributions, the TCTS and 20% (10,000,000 F at most); family quotient; brackets from 0 to 35% per part; bonuses exempt up to 4,000,000 F a year | Tax code 2025, art. 91 to 94 and 168 to 174 |
+| Employer levies | FNH 3% and CFP 0.5%, within the CNSS ceiling | 2026 amending finance law · 2017 finance law, art. 5 to 12 |
+| Minimum wage | 80,000 F a month | Decree 855 of 9 November 2006 |
+| Overtime | rates left to collective agreements: entered as an amount | Labour Code 2021, art. 196 and 197 |
+
 Where the law is open to interpretation, the simulator says so and states its reading. Nothing is borrowed from
 another country's calculator.
 
@@ -103,7 +115,7 @@ git clone https://github.com/GithAlchemist/monsalaire.git
 cd monsalaire
 npm install
 npm run dev        # http://localhost:3150
-npm test           # 94 tests: cases worked out from the law in both countries, a Togo snapshot, the engine's shapes
+npm test           # 118 tests: cases worked out from the law in all three countries, a Togo snapshot, the engine's shapes
 npm run build      # static site in dist/, ready for any host
 ```
 
@@ -142,8 +154,8 @@ src/assets/articles/      article covers and images (optimised at build time)
 ```
 
 The site has five sections, in both languages: `/` and `/en` (simulator), `/comprendre` and `/en/understand`,
-`/articles` and `/en/articles`, `/textes` and `/en/sources`, `/conditions` and `/en/terms`. Benin has its own
-simulator, How it works and Sources pages under `/benin` and `/en/benin`. Adding a country (in French):
+`/articles` and `/en/articles`, `/textes` and `/en/sources`, `/conditions` and `/en/terms`. Benin and Gabon have
+their own simulator, How it works and Sources pages under `/benin`, `/gabon` and `/en/...`. Adding a country (in French):
 [`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md). How to publish an
 article (in French): [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 
@@ -152,11 +164,12 @@ article (in French): [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 - [x] Togo, private sector, general regime: CNSS, AMU, IRPP, collective agreement 2026
 - [x] Legal library: 13 official texts, transcribed page by page
 - [x] **Benin**, private sector, general regime: CNSS, ITS, ORTB levy, VPS (8 texts), and an engine that describes each country by its rules file
+- [x] **Gabon**, private sector, general regime: CNSS, CNAMGS, TCTS, IRPP with the family quotient, FNH and CFP (9 texts)
 - [x] French and English
 - [x] Articles: dated and sourced, with themes, RSS feeds and structured data for search engines and AI assistants
 - [ ] Civil servants (CRT pension, INAM health), the self-employed and informal workers
 - [ ] End-of-contract payments (retirement payments and severance pay)
-- [ ] **Other countries**: Gabon, Senegal, Côte d'Ivoire, then Burkina Faso and Ghana
+- [ ] **Other countries**: Senegal, Côte d'Ivoire, then Burkina Faso and Ghana
 - [ ] **Compare countries**: the same income after tax, adjusted for the cost of living (purchasing power parity)
 
 ## Contributing
@@ -174,8 +187,9 @@ for your employer's payslip or professional advice.
 
 ## Licence
 
-[MIT](LICENSE). The archived legal texts are public documents of the Togolese Republic and the Republic of Benin;
-two Benin pages are kept as published by their sites (the CNSS rates page, and WageIndicator's copy of the 2005
-collective agreement).
+[MIT](LICENSE). The archived legal texts are public documents of the Togolese Republic, the Republic of Benin and the
+Gabonese Republic; a few pages are kept as published by their sites (Benin's CNSS rates page, WageIndicator's copy of
+Benin's 2005 collective agreement, the CLEISS page on contributions in Gabon, and copies of two Gabonese texts noted in
+`sources/sources.json`).
 
 <p align="center"><sub>For everyone who has ever wondered where their pay went.</sub></p>

@@ -245,6 +245,7 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
         </Section>
       )}
 
+      {rules.overtime.rates.length > 0 && (
       <Section title={t('Heures supplémentaires', 'Overtime')} icon={<Icon.clock />} badge={otHours ? `${otHours} h` : undefined}>
         {rules.overtime.rates.map((ot) => (
           <div className="item-row two" key={ot.id}>
@@ -257,6 +258,7 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
         ))}
         <p className="f-hint">{say(rules.overtime.hint, { monthly_hours: rules.working_time.monthly_hours })}</p>
       </Section>
+      )}
 
       <Section title={t('Ce mois-ci', 'This month')} icon={<Icon.calendar />} badge={monthCount ? `${monthCount}` : undefined}>
         {levyMonths.length > 0 && (
@@ -344,7 +346,8 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
             )}
           </Field>
         )}
-        {rules.employer_taxes.map((et) => {
+        {/* A tax with a single rate leaves nothing to choose (Gabon's FNH): it only shows on the payslip. */}
+        {rules.employer_taxes.filter((et) => et.options.length > 1).map((et) => {
           const idx = Math.min(s.employerOptions[et.id] ?? 0, et.options.length - 1);
           return (
             <Field key={et.id} label={labelOf(et, lang)} hint={pick(et.options[idx].hint, lang)}>

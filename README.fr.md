@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Les salaires en perspective.</b> Votre bulletin de paie au Togo et au Bénin, calculé sous vos yeux. Par <a href="https://aconta.io">Aconta</a>.</p>
+<p align="center"><b>Les salaires en perspective.</b> Votre bulletin de paie au Togo, au Bénin et au Gabon, calculé sous vos yeux. Par <a href="https://aconta.io">Aconta</a>.</p>
 
 <p align="center">
   <a href="https://monsalaire.aconta.io"><b>Ouvrir le simulateur : monsalaire.aconta.io</b></a><br>
@@ -14,10 +14,10 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-0d4f37?style=flat-square"></a>
-  <img alt="94 tests" src="https://img.shields.io/badge/tests-94%20r%C3%A9ussis-0d6b47?style=flat-square">
+  <img alt="118 tests" src="https://img.shields.io/badge/tests-118%20r%C3%A9ussis-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Règles vérifiées le 4 novembre 2026" src="https://img.shields.io/badge/r%C3%A8gles%20v%C3%A9rifi%C3%A9es-2026--11--04-e9b730?style=flat-square"></a>
   <a href="sources/README.md"><img alt="21 textes officiels, 1 166 pages" src="https://img.shields.io/badge/textes%20officiels-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
-  <img alt="Togo et Bénin" src="https://img.shields.io/badge/pays-Togo%20%C2%B7%20B%C3%A9nin-209b44?style=flat-square">
+  <img alt="Togo, Bénin et Gabon" src="https://img.shields.io/badge/pays-Togo%20%C2%B7%20B%C3%A9nin%20%C2%B7%20Gabon-209b44?style=flat-square">
   <img alt="Français et anglais" src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN-14201a?style=flat-square">
 </p>
 
@@ -35,7 +35,7 @@
 
 ## Pourquoi
 
-Au Togo comme au Bénin, la plupart des gens découvrent leur vrai salaire en recevant leur premier bulletin. Les calculateurs en
+Au Togo, au Bénin comme au Gabon, la plupart des gens découvrent leur vrai salaire en recevant leur premier bulletin. Les calculateurs en
 ligne, quand ils existent, donnent un chiffre sans dire d'où il vient, et appliquent souvent les taux d'un autre pays.
 
 **monsalaire** fait l'inverse : un vrai moteur de paie, construit uniquement à partir des textes de chaque pays,
@@ -46,16 +46,16 @@ négocier. Touchez une ligne, il vous dit pourquoi, avec l'article et la page.
 
 | | |
 |---|---|
-| **Deux pays** | Le Togo (`/`, `/en`) et le Bénin (`/benin`, `/en/benin`), chacun avec ses règles, ses textes et ses pages. Le pays se choisit dans les paramètres du calcul, vos montants suivent. Le Gabon, le Sénégal et la Côte d'Ivoire suivront. |
-| **Bulletin en direct** | Brut, cotisations sociales, impôt, net à payer et coût employeur, recalculés à chaque frappe. Togo : CNSS, AMU et IRPP. Bénin : CNSS, impôt mensuel sur les salaires (ITS), redevance ORTB et versement patronal (VPS). |
+| **Trois pays** | Le Togo (`/`, `/en`), le Bénin (`/benin`, `/en/benin`) et le Gabon (`/gabon`, `/en/gabon`), chacun avec ses règles, ses textes et ses pages. Le pays se choisit dans les paramètres du calcul, vos montants suivent. Le Sénégal et la Côte d'Ivoire suivront. |
+| **Bulletin en direct** | Brut, cotisations sociales, impôt, net à payer et coût employeur, recalculés à chaque frappe. Togo : CNSS, AMU et IRPP. Bénin : CNSS, impôt mensuel sur les salaires (ITS), redevance ORTB et versement patronal (VPS). Gabon : CNSS, CNAMGS, taxe complémentaire sur salaires (TCTS), IRPP au quotient familial, prélèvements FNH et CFP de l'employeur. |
 | **Du brut au net, du net au brut** | Tapez le net voulu : le moteur trouve le salaire de base à demander, au franc près. |
 | **Tout ce qu'il y a sur un vrai bulletin** | Primes et indemnités, avantages en nature, heures sup aux cinq taux, treizième mois imposé selon la loi de chaque pays, prime d'ancienneté, primes de panier et frais de mission (Togo), avances. |
 | **La convention collective togolaise de 2026** | Catégories E1 à C4 et leurs minimums, ancienneté sur le minimum de la catégorie, alerte sous le minimum. |
-| **Famille et épargne** | Togo : conjoint, enfants et autres personnes à charge (6 au plus), épargne retraite et assurance vie, exonération des apprentis. L'ITS béninois ne tient pas compte des charges de famille. |
+| **Famille et épargne** | Togo : conjoint, enfants et autres personnes à charge (6 au plus), épargne retraite et assurance vie, exonération des apprentis. L'ITS béninois ne tient pas compte des charges de famille. Gabon : quotient familial en parts, six enfants au plus, et primes exonérées jusqu'à 4 000 000 F par an. |
 | **Expliqué** | Une page Comprendre : où va chaque franc, l'impôt pas à pas, les cotisations et ce qu'elles financent. |
-| **Sourcé** | 21 textes officiels (13 pour le Togo, 8 pour le Bénin) archivés dans le dépôt, transcrits page par page ; chaque règle cite `{ source, article, page }`, et une règle encore à vérifier le dit. |
+| **Sourcé** | 30 textes officiels et pages d'organismes publics (13 pour le Togo, 8 pour le Bénin, 9 pour le Gabon) archivés dans le dépôt, transcrits page par page ; chaque règle cite `{ source, article, page }`, et une règle encore à vérifier le dit. |
 | **Confidentiel** | Ni compte, ni serveur, ni cookie. Les montants saisis ne quittent pas le navigateur ; seules les pages vues et leur vitesse sont comptées, de façon anonyme et sans cookie (Vercel Web Analytics et Speed Insights). Un lien partagé contient la simulation. |
-| **Articles** | Des articles datés et sourcés sur les salaires au Togo, au Bénin et en Afrique francophone (SMIG, impôt, comparaisons entre pays), avec un flux RSS par langue. |
+| **Articles** | Des articles datés et sourcés sur les salaires au Togo, au Bénin, au Gabon et en Afrique francophone (SMIG, impôt, comparaisons entre pays), avec un flux RSS par langue. |
 | **Bilingue** | Français et anglais, site et bulletin. Thème clair ou sombre, pensé pour le téléphone, prêt à imprimer. |
 
 <p align="center">
@@ -94,6 +94,18 @@ Bénin, vérifiées le 13 décembre 2026 :
 | SMIG | 52 000 F par mois | Décret 2022-692 du 7 décembre 2022 |
 | Heures sup | au moins +12 %, +35 %, +50 %, +100 % | Code du travail, art. 147 |
 
+Gabon, vérifiées le 13 décembre 2026 (montants en francs CFA d'Afrique centrale, XAF) :
+
+| Règle | Valeur | Texte |
+|---|---|---|
+| CNSS | 5 % salarié ; employeur 11 % pensions, 5 % prestations familiales, 2 % risques professionnels ; plafond 1 500 000 F par mois (à vérifier sur le décret de décembre 2025) | CLEISS · Conseil des ministres du 4 décembre 2025 · Code de sécurité sociale, art. 26 |
+| CNAMGS | 2 % salarié, 4,1 % employeur ; plafond 2 500 000 F ; rien au niveau du SMIG | Décret 578 de 2016, art. 2 à 6 |
+| TCTS | 5 % du salaire du mois, après cotisations, au-delà de 150 000 F | CGI 2025, art. 346 à 351 |
+| IRPP | annuel ; moins les cotisations, la TCTS et 20 % (10 000 000 F au plus) ; quotient familial ; barème de 0 à 35 % par part ; primes exonérées jusqu'à 4 000 000 F par an | CGI 2025, art. 91 à 94 et 168 à 174 |
+| Prélèvements de l'employeur | FNH 3 % et CFP 0,5 %, dans la limite du plafond CNSS | Loi de finances rectificative 2026 · loi de finances 2017, art. 5 à 12 |
+| SMIG | 80 000 F par mois | Décret 855 du 9 novembre 2006 |
+| Heures sup | majorations renvoyées aux conventions collectives : saisies en montant | Code du travail 2021, art. 196 et 197 |
+
 Quand un texte admet deux lectures, le simulateur le dit et indique son choix. Rien n'est repris du calculateur
 d'un autre pays.
 
@@ -104,7 +116,7 @@ git clone https://github.com/GithAlchemist/monsalaire.git
 cd monsalaire
 npm install
 npm run dev        # http://localhost:3150
-npm test           # 94 tests : cas calculés à partir des textes des deux pays, instantané du Togo, formes du moteur
+npm test           # 118 tests : cas calculés à partir des textes des trois pays, instantané du Togo, formes du moteur
 npm run build      # site statique dans dist/, prêt pour n'importe quel hébergeur
 ```
 
@@ -143,8 +155,8 @@ src/assets/articles/      couvertures et images des articles (optimisées à la 
 ```
 
 Le site a cinq rubriques, dans les deux langues : `/` et `/en` (simulateur), `/comprendre` et `/en/understand`,
-`/articles` et `/en/articles`, `/textes` et `/en/sources`, `/conditions` et `/en/terms`. Le Bénin a son simulateur,
-sa page Comprendre et ses textes sous `/benin` et `/en/benin`. Ajouter un pays :
+`/articles` et `/en/articles`, `/textes` et `/en/sources`, `/conditions` et `/en/terms`. Le Bénin et le Gabon ont
+leur simulateur, leur page Comprendre et leurs textes sous `/benin`, `/gabon` et `/en/...`. Ajouter un pays :
 [`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md). Pour publier un article :
 [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 
@@ -153,11 +165,12 @@ sa page Comprendre et ses textes sous `/benin` et `/en/benin`. Ajouter un pays :
 - [x] Togo, secteur privé, régime général : CNSS, AMU, IRPP, convention collective 2026
 - [x] Bibliothèque juridique : 13 textes officiels, transcrits page par page
 - [x] **Bénin**, secteur privé, régime général : CNSS, ITS, redevance ORTB, VPS (8 textes), et un moteur qui décrit chaque pays par son fichier de règles
+- [x] **Gabon**, secteur privé, régime général : CNSS, CNAMGS, TCTS, IRPP au quotient familial, FNH et CFP (9 textes)
 - [x] Français et anglais
 - [x] Articles datés et sourcés, classés par thème, avec flux RSS et données structurées pour les moteurs de recherche et les assistants IA
 - [ ] Agents publics (CRT, INAM), indépendants et économie informelle
 - [ ] Indemnités de fin de contrat (retraite, licenciement)
-- [ ] **D'autres pays** : Gabon, Sénégal, Côte d'Ivoire, puis Burkina Faso et Ghana
+- [ ] **D'autres pays** : Sénégal, Côte d'Ivoire, puis Burkina Faso et Ghana
 - [ ] **Comparer les pays** : le même revenu, net d'impôt, corrigé du coût de la vie (parité de pouvoir d'achat)
 
 ## Contribuer
@@ -177,8 +190,9 @@ le bulletin de votre employeur, ni l'avis d'un professionnel.
 
 ## Licence
 
-[MIT](LICENSE). Les textes de loi archivés sont des documents publics de la République togolaise et de la République
-du Bénin ; deux pages béninoises sont gardées telles que leurs sites les publient (la page des taux de la CNSS, et la
-copie de la convention collective de 2005 publiée par WageIndicator).
+[MIT](LICENSE). Les textes de loi archivés sont des documents publics de la République togolaise, de la République
+du Bénin et de la République gabonaise ; quelques pages sont gardées telles que leurs sites les publient (la page des
+taux de la CNSS du Bénin, la copie de la convention collective béninoise de 2005 publiée par WageIndicator, la page du
+CLEISS sur les cotisations au Gabon, et les copies de deux textes gabonais signalées dans `sources/sources.json`).
 
 <p align="center"><sub>Pour tous ceux qui se sont un jour demandé où passait leur salaire.</sub></p>
