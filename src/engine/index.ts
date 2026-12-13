@@ -1,3 +1,4 @@
+import bj2026 from '../../rules/bj/2026.json';
 import tg2026 from '../../rules/tg/2026.json';
 import type { Rules } from './types';
 
@@ -7,7 +8,7 @@ export { progressiveTax, periodTax, partsOf, roundBase, roundTax } from './tax';
 export { fill, pick } from './text';
 
 /** Every rule set shipped with the app, newest first per country. Add a file in /rules and list it here. */
-export const RULESETS: Rules[] = [tg2026 as unknown as Rules];
+export const RULESETS: Rules[] = [tg2026 as unknown as Rules, bj2026 as unknown as Rules];
 
 /** The rule set of a country in force on a given date (ISO yyyy-mm-dd). Falls back to the country's oldest one. */
 export function rulesFor(date: string, country = 'TG'): Rules {

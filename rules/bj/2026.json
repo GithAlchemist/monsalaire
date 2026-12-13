@@ -1,0 +1,779 @@
+{
+  "country": "BJ",
+  "currency": "XOF",
+  "version": "2026.1",
+  "valid_from": "2026-01-01",
+  "valid_to": null,
+  "status": "in_force",
+  "verified_on": "2026-12-13",
+  "notes": "Private-sector employees under the general regime (CNSS, ITS on wages, VPS). Every value below cites the text in /sources it was checked against (source id, article, page); values marked to_verify rest on a copy that is not an official publication, or on a reading stated in open_questions.",
+  "minimum_wage": {
+    "smig_monthly": 52000,
+    "valid_from": "2023-01-01",
+    "compare_base": "cnss",
+    "below": {
+      "fr": "Le salaire est inférieur au SMIG ({smig} par mois, décret 2022-692 du 7 décembre 2022). Aucun salaire ne peut être inférieur au SMIG (Code du travail, art. 210).",
+      "en": "This salary is below the minimum wage ({smig} a month, Decree 2022-692 of 7 December 2022). No wage may be lower than the minimum wage (Labour Code, art. 210)."
+    },
+    "ref": {
+      "source": "bj-decret-2022-692-smig",
+      "article": "art. 1",
+      "page": 1
+    },
+    "status": "verified"
+  },
+  "working_time": {
+    "weekly_hours": 40,
+    "monthly_hours": 173.33,
+    "hourly_base_items": [],
+    "ref": {
+      "source": "bj-ccgt-2005",
+      "article": "art. 66",
+      "page": 1
+    },
+    "ref_hours": {
+      "source": "bj-code-travail-1998",
+      "article": "art. 142",
+      "page": 27
+    },
+    "status": "verified"
+  },
+  "statuses": [
+    {
+      "id": "employee",
+      "label": {
+        "fr": "Salarié du privé",
+        "en": "Private-sector employee"
+      },
+      "payslip": {
+        "fr": "Salarié du secteur privé",
+        "en": "Private-sector employee"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "cnss",
+      "label": "CNSS",
+      "label_en": "CNSS",
+      "base": "cnss",
+      "floor": null,
+      "ceiling": null,
+      "lines": [
+        {
+          "id": "cnss_pension_employee",
+          "label": "CNSS, pensions (part salariale)",
+          "label_en": "CNSS, pension (employee share)",
+          "employee_rate": 0.036,
+          "purpose": {
+            "fr": "Votre future pension de retraite",
+            "en": "Your future retirement pension"
+          },
+          "explain": {
+            "fr": "Votre part de la cotisation de la branche des pensions, versée à la CNSS. Elle ouvre vos droits à la pension de vieillesse. Elle se calcule sur l'ensemble de la rémunération, primes et avantages en nature compris, sans plafond.",
+            "en": "Your share of the pension contribution, paid to the CNSS (National Social Security Fund). It builds up your old-age pension. It’s charged on all your pay, bonuses and benefits in kind included, with no cap."
+          }
+        },
+        {
+          "id": "cnss_family",
+          "label": "CNSS, prestations familiales",
+          "label_en": "CNSS, family benefits",
+          "employer_rate": 0.09,
+          "purpose": {
+            "fr": "Allocations familiales et congé de maternité",
+            "en": "Family allowances and maternity leave"
+          },
+          "explain": {
+            "fr": "Payée par l'employeur seul, en plus du salaire brut. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+            "en": "Paid by the employer alone, on top of your gross salary. It doesn’t reduce your net pay, but it’s part of what you cost them."
+          }
+        },
+        {
+          "id": "cnss_work_risk",
+          "label": "CNSS, risques professionnels",
+          "label_en": "CNSS, occupational risks",
+          "employer_rate": 0.01,
+          "work_risk": true,
+          "purpose": {
+            "fr": "Accidents du travail et maladies professionnelles",
+            "en": "Work accidents and occupational illness"
+          },
+          "explain": {
+            "fr": "Payée par l'employeur seul, à {employer_rate} ici : le taux va de 1 à 4 % selon l'activité de l'entreprise. Elle ne réduit pas votre net.",
+            "en": "Paid by the employer alone, at {employer_rate} here: the rate runs from 1% to 4% depending on the company’s line of business. It doesn’t reduce your net pay."
+          }
+        },
+        {
+          "id": "cnss_pension_employer",
+          "label": "CNSS, pensions (part patronale)",
+          "label_en": "CNSS, pension (employer share)",
+          "employer_rate": 0.064,
+          "purpose": {
+            "fr": "Votre future pension de retraite",
+            "en": "Your future retirement pension"
+          },
+          "explain": {
+            "fr": "La part de l'employeur dans la branche des pensions, en plus du salaire brut. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+            "en": "The employer’s share of the pension contribution, on top of your gross salary. It doesn’t reduce your net pay, but it’s part of what you cost them."
+          }
+        }
+      ],
+      "ref": {
+        "source": "bj-cnss-taux",
+        "article": "taux de cotisation",
+        "page": 1
+      },
+      "ref_base": {
+        "source": "bj-code-securite-sociale-2003",
+        "article": "art. 22",
+        "page": 9
+      },
+      "status": "verified"
+    }
+  ],
+  "work_risk": {
+    "mode": "rate",
+    "label": {
+      "fr": "Taux risques professionnels de l'employeur",
+      "en": "Employer’s occupational risk rate"
+    },
+    "hint": {
+      "fr": "Fixé par la CNSS selon l'activité de l'entreprise, de 1 à 4 %. Le calcul part de 1 % tant que vous ne choisissez pas.",
+      "en": "Set by the CNSS according to the company’s line of business, from 1% to 4%. The calculation uses 1% until you choose."
+    },
+    "options": [
+      {
+        "label": {
+          "fr": "1 %",
+          "en": "1%"
+        },
+        "value": 0.01
+      },
+      {
+        "label": {
+          "fr": "2 %",
+          "en": "2%"
+        },
+        "value": 0.02
+      },
+      {
+        "label": {
+          "fr": "3 %",
+          "en": "3%"
+        },
+        "value": 0.03
+      },
+      {
+        "label": {
+          "fr": "4 %",
+          "en": "4%"
+        },
+        "value": 0.04
+      }
+    ],
+    "ref": {
+      "source": "bj-cnss-taux",
+      "article": "taux de cotisation",
+      "page": 1
+    }
+  },
+  "employer_taxes": [
+    {
+      "id": "vps",
+      "label": "Versement patronal sur salaires (VPS)",
+      "label_en": "Employer payroll tax (VPS)",
+      "base": "tax",
+      "options": [
+        {
+          "label": {
+            "fr": "4 %",
+            "en": "4%"
+          },
+          "rate": 0.04,
+          "hint": {
+            "fr": "Cas général",
+            "en": "Standard rate"
+          }
+        },
+        {
+          "label": {
+            "fr": "2 %",
+            "en": "2%"
+          },
+          "rate": 0.02,
+          "hint": {
+            "fr": "Établissements d'enseignement privé",
+            "en": "Private schools"
+          }
+        },
+        {
+          "label": {
+            "fr": "Exonéré",
+            "en": "Exempt"
+          },
+          "rate": 0,
+          "hint": {
+            "fr": "Premier emploi d'un salarié béninois (deux ans), entreprise nouvelle (premier exercice), employeur à la taxe professionnelle synthétique...",
+            "en": "First job of a Beninese employee (two years), new company (first financial year), employer under the simplified business tax..."
+          }
+        }
+      ],
+      "rounding": {
+        "base_down_to": 1000,
+        "tax_step": 10,
+        "tax_mode": "nearest"
+      },
+      "explain": {
+        "fr": "Taxe payée par l'employeur sur les salaires, à {rate} de la même base que l'ITS. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+        "en": "A tax the employer pays on wages, at {rate} of the same base as the ITS. It doesn’t reduce your net pay, but it’s part of what you cost them."
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 191 à 194",
+        "page": 89
+      },
+      "status": "verified"
+    }
+  ],
+  "income_tax": {
+    "id": "its",
+    "short": "ITS",
+    "label": {
+      "fr": "Impôt sur les traitements et salaires (ITS)",
+      "en": "Wage tax (ITS)"
+    },
+    "base": "tax",
+    "period": "monthly",
+    "steps": [],
+    "family": {
+      "method": "none"
+    },
+    "brackets": [
+      {
+        "up_to": 60000,
+        "rate": 0
+      },
+      {
+        "up_to": 150000,
+        "rate": 0.1
+      },
+      {
+        "up_to": 250000,
+        "rate": 0.15
+      },
+      {
+        "up_to": 500000,
+        "rate": 0.19
+      },
+      {
+        "up_to": null,
+        "rate": 0.3
+      }
+    ],
+    "rounding": {
+      "base_down_to": 1000,
+      "tax_step": 10,
+      "tax_mode": "nearest"
+    },
+    "flat_taxes": [],
+    "levies": [
+      {
+        "id": "ortb_march",
+        "label": "Redevance ORTB (mars)",
+        "label_en": "ORTB levy (March)",
+        "month": 3,
+        "amount": 1000,
+        "exempt_in_first_bracket": false,
+        "explain": {
+          "fr": "Redevance au profit de l'Office de radiodiffusion et télévision du Bénin (ORTB), ajoutée à l'ITS sur le salaire de mars : 1 000 F.",
+          "en": "A levy for Benin’s public broadcaster (ORTB), added to the ITS on March pay: 1,000 F."
+        },
+        "ref": {
+          "source": "bj-cgi-2025",
+          "article": "art. 125-2",
+          "page": 63
+        }
+      },
+      {
+        "id": "ortb_june",
+        "label": "Redevance ORTB (juin)",
+        "label_en": "ORTB levy (June)",
+        "month": 6,
+        "amount": 3000,
+        "exempt_in_first_bracket": true,
+        "explain": {
+          "fr": "Redevance au profit de l'ORTB, ajoutée à l'ITS sur le salaire de juin : 3 000 F, sauf si le salaire imposable reste dans la première tranche du barème (60 000 F).",
+          "en": "A levy for the ORTB, added to the ITS on June pay: 3,000 F, unless taxable pay stays within the first band (60,000 F)."
+        },
+        "ref": {
+          "source": "bj-cgi-2025",
+          "article": "art. 125-2",
+          "page": 63
+        }
+      }
+    ],
+    "exempt_statuses": [],
+    "exceptional": {
+      "method": "average_rate",
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 126",
+        "page": 63
+      },
+      "explain": {
+        "fr": "Versement ponctuel, imposé avec une atténuation (CGI, art. 126) : l'impôt du salaire moyen des douze derniers mois est multiplié par le rapport entre ce que vous touchez ce mois-ci et ce salaire moyen.",
+        "en": "A one-off payment, taxed with relief (tax code, art. 126): the tax on your average pay over the last twelve months is multiplied by the ratio of this month’s total pay to that average."
+      }
+    },
+    "explain": {
+      "fr": "Retenu chaque mois par l'employeur et reversé à la Direction générale des impôts au plus tard le 10 du mois suivant. Il se calcule sur le brut imposable du mois, avantages en nature compris, sans abattement ni charges de famille, par tranches : 0 % jusqu'à 60 000 F, puis 10 %, 15 %, 19 % et 30 % au-delà de 500 000 F.",
+      "en": "Withheld by your employer every month and paid to the DGI (Benin’s tax authority) by the 10th of the following month. It’s worked out on the month’s taxable gross pay, benefits in kind included, with no standard deduction and no allowance for dependants, in bands: 0% up to 60,000 F, then 10%, 15%, 19%, and 30% above 500,000 F."
+    },
+    "lead": {
+      "fr": "L'ITS se calcule chaque mois, sur le brut imposable du mois. Le barème est progressif : chaque taux ne frappe que la part du salaire qui tombe dans sa tranche. Il n'y a ni abattement, ni réduction pour charges de famille.",
+      "en": "ITS is worked out every month, on the month’s taxable gross pay. The rates are progressive: each rate applies only to the slice of pay that falls within its band. There is no standard deduction and no allowance for dependants."
+    },
+    "ref": {
+      "source": "bj-cgi-2025",
+      "article": "art. 125",
+      "page": 62
+    },
+    "ref_deductions": {
+      "source": "bj-cgi-2025",
+      "article": "art. 122 à 124",
+      "page": 61
+    },
+    "ref_withholding": {
+      "source": "bj-cgi-2025",
+      "article": "art. 127 à 129",
+      "page": 63
+    },
+    "ref_rounding": {
+      "source": "bj-cgi-2025",
+      "article": "art. 514",
+      "page": 226
+    },
+    "ref_2026": {
+      "source": "bj-loi-finances-2026",
+      "article": "art. 14 à 17",
+      "page": 4
+    },
+    "status": "verified"
+  },
+  "overtime": {
+    "rates": [
+      {
+        "id": "ot_12",
+        "label": "41e à 48e heure de la semaine",
+        "label_en": "41st to 48th hour of the week",
+        "rate": 0.12
+      },
+      {
+        "id": "ot_35",
+        "label": "Au-delà de la 48e heure",
+        "label_en": "Beyond the 48th hour",
+        "rate": 0.35
+      },
+      {
+        "id": "ot_50",
+        "label": "Dimanche ou jour férié, de jour",
+        "label_en": "Sunday or public holiday, daytime",
+        "rate": 0.5
+      },
+      {
+        "id": "ot_night_50",
+        "label": "Nuit en semaine (21 h à 5 h)",
+        "label_en": "Night on a weekday (9 pm to 5 am)",
+        "rate": 0.5
+      },
+      {
+        "id": "ot_night_100",
+        "label": "Nuit, dimanche ou jour férié",
+        "label_en": "Night on a Sunday or public holiday",
+        "rate": 1.0
+      }
+    ],
+    "explain": {
+      "fr": "{label}. {hours} h au taux horaire de {hourly} (salaire de base divisé par {monthly_hours} h), majoré de {pct} %.",
+      "en": "{label}. {hours} h at an hourly rate of {hourly} (base salary divided by {monthly_hours} h), plus {pct}%."
+    },
+    "hint": {
+      "fr": "Heures du mois. Taux horaire : salaire de base divisé par {monthly_hours} h. Ce sont les majorations minimales du Code du travail ; une convention peut prévoir plus.",
+      "en": "Hours this month. Hourly rate: base salary divided by {monthly_hours} h. These are the Labour Code’s minimum rates; an agreement may pay more."
+    },
+    "ref": {
+      "source": "bj-code-travail-1998",
+      "article": "art. 147",
+      "page": 28
+    },
+    "status": "verified"
+  },
+  "seniority": {
+    "base": "base_salary",
+    "steps": [
+      {
+        "years": 3,
+        "rate": 0.03
+      },
+      {
+        "years": 5,
+        "rate": 0.05
+      }
+    ],
+    "increment": {
+      "from_year": 7,
+      "rate": 0.01,
+      "until_year": 20
+    },
+    "cap": 0.19,
+    "explain": {
+      "fr": "{rate} après {years} ans dans l'entreprise : 3 % après trois ans, 5 % après cinq ans, puis un point de plus par année de la septième à la vingtième (19 % au plus). Elle se calcule sur le salaire de base. Règle de la convention collective de 2005, à vérifier : le texte n'a été trouvé que dans une copie non officielle.",
+      "en": "{rate} after {years} years with the company: 3% after three years, 5% after five, then one extra point a year from year seven to year twenty (19% at most). It’s based on your base salary. Rule from the 2005 collective agreement, still to be checked: the text was found only in an unofficial copy."
+    },
+    "hint": {
+      "fr": "prime dès 3 ans",
+      "en": "bonus after 3 years"
+    },
+    "ref": {
+      "source": "bj-ccgt-2005",
+      "article": "art. 65",
+      "page": 1
+    },
+    "interpretation": "« 03 % du salaire de base du travailleur après trois (03) ans de présence ; 05 % ... après cinq (05) ans ; 01 % par année de présence en sus, de la septième (7ème) à la vingtième (20ème) année incluse ». Read as 6 % at 7 years and 19 % from 20 years on, on the base salary. The article also speaks of « salaires minima »: see open_questions.",
+    "status": "to_verify"
+  },
+  "categories": null,
+  "allowances": {
+    "meal": null,
+    "mission": null,
+    "status": "to_verify"
+  },
+  "pay_items": [
+    {
+      "id": "prime_rendement",
+      "label": "Prime de rendement",
+      "label_en": "Performance bonus",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "prime_fonction",
+      "label": "Indemnité de fonction ou de responsabilité",
+      "label_en": "Position or responsibility allowance",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "prime_technicite",
+      "label": "Prime de technicité",
+      "label_en": "Technical skill bonus",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "indemnite_logement",
+      "label": "Indemnité de logement",
+      "label_en": "Housing allowance",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "prime_transport",
+      "label": "Indemnité de transport",
+      "label_en": "Transport allowance",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true,
+      "hint": "Imposable au Bénin (CGI art. 122)",
+      "hint_en": "Taxable in Benin (tax code art. 122)"
+    },
+    {
+      "id": "prime_risque",
+      "label": "Prime de risque ou de pénibilité",
+      "label_en": "Risk or hardship bonus",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "prime_assiduite",
+      "label": "Prime d'assiduité",
+      "label_en": "Attendance bonus",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "commissions",
+      "label": "Commissions",
+      "label_en": "Commissions",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "autre_prime",
+      "label": "Autre prime ou indemnité",
+      "label_en": "Other bonus or allowance",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "frais_rembourses",
+      "label": "Remboursement de frais réels",
+      "label_en": "Expenses reimbursed",
+      "subject": [],
+      "cash": true
+    },
+    {
+      "id": "aen_logement",
+      "label": "Logement fourni",
+      "label_en": "Housing provided",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 15 % du salaire de base (CGI art. 123)",
+      "hint_en": "Flat rate: 15% of base salary (tax code art. 123)"
+    },
+    {
+      "id": "aen_domesticite",
+      "label": "Personnel de maison",
+      "label_en": "Domestic staff",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 15 % du salaire de base (CGI art. 123)",
+      "hint_en": "Flat rate: 15% of base salary (tax code art. 123)"
+    },
+    {
+      "id": "aen_electricite",
+      "label": "Électricité",
+      "label_en": "Electricity",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 50 000 F (cadres), 20 000 F (employés)",
+      "hint_en": "Flat rate: 50,000 F (managers), 20,000 F (staff)"
+    },
+    {
+      "id": "aen_eau",
+      "label": "Eau",
+      "label_en": "Water",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 10 000 F (cadres), 5 000 F (employés)",
+      "hint_en": "Flat rate: 10,000 F (managers), 5,000 F (staff)"
+    },
+    {
+      "id": "aen_telephone",
+      "label": "Téléphone",
+      "label_en": "Phone",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 15 000 F (cadres), 5 000 F (employés)",
+      "hint_en": "Flat rate: 15,000 F (managers), 5,000 F (staff)"
+    },
+    {
+      "id": "aen_nourriture",
+      "label": "Nourriture",
+      "label_en": "Food",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 50 000 F (cadres), 30 000 F (employés)",
+      "hint_en": "Flat rate: 50,000 F (managers), 30,000 F (staff)"
+    },
+    {
+      "id": "aen_vehicule",
+      "label": "Véhicule de fonction",
+      "label_en": "Company car",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 30 000 F (cadres), 15 000 F (employés)",
+      "hint_en": "Flat rate: 30,000 F (managers), 15,000 F (staff)"
+    },
+    {
+      "id": "aen_moto",
+      "label": "Deux-roues de fonction",
+      "label_en": "Company motorbike",
+      "subject": [
+        "cnss",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Forfait : 10 000 F (cadres), 5 000 F (employés)",
+      "hint_en": "Flat rate: 10,000 F (managers), 5,000 F (staff)"
+    }
+  ],
+  "pay_items_ref": {
+    "tax": {
+      "source": "bj-cgi-2025",
+      "article": "art. 122 et 123",
+      "page": 61
+    },
+    "exempt": {
+      "source": "bj-code-securite-sociale-2003",
+      "article": "art. 22",
+      "page": 9
+    }
+  },
+  "texts": {
+    "base_salary": {
+      "fr": "Le salaire fixe du contrat pour un mois complet. Il ne peut pas être inférieur au SMIG.",
+      "en": "The fixed monthly salary in your contract for a full month’s work. It can’t be lower than the minimum wage (SMIG)."
+    },
+    "item_benefit": {
+      "fr": "Avantage en nature : il n'est pas versé en argent, mais il compte dans le brut. Il est soumis à l'ITS et à la CNSS pour sa valeur réelle, ou pour le forfait du CGI (art. 123), puis retiré du net à payer.",
+      "en": "Benefit in kind: not paid in cash, but counted in gross pay. It’s subject to ITS and CNSS at its actual value, or at the tax code’s flat rate (art. 123), then deducted from net pay."
+    },
+    "item_reimbursement": {
+      "fr": "Les frais réellement engagés pour le travail et remboursés sur justificatifs ne sont pas du salaire : ni ITS, ni cotisation CNSS.",
+      "en": "Work expenses reimbursed against receipts aren’t pay: no ITS and no CNSS contributions."
+    },
+    "item_earning": {
+      "fr": "Élément de salaire : il est soumis à l'ITS et à la CNSS, comme le salaire de base.",
+      "en": "Part of your pay: subject to ITS and CNSS, just like the base salary."
+    },
+    "other_deductions": {
+      "fr": "Avances sur salaire, remboursement de prêt, mutuelle : retirés du net à payer, dans la limite de la part du salaire que le Code du travail permet de retenir.",
+      "en": "Salary advances, loan repayments, top-up health insurance: taken off your net pay, within the share of pay the Labour Code allows to be withheld."
+    },
+    "tax_base_note": {
+      "fr": "Brut imposable, avantages en nature compris : ni abattement ni déduction des cotisations",
+      "en": "Taxable gross, benefits in kind included: no standard deduction, contributions not deducted"
+    }
+  },
+  "refs": {
+    "base_salary": {
+      "source": "bj-code-travail-1998",
+      "article": "art. 210",
+      "page": 41
+    },
+    "other_deductions": {
+      "source": "bj-code-travail-1998",
+      "article": "art. 216 à 219",
+      "page": 42
+    }
+  },
+  "checks": [],
+  "not_modeled": [
+    "Agents publics, travailleurs indépendants, agricoles et de l'économie informelle : autres régimes, pas encore couverts.",
+    "Apprentis et élèves des écoles professionnelles (seule la cotisation des risques professionnels est due), stagiaires sous convention de stage (exonérés d'ITS et de VPS, CGI art. 120 et 192) : pas encore couverts.",
+    "Indemnités de fin de carrière et de départ volontaire : abattement de 25 % (CGI art. 126), pas encore pris en compte.",
+    "Grille des salaires minima par catégorie : aucune grille officielle en vigueur n'a été trouvée, le simulateur ne propose donc pas de catégorie au Bénin.",
+    "Indemnités de déplacement de la convention collective (art. 67) : le CGI soumet à l'ITS « les indemnités de toute sorte » (art. 122) ; leur traitement n'est pas tranché, elles ne sont pas proposées."
+  ],
+  "not_modeled_en": [
+    "Civil servants, the self-employed, farm workers and the informal economy: separate schemes, not covered yet.",
+    "Apprentices and vocational students (only the occupational risk contribution is due) and interns under a training agreement (exempt from ITS and VPS, tax code art. 120 and 192): not covered yet.",
+    "End-of-career and voluntary departure payments: 25% relief (tax code art. 126), not covered yet.",
+    "Minimum pay scale by job category: no official scale in force was found, so the simulator offers no category for Benin.",
+    "Travel allowances under the collective agreement (art. 67): the tax code taxes \"allowances of any kind\" (art. 122); how they are treated is unsettled, so they are not offered."
+  ],
+  "open_questions": [
+    "Taux CNSS : le Code de sécurité sociale (art. 24) renvoie à un décret qui n'a pas été trouvé en ligne. Les taux appliqués (pensions 3,6 % salarié et 6,4 % employeur, prestations familiales 9 %, risques professionnels 1 à 4 %) sont ceux que publie la CNSS ; ce sont aussi ceux du projet de code transmis à l'Assemblée en 1996 (art. 22).",
+    "Prime d'ancienneté : la convention collective générale de 2005 (art. 65) n'a été trouvée que dans une copie publiée par WageIndicator, pas dans une publication officielle. L'article parle à la fois des « salaires minima » et du « salaire de base du travailleur » : le simulateur l'applique au salaire de base, 6 % à 7 ans et 19 % dès 20 ans.",
+    "Arrondis : le CGI (art. 514) arrondit la base au millier de francs inférieur et l'impôt à la dizaine la plus proche lors de la liquidation. Le simulateur applique ces arrondis bulletin par bulletin, pour l'ITS comme pour le VPS.",
+    "Treizième mois : le CGI (art. 126) calcule l'impôt sur le salaire moyen des douze derniers mois. Le simulateur prend pour moyenne le salaire du mois sans le versement exceptionnel, comme si les douze mois précédents avaient été identiques et sans autre versement exceptionnel.",
+    "Redevance ORTB : le CGI (art. 125) n'exonère de la redevance de juin que les salaires de la première tranche ; le simulateur applique donc celle de mars (1 000 F) à tous les salaires.",
+    "Assurance maladie : aucun texte officiel trouvé ne fixe une cotisation santé retenue sur le bulletin des salariés du privé ; le simulateur n'en applique aucune."
+  ],
+  "open_questions_en": [
+    "CNSS rates: the Social Security Code (art. 24) leaves the rates to a decree that could not be found online. The rates used (pension 3.6% employee and 6.4% employer, family benefits 9%, occupational risks 1% to 4%) are those the CNSS publishes; they are also those of the draft code sent to the National Assembly in 1996 (art. 22).",
+    "Seniority bonus: the 2005 general collective agreement (art. 65) was found only in a copy published by WageIndicator, not in an official publication. The article mentions both \"minimum wages\" and \"the worker’s base salary\": the simulator applies it to the base salary, 6% at 7 years and 19% from 20 years on.",
+    "Rounding: the tax code (art. 514) rounds the base down to the thousand francs and the tax to the nearest ten when it is assessed. The simulator applies this rounding payslip by payslip, for both ITS and VPS.",
+    "13th month: the tax code (art. 126) works the tax out on the average pay of the last twelve months. The simulator takes this month’s pay without the one-off payment as that average, as if the twelve previous months had been the same, with no other one-off payment.",
+    "ORTB levy: the tax code (art. 125) exempts only pay in the first band from the June levy; the simulator therefore applies the March levy (1,000 F) to all pay.",
+    "Health insurance: no official text was found that sets a health contribution withheld from private-sector payslips; the simulator applies none."
+  ],
+  "sources": {
+    "bj-cgi-2025": {
+      "title": "Code général des impôts 2025",
+      "title_en": "Benin tax code 2025",
+      "publisher": "Ministère de l'Économie et des Finances",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-cgi-2025.md"
+    },
+    "bj-loi-finances-2026": {
+      "title": "Loi de finances 2026",
+      "title_en": "2026 finance law",
+      "publisher": "Présidence de la République",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-loi-finances-2026.md"
+    },
+    "bj-code-securite-sociale-2003": {
+      "title": "Code de sécurité sociale (loi 98-019)",
+      "title_en": "Social Security Code (law 98-019)",
+      "publisher": "Secrétariat général du Gouvernement",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-code-securite-sociale-2003.md"
+    },
+    "bj-cnss-taux": {
+      "title": "CNSS : taux de cotisation",
+      "title_en": "CNSS: contribution rates",
+      "publisher": "Caisse nationale de sécurité sociale du Bénin",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-cnss-taux.md"
+    },
+    "bj-projet-code-securite-sociale-1996": {
+      "title": "Projet de code de sécurité sociale (1996)",
+      "title_en": "Draft Social Security Code (1996)",
+      "publisher": "Secrétariat général du Gouvernement",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-projet-code-securite-sociale-1996.md"
+    },
+    "bj-decret-2022-692-smig": {
+      "title": "Décret 2022-692 sur le SMIG",
+      "title_en": "Decree 2022-692 on the minimum wage",
+      "publisher": "Secrétariat général du Gouvernement",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-decret-2022-692-smig.md"
+    },
+    "bj-code-travail-1998": {
+      "title": "Code du travail (loi 98-004)",
+      "title_en": "Labour Code (law 98-004)",
+      "publisher": "Secrétariat général du Gouvernement",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-code-travail-1998.md"
+    },
+    "bj-ccgt-2005": {
+      "title": "Convention collective générale de 2005",
+      "title_en": "2005 general collective agreement",
+      "publisher": "Conseil national du patronat et centrales syndicales",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-ccgt-2005.md"
+    }
+  }
+}

@@ -342,7 +342,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   // 4. Income tax -------------------------------------------------------------------------------------------------
   const annual = it.period === 'annual';
   const months = annual ? 12 : 1;
-  const voluntaryPension = round(pos(input.voluntaryPension));
+  // Voluntary pension savings only exist on the payslip where the tax relieves them (a step of the rules).
+  const voluntaryPension = it.steps.some((st) => st.kind === 'voluntary_pension') ? round(pos(input.voluntaryPension)) : 0;
   const children = pos(input.children);
   const dependents = dependentsCount(input, rules);
   const parts = partsCount(input, rules);

@@ -249,6 +249,10 @@ export interface IncomeTax {
   ref_dependents?: Ref;
   ref_exempt?: Ref;
   ref_withholding?: Ref;
+  /** Rounding rule of the tax (Benin: CGI art. 514). */
+  ref_rounding?: Ref;
+  /** Finance law of the year, checked for changes to the wage tax. */
+  ref_2026?: Ref;
   status: Status;
 }
 
