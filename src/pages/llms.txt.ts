@@ -3,6 +3,7 @@ import { articlePath, isoDate, rssPath } from '../blog/lib';
 import { themeName } from '../blog/themes';
 import { countryOf, LIVE } from '../countries';
 import { rulesFor, type Ref, type Rules } from '../engine';
+import { articleLabel } from '../format';
 import { pathOf } from '../i18n';
 import { SITE } from '../seo';
 
@@ -17,7 +18,7 @@ function keyFigures(r: Rules): string {
   const cite = (ref?: Ref) => {
     if (!ref) return '';
     const src = r.sources[ref.source];
-    return src ? ` (source: ${src.title_en ?? src.title}, ${ref.article}${ref.page ? `, p. ${ref.page}` : ''}: ${src.url}${ref.page ? `#page-${ref.page}` : ''})` : '';
+    return src ? ` (source: ${src.title_en ?? src.title}, ${articleLabel(ref.article, 'en')}${ref.page ? `, p. ${ref.page}` : ''}: ${src.url}${ref.page ? `#page-${ref.page}` : ''})` : '';
   };
   const it = r.income_tax;
   const period = it.period === 'annual' ? 'yearly' : 'monthly';

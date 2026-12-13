@@ -2,7 +2,7 @@ import library from '../../sources/sources.json';
 import { Icon } from '../components/fields';
 import { REPO } from '../components/Chrome';
 import { pick, type Rules } from '../engine';
-import { refUrl, useFmt } from '../format';
+import { articleLabel, refUrl, useFmt } from '../format';
 import { useRoute } from '../i18n';
 import { ContactForm, Creator } from './Contact';
 
@@ -122,7 +122,7 @@ export function Sources({ rules }: { rules: Rules }) {
                   <td>{pick(c.value, lang)}</td>
                   <td>
                     <a href={refUrl(rules, c.ref) ?? '#'} target="_blank" rel="noreferrer" className="mini-cite inline">
-                      {srcTitle(c.ref.source)}, {c.ref.article}
+                      {srcTitle(c.ref.source)}, {articleLabel(c.ref.article, lang)}
                       {c.ref.page ? `, p. ${c.ref.page}` : ''}
                     </a>
                   </td>

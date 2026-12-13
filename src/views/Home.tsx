@@ -89,7 +89,14 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
               <div className="k-value">
                 <Amount value={slip.employerCost * k} />
               </div>
-              <div className="k-sub">{t(`dont ${fcfa(slip.employerContributions * k)} de charges`, `incl. ${fcfa(slip.employerContributions * k)} in contributions`)}</div>
+              <div className="k-sub">
+                {slip.employerTaxes > 0
+                  ? t(
+                      `dont ${fcfa(slip.employerContributions * k)} de cotisations et ${fcfa(slip.employerTaxes * k)} de taxe`,
+                      `incl. ${fcfa(slip.employerContributions * k)} in contributions and ${fcfa(slip.employerTaxes * k)} in payroll tax`,
+                    )
+                  : t(`dont ${fcfa(slip.employerContributions * k)} de charges`, `incl. ${fcfa(slip.employerContributions * k)} in contributions`)}
+              </div>
             </div>
           </div>
 
