@@ -13,6 +13,7 @@ interface Step {
 }
 
 /** From what the employer spends to what lands in the account: each bar starts where the previous one ended. */
+/** `taxName` names the taxes withheld ("IRPP", or "IRPP, TCTS" when there are several). */
 export function Waterfall({ slip, taxName }: { slip: Payslip; taxName: string }) {
   const { t } = useRoute();
   const cost = slip.employerCost;
@@ -25,7 +26,7 @@ export function Waterfall({ slip, taxName }: { slip: Payslip; taxName: string })
     { name: t('Charges patronales', 'Employer contributions'), from: gross, to: cost, color: 'var(--line-2)', sign: '−' },
     { name: slip.reimbursements ? t('Brut et remboursements', 'Gross and reimbursements') : t('Salaire brut', 'Gross salary'), from: 0, to: gross, color: 'var(--forest-3)', strong: true },
     { name: t('Vos cotisations', 'Your contributions'), from: afterContrib, to: gross, color: 'var(--gold)', sign: '−' },
-    { name: `${t('Impôt', 'Income tax')} (${taxName})`, from: afterTax, to: afterContrib, color: 'var(--red)', sign: '−' },
+    { name: `${taxName.includes(',') ? t('Impôts', 'Taxes') : t('Impôt', 'Income tax')} (${taxName})`, from: afterTax, to: afterContrib, color: 'var(--red)', sign: '−' },
   ];
   if (other)
     steps.push({
@@ -111,11 +112,12 @@ export function Hundred({ slip }: { slip: Payslip }) {
 
 /** The progressive scale drawn as stairs: each step's height is its rate, the fill is the part of income in it. */
 export function TaxStairs({ slip }: { slip: Payslip }) {
-  const { t } = useRoute();
+  const { t, lang } = useRoute();
   const { pct, money } = useFmt();
   const maxRate = Math.max(...slip.taxBrackets.map((b) => b.rate));
   const active = [...slip.taxBrackets].reverse().find((b) => b.taxed > 0);
-  const short = (n: number) => (n >= 1_000_000 ? `${n / 1_000_000} M` : `${n / 1000} k`);
+  const loc = lang === 'en' ? 'en-GB' : 'fr-FR';
+  const short = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toLocaleString(loc)} M` : `${(n / 1000).toLocaleString(loc)} k`);
   return (
     <div className="stairs" role="img" aria-label={t('Barème par tranches : la part de votre revenu dans chaque tranche', 'Tax brackets: how much of your income falls in each')}>
       {slip.taxBrackets.map((b) => {

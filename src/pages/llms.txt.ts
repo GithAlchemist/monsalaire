@@ -1,7 +1,7 @@
 import { allPosts } from '../blog/data';
 import { articlePath, isoDate, rssPath } from '../blog/lib';
 import { themeName } from '../blog/themes';
-import { countryOf, LIVE } from '../countries';
+import { COUNTRIES, LIVE } from '../countries';
 import { rulesFor, type Ref, type Rules } from '../engine';
 import { articleLabel } from '../format';
 import { pathOf } from '../i18n';
@@ -31,6 +31,8 @@ function keyFigures(r: Rules): string {
     })
     .join('\n');
   const lines: string[] = [];
+  const zone = r.currency === 'XAF' ? 'Central African CFA franc (XAF, BEAC)' : r.currency === 'XOF' ? 'West African CFA franc (XOF, BCEAO)' : r.currency;
+  lines.push(`- Currency: ${zone}; amounts below are in that franc.`);
   lines.push(`- Minimum wage (SMIG): ${f(r.minimum_wage.smig_monthly)} a month${r.minimum_wage.smig_hourly ? `, ${r.minimum_wage.smig_hourly} FCFA an hour` : ''}${cite(r.minimum_wage.ref)}.`);
   lines.push(`- Legal working week: ${r.working_time.weekly_hours} hours${cite(r.working_time.ref_hours)}.`);
   for (const sc of r.contributions) {
@@ -39,21 +41,34 @@ function keyFigures(r: Rules): string {
       .filter((l) => l.employer_rate !== undefined)
       .map((l) => `${l.label_en ?? l.label} ${l.work_risk && r.work_risk?.mode === 'rate' ? `${pct(r.work_risk.options[0].value)} to ${pct(r.work_risk.options[r.work_risk.options.length - 1].value)} depending on the business` : pct(l.employer_rate!)}`);
     const floor = sc.floor === 'minimum_wage' ? ', never below the minimum wage' : '';
+    const exempt = sc.exempt_at_or_below === 'minimum_wage' ? ', nothing due on pay at or below the minimum wage' : sc.exempt_at_or_below ? `, nothing due on pay up to ${f(sc.exempt_at_or_below)}` : '';
     const cap = sc.ceiling === null ? ', no ceiling' : `, up to ${f(sc.ceiling)} a month`;
-    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${er.join(', ') || 'none'}${floor}${cap}${cite(sc.ref)}.`);
+    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${er.join(', ') || 'none'}${floor}${cap}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : ''}.`);
   }
-  for (const et of r.employer_taxes) lines.push(`- ${et.label_en ?? et.label}: ${et.options.filter((o) => o.rate).map((o) => `${pct(o.rate)} (${o.hint?.en ?? o.label.en})`).join(', ')}, paid by the employer${cite(et.ref)}.`);
+  for (const et of r.employer_taxes)
+    lines.push(`- ${et.label_en ?? et.label}: ${et.options.filter((o) => o.rate).map((o) => `${pct(o.rate)} (${o.hint?.en ?? o.label.en})`).join(', ')}, paid by the employer${et.ceiling ? ` on pay up to ${f(et.ceiling)} a month` : ''}${cite(et.ref)}.`);
+  for (const wt of it.wage_taxes ?? [])
+    lines.push(`- ${wt.label_en ?? wt.label}: ${pct(wt.rate)} of monthly pay after employee contributions, above ${f(wt.allowance_monthly)} a month, withheld from the employee${cite(wt.ref)}.`);
+  if (it.exempt_bonuses) lines.push(`- Performance bonuses, gratuities and the 13th month are exempt from the income tax up to ${f(it.exempt_bonuses.annual_cap)} a year${cite(it.exempt_bonuses.ref)}.`);
   const steps = it.steps
     .map((st) => {
       if (st.kind === 'contributions') return 'minus the employee contributions';
       if (st.kind === 'percent') return `minus a ${pct(st.rate)} allowance${st.cap_income ? ` (on the part up to ${f(st.cap_income)})` : ''}${st.cap_amount ? ` (at most ${f(st.cap_amount)})` : ''}`;
       if (st.kind === 'per_dependant') return `minus ${f(st.amount_per_month)} a month per dependant (${st.max} at most)`;
+      if (st.kind === 'exempt_bonuses') return 'minus the exempt bonuses';
+      if (st.kind === 'wage_tax') return `minus the ${(it.wage_taxes ?? []).find((w) => w.id === st.tax)?.label_en ?? st.tax}`;
       return '';
     })
     .filter(Boolean);
   lines.push(
     `- ${it.label.en}, worked out on a ${period} basis and withheld monthly. Taxable income: ${period} taxable pay${steps.length ? `, ${steps.join(', ')}` : ', with nothing deducted'}${cite(it.ref_deductions ?? it.ref)}. ${it.period === 'annual' ? 'Yearly' : 'Monthly'} brackets${cite(it.ref)}:\n${brackets}`,
   );
+  if (it.family.method === 'quotient') {
+    const p = it.family.parts;
+    lines.push(
+      `- Family quotient: taxable income is divided into parts (${p.single} single, ${p.married} married, ${p.per_child} per child${p.max_children ? `, ${p.max_children} children at most` : ''}${p.single_parent_extra ? `, ${p.single_parent_extra} more for a single parent` : ''}), the brackets apply to one part and the tax is multiplied by the parts${cite(it.family.ref)}.`,
+    );
+  }
   for (const lv of it.levies) lines.push(`- ${lv.label_en ?? lv.label}: ${f(lv.amount)}${cite(lv.ref)}.`);
   return lines.join('\n');
 }
@@ -61,7 +76,9 @@ function keyFigures(r: Rules): string {
 export async function GET() {
   const today = new Date().toISOString().slice(0, 10);
   const all = LIVE.map((c) => ({ c, r: rulesFor(today, c.code) }));
-  const names = LIVE.map((c) => c.name.en).join(' and ');
+  const live = LIVE.map((c) => c.name.en);
+  const soon = COUNTRIES.filter((c) => !c.live).map((c) => c.name.en);
+  const names = live.length < 2 ? live.join('') : `${live.slice(0, -1).join(', ')} and ${live[live.length - 1]}`;
 
   // Every published article, English first, with its date, theme and summary.
   const posts = (await allPosts()).sort((a, b) => (a.lang === b.lang ? 0 : a.lang === 'en' ? -1 : 1));
@@ -91,7 +108,7 @@ ${posts
 
   const body = `# monsalaire
 
-> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en. Coming next: ${['GA', 'SN', 'CI'].map((code) => countryOf(code).name.en).join(', ')}.
+> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en.${soon.length ? ` Coming next: ${soon.join(', ')}.` : ''}
 
 Indicative simulation: it does not replace an employer's payslip. Each country's rules file carries its own version and checking date, given below.
 

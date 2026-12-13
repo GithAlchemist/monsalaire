@@ -126,3 +126,77 @@ describe('income tax shapes', () => {
     expect(high.netSalary).toBe(high.grossTotal - high.employeeContributions - high.incomeTax - 1_000);
   });
 });
+
+describe('shapes added for Gabon', () => {
+  it('deducts capped contributions from the tax as withheld, not on the whole pay', () => {
+    const r = fake((r) => {
+      annualScale(r.income_tax);
+      r.contributions[0].ceiling = 200_000;
+      r.income_tax.steps = [{ kind: 'contributions', parts: [{ scheme: 'cnss' }], label: { fr: 'Cotisations', en: 'Contributions' } }];
+    });
+    // Employee pension 3.6 % on 200 000 (not 500 000): 7 200 a month, 86 400 a year
+    const s = pay(r, 500_000);
+    expect(s.employeeContributions).toBe(7_200);
+    expect(s.taxSteps.find((x) => x.label === 'Cotisations')!.amount).toBe(86_400);
+  });
+
+  it('charges nothing in a scheme at or below its exemption threshold', () => {
+    const r = fake((r) => {
+      r.contributions[0].exempt_at_or_below = 'minimum_wage';
+      r.contributions[0].explain_exempt = { fr: 'Exonéré jusqu’au SMIG ({smig})', en: 'Exempt up to the minimum wage ({smig})' };
+    });
+    const at = pay(r, r.minimum_wage.smig_monthly);
+    expect(at.employeeContributions + at.employerContributions).toBe(0);
+    expect(at.lines.find((l) => l.id === 'cnss_pension_employee')!.explain).toContain('Exonéré');
+    expect(pay(r, r.minimum_wage.smig_monthly + 1).employeeContributions).toBeGreaterThan(0);
+  });
+
+  it('caps an employer tax at its own ceiling', () => {
+    const r = fake((r) => {
+      r.employer_taxes = [{ ...structuredClone(rulesFor('2026-12-13', 'BJ').employer_taxes[0]), rounding: undefined, ceiling: 100_000 }];
+    });
+    expect(pay(r, 500_000).employerTaxes).toBe(4_000);
+  });
+
+  it('caps the children counted in the parts', () => {
+    expect(partsOf({ single: 1, married: 2, per_child: 0.5, single_parent_extra: 0.5, max_children: 2, max: 10 }, 'single', 5)).toBe(2.5);
+  });
+
+  it('withholds a wage tax above a monthly allowance, deductible from the income tax, and exempts bonuses within a yearly cap', () => {
+    const r = fake((r) => {
+      annualScale(r.income_tax);
+      r.income_tax.exempt_bonuses = { items: ['prime_rendement'], exceptional: true, annual_cap: 1_200_000, ref: r.income_tax.ref };
+      r.income_tax.wage_taxes = [
+        { id: 'wt', label: 'Taxe', label_en: 'Tax', rate: 0.1, allowance_monthly: 100_000, deduct: ['cnss'], exempt_bonuses: true, explain: { fr: 'x', en: 'x' }, ref: r.income_tax.ref, status: 'verified' },
+      ];
+      r.income_tax.steps = [
+        { kind: 'exempt_bonuses', label: { fr: 'Primes', en: 'Bonuses' } },
+        { kind: 'wage_tax', tax: 'wt', label: { fr: 'Taxe', en: 'Tax' } },
+      ];
+    });
+    // 300 000 base + 150 000 bonus. CNSS 3.6 % of 450 000 = 16 200. Exempt: min(1 800 000, 1 200 000) / 12 = 100 000
+    // Wage tax: (450 000 - 16 200 - 100 000 - 100 000) x 10 % = 23 380
+    // Income tax: 5 400 000 - 1 200 000 - 280 560 = 3 919 440 -> 3 919 000; (3 919 000 - 1 200 000) x 20 % = 543 800
+    const s = pay(r, 300_000, { items: { prime_rendement: 150_000 } });
+    expect(s.lines.find((l) => l.id === 'wt')!.employee).toBe(23_380);
+    expect(s.otherTaxes).toBe(23_380);
+    expect(s.incomeTaxAnnual).toBe(543_800);
+  });
+});
+
+describe('wage taxes and exempt statuses', () => {
+  it('withholds and deducts no wage tax for a status exempt from the income tax', () => {
+    const r = fake((r) => {
+      annualScale(r.income_tax);
+      r.statuses = [...r.statuses, { id: 'apprentice', label: { fr: 'Apprenti', en: 'Apprentice' }, payslip: { fr: 'Apprenti', en: 'Apprentice' } }];
+      r.income_tax.exempt_statuses = ['apprentice'];
+      r.income_tax.wage_taxes = [
+        { id: 'wt', label: 'Taxe', label_en: 'Tax', rate: 0.1, allowance_monthly: 0, deduct: [], exempt_bonuses: false, explain: { fr: 'x', en: 'x' }, ref: r.income_tax.ref, status: 'verified' },
+      ];
+      r.income_tax.steps = [{ kind: 'wage_tax', tax: 'wt', label: { fr: 'Taxe', en: 'Tax' } }];
+    });
+    const s = pay(r, 300_000, { status: 'apprentice' });
+    expect(s.otherTaxes).toBe(0);
+    expect(s.taxSteps.find((x) => x.label === 'Taxe')?.amount ?? 0).toBe(0);
+  });
+});

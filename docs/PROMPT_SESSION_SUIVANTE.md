@@ -1,7 +1,7 @@
 # Prompt de la session suivante : monsalaire
 
 Tu reprends **monsalaire** (`~/Codebase/monsalaire`, dépôt public `GithAlchemist/monsalaire`, licence MIT), le
-simulateur de bulletin de paie de Kévin, au Togo et au Bénin (le Gabon, le Sénégal et la Côte d'Ivoire suivent). Slogan : « Les salaires en perspective. » / « Salaries in
+simulateur de bulletin de paie de Kévin, au Togo, au Bénin et au Gabon (le Sénégal et la Côte d'Ivoire suivent). Slogan : « Les salaires en perspective. » / « Salaries in
 perspective. ». Kévin travaille avec deux comptes Claude sur le même Mac et n'est pas sûr de garder l'abonnement perso :
 cette session doit pouvoir être reprise à tout moment, par n'importe lequel des deux.
 
@@ -49,10 +49,19 @@ Lis d'abord, dans cet ordre : `CLAUDE.md`, `docs/STATUS.md` (état, décisions, 
   `/benin` et `/en/benin`, sélecteur de pays dans les paramètres du calcul. **Pour ajouter un pays :
   `docs/AJOUTER_UN_PAYS.md`, pas à pas.**
 
+- **Gabon** (13/12/2026, branche `claude/pays-gabon-25628c`, PR vers `main` fusionnée par la session maîtresse) :
+  CNSS 5 % et 11 + 5 + 2 % plafonnés à 1 500 000 F (**à vérifier** : taux publiés par le CLEISS, décret de décembre 2025
+  introuvable), CNAMGS 2 % et 4,1 % plafonnés à 2 500 000 F et rien au SMIG, TCTS 5 % au-delà de 150 000 F, IRPP annuel
+  au quotient familial avec primes exonérées jusqu'à 4 000 000 F par an, FNH 3 % et CFP 0,5 % (employeur), SMIG
+  80 000 F, alerte RMM 150 000 F (à vérifier). Monnaie XAF. Pas de majoration d'heures supplémentaires trouvée : la
+  section est masquée, les heures se saisissent comme une prime. 9 textes (606 pages), identifiants `ga-...`.
+
 ## À faire ensuite, par ordre de valeur
 
-00. **Pays suivants, dans l'ordre : Gabon, Sénégal, Côte d'Ivoire**, une session chacun, en suivant
-   `docs/AJOUTER_UN_PAYS.md`. Bénin, à compléter : décret des taux CNSS (Code de sécurité sociale art. 24), copie
+00. **Pays suivants, dans l'ordre : Sénégal, Côte d'Ivoire**, une session chacun, en suivant
+   `docs/AJOUTER_UN_PAYS.md` (section « Ce que le Gabon a appris »). Gabon, à compléter : décret CNSS de décembre 2025
+   (annoncé comme n°0487/PR/MASI) et décret RMM de 2010 sur journal-officiel.ga (en panne le 13/12/2026), majorations
+   d'heures supplémentaires. Bénin, à compléter : décret des taux CNSS (Code de sécurité sociale art. 24), copie
    officielle de la convention collective de 2005, cotisation santé (ARCH) éventuelle, édition 2026 du CGI de la DGI.
 
 0. **En ligne depuis le 04/11** : projet Vercel `monsalaire`, branché sur GitHub (chaque push sur `main` part en

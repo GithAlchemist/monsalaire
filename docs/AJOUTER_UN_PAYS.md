@@ -1,6 +1,6 @@
 # Ajouter un pays à monsalaire
 
-Méthode suivie pour le Bénin (13/12/2026), à reprendre telle quelle pour le Gabon, le Sénégal et la Côte d'Ivoire.
+Méthode suivie pour le Bénin puis le Gabon (13/12/2026), à reprendre telle quelle pour le Sénégal et la Côte d'Ivoire.
 Un pays ouvre quand son cœur repose sur des textes officiels : cotisations salarié et employeur, assiette et barème
 de l'impôt sur salaire, SMIG, durée du travail. Le reste peut être publié avec `status: "to_verify"`, affiché comme
 tel, avec sa question ouverte. Un taux trouvé dans un seul guide non sourcé n'est jamais une règle.
@@ -61,10 +61,42 @@ Formes que le moteur sait déjà calculer (testées dans `src/engine/shapes.test
 | Impôt forfaitaire par tranche de revenu (TRIMF...) | `income_tax.flat_taxes[]` |
 | Redevance d'un mois donné (ORTB au Bénin) | `income_tax.levies[]` |
 | Arrondis de la base et de l'impôt | `income_tax.rounding` |
-| Treizième mois | `exceptional.method` : `annual_marginal` (Togo) ou `average_rate` (Bénin) |
+| Treizième mois | `exceptional.method` : `annual_marginal` (Togo, Gabon) ou `average_rate` (Bénin) |
+| Autre impôt sur salaire retenu au salarié, au-delà d'une franchise mensuelle, déductible de l'impôt (TCTS du Gabon) | `income_tax.wage_taxes[]` et l'étape `wage_tax` à sa place dans `steps` |
+| Primes exonérées dans une limite annuelle (Gabon : 4 000 000 F) | `income_tax.exempt_bonuses` et l'étape `exempt_bonuses` |
+| Enfants comptés au plus (quotient du Gabon : six) | `parts.max_children` |
+| Caisse qui ne prélève rien au SMIG ou en dessous (CNAMGS) | `exempt_at_or_below` sur le régime, avec `explain_exempt` |
+| Taxe patronale plafonnée (FNH, CFP du Gabon) | `ceiling` sur la taxe ; une taxe à un seul taux n'est pas proposée dans les réglages |
+| Revenu minimum distinct du SMIG (RMM du Gabon) | `minimum_wage.income_minimum` (une alerte) |
+| Pas de majoration d'heures supplémentaires dans les textes | `overtime.rates: []` : la section est masquée, les heures se saisissent en prime |
 
 Si un pays demande une forme nouvelle, l'ajouter au moteur de façon générale (jamais `if (country === ...)`), avec
 un test dans `shapes.test.ts`, et relancer l'instantané du Togo : il ne doit jamais changer.
+
+### Ce que le Gabon a appris, pour le Sénégal
+
+- **Monnaie** : `currency` du fichier de règles (`XOF` en UEMOA, `XAF` en CEMAC) passe dans le JSON-LD et `llms.txt`.
+  Le Sénégal est en `XOF`.
+- **Quotient familial** : le barème s'applique à une part ; le tableau de Comprendre montre une part et ajoute la
+  ligne « × parts ». Vérifier dans le CGI s'il y a un plafond par demi-part (`cap_per_half_part`, prévu et testé
+  dans `shapes.test.ts`) et la règle des enfants (nombre maximum, demi-part du parent seul, veufs).
+- **Réduction par parts** (Sénégal, Côte d'Ivoire) : forme `family.method: "reduction"` déjà prévue, jamais encore
+  utilisée par un vrai pays ; relire son calcul sur le texte avant de s'y fier.
+- **Taxes forfaitaires par tranche** (TRIMF au Sénégal) : `flat_taxes[]`, testée sur des règles fictives seulement.
+- **Plafonds** : un régime plafonné (CNSS, IPRES) est déduit de l'impôt dans la limite de son plafond depuis le Gabon
+  (avant, la déduction prenait toute la paie). Écrire un cas au-dessus du plafond.
+- **Sites qui aident** : le site de la DGI gabonaise liste ses PDF par `/wp-json/wp/v2/media?per_page=100`
+  (WordPress), comme l'OTR ; essayer la même adresse sur les sites officiels du Sénégal. Le CLEISS (cleiss.fr,
+  établissement public français) publie les taux de cotisation de chaque pays au 1er janvier : bonne source de
+  recoupement quand un décret manque, à marquer `to_verify`. Le Journal officiel gabonais était en panne : ne pas y
+  passer trop de temps.
+- **Pièges** : un PDF « introuvable » qui renvoie une page HTML (vérifier avec `file`), le site de l'OIT (NATLEX) et
+  certains sites derrière une protection anti-robots (ne pas la contourner : chercher une autre copie).
+- **Vérification au navigateur** : le panneau du navigateur masqué fige le rendu des onglets ; un bulletin qui
+  semble ne pas suivre l'adresse doit être relu avec l'onglet affiché avant de conclure à un bogue.
+- **PDF** : intercepter le téléchargement en remplaçant `HTMLAnchorElement.prototype.dispatchEvent` et
+  `URL.createObjectURL` dans la page, puis lire le blob (`%PDF`, taille, lien `/URI`). Le tester avec une fenêtre de
+  1440 px : plus étroite, la capture coupe la colonne Employeur (défaut connu, commun à tous les pays).
 
 ## 3. Le moteur et les tests
 

@@ -3,6 +3,8 @@ import { fill, formats, pick } from './text';
 import type { ContributionScheme, Lang, PayInput, PayLine, Payslip, Rules, TaxStepView } from './types';
 
 const round = (n: number) => Math.round(n);
+/** A number of tax parts as written in each language: 2,5 in French, 2.5 in English. */
+const fmtParts = (n: number, lang: Lang) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 1 });
 const pos = (n: number | undefined) => Math.max(0, n || 0);
 
 export const emptyInput = (): PayInput => ({
@@ -69,11 +71,38 @@ export function partsCount(input: Pick<PayInput, 'maritalStatus' | 'children'>, 
 /** Label of a rule entry in the requested language (French is the reference text). */
 export const labelOf = (o: { label: string; label_en?: string }, lang: Lang) => (lang === 'en' && o.label_en ? o.label_en : o.label);
 
-/** Contribution base of a scheme: floored at the SMIG or a fixed amount, capped by the ceiling, 0 without a base salary. */
+/** Contribution base of a scheme: floored at the SMIG or a fixed amount, 0 without a base salary (ceilings apply per line). */
 function schemeBase(scheme: ContributionScheme, value: number, hasBase: boolean, rules: Rules): number {
   if (!hasBase) return 0;
   const floor = scheme.floor === 'minimum_wage' ? rules.minimum_wage.smig_monthly : (scheme.floor ?? 0);
   return Math.max(value, floor);
+}
+
+/** True when a scheme charges nothing on this base (Gabon's CNAMGS at or below the SMIG). */
+function schemeExempt(scheme: ContributionScheme, b: number, rules: Rules): boolean {
+  const t = scheme.exempt_at_or_below;
+  if (t === undefined) return false;
+  return b <= (t === 'minimum_wage' ? rules.minimum_wage.smig_monthly : t);
+}
+
+/** Whether a scheme's employee contributions are a plain rate on an uncapped base (Togo, Benin). */
+const plainScheme = (sc: ContributionScheme) => sc.ceiling === null && sc.exempt_at_or_below === undefined && sc.lines.every((l) => l.ceiling === undefined || l.ceiling === null);
+
+/**
+ * Employee contributions of a scheme on a base, as withheld: each line's rate on the base within its ceiling.
+ * Lines sharing a ceiling are summed before rounding, so an uncapped scheme gives round(base × total employee rate).
+ */
+function employeeContribution(sc: ContributionScheme, b: number, rules: Rules): number {
+  if (schemeExempt(sc, b, rules)) return 0;
+  const groups = new Map<number | null, number>();
+  for (const l of sc.lines) {
+    if (!l.employee_rate) continue;
+    const c = l.ceiling !== undefined ? l.ceiling : sc.ceiling;
+    groups.set(c, (groups.get(c) ?? 0) + l.employee_rate);
+  }
+  let sum = 0;
+  for (const [c, rate] of groups) sum += (c === null ? b : Math.min(b, c)) * rate;
+  return round(sum);
 }
 
 /** Compute a full monthly payslip from the input and the rules in force. Texts are written in `lang`. */
@@ -254,6 +283,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   if (base > 0 && regularIn(rules.minimum_wage.compare_base) + exceptional < smig) {
     warnings.push(say(rules.minimum_wage.below, { smig: fcfa(smig) }));
   }
+  const im = rules.minimum_wage.income_minimum;
+  if (im && base > 0 && grossTotal - exceptional < im.amount) warnings.push(say(im.below, { amount: fcfa(im.amount) }));
   if (catMin && base > 0 && base < catMin && rules.categories) {
     warnings.push(say(rules.categories.below_minimum, { category: input.category ?? '', min: fcfa(catMin) }));
   }
@@ -269,6 +300,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     const b = schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules);
     bases[sc.id] = b;
     employeeRate[sc.id] = sc.lines.reduce((s, l) => s + (l.employee_rate ?? 0), 0);
+    const scExempt = base > 0 && schemeExempt(sc, b, rules);
     for (const l of sc.lines) {
       const ceiling = l.ceiling !== undefined ? l.ceiling : sc.ceiling;
       const lineBase = ceiling === null ? b : Math.min(b, ceiling);
@@ -281,10 +313,10 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
           raised = opt.value > 0;
         } else erRate = opt.value;
       }
-      const emp = l.employee_rate !== undefined ? round(lineBase * l.employee_rate) : 0;
-      const er = erRate !== undefined ? round(lineBase * erRate) : 0;
-      const employee = emp + (l.employee_flat ?? 0);
-      const employer = er + (l.employer_flat ?? 0);
+      const emp = l.employee_rate !== undefined && !scExempt ? round(lineBase * l.employee_rate) : 0;
+      const er = erRate !== undefined && !scExempt ? round(lineBase * erRate) : 0;
+      const employee = scExempt ? 0 : emp + (l.employee_flat ?? 0);
+      const employer = scExempt ? 0 : er + (l.employer_flat ?? 0);
       employeeContributions += employee;
       employerContributions += employer;
       const vars = {
@@ -302,8 +334,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         employerRate: erRate,
         employee,
         employer,
-        explain: raised && wr?.explain_raised ? say(wr.explain_raised, vars) : say(l.explain, vars),
-        ref: raised && wr?.ref ? wr.ref : (l.ref ?? sc.ref),
+        explain: scExempt && sc.explain_exempt ? say(sc.explain_exempt, { smig: fcfa(rules.minimum_wage.smig_monthly) }) : raised && wr?.explain_raised ? say(wr.explain_raised, vars) : say(l.explain, vars),
+        ref: scExempt && sc.ref_exempt ? sc.ref_exempt : raised && wr?.ref ? wr.ref : (l.ref ?? sc.ref),
         purpose: l.purpose ? pick(l.purpose, lang) : undefined,
         status: sc.status,
       });
@@ -325,7 +357,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     const idx = Math.min(Math.max(0, input.employerOptions?.[et.id] ?? 0), et.options.length - 1);
     const opt = et.options[idx];
     const r = et.rounding ?? { base_down_to: 1, tax_step: 1, tax_mode: 'nearest' as const };
-    const etBase = roundBase(regularIn(et.base) + exceptional, r);
+    const etRaw = regularIn(et.base) + exceptional;
+    const etBase = roundBase(et.ceiling != null ? Math.min(etRaw, et.ceiling) : etRaw, r);
     const amount = roundTax(etBase * opt.rate, r);
     employerTaxes += amount;
     lines.push({
@@ -353,17 +386,44 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   const parts = partsCount(input, rules);
   const marital = input.maritalStatus ?? 'single';
 
-  /** Employee contributions of the regular month in a scheme, as withheld (floor, ceiling, rounding). */
-  const regularContribution = (sc: ContributionScheme) => round(schemeBase(sc, regularIn(sc.base), base > 0, rules) * employeeRate[sc.id]);
-  /** What the one-off payment adds to a scheme's employee contributions (within its ceiling). */
+  /** Employee contributions of the regular month in a scheme, as withheld (floor, ceilings, exemption, rounding). */
+  const regularContribution = (sc: ContributionScheme) => employeeContribution(sc, schemeBase(sc, regularIn(sc.base), base > 0, rules), rules);
+  /** What the one-off payment adds to a scheme's employee contributions (within its ceilings). */
   const exceptionalContribution = (sc: ContributionScheme) => {
-    if (sc.ceiling === null) return round(exceptional * employeeRate[sc.id]);
-    const before = Math.min(schemeBase(sc, regularIn(sc.base), base > 0, rules), sc.ceiling);
-    const after = Math.min(schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules), sc.ceiling);
-    return round((after - before) * employeeRate[sc.id]);
+    if (plainScheme(sc)) return round(exceptional * employeeRate[sc.id]);
+    return employeeContribution(sc, schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules), rules) - regularContribution(sc);
   };
   const contributions: Record<string, number> = {};
   for (const sc of rules.contributions) contributions[sc.id] = regularContribution(sc) * months;
+
+  // Bonuses exempt within a yearly cap (Gabon): the regular ones use the cap first, the one-off payment what is left.
+  const eb = it.exempt_bonuses;
+  // Only items that are in the income tax base can be taken out of it.
+  const inTaxBase = (id: string) => rules.pay_items.some((p) => p.id === id && p.subject.includes(it.base));
+  const bonusMonthly = eb ? eb.items.filter(inTaxBase).reduce((sum, id) => sum + round(pos(items[id])), 0) : 0;
+  const exemptYear = eb ? Math.min(bonusMonthly * 12, eb.annual_cap) : 0;
+  const exemptMonthly = exemptYear / 12;
+  const exemptExceptional = eb?.exceptional ? Math.min(exceptional, Math.max(0, eb.annual_cap - exemptYear)) : 0;
+
+  // Other wage taxes of the month (Gabon's TCTS), on the regular month and on the month with the one-off payment.
+  const wageTaxes = it.wage_taxes ?? [];
+  const wageTaxOf = (wt: (typeof wageTaxes)[number], withExceptional: boolean) => {
+    const deducted = rules.contributions
+      .filter((sc) => wt.deduct.includes(sc.id))
+      .reduce((sum, sc) => sum + regularContribution(sc) + (withExceptional ? exceptionalContribution(sc) : 0), 0);
+    const exempt = wt.exempt_bonuses ? exemptMonthly + (withExceptional ? exemptExceptional : 0) : 0;
+    const taxable = regularTaxable + (withExceptional ? exceptional : 0) - deducted - exempt;
+    return round(Math.max(0, taxable - wt.allowance_monthly) * wt.rate);
+  };
+  // A status exempt from the income tax is exempt from these taxes too: nothing withheld, nothing deducted.
+  const taxedStatus = !it.exempt_statuses.includes(status);
+  const wageRegular: Record<string, number> = {};
+  const wageMonth: Record<string, number> = {};
+  for (const wt of wageTaxes) {
+    wageRegular[wt.id] = taxedStatus ? wageTaxOf(wt, false) : 0;
+    wageMonth[wt.id] = taxedStatus && exceptional ? wageTaxOf(wt, true) : wageRegular[wt.id];
+  }
+  const wagePeriod = (extra: boolean) => Object.fromEntries(wageTaxes.map((wt) => [wt.id, wageRegular[wt.id] * months + (extra ? wageMonth[wt.id] - wageRegular[wt.id] : 0)]));
 
   const periodInput: PeriodTaxInput = {
     grossTaxable: regularTaxable * months,
@@ -374,6 +434,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     children,
     parts,
     marital,
+    exemptBonuses: annual ? exemptYear : exemptMonthly,
+    wageTaxes: wagePeriod(false),
   };
   const exempt = it.exempt_statuses.includes(status);
   const regularPeriod = periodTax(periodInput, it);
@@ -387,7 +449,13 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       const exc: Record<string, number> = {};
       for (const sc of rules.contributions) exc[sc.id] = contributions[sc.id] + exceptionalContribution(sc);
       const withExc = periodTax(
-        { ...periodInput, grossTaxable: periodInput.grossTaxable + exceptional, contributions: exc },
+        {
+          ...periodInput,
+          grossTaxable: periodInput.grossTaxable + exceptional,
+          contributions: exc,
+          exemptBonuses: (periodInput.exemptBonuses ?? 0) + exemptExceptional,
+          wageTaxes: wagePeriod(true),
+        },
         it,
       );
       display = withExc;
@@ -397,7 +465,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       }
     } else if (regularTaxable <= 0) {
       // No regular pay to average: the one-off payment is the month's whole taxable pay.
-      const alone = periodTax({ ...periodInput, grossTaxable: exceptional }, it);
+      const alone = periodTax({ ...periodInput, grossTaxable: exceptional, exemptBonuses: exemptExceptional, wageTaxes: wageMonth }, it);
       display = alone;
       if (!exempt) {
         incomeTax = alone.tax;
@@ -407,7 +475,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       // Average rate: the tax on the average monthly pay of the last twelve months (taken here as this month's
       // regular pay) is multiplied by the ratio of this month's total pay to that average.
       const average = regularPeriod.tax / (annual ? 12 : 1);
-      const ratio = (regularTaxable + exceptional) / regularTaxable;
+      const ratio = (regularTaxable + exceptional - exemptExceptional) / regularTaxable;
       const withExc = roundTax(average * ratio, it.rounding);
       if (!exempt) {
         incomeTax = withExc;
@@ -439,6 +507,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         return { base_cap: fcfa(s.base_cap), per_child: fcfa(s.per_child) };
       case 'per_dependant':
         return { n: dependents, amount: fcfa(s.amount_per_month), max: s.max };
+      case 'exempt_bonuses':
+        return { cap: fcfa(eb?.annual_cap ?? 0) };
       default:
         return {};
     }
@@ -461,7 +531,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         },
   ];
   for (const { step, amount } of display.steps) {
-    const optional = step.kind === 'voluntary_pension' || step.kind === 'life_insurance';
+    const optional = step.kind === 'voluntary_pension' || step.kind === 'life_insurance' || step.kind === 'exempt_bonuses';
     if (optional && !amount) continue;
     const vars = stepVars(step);
     // Contributions are shown as withheld (a cap of 6 % of gross may leave cents); allowances are rounded to the franc.
@@ -487,9 +557,15 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       amount: annual ? incomeTaxAnnual : incomeTax,
       note: exempt
         ? say(rules.texts.tax_exempt_note)
-        : annual
-          ? tr(`Barème par tranches, ${taxRounding}`, `Tax brackets, ${taxRounding}`)
-          : tr(`Barème mensuel par tranches, ${taxRounding}`, `Monthly tax brackets, ${taxRounding}`),
+        : [
+            annual ? tr('Barème par tranches', 'Tax brackets') : tr('Barème mensuel par tranches', 'Monthly tax brackets'),
+            it.family.method === 'quotient' && parts > 0
+              ? tr(`appliqué à une part sur ${fmtParts(parts, 'fr')}, puis multiplié par ${fmtParts(parts, 'fr')}`, `applied to one of ${fmtParts(parts, 'en')} parts, then multiplied by ${fmtParts(parts, 'en')}`)
+              : '',
+            taxRounding,
+          ]
+            .filter(Boolean)
+            .join(', '),
     });
 
   const taxableMonthly = regularTaxable + exceptional;
@@ -508,6 +584,21 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   // Flat taxes by income bracket and levies of given months, withheld with the income tax.
   let otherTaxes = 0;
   if (!exempt) {
+    for (const wt of wageTaxes) {
+      const amount = wageMonth[wt.id];
+      otherTaxes += amount;
+      lines.push({
+        id: wt.id,
+        label: labelOf(wt, lang),
+        kind: 'tax',
+        rate: wt.rate,
+        employee: amount,
+        employer: 0,
+        explain: say(wt.explain, { rate: pct(wt.rate), allowance: fcfa(wt.allowance_monthly) }),
+        ref: wt.ref,
+        status: wt.status,
+      });
+    }
     for (const ft of it.flat_taxes) {
       const income = ft.period === 'annual' ? regularTaxable * 12 : regularTaxable;
       const row = ft.brackets.find((b) => b.up_to === null || income <= b.up_to);

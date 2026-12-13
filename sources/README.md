@@ -1,7 +1,7 @@
 # Legal library
 
-Every rule in [`rules/tg/2026.json`](../rules/tg/2026.json) (Togo) and [`rules/bj/2026.json`](../rules/bj/2026.json)
-(Benin) points to a document of this library, with the article and the page of the original. The library holds, for
+Every rule in [`rules/tg/2026.json`](../rules/tg/2026.json) (Togo), [`rules/bj/2026.json`](../rules/bj/2026.json)
+(Benin) and [`rules/ga/2026.json`](../rules/ga/2026.json) (Gabon) points to a document of this library, with the article and the page of the original. The library holds, for
 each text:
 
 - the original in [`originals/`](originals): the PDF, or for an official web page the HTML it served, with its SHA-256
@@ -9,7 +9,7 @@ each text:
 - a complete, page-by-page Markdown transcription in [`text/`](text), without rewording;
 - where it came from, its country and what the simulator uses it for, in [`sources.json`](sources.json).
 
-**Countries.** The files stay in one folder; each entry of `sources.json` has a `country` field (`TG`, `BJ`) and a
+**Countries.** The files stay in one folder; each entry of `sources.json` has a `country` field (`TG`, `BJ`, `GA`) and a
 `topic` (`tax`, `labour`, `social`). Togo's ids have no prefix (they were there first and the rules cite them); every
 other country's ids start with its code (`bj-cgi-2025`). The site shows each country's texts on its own Legal texts
 page. Method for a new country: [`docs/AJOUTER_UN_PAYS.md`](../docs/AJOUTER_UN_PAYS.md).
@@ -127,6 +127,64 @@ Listed in [`rules/bj/2026.json`](../rules/bj/2026.json) (`open_questions`) and o
 (Social Security Code art. 24) not found; the seniority rule found only in an unofficial copy; rounding applied per
 payslip; the 13th month's average; the March ORTB levy applied to all pay; no health contribution found in an official
 text.
+
+## Gabon
+
+Amounts are in francs CFA of Central Africa (XAF, BEAC).
+
+### The texts
+
+| Text | Date | Pages | Transcription | Used for |
+|---|---|---|---|---|
+| [Code général des impôts, 2025 edition](text/ga-cgi-2025.md) (DGI, dgi.ga) | 2025 | 294 | text | IRPP, quotient, TCTS, FNH, CFP |
+| [Law 041/2025, 2026 finance law](text/ga-loi-finances-2026.md) (Journal officiel n°96 quater) | 30/12/2025 | 73 | text | Check that 2026 changes nothing on wages |
+| [Law 002/2026, 2026 amending finance law](text/ga-lfr-2026.md) (Journal officiel n°123 bis) | 17/07/2026 | 87 | text | FNH raised to 3 % |
+| [Laws 036/2023 and 037/2023](text/ga-jo-2023-lois-036-037.md) (Journal officiel n°220, from cnamgs.ga) | 17/07/2023 | 22 | text | CNSS base; rates, base and ceilings set by decree |
+| [Decree 578/PR/MDSFPSSN of 2016 on the CNAMGS](text/ga-decret-578-2016-cnamgs.md) (Journal officiel n°331, scan) | 22/12/2016 | 3 | OCR | CNAMGS rates, base, ceiling, exemption at the SMIG |
+| [Council of Ministers communiqué](text/ga-conseil-ministres-2025-12-04.md) (press copy) | 04/12/2025 | 15 | text | Adoption of the CNSS rates decree |
+| [CLEISS page on contributions in Gabon](text/ga-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | CNSS rates and ceiling since 2026 |
+| [Labour Code, law 022/2021](text/ga-code-travail-2021.md) (Droit-Afrique copy published by the DGI) | 19/11/2021 | 109 | text | SMIG and RMM by decree, 40 h, overtime |
+| [Decree 855/PR/MTE on the SMIG](text/ga-decret-855-2006-smig.md) (copy of Hebdo informations n°528) | 09/11/2006 | 2 | text | SMIG |
+
+Not found online on 13 December 2026: the decree on CNSS rates, base and ceiling adopted on 4 December 2025 (reported
+as n°0487/PR/MASI of 18 December 2025), the RMM decree of 2010 (its Journal officiel page answered with a database
+error) and a decree or collective agreement giving overtime rates. The ILO NATLEX copy of the SMIG decree sits behind
+a bot check: the copy used reproduces the decree as published in Hebdo informations.
+
+### What was checked, and where
+
+| Rule | Value | Text | Article | Page | Status |
+|---|---|---|---|---|---|
+| SMIG | 80 000 F a month, from 1 October 2006, general and farm regimes | Decree 855 | art. 2 and 6 | 1 and 2 | verified |
+| Working week | 40 h (6 h 40 a day) | Labour Code; Decree 855 | art. 195; art. 3 | 57; 1 | verified |
+| RMM | owed to any worker whose gross monthly pay is lower; amount by decree | Labour Code | art. 180 | 53 | to_verify (150 000 F per the CLEISS) |
+| Overtime | rates set by collective agreements or regulations | Labour Code | art. 196 and 197 | 58 | to_verify (no rate found) |
+| CNSS base | all pay incl. allowances, bonuses and benefits in kind (valued as in the tax code); excludes expense refunds and social benefits; within a ceiling | Law 037/2023 (Social Security Code) | art. 26 | 9 | verified |
+| CNSS split | family and work-risk branches paid by the employer alone; employee pension share at most half | Law 037/2023 | art. 27 and 28 | 10 | verified |
+| CNSS rates | pension 5 % employee and 11 % employer, family benefits 5 %, work risks 2 %; ceiling 1 500 000 F | CLEISS page; Council of Ministers | page; p. 7 | 1; 7 | to_verify (decree not found) |
+| CNAMGS | 2 % employee, 4.1 % employer, on pay subject to income tax, ceiling 2 500 000 F; none at or below the SMIG | Decree 578 | art. 2 to 6 | 2 and 3 | verified (OCR checked on the page image) |
+| Taxable pay | wages, allowances, benefits in cash and in kind | CGI | art. 90 | 38 | verified |
+| Exempt bonuses | performance bonuses, gratuities, 13th month: up to 4 000 000 F a year | CGI | art. 91, 11° | 39 | verified |
+| Contributions deducted | compulsory pension and health contributions | CGI | art. 92 | 41 | verified |
+| Benefits in kind | housing 15 %, domestic staff 5 %, water and lighting 5 %, food 25 % (120 000 F at most) | CGI | art. 93 | 41 | verified |
+| Work expenses | 20 %, at most 10 000 000 F a year | CGI | art. 94 | 41 and 42 | verified |
+| Withholding | by the employer, paid by the 15th of the next month | CGI | art. 95 and 96 | 42 | verified |
+| Quotient | income rounded down to the thousand, divided by the parts; 1 single, 2 married, half a part per child, a single parent's first child counts one part, six children at most | CGI | art. 168 to 172 | 60 to 62 | verified |
+| Scale | per part, per year: 0 % to 1 500 000; 5 % to 1 920 000; 10 % to 2 700 000; 15 % to 3 600 000; 20 % to 5 160 000; 25 % to 7 500 000; 30 % to 11 000 000; 35 % above | CGI | art. 174 | 62 | verified |
+| TCTS | 5 % of the month's net pay (art. 92) above 150 000 F; same bonus exemption; deductible for IRPP | CGI | art. 346 to 351 | 120 | verified |
+| FNH | 3 % paid by the employer, on the CNSS family-benefit base within the CNSS ceiling | 2026 amending finance law | CGI art. 401 to 404 | 10 and 11 | verified |
+| CFP | 0.5 % paid by companies and businesses taxed on profits, gross pay within the CNSS ceiling | CGI (2017 finance law) | art. 5 to 12 | 260 and 261 | verified |
+| 2026 finance laws | the initial law changes only art. 178 bis of the IRPP (rents); the amending law rewrites art. 91 bis paragraph 5 (wording) and art. 401 to 404 bis (FNH) | Laws 041/2025 and 002/2026 | art. 4 | 4; 3 and 10 | verified |
+
+The scale is written in the code as "5 % x Q - 75 000" and so on: each formula was checked to give the same tax as the
+bracket rates above at every bracket boundary.
+
+### Open questions
+
+Listed in [`rules/ga/2026.json`](../rules/ga/2026.json) (`open_questions`) and on the site: the CNSS rates decree not
+found (CLEISS rates used, a different split in part of the press); the RMM decree not consulted; the CNAMGS base for
+bonuses exempt from income tax; the yearly bonus exemption spread over twelve months; the 13th month as the extra tax
+on the year; widowed taxpayers counted as single; no rounding rule for the tax.
 
 ## Updating the library
 

@@ -18,7 +18,7 @@ export interface Country {
 export const COUNTRIES: Country[] = [
   { code: 'TG', slug: '', name: { fr: 'Togo', en: 'Togo' }, in: { fr: 'au Togo', en: 'in Togo' }, live: true },
   { code: 'BJ', slug: 'benin', name: { fr: 'Bénin', en: 'Benin' }, in: { fr: 'au Bénin', en: 'in Benin' }, live: true },
-  { code: 'GA', slug: 'gabon', name: { fr: 'Gabon', en: 'Gabon' }, in: { fr: 'au Gabon', en: 'in Gabon' }, live: false },
+  { code: 'GA', slug: 'gabon', name: { fr: 'Gabon', en: 'Gabon' }, in: { fr: 'au Gabon', en: 'in Gabon' }, live: true },
   { code: 'SN', slug: 'senegal', name: { fr: 'Sénégal', en: 'Senegal' }, in: { fr: 'au Sénégal', en: 'in Senegal' }, live: false },
   { code: 'CI', slug: 'cote-divoire', name: { fr: "Côte d'Ivoire", en: "Côte d'Ivoire" }, in: { fr: "en Côte d'Ivoire", en: "in Côte d'Ivoire" }, live: false },
 ];

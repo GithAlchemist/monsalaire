@@ -90,6 +90,11 @@ export interface ContributionScheme {
   /** Monthly ceiling of the base, null when there is none. */
   ceiling: number | null;
   lines: ContributionLine[];
+  /** No contribution at all, employee or employer, when the scheme's base is at or below this amount (Gabon's CNAMGS: the SMIG). */
+  exempt_at_or_below?: number | 'minimum_wage';
+  /** Explanation of the lines when the salary is exempt. */
+  explain_exempt?: Text;
+  ref_exempt?: Ref;
   ref: Ref;
   ref_base: Ref;
   status: Status;
@@ -115,6 +120,8 @@ export interface EmployerTax {
   label_en?: string;
   /** Base id: usually the income tax base. */
   base: string;
+  /** Monthly ceiling of the base (Gabon's FNH: the CNSS ceiling), none when absent or null. */
+  ceiling?: number | null;
   /** Rate options; the user picks one (index 0 by default). */
   options: { label: Text; rate: number; hint?: Text }[];
   rounding?: Rounding;
@@ -173,7 +180,53 @@ export type TaxStep =
       max: number;
       label: Text;
       note?: Text;
+    }
+  | {
+      /** Bonuses exempt within a yearly cap (Gabon, CGI art. 91): see IncomeTax.exempt_bonuses. */
+      kind: 'exempt_bonuses';
+      label: Text;
+      note?: Text;
+    }
+  | {
+      /** Another tax on wages withheld from the employee, deductible from this tax's base (Gabon's TCTS): its id in IncomeTax.wage_taxes. */
+      kind: 'wage_tax';
+      tax: string;
+      label: Text;
+      note?: Text;
     };
+
+/** Bonuses that the income tax (and the wage taxes that say so) leaves out, within a yearly cap shared by all of them. */
+export interface ExemptBonuses {
+  /** Pay items that count (performance bonuses, year-end bonuses...). */
+  items: string[];
+  /** The one-off payment (13th month) counts too. */
+  exceptional: boolean;
+  annual_cap: number;
+  ref: Ref;
+}
+
+/**
+ * A tax on wages withheld from the employee besides the income tax, worked out every month (Gabon's TCTS): a rate on
+ * the taxable pay of the month, less the listed schemes' employee contributions and the exempt bonuses, above a monthly
+ * allowance.
+ */
+export interface WageTax {
+  id: string;
+  label: string;
+  label_en?: string;
+  rate: number;
+  /** Short name for the charts (TCTS). */
+  short?: string;
+  /** Part of the monthly base that is not taxed. */
+  allowance_monthly: number;
+  /** Contribution schemes whose employee share comes off the base. */
+  deduct: string[];
+  /** The bonuses exempt from the income tax are exempt from this tax too. */
+  exempt_bonuses: boolean;
+  explain: Text;
+  ref: Ref;
+  status: Status;
+}
 
 /** Family charges that act on the tax itself, not on the income: parts (quotient) or a reduction per parts. */
 export interface Parts {
@@ -183,6 +236,8 @@ export interface Parts {
   widowed?: number;
   divorced?: number;
   per_child: number;
+  /** Children counted at most (Gabon: six), when the law caps the children rather than the parts. */
+  max_children?: number;
   /** Extra half-part for a single parent with children, when the law grants one. */
   single_parent_extra?: number;
   max: number;
@@ -238,6 +293,9 @@ export interface IncomeTax {
   rounding: Rounding;
   flat_taxes: FlatTax[];
   levies: Levy[];
+  /** Other taxes on wages withheld from the employee (Gabon's TCTS). */
+  wage_taxes?: WageTax[];
+  exempt_bonuses?: ExemptBonuses;
   /** Worker statuses exempt from the tax. */
   exempt_statuses: string[];
   /** One-off payments (13th month): extra tax on the year (Togo) or average rate of the last twelve months (Benin). */
@@ -330,6 +388,8 @@ export interface Rules {
     below: Text;
     ref: Ref;
     status: Status;
+    /** A minimum monthly income, distinct from the SMIG (Gabon's RMM): a warning when gross pay stays below it. */
+    income_minimum?: { amount: number; below: Text; ref: Ref; status: Status };
   };
   working_time: { weekly_hours: number; monthly_hours: number; hourly_base_items: string[]; ref: Ref; ref_hours: Ref; status: Status };
   /** Worker statuses offered (the first is the default). */
@@ -467,6 +527,7 @@ export interface Payslip {
   /** Flat taxes and levies withheld this month, on top of the income tax. */
   otherTaxes: number;
   taxSteps: TaxStepView[];
+  /** How the income falls in the brackets; for a family quotient, the income of one part. */
   taxBrackets: BracketUse[];
   taxExempt: boolean;
   /** Income tax as a share of gross. */

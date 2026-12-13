@@ -1,11 +1,11 @@
 # monsalaire: where the project stands
 
-Last update: 13 December 2026 (Benin and the multi-country engine, branch `claude/pays-benin-177b2e`, PR to `main`). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+Last update: 13 December 2026 (Gabon, branch `claude/pays-gabon-25628c`, PR to `main`; Benin merged before it). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
 
-Free, open-source payslip simulator for Togo and Benin (Gabon, Senegal and Côte d'Ivoire next), published as "the open-source salary tool by Aconta" on
+Free, open-source payslip simulator for Togo, Benin and Gabon (Senegal and Côte d'Ivoire next), published as "the open-source salary tool by Aconta" on
 `monsalaire.aconta.io` (not deployed yet). The user types a salary; the payslip (gross, CNSS, AMU, IRPP, net,
 employer cost) updates live, and every line opens its explanation and a link to the article and page of the official
 text. Public repo `GithAlchemist/monsalaire` (MIT), owner Kévin. Long-term goal: compare the net of
@@ -125,6 +125,23 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   official text found for a health contribution on private payslips; the DGI's 2026 CGI edition could not be
   downloaded (host does not resolve), the 2025 edition plus the 2026 finance law are used.
 
+- Gabon (13 December 2026, branch `claude/pays-gabon-25628c`, PR to `main`, merged by the master session). Rules
+  `rules/ga/2026.json`, version 2026.1, currency XAF (francs CFA of Central Africa; the JSON-LD `priceCurrency` now
+  comes from the rules file). CNSS 5 % employee, 11 + 5 + 2 % employer, ceiling 1 500 000 F (to_verify: rates and
+  ceiling from the CLEISS, the decree of December 2025 was not found); CNAMGS 2 % and 4.1 %, ceiling 2 500 000 F,
+  nothing at or below the SMIG (Decree 578 of 2016); TCTS 5 % above 150 000 F a month, deductible for IRPP; IRPP
+  yearly: minus bonuses exempt up to 4 000 000 F a year (CGI art. 91, 11°), CNSS and CNAMGS, TCTS, 20 % for expenses
+  (10 M at most), family quotient (half a part per child, six children at most, no cap per half-part), scale 0 to
+  35 % per part; employer levies FNH 3 % (raised from 2 % by the July 2026 amending law) and CFP 0.5 %, both within
+  the CNSS ceiling; SMIG 80 000 F (Decree 855 of 2006); RMM 150 000 F as a warning (to_verify). No overtime rates
+  in any text found: the overtime section is hidden for Gabon and overtime is entered as a bonus. Library: 9 texts,
+  606 pages (ids `ga-...`). New engine shapes, general and unused by Togo and Benin: `wage_taxes` (+ step
+  `wage_tax`), `exempt_bonuses` (+ step `exempt_bonuses`), `Parts.max_children`, `exempt_at_or_below` on a scheme,
+  `ceiling` on an employer tax, `income_minimum` on the minimum wage; employee contributions are now deducted for the
+  tax within their ceilings (they used to be taken on the whole pay, which only mattered for capped schemes). The
+  bracket table of How it works shows one part for a quotient country. Togo and Benin pages: identical text to
+  `main` apart from Gabon now "live" in the footer and the Terms sentence. 119 tests.
+
 ## Decisions taken with Kévin (do not reopen without asking him)
 
 - Name `monsalaire` (not "Togolet"): the tool will compare countries.
@@ -157,12 +174,20 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 1. Have a Togolese labour lawyer or payroll firm settle the reading of CCIT art. 40 (seniority).
 2. Other regimes: civil servants (CRT pension, INAM health), self-employed (21.5 % CNSS), informal economy (19.5 %).
 3. End-of-contract payments (CGI art. 21 and 22), mortgage interest deduction (art. 26-5).
-4. Next countries, in this order: Gabon, Senegal, Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
+4. Next countries, in this order: Senegal, Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
    already has the shapes they need). Then the country comparison with a purchasing-power correction (World Bank PPP
    conversion factors).
 4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
    agreement; check whether a health contribution (ARCH) applies to private payslips; replace `bj-cgi-2025` by the
    DGI's 2026 edition when api.impots.bj answers. Each January: the new finance law (sgg.gouv.bj, budgetbenin.bj).
+4b2. Gabon: find the CNSS decree of December 2025 (reported as n°0487/PR/MASI of 18 December 2025) and the RMM decree
+   of 2010 (n°0127/PR/MTEPS) on journal-officiel.ga, which returned database errors on 13/12/2026; then move the CNSS
+   block and the RMM warning to `verified` (or correct them). Look for a decree on overtime rates and the main sector
+   collective agreements (seniority, grid). Each January: the finance law (dgi.ga lists its PDFs in
+   `/wp-json/wp/v2/media`).
+4b3. Small things seen during the Gabon session, not fixed (they touch Togo too): the PDF of a payslip is cut on the
+   right when the window is narrower than about 1000 px (html2canvas captures the scrolled table); "173.33 h" is not
+   localised on French pages.
 4c. The category, step and "add a bonus" lists of the controls are still native selects (Kévin's rule: lists drawn
    by the page); only the country picker is drawn so far.
 5. Every January: fetch the new finance law and the OTR "Cahier fiscal", check CGI art. 17 to 26 and 72 to 74, add
