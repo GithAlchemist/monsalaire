@@ -57,7 +57,9 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
     (missionDays ? 1 : 0) +
     (levyMonths.includes(s.month) ? 1 : 0);
   const savings = (voluntary && s.voluntaryPension) || (life && s.lifeInsurance);
-  const employerSet = !!s.workRisk || rules.employer_taxes.some((e) => s.employerOptions[e.id]);
+  // A tax with a single rate leaves nothing to choose (Gabon's FNH): it only shows on the payslip.
+  const choosableTaxes = rules.employer_taxes.filter((et) => et.options.length > 1);
+  const employerSet = !!s.workRisk || choosableTaxes.some((e) => s.employerOptions[e.id]);
   const target = s.mode === 'gross' ? s.base : s.targetNet;
   const examples = cats ? (lang === 'en' && cats.examples_en) || cats.examples : {};
   const liCap = life && life.kind === 'life_insurance' ? life.base_cap + life.per_child * Math.min(s.children, life.max_children) : 0;
@@ -318,6 +320,7 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
         </Field>
       </Section>
 
+      {(voluntary || life || rules.work_risk || choosableTaxes.length > 0) && (
       <Section
         title={voluntary || life ? t('Épargne et côté employeur', 'Savings and employer settings') : t('Côté employeur', 'Employer settings')}
         icon={<Icon.shield />}
@@ -346,8 +349,7 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
             )}
           </Field>
         )}
-        {/* A tax with a single rate leaves nothing to choose (Gabon's FNH): it only shows on the payslip. */}
-        {rules.employer_taxes.filter((et) => et.options.length > 1).map((et) => {
+        {choosableTaxes.map((et) => {
           const idx = Math.min(s.employerOptions[et.id] ?? 0, et.options.length - 1);
           return (
             <Field key={et.id} label={labelOf(et, lang)} hint={pick(et.options[idx].hint, lang)}>
@@ -364,6 +366,7 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
           );
         })}
       </Section>
+      )}
     </aside>
   );
 }

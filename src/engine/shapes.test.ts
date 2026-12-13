@@ -183,3 +183,20 @@ describe('shapes added for Gabon', () => {
     expect(s.incomeTaxAnnual).toBe(543_800);
   });
 });
+
+describe('wage taxes and exempt statuses', () => {
+  it('withholds and deducts no wage tax for a status exempt from the income tax', () => {
+    const r = fake((r) => {
+      annualScale(r.income_tax);
+      r.statuses = [...r.statuses, { id: 'apprentice', label: { fr: 'Apprenti', en: 'Apprentice' }, payslip: { fr: 'Apprenti', en: 'Apprentice' } }];
+      r.income_tax.exempt_statuses = ['apprentice'];
+      r.income_tax.wage_taxes = [
+        { id: 'wt', label: 'Taxe', label_en: 'Tax', rate: 0.1, allowance_monthly: 0, deduct: [], exempt_bonuses: false, explain: { fr: 'x', en: 'x' }, ref: r.income_tax.ref, status: 'verified' },
+      ];
+      r.income_tax.steps = [{ kind: 'wage_tax', tax: 'wt', label: { fr: 'Taxe', en: 'Tax' } }];
+    });
+    const s = pay(r, 300_000, { status: 'apprentice' });
+    expect(s.otherTaxes).toBe(0);
+    expect(s.taxSteps.find((x) => x.label === 'Taxe')?.amount ?? 0).toBe(0);
+  });
+});

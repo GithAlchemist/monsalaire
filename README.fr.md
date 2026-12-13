@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-0d4f37?style=flat-square"></a>
-  <img alt="118 tests" src="https://img.shields.io/badge/tests-118%20r%C3%A9ussis-0d6b47?style=flat-square">
+  <img alt="119 tests" src="https://img.shields.io/badge/tests-119%20r%C3%A9ussis-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Règles vérifiées le 4 novembre 2026" src="https://img.shields.io/badge/r%C3%A8gles%20v%C3%A9rifi%C3%A9es-2026--11--04-e9b730?style=flat-square"></a>
   <a href="sources/README.md"><img alt="21 textes officiels, 1 166 pages" src="https://img.shields.io/badge/textes%20officiels-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
   <img alt="Togo, Bénin et Gabon" src="https://img.shields.io/badge/pays-Togo%20%C2%B7%20B%C3%A9nin%20%C2%B7%20Gabon-209b44?style=flat-square">
@@ -116,7 +116,7 @@ git clone https://github.com/GithAlchemist/monsalaire.git
 cd monsalaire
 npm install
 npm run dev        # http://localhost:3150
-npm test           # 118 tests : cas calculés à partir des textes des trois pays, instantané du Togo, formes du moteur
+npm test           # 119 tests : cas calculés à partir des textes des trois pays, instantané du Togo, formes du moteur
 npm run build      # site statique dans dist/, prêt pour n'importe quel hébergeur
 ```
 

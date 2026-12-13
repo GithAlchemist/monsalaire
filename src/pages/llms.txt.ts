@@ -77,6 +77,7 @@ export async function GET() {
   const today = new Date().toISOString().slice(0, 10);
   const all = LIVE.map((c) => ({ c, r: rulesFor(today, c.code) }));
   const live = LIVE.map((c) => c.name.en);
+  const soon = COUNTRIES.filter((c) => !c.live).map((c) => c.name.en);
   const names = live.length < 2 ? live.join('') : `${live.slice(0, -1).join(', ')} and ${live[live.length - 1]}`;
 
   // Every published article, English first, with its date, theme and summary.
@@ -107,7 +108,7 @@ ${posts
 
   const body = `# monsalaire
 
-> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en. Coming next: ${COUNTRIES.filter((c) => !c.live).map((c) => c.name.en).join(', ')}.
+> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en.${soon.length ? ` Coming next: ${soon.join(', ')}.` : ''}
 
 Indicative simulation: it does not replace an employer's payslip. Each country's rules file carries its own version and checking date, given below.
 

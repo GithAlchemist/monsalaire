@@ -398,7 +398,9 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
 
   // Bonuses exempt within a yearly cap (Gabon): the regular ones use the cap first, the one-off payment what is left.
   const eb = it.exempt_bonuses;
-  const bonusMonthly = eb ? eb.items.reduce((sum, id) => sum + round(pos(items[id])), 0) : 0;
+  // Only items that are in the income tax base can be taken out of it.
+  const inTaxBase = (id: string) => rules.pay_items.some((p) => p.id === id && p.subject.includes(it.base));
+  const bonusMonthly = eb ? eb.items.filter(inTaxBase).reduce((sum, id) => sum + round(pos(items[id])), 0) : 0;
   const exemptYear = eb ? Math.min(bonusMonthly * 12, eb.annual_cap) : 0;
   const exemptMonthly = exemptYear / 12;
   const exemptExceptional = eb?.exceptional ? Math.min(exceptional, Math.max(0, eb.annual_cap - exemptYear)) : 0;
@@ -413,11 +415,13 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     const taxable = regularTaxable + (withExceptional ? exceptional : 0) - deducted - exempt;
     return round(Math.max(0, taxable - wt.allowance_monthly) * wt.rate);
   };
+  // A status exempt from the income tax is exempt from these taxes too: nothing withheld, nothing deducted.
+  const taxedStatus = !it.exempt_statuses.includes(status);
   const wageRegular: Record<string, number> = {};
   const wageMonth: Record<string, number> = {};
   for (const wt of wageTaxes) {
-    wageRegular[wt.id] = wageTaxOf(wt, false);
-    wageMonth[wt.id] = exceptional ? wageTaxOf(wt, true) : wageRegular[wt.id];
+    wageRegular[wt.id] = taxedStatus ? wageTaxOf(wt, false) : 0;
+    wageMonth[wt.id] = taxedStatus && exceptional ? wageTaxOf(wt, true) : wageRegular[wt.id];
   }
   const wagePeriod = (extra: boolean) => Object.fromEntries(wageTaxes.map((wt) => [wt.id, wageRegular[wt.id] * months + (extra ? wageMonth[wt.id] - wageRegular[wt.id] : 0)]));
 

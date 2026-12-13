@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0d4f37?style=flat-square"></a>
-  <img alt="118 tests passing" src="https://img.shields.io/badge/tests-118%20passing-0d6b47?style=flat-square">
+  <img alt="119 tests passing" src="https://img.shields.io/badge/tests-119%20passing-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Rules checked on 4 November 2026" src="https://img.shields.io/badge/rules%20checked-2026--11--04-e9b730?style=flat-square"></a>
   <a href="sources/README.md"><img alt="21 official texts, 1,166 pages" src="https://img.shields.io/badge/official%20texts-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
   <img alt="Togo, Benin and Gabon" src="https://img.shields.io/badge/countries-Togo%20%C2%B7%20Benin%20%C2%B7%20Gabon-209b44?style=flat-square">
@@ -115,7 +115,7 @@ git clone https://github.com/GithAlchemist/monsalaire.git
 cd monsalaire
 npm install
 npm run dev        # http://localhost:3150
-npm test           # 118 tests: cases worked out from the law in all three countries, a Togo snapshot, the engine's shapes
+npm test           # 119 tests: cases worked out from the law in all three countries, a Togo snapshot, the engine's shapes
 npm run build      # static site in dist/, ready for any host
 ```
 
