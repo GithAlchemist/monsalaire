@@ -395,7 +395,15 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         incomeTax += withExc.tax - regularPeriod.tax;
         incomeTaxAnnual = annual ? withExc.tax : incomeTaxAnnual + withExc.tax - regularPeriod.tax;
       }
-    } else if (regularTaxable > 0) {
+    } else if (regularTaxable <= 0) {
+      // No regular pay to average: the one-off payment is the month's whole taxable pay.
+      const alone = periodTax({ ...periodInput, grossTaxable: exceptional }, it);
+      display = alone;
+      if (!exempt) {
+        incomeTax = alone.tax;
+        incomeTaxAnnual = alone.tax;
+      }
+    } else {
       // Average rate: the tax on the average monthly pay of the last twelve months (taken here as this month's
       // regular pay) is multiplied by the ratio of this month's total pay to that average.
       const average = regularPeriod.tax / (annual ? 12 : 1);

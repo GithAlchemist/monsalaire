@@ -56,9 +56,10 @@ function Shell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The country picker and the back button change the route: the simulation follows.
+  // The country picker and the back button change the route: the simulation follows. The work-risk choice is an
+  // index into each country's own options (Togo: surcharge, Benin: rate class): it starts again from the first one.
   useEffect(() => {
-    setS((prev) => (prev.country === country ? prev : { ...prev, country }));
+    setS((prev) => (prev.country === country ? prev : { ...prev, country, workRisk: 0 }));
   }, [country]);
 
   useEffect(() => {

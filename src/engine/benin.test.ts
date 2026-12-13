@@ -164,3 +164,11 @@ describe('Benin rules file', () => {
     for (const item of rules.pay_items) expect(item.label_en).toBeTruthy();
   });
 });
+
+describe('Benin: edge cases found in review', () => {
+  it('taxes a one-off payment on the monthly scale when there is no regular pay to average', () => {
+    // No base salary: 300 000 F alone -> 9 000 + 15 000 + 50 000 x 19 % = 33 500
+    const s = computePayslip({ ...emptyInput(), baseSalary: 0, exceptional: 300000 }, rules);
+    expect(s.incomeTax).toBe(33500);
+  });
+});

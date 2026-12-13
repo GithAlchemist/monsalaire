@@ -102,7 +102,14 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
             </div>
           ))}
 
-          <Payslip slip={slip} rules={rules} statusLabel={pick(status.payslip, lang)} category={categoryText} shareUrl={shareUrl} />
+          <Payslip
+            slip={slip}
+            rules={rules}
+            statusLabel={pick(status.payslip, lang)}
+            category={categoryText}
+            shareUrl={shareUrl}
+            month={rules.income_tax.levies.some((l) => l.month === s.month) ? s.month : 0}
+          />
 
           <Link to="understand" className="next-link">
             <span>

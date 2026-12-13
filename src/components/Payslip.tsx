@@ -71,7 +71,22 @@ function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules;
   );
 }
 
-export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: { slip: Slip; rules: Rules; statusLabel: string; category: string; shareUrl?: string }) {
+export function Payslip({
+  slip,
+  rules,
+  statusLabel,
+  category,
+  shareUrl = '',
+  month = 0,
+}: {
+  slip: Slip;
+  rules: Rules;
+  statusLabel: string;
+  category: string;
+  shareUrl?: string;
+  /** Month chosen for the payslip (1 to 12) when it changes the figures (levies); 0 = this month. */
+  month?: number;
+}) {
   const { t, lang } = useRoute();
   const { money, monthLabel, date } = useFmt();
   const [open, setOpen] = useState<string | null>(null);
@@ -110,7 +125,7 @@ export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: {
         <header className="sheet-head">
           <div>
             <div className="doc-type">{t('Bulletin de paie', 'Payslip')}</div>
-            <div className="period">{now ? monthLabel(now) : '\u00a0'}</div>
+            <div className="period">{now ? monthLabel(month ? new Date(now.getFullYear(), month - 1, 1) : now) : '\u00a0'}</div>
           </div>
           <img className="sheet-logo" src="/brand/symbol.png" alt="" />
         </header>
