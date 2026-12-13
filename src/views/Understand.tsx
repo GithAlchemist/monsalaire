@@ -1,14 +1,17 @@
 import { Hundred, TaxStairs, Waterfall } from '../components/Charts';
 import { Icon } from '../components/fields';
-import { seniorityRate, type Payslip, type Rules } from '../engine';
+import library from '../../sources/sources.json';
+import { fill, pick, seniorityRate, type Payslip, type Ref, type Rules, type Text } from '../engine';
 import { refLabel, refUrl, useFmt } from '../format';
 import { Link, useRoute } from '../i18n';
 import type { AppState } from '../state';
 
 export function Understand({ s, rules, slip, computedBase }: { s: AppState; rules: Rules; slip: Payslip; computedBase: number }) {
-  const { t } = useRoute();
+  const { t, lang } = useRoute();
   const { fcfa } = useFmt();
   const deps = slip.dependents;
+  const say = (text?: Text) => pick(text, lang);
+  const docs = (library as { country: string }[]).filter((d) => d.country === rules.country).length;
 
   return (
     <article className="doc-page">
@@ -36,18 +39,16 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
       <Section n="01" title={t('Le chemin de l’argent', 'Where the money goes')} lead={t("Chaque barre part de la précédente : ce que l'employeur dépense, puis ce que chacun prélève en route.", 'Each bar starts where the previous one ends: what the employer spends, then what gets taken out along the way.')}>
         <div className="u-split">
           <div className="u-card">
-            <Waterfall slip={slip} />
+            <Waterfall slip={slip} taxName={rules.income_tax.short} />
             <div className="read-notes">
               <p>
-                <b>{t('Charges patronales.', 'Employer contributions.')}</b>{' '}
-                {t('Payées par l’employeur en plus du brut : retraite, famille, accidents du travail, santé.', 'Paid by the employer on top of gross pay: pension, family benefits, workplace injury, health.')}
+                <b>{t('Charges patronales.', 'Employer contributions.')}</b> {say(rules.texts.understand_employer)}
               </p>
               <p>
-                <b>{t('Vos cotisations.', 'Your contributions.')}</b>{' '}
-                {t('Retenues sur votre brut pour votre retraite (CNSS) et votre santé (AMU).', 'Withheld from your gross for your pension (CNSS) and your health (AMU).')}
+                <b>{t('Vos cotisations.', 'Your contributions.')}</b> {say(rules.texts.understand_contributions)}
               </p>
               <p>
-                <b>{t('Impôt.', 'Tax.')}</b> {t('Retenu à la source chaque mois et reversé à l’OTR.', 'Withheld at source each month and paid to the OTR.')}
+                <b>{t('Impôt.', 'Tax.')}</b> {say(rules.texts.understand_tax)}
               </p>
             </div>
           </div>
@@ -82,10 +83,7 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
             tone="cost"
             name={t("Le coût pour l'employeur", 'Cost to the employer')}
             value={slip.employerCost}
-            text={t(
-              'Le brut plus les charges patronales (CNSS et AMU) et les remboursements de frais. C’est ce que votre poste coûte vraiment, et ce qu’il faut avoir en tête pour négocier.',
-              'Gross pay plus employer contributions (CNSS and AMU) and reimbursed expenses. It’s what your job really costs, worth bearing in mind when you negotiate.',
-            )}
+            text={say(rules.texts.understand_cost)}
           />
         </div>
       </Section>
@@ -93,25 +91,19 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
       <Section
         n="03"
         title={t('Les cotisations sociales', 'Social contributions')}
-        lead={t(
-          'Elles financent votre retraite, les prestations familiales, les accidents du travail et votre assurance maladie. Elles se calculent sur le brut, jamais en dessous du SMIG, sans plafond.',
-          'They fund your pension, family benefits, workplace injury cover and health insurance. They’re calculated on gross pay, never below the minimum wage, with no cap.',
-        )}
+        lead={say(rules.texts.contributions_lead)}
       >
         <Contributions slip={slip} rules={rules} />
       </Section>
 
       <Section
         n="04"
-        title={t("L'impôt sur le revenu, pas à pas", 'Income tax, step by step')}
-        lead={t(
-          "L'IRPP se calcule sur l'année, puis l'employeur en retient un douzième chaque mois. Le barème est progressif : chaque taux ne frappe que la part du revenu qui tombe dans sa tranche.",
-          'IRPP is calculated on a yearly basis, and your employer withholds one twelfth of it each month. The rates are progressive: each rate applies only to the slice of income that falls within its bracket.',
-        )}
+        title={say(rules.texts.tax_title)}
+        lead={say(rules.income_tax.lead)}
       >
         <div className="u-split tax">
           <ol className="steps big">
-            {slip.irppSteps.map((st) => (
+            {slip.taxSteps.map((st) => (
               <li key={st.label} className={st.kind}>
                 <span>{st.label}</span>
                 <span className="s-amt">
@@ -125,7 +117,7 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
           <div className="u-card">
             <h3 className="u-h3">{t('Le barème, tranche par tranche', 'Bracket by bracket')}</h3>
             <TaxStairs slip={slip} />
-            <Brackets slip={slip} />
+            <Brackets slip={slip} monthly={rules.income_tax.period === 'monthly'} />
           </div>
         </div>
       </Section>
@@ -137,7 +129,7 @@ export function Understand({ s, rules, slip, computedBase }: { s: AppState; rule
       <Link to="sources" className="next-link wide">
         <span>
           <strong>{t('Les textes officiels', 'The official texts')}</strong>
-          <span>{t('13 textes archivés et transcrits page par page, et ce que le simulateur ne couvre pas encore.', '13 texts archived and transcribed page by page, plus what the simulator doesn’t cover yet.')}</span>
+          <span>{t(`${docs} textes archivés et transcrits page par page, et ce que le simulateur ne couvre pas encore.`, `${docs} texts archived and transcribed page by page, plus what the simulator doesn’t cover yet.`)}</span>
         </span>
         <Icon.arrow />
       </Link>
@@ -174,14 +166,7 @@ function Amount3({ name, value, text, tone }: { name: string; value: number; tex
 function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
   const { t, lang } = useRoute();
   const { fcfa, pct } = useFmt();
-  const purpose: Record<string, [string, string]> = {
-    cnss_pension_employee: ['Votre future pension de retraite', 'Your future retirement pension'],
-    cnss_pension_employer: ['Votre future pension de retraite', 'Your future retirement pension'],
-    cnss_family: ['Allocations familiales et congé de maternité', 'Family allowances and maternity leave'],
-    cnss_work_risk: ['Accidents du travail et maladies professionnelles', 'Work accidents and occupational illness'],
-    amu: ['Vos soins de santé', 'Your health care'],
-  };
-  const rows = slip.lines.filter((l) => l.kind === 'contribution');
+  const rows = slip.lines.filter((l) => l.kind === 'contribution' || l.kind === 'employer_tax');
   return (
     <div className="table-wrap u-card flush">
       <table className="u-table">
@@ -206,7 +191,7 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
                     </a>
                   )}
                 </td>
-                <td>{t(...(purpose[l.id] ?? ['', '']))}</td>
+                <td>{l.purpose ?? ''}</td>
                 <td className="r num">
                   {l.employee ? fcfa(l.employee) : '·'}
                   {l.rate !== undefined && l.employee ? <small>{pct(l.rate)}</small> : null}
@@ -221,7 +206,7 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
           <tr className="sum">
             <td colSpan={2}>{t('Total', 'Total')}</td>
             <td className="r num">{fcfa(slip.employeeContributions)}</td>
-            <td className="r num">{fcfa(slip.employerContributions)}</td>
+            <td className="r num">{fcfa(slip.employerContributions + slip.employerTaxes)}</td>
           </tr>
         </tbody>
       </table>
@@ -229,7 +214,7 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
   );
 }
 
-function Brackets({ slip }: { slip: Payslip }) {
+function Brackets({ slip, monthly }: { slip: Payslip; monthly: boolean }) {
   const { t } = useRoute();
   const { money, pct, fcfa } = useFmt();
   return (
@@ -237,14 +222,14 @@ function Brackets({ slip }: { slip: Payslip }) {
     <table className="u-table compact">
       <thead>
         <tr>
-          <th>{t('Tranche annuelle', 'Annual bracket')}</th>
+          <th>{monthly ? t('Tranche mensuelle', 'Monthly band') : t('Tranche annuelle', 'Annual bracket')}</th>
           <th className="r">{t('Taux', 'Rate')}</th>
           <th className="r">{t('Votre part', 'Your income in it')}</th>
           <th className="r">{t('Impôt', 'Tax')}</th>
         </tr>
       </thead>
       <tbody>
-        {slip.irppBrackets.map((b) => (
+        {slip.taxBrackets.map((b) => (
           <tr key={b.from} className={b.taxed ? '' : 'off'}>
             <td className="num">{b.to === null ? `${t('plus de', 'over')} ${money(b.from)}` : `${money(b.from)} ${t('à', 'to')} ${money(b.to)}`}</td>
             <td className="r num">{pct(b.rate, 0)}</td>
@@ -254,7 +239,7 @@ function Brackets({ slip }: { slip: Payslip }) {
         ))}
         <tr className="sum">
           <td colSpan={3}>{t('Impôt du mois', 'Tax for the month')}</td>
-          <td className="r num">{fcfa(slip.irpp)}</td>
+          <td className="r num">{fcfa(slip.incomeTax)}</td>
         </tr>
       </tbody>
     </table>
@@ -265,14 +250,23 @@ function Brackets({ slip }: { slip: Payslip }) {
 function Facts({ rules }: { rules: Rules }) {
   const { t, lang } = useRoute();
   const { fcfa, pct } = useFmt();
-  const facts = [
-    { k: fcfa(rules.minimum_wage.smig_monthly), l: t('SMIG par mois, soit 302,89 F de l’heure', 'minimum wage a month, 302.89 F an hour'), ref: rules.minimum_wage.ref },
+  const mw = rules.minimum_wage;
+  const ot = rules.overtime.rates;
+  const sen = rules.seniority;
+  const loc = lang === 'en' ? 'en-GB' : 'fr-FR';
+  const facts: { k: string; l: string; ref: Ref }[] = [
+    {
+      k: fcfa(mw.smig_monthly),
+      l: mw.smig_hourly
+        ? t(`SMIG par mois, soit ${mw.smig_hourly.toLocaleString(loc)} F de l’heure`, `minimum wage a month, ${mw.smig_hourly.toLocaleString(loc)} F an hour`)
+        : t('SMIG par mois', 'minimum wage a month'),
+      ref: mw.ref,
+    },
     { k: `${rules.working_time.weekly_hours} h`, l: t(`par semaine ; le taux horaire divise le salaire par ${rules.working_time.monthly_hours} h`, `a week; the hourly rate is the monthly salary divided by ${rules.working_time.monthly_hours} h`), ref: rules.working_time.ref_hours },
-    { k: t('+20 % · +40 %', '+20% · +40%'), l: t('heures supplémentaires de jour, de la 41e à la 48e heure puis au-delà ; +65 % à +100 % la nuit et les jours fériés', 'daytime overtime, from the 41st to the 48th hour, then beyond; +65% to +100% at night and on public holidays'), ref: rules.overtime.ref },
-    { k: `${pct(0.02, 0)} → ${pct(rules.seniority.cap, 0)}`, l: t(`prime d'ancienneté : 2 % à deux ans, ${pct(seniorityRate(10, rules), 0)} à dix ans, sur le minimum de la catégorie`, `seniority bonus: 2% at two years, ${pct(seniorityRate(10, rules), 0)} at ten years, on the category minimum`), ref: rules.seniority.ref },
-    { k: pct(rules.irpp.flat_allowance.rate, 0), l: t('abattement pour frais professionnels avant l’impôt, sur la part jusqu’à 10 M par an', 'standard deduction for work expenses before tax, on income up to 10 M a year'), ref: rules.irpp.ref_deductions },
-    { k: fcfa(rules.irpp.dependents.amount_per_month), l: t('de revenu en moins par personne à charge et par mois, six au plus', 'less taxable income per dependant per month, up to six'), ref: rules.irpp.ref_dependents },
+    { k: ot.slice(0, 2).map((r) => t(`+${Math.round(r.rate * 100)} %`, `+${Math.round(r.rate * 100)}%`)).join(' · '), l: pick(rules.texts.fact_overtime, lang), ref: rules.overtime.ref },
   ];
+  if (sen) facts.push({ k: `${pct(sen.steps[0]?.rate ?? 0, 0)} → ${pct(sen.cap, 0)}`, l: fill(pick(rules.texts.fact_seniority, lang), { ten: pct(seniorityRate(10, rules), 0) }), ref: sen.ref });
+  for (const f of rules.facts ?? []) facts.push({ k: pick(f.k, lang), l: pick(f.l, lang), ref: f.ref });
   return (
     <div className="facts">
       {facts.map((f) => {

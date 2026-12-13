@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
-import type { PayLine, Payslip as Slip, Rules } from '../engine';
+import { pick, type PayLine, type Payslip as Slip, type Rules } from '../engine';
+import { countryOf } from '../countries';
 import { refLabel, refUrl, useFmt } from '../format';
 import { useRoute } from '../i18n';
 import { useChanged, useNow, useTweened } from '../hooks';
@@ -34,6 +35,7 @@ function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules;
         <td>
           <button type="button" className="line-btn" aria-expanded={open} onClick={onToggle}>
             {l.label}
+            {l.status === 'to_verify' && <span className="pill verify">{lang === 'en' ? 'to check' : 'à vérifier'}</span>}
             {l.quantity !== undefined && (
               <span className="q">
                 {l.quantity}
@@ -70,7 +72,7 @@ function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules;
 }
 
 export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: { slip: Slip; rules: Rules; statusLabel: string; category: string; shareUrl?: string }) {
-  const { t } = useRoute();
+  const { t, lang } = useRoute();
   const { money, monthLabel, date } = useFmt();
   const [open, setOpen] = useState<string | null>(null);
   const [employer, setEmployer] = useState(true);
@@ -85,6 +87,7 @@ export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: {
 
   const earnings = slip.lines.filter((l) => l.kind === 'earning' || l.kind === 'benefit');
   const contributions = slip.lines.filter((l) => l.kind === 'contribution');
+  const employerTaxes = slip.lines.filter((l) => l.kind === 'employer_tax');
   const tax = slip.lines.filter((l) => l.kind === 'tax');
   const after = slip.lines.filter((l) => l.kind === 'reimbursement' || l.kind === 'deduction');
   const cols = employer ? 6 : 5;
@@ -117,16 +120,37 @@ export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: {
             <dt>{t('Salarié', 'Employee')}</dt>
             <dd>{statusLabel}</dd>
           </div>
-          <div>
-            <dt>{t('Catégorie', 'Category')}</dt>
-            <dd>{category || t('Non précisée', 'Not set')}</dd>
-          </div>
-          <div>
-            <dt>{t('Personnes à charge, taux horaire', 'Dependants, hourly rate')}</dt>
-            <dd className="num">
-              {slip.dependents} · {money(slip.hourlyRate)} F/h
-            </dd>
-          </div>
+          {rules.categories ? (
+            <div>
+              <dt>{t('Catégorie', 'Category')}</dt>
+              <dd>{category || t('Non précisée', 'Not set')}</dd>
+            </div>
+          ) : (
+            <div>
+              <dt>{t('Pays', 'Country')}</dt>
+              <dd>{countryOf(rules.country).name[lang]}</dd>
+            </div>
+          )}
+          {rules.income_tax.family.method === 'deduction' ? (
+            <div>
+              <dt>{t('Personnes à charge, taux horaire', 'Dependants, hourly rate')}</dt>
+              <dd className="num">
+                {slip.dependents} · {money(slip.hourlyRate)} F/h
+              </dd>
+            </div>
+          ) : rules.income_tax.family.method !== 'none' ? (
+            <div>
+              <dt>{t('Parts, taux horaire', 'Tax parts, hourly rate')}</dt>
+              <dd className="num">
+                {slip.parts} · {money(slip.hourlyRate)} F/h
+              </dd>
+            </div>
+          ) : (
+            <div>
+              <dt>{t('Taux horaire', 'Hourly rate')}</dt>
+              <dd className="num">{money(slip.hourlyRate)} F/h</dd>
+            </div>
+          )}
         </dl>
 
         <table className="slip">
@@ -159,7 +183,9 @@ export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: {
             </tr>
             {group(t('Cotisations sociales', 'Social contributions'), '#e9b730')}
             {contributions.map(row)}
-            {group(t('Impôt sur le revenu', 'Income tax'), '#c8102e')}
+            {employerTaxes.length > 0 && group(t('Taxe patronale', 'Employer payroll tax'), '#6a6255')}
+            {employerTaxes.map(row)}
+            {group(pick(rules.texts.tax_group, lang) || t('Impôt sur le revenu', 'Income tax'), '#c8102e')}
             {tax.map(row)}
             {after.length > 0 && group(t('Hors brut', 'Not part of gross'), '#6a6255')}
             {after.map(row)}
@@ -171,11 +197,11 @@ export function Payslip({ slip, rules, statusLabel, category, shareUrl = '' }: {
                 <Amount value={slip.grossTotal + slip.reimbursements} />
               </td>
               <td className="neg">
-                <Amount value={slip.employeeContributions + slip.irpp + slip.benefitsInKind + slip.voluntaryPension + slip.otherDeductions} />
+                <Amount value={slip.employeeContributions + slip.incomeTax + slip.otherTaxes + slip.benefitsInKind + slip.voluntaryPension + slip.otherDeductions} />
               </td>
               {employer && (
                 <td className="col-er">
-                  <Amount value={slip.employerContributions} />
+                  <Amount value={slip.employerContributions + slip.employerTaxes} />
                 </td>
               )}
             </tr>

@@ -128,6 +128,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       employer: 0,
       explain: say(sen.explain, { rate: pct(senRate), years }) + tail,
       ref: sen.ref,
+      status: sen.status,
     });
   }
 
@@ -304,6 +305,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         explain: raised && wr?.explain_raised ? say(wr.explain_raised, vars) : say(l.explain, vars),
         ref: raised && wr?.ref ? wr.ref : (l.ref ?? sc.ref),
         purpose: l.purpose ? pick(l.purpose, lang) : undefined,
+        status: sc.status,
       });
     }
   }
@@ -336,6 +338,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       employer: amount,
       explain: say(et.explain, { rate: pct(opt.rate), option: pick(opt.label, lang) }),
       ref: et.ref,
+      purpose: et.purpose ? pick(et.purpose, lang) : undefined,
+      status: et.status,
     });
   }
 
@@ -490,6 +494,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     employer: 0,
     explain: exempt ? say(it.explain_exempt) : say(it.explain),
     ref: exempt ? it.ref_exempt : it.ref,
+    status: it.status,
   });
 
   // Flat taxes by income bracket and levies of given months, withheld with the income tax.

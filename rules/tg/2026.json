@@ -904,6 +904,86 @@
     "tax_exempt_note": {
       "fr": "Salaire d’apprenti sous contrat : exonéré",
       "en": "Apprentice: exempt"
+    },
+    "dependants_hint": {
+      "fr": "Conjoint sans revenu, enfants de moins de 21 ans (25 s'ils étudient), parents invalides qui vivent chez vous.",
+      "en": "A spouse with no income, children under 21 (25 if in education) and disabled relatives living with you."
+    },
+    "exceptional_hint": {
+      "fr": "Imposé à part, sans le compter comme s'il était touché douze fois.",
+      "en": "Taxed on its own, not as if you received it every month."
+    },
+    "meal_aside": {
+      "fr": "3 × le taux horaire du manœuvre",
+      "en": "3 × the labourer's hourly rate"
+    },
+    "meal_hint": {
+      "fr": "Après six heures de travail de nuit ou une très longue journée.",
+      "en": "After six hours of night work or a very long day."
+    },
+    "mission_hint": {
+      "fr": "Barème minimum de la convention : 3, 5 ou 10 fois le taux horaire de votre catégorie. Non imposé.",
+      "en": "Minimum rates under the agreement: 3, 5 or 10 times your category's hourly rate. Tax-free."
+    },
+    "voluntary_pension_hint": {
+      "fr": "Retenue sur le salaire, elle réduit l'impôt dans la limite de 6 % du revenu net.",
+      "en": "Deducted from your pay; it lowers your tax, up to 6% of net income."
+    },
+    "life_insurance_hint": {
+      "fr": "Contrat d'au moins six ans. Déductible jusqu'à {cap} pour vous (200 000 F plus 30 000 F par enfant).",
+      "en": "Policies of six years or more. Deductible up to {cap} in your case (200,000 F plus 30,000 F per child)."
+    },
+    "disclaimer_scope": {
+      "fr": "C’est une simulation pour un salarié du secteur privé au régime général (CNSS, AMU et impôt sur le revenu), d’après les textes en vigueur au Togo, vérifiés le",
+      "en": "This is a simulation for a private-sector employee under the general regime (CNSS, AMU and income tax), based on the laws in force in Togo, last checked on"
+    },
+    "disclaimer_limits": {
+      "fr": "Ne sont pas couverts : agents publics, indépendants, indemnités de fin de contrat. Deux points des textes admettent deux lectures ; le choix retenu est indiqué.",
+      "en": "Not covered: civil servants, the self-employed and end-of-contract payments. Two points in the law are open to interpretation; the reading used is stated."
+    },
+    "tax_group": {
+      "fr": "Impôt sur le revenu",
+      "en": "Income tax"
+    },
+    "tax_title": {
+      "fr": "L'impôt sur le revenu, pas à pas",
+      "en": "Income tax, step by step"
+    },
+    "understand_employer": {
+      "fr": "Payées par l’employeur en plus du brut : retraite, famille, accidents du travail, santé.",
+      "en": "Paid by the employer on top of gross pay: pension, family benefits, workplace injury, health."
+    },
+    "understand_contributions": {
+      "fr": "Retenues sur votre brut pour votre retraite (CNSS) et votre santé (AMU).",
+      "en": "Withheld from your gross for your pension (CNSS) and your health (AMU)."
+    },
+    "understand_tax": {
+      "fr": "Retenu à la source chaque mois et reversé à l’OTR.",
+      "en": "Withheld at source each month and paid to the OTR."
+    },
+    "understand_cost": {
+      "fr": "Le brut plus les charges patronales (CNSS et AMU) et les remboursements de frais. C’est ce que votre poste coûte vraiment, et ce qu’il faut avoir en tête pour négocier.",
+      "en": "Gross pay plus employer contributions (CNSS and AMU) and reimbursed expenses. It’s what your job really costs, worth bearing in mind when you negotiate."
+    },
+    "contributions_lead": {
+      "fr": "Elles financent votre retraite, les prestations familiales, les accidents du travail et votre assurance maladie. Elles se calculent sur le brut, jamais en dessous du SMIG, sans plafond.",
+      "en": "They fund your pension, family benefits, workplace injury cover and health insurance. They’re calculated on gross pay, never below the minimum wage, with no cap."
+    },
+    "fact_overtime": {
+      "fr": "heures supplémentaires de jour, de la 41e à la 48e heure puis au-delà ; +65 % à +100 % la nuit et les jours fériés",
+      "en": "daytime overtime, from the 41st to the 48th hour, then beyond; +65% to +100% at night and on public holidays"
+    },
+    "fact_seniority": {
+      "fr": "prime d'ancienneté : 2 % à deux ans, {ten} à dix ans, sur le minimum de la catégorie",
+      "en": "seniority bonus: 2% at two years, {ten} at ten years, on the category minimum"
+    },
+    "sources_lead": {
+      "fr": "Chaque taux du simulateur vient d’un texte officiel.",
+      "en": "Every rate in the simulator comes from an official text."
+    },
+    "open_questions_lead": {
+      "fr": "Les textes admettent deux lectures. Le choix du simulateur est indiqué.",
+      "en": "These points of law are open to interpretation. The simulator’s reading is stated."
     }
   },
   "refs": {
@@ -918,7 +998,173 @@
       "page": 27
     }
   },
-  "checks": [],
+  "checks": [
+    {
+      "what": {
+        "fr": "SMIG",
+        "en": "Minimum wage"
+      },
+      "value": {
+        "fr": "52 500 F par mois, 302,89 F de l’heure",
+        "en": "52,500 F a month, 302.89 F an hour"
+      },
+      "ref": {
+        "source": "arrete-3790-smig-2022",
+        "article": "art. 1",
+        "page": 1
+      }
+    },
+    {
+      "what": {
+        "fr": "Durée du travail",
+        "en": "Working week"
+      },
+      "value": {
+        "fr": "40 h par semaine",
+        "en": "40 h a week"
+      },
+      "ref": {
+        "source": "code-travail-2021",
+        "article": "art. 180",
+        "page": 29
+      }
+    },
+    {
+      "what": {
+        "fr": "Taux CNSS",
+        "en": "CNSS rates"
+      },
+      "value": {
+        "fr": "4 % salarié, 17,5 % employeur",
+        "en": "4% employee, 17.5% employer"
+      },
+      "ref": {
+        "source": "decret-2012-038-taux-cnss",
+        "article": "art. 1 à 3",
+        "page": 1
+      }
+    },
+    {
+      "what": {
+        "fr": "Assiette CNSS",
+        "en": "CNSS base"
+      },
+      "value": {
+        "fr": "tout le brut, plancher SMIG, sans plafond",
+        "en": "total gross pay, minimum wage floor, no cap"
+      },
+      "ref": {
+        "source": "code-securite-sociale-2011",
+        "article": "art. 12",
+        "page": 4
+      }
+    },
+    {
+      "what": {
+        "fr": "Taux AMU",
+        "en": "AMU rates"
+      },
+      "value": {
+        "fr": "5 % salarié, 5 % employeur",
+        "en": "5% employee, 5% employer"
+      },
+      "ref": {
+        "source": "decret-2023-096-taux-amu",
+        "article": "art. 12 et 29",
+        "page": 4
+      }
+    },
+    {
+      "what": {
+        "fr": "Déductions avant impôt",
+        "en": "Deductions before tax"
+      },
+      "value": {
+        "fr": "cotisations, 28 % jusqu’à 10 M, retraite volontaire, assurance vie",
+        "en": "contributions, 28% up to 10 M, voluntary pension, life insurance"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 26",
+        "page": 25
+      }
+    },
+    {
+      "what": {
+        "fr": "Charges de famille",
+        "en": "Dependants"
+      },
+      "value": {
+        "fr": "10 000 F par personne et par mois, 6 au plus",
+        "en": "10,000 F per person per month, up to 6"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 72 et 73",
+        "page": 40
+      }
+    },
+    {
+      "what": {
+        "fr": "Barème de l’IRPP",
+        "en": "Income tax brackets"
+      },
+      "value": {
+        "fr": "0 % à 35 %, par tranches annuelles",
+        "en": "0% to 35%, annual brackets"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 74",
+        "page": 41
+      }
+    },
+    {
+      "what": {
+        "fr": "Heures supplémentaires",
+        "en": "Overtime"
+      },
+      "value": {
+        "fr": "+20 %, +40 %, +65 %, +100 %",
+        "en": "+20%, +40%, +65%, +100%"
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 36",
+        "page": 35
+      }
+    },
+    {
+      "what": {
+        "fr": "Prime d’ancienneté",
+        "en": "Seniority bonus"
+      },
+      "value": {
+        "fr": "2 % à 2 ans, puis +1 point par an, 35 % au plus",
+        "en": "2% at 2 years, then +1 point a year, up to 35%"
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "art. 40",
+        "page": 39
+      }
+    },
+    {
+      "what": {
+        "fr": "Grille des salaires",
+        "en": "Pay scale"
+      },
+      "value": {
+        "fr": "E1 52 500 F à C4 246 500 F",
+        "en": "E1 52,500 F to C4 246,500 F"
+      },
+      "ref": {
+        "source": "ccit-2026",
+        "article": "annexe II",
+        "page": 72
+      }
+    }
+  ],
   "not_modeled": [
     "Agents publics (CRT, INAM), travailleurs indépendants (21,5 %) et de l'économie informelle (19,5 %) : autres régimes, pas encore couverts.",
     "Indemnités de fin de contrat : départ à la retraite imposé pour moitié (CGI art. 21), licenciement imposé en partie (art. 22).",
@@ -998,5 +1244,37 @@
       "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/arrete-3790-smig-2022.md",
       "title_en": "Order 3790 on the minimum wage"
     }
-  }
+  },
+  "facts": [
+    {
+      "k": {
+        "fr": "28 %",
+        "en": "28%"
+      },
+      "l": {
+        "fr": "abattement pour frais professionnels avant l’impôt, sur la part jusqu’à 10 M par an",
+        "en": "standard deduction for work expenses before tax, on income up to 10 M a year"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 26",
+        "page": 25
+      }
+    },
+    {
+      "k": {
+        "fr": "10 000 F",
+        "en": "10,000 F"
+      },
+      "l": {
+        "fr": "de revenu en moins par personne à charge et par mois, six au plus",
+        "en": "less taxable income per dependant per month, up to six"
+      },
+      "ref": {
+        "source": "cgi-lpf-2025",
+        "article": "art. 72 et 73",
+        "page": 40
+      }
+    }
+  ]
 }

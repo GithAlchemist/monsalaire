@@ -13,19 +13,19 @@ interface Step {
 }
 
 /** From what the employer spends to what lands in the account: each bar starts where the previous one ended. */
-export function Waterfall({ slip }: { slip: Payslip }) {
+export function Waterfall({ slip, taxName }: { slip: Payslip; taxName: string }) {
   const { t } = useRoute();
   const cost = slip.employerCost;
   const gross = slip.grossTotal + slip.reimbursements;
   const afterContrib = gross - slip.employeeContributions;
-  const afterTax = afterContrib - slip.irpp;
+  const afterTax = afterContrib - slip.incomeTax - slip.otherTaxes;
   const other = slip.netPay - afterTax;
   const steps: Step[] = [
     { name: t('Coût pour l’employeur', 'Cost to the employer'), from: 0, to: cost, color: 'var(--ink-3)', strong: true },
     { name: t('Charges patronales', 'Employer contributions'), from: gross, to: cost, color: 'var(--line-2)', sign: '−' },
     { name: slip.reimbursements ? t('Brut et remboursements', 'Gross and reimbursements') : t('Salaire brut', 'Gross salary'), from: 0, to: gross, color: 'var(--forest-3)', strong: true },
     { name: t('Vos cotisations', 'Your contributions'), from: afterContrib, to: gross, color: 'var(--gold)', sign: '−' },
-    { name: t('Impôt (IRPP)', 'Income tax (IRPP)'), from: afterTax, to: afterContrib, color: 'var(--red)', sign: '−' },
+    { name: `${t('Impôt', 'Income tax')} (${taxName})`, from: afterTax, to: afterContrib, color: 'var(--red)', sign: '−' },
   ];
   if (other)
     steps.push({
@@ -65,9 +65,13 @@ export function Hundred({ slip }: { slip: Payslip }) {
   const parts = [
     { v: slip.netPay, c: 'var(--brand)', label: t('Pour vous', 'You') },
     { v: slip.employeeContributions, c: 'var(--gold)', label: t('Vos cotisations', 'Your contributions') },
-    { v: slip.employerContributions, c: 'var(--line-2)', label: t('Charges patronales', 'Employer contributions') },
-    { v: slip.irpp, c: 'var(--red)', label: t('Impôt', 'Income tax') },
-    { v: Math.max(0, total - slip.netPay - slip.employeeContributions - slip.employerContributions - slip.irpp), c: 'var(--ink-3)', label: t('Avantages et retenues', 'Benefits and deductions') },
+    { v: slip.employerContributions + slip.employerTaxes, c: 'var(--line-2)', label: t('Charges patronales', 'Employer contributions') },
+    { v: slip.incomeTax + slip.otherTaxes, c: 'var(--red)', label: t('Impôt', 'Income tax') },
+    {
+      v: Math.max(0, total - slip.netPay - slip.employeeContributions - slip.employerContributions - slip.employerTaxes - slip.incomeTax - slip.otherTaxes),
+      c: 'var(--ink-3)',
+      label: t('Avantages et retenues', 'Benefits and deductions'),
+    },
   ];
   const raw = parts.map((p) => (p.v / total) * 100);
   const n = raw.map(Math.floor);
@@ -109,18 +113,20 @@ export function Hundred({ slip }: { slip: Payslip }) {
 export function TaxStairs({ slip }: { slip: Payslip }) {
   const { t } = useRoute();
   const { pct, money } = useFmt();
-  const maxRate = Math.max(...slip.irppBrackets.map((b) => b.rate), 0.35);
-  const active = [...slip.irppBrackets].reverse().find((b) => b.taxed > 0);
+  const maxRate = Math.max(...slip.taxBrackets.map((b) => b.rate));
+  const active = [...slip.taxBrackets].reverse().find((b) => b.taxed > 0);
+  const short = (n: number) => (n >= 1_000_000 ? `${n / 1_000_000} M` : `${n / 1000} k`);
   return (
     <div className="stairs" role="img" aria-label={t('Barème par tranches : la part de votre revenu dans chaque tranche', 'Tax brackets: how much of your income falls in each')}>
-      {slip.irppBrackets.map((b) => {
-        const size = b.to === null ? 10_000_000 : b.to - b.from;
+      {slip.taxBrackets.map((b) => {
+        // The open top bracket is drawn as wide as half its starting point (10 M for Togo's 20 M+).
+        const size = b.to === null ? b.from / 2 : b.to - b.from;
         const fill = Math.min(1, b.taxed / size);
         return (
           <div key={b.from} className={`stair${active === b && b.rate > 0 ? ' active' : ''}`} style={{ height: `${24 + (b.rate / maxRate) * 76}%` }} title={`${money(b.from)} ${t('à', 'to')} ${b.to ? money(b.to) : '…'}${t(' :', ':')} ${pct(b.rate, 0)}`}>
             <span className="rate">{pct(b.rate, 0)}</span>
             <span className="fill" style={{ height: `${fill * 100}%` }} />
-            <span className="lbl">{b.to === null ? '20 M+' : b.to >= 1_000_000 ? `${b.to / 1_000_000} M` : `${b.to / 1000} k`}</span>
+            <span className="lbl">{b.to === null ? `${short(b.from)}+` : short(b.to)}</span>
           </div>
         );
       })}

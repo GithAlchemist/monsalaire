@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Footer, Header } from './components/Chrome';
 import { baseForTargetNet, computePayslip, rulesFor } from './engine';
 import { makeFmt } from './format';
-import { RouterProvider, useRoute, type Lang, type Page } from './i18n';
-import { META } from './seo';
+import { COUNTRY_PAGES, RouterProvider, useRoute, type Lang, type Page } from './i18n';
+import { metaFor } from './seo';
 import { Contact } from './views/Contact';
 import { Home } from './views/Home';
 import { Sources } from './views/Sources';
@@ -27,18 +27,18 @@ function initialState(): AppState {
 }
 
 /** One React island per page: the static HTML is rendered with the defaults, the browser then restores the simulation. */
-export default function App({ lang, page }: { lang: Lang; page: Page }) {
+export default function App({ lang, page, country = 'TG' }: { lang: Lang; page: Page; country?: string }) {
   return (
-    <RouterProvider lang={lang} page={page}>
+    <RouterProvider lang={lang} page={page} country={country}>
       <Shell />
     </RouterProvider>
   );
 }
 
 function Shell() {
-  const { page, lang, t } = useRoute();
-  const rules = useMemo(() => rulesFor(today), []);
-  const [s, setS] = useState<AppState>(defaultState);
+  const { page, lang, t, country, setCountry } = useRoute();
+  const rules = useMemo(() => rulesFor(today, country), [country]);
+  const [s, setS] = useState<AppState>(() => ({ ...defaultState(), country }));
   const [ready, setReady] = useState(false);
   const set = (patch: Partial<AppState>) => setS((prev) => ({ ...prev, ...patch }));
 
@@ -46,10 +46,20 @@ function Shell() {
   const slip = useMemo(() => computePayslip(toInput({ ...s, base: computedBase }), rules, lang), [s, computedBase, rules, lang]);
 
   // Read the shared link or the last simulation before the first paint, so the defaults never overwrite it.
+  // On a country page the address decides the country; elsewhere the simulation's country is kept.
   useLayoutEffect(() => {
-    setS(initialState());
+    const init = initialState();
+    if (COUNTRY_PAGES.includes(page)) init.country = country;
+    else setCountry(init.country);
+    setS(init);
     setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The country picker and the back button change the route: the simulation follows.
+  useEffect(() => {
+    setS((prev) => (prev.country === country ? prev : { ...prev, country }));
+  }, [country]);
 
   useEffect(() => {
     if (!ready) return;
@@ -65,15 +75,15 @@ function Shell() {
   // A shared link opened in a tab already on the site only changes the hash: read it again.
   useEffect(() => {
     const onHash = () => {
-      if (window.location.hash.length > 1 && window.location.hash.slice(1) !== encode(s)) setS(decode(window.location.hash));
+      if (window.location.hash.length > 1 && window.location.hash.slice(1) !== encode(s)) setS({ ...decode(window.location.hash), country });
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, [s]);
+  }, [s, country]);
 
   useEffect(() => {
-    document.title = META[lang][page].title;
-  }, [page, lang]);
+    document.title = metaFor(country, lang, page).title;
+  }, [page, lang, country]);
 
   // What the share menu and the printed or PDF payslip point back to: this page with the simulation in the address.
   const shareUrl = ready && typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}#${encode(s)}` : '';

@@ -1,15 +1,17 @@
 import { allPosts } from '../blog/data';
 import { articlePath, isoDate, rssPath } from '../blog/lib';
 import { themeName } from '../blog/themes';
-import { rulesFor, type Ref } from '../engine';
+import { countryOf, LIVE } from '../countries';
+import { rulesFor, type Ref, type Rules } from '../engine';
+import { pathOf } from '../i18n';
 import { SITE } from '../seo';
 
 /**
  * llms.txt: a plain summary of the site for AI assistants, with the current key figures generated from the rules
  * file (never typed by hand here), each followed by the official text, article and page it comes from.
  */
-export async function GET() {
-  const r = rulesFor(new Date().toISOString().slice(0, 10));
+/** Key figures of one country, generated from its rules file, each followed by its official text, article and page. */
+function keyFigures(r: Rules): string {
   const pct = (x: number) => `${+(x * 100).toFixed(2)}%`;
   const f = (n: number) => `${n.toLocaleString('en-GB')} FCFA`;
   const cite = (ref?: Ref) => {
@@ -17,16 +19,48 @@ export async function GET() {
     const src = r.sources[ref.source];
     return src ? ` (source: ${src.title_en ?? src.title}, ${ref.article}${ref.page ? `, p. ${ref.page}` : ''}: ${src.url}${ref.page ? `#page-${ref.page}` : ''})` : '';
   };
-  const cnss = r.social.cnss;
-  const employer = cnss.employer.map((c) => `${c.label_en ?? c.label} ${pct(c.rate)}`).join(', ');
+  const it = r.income_tax;
+  const period = it.period === 'annual' ? 'yearly' : 'monthly';
   let low = 0;
-  const brackets = r.irpp.brackets
+  const brackets = it.brackets
     .map((b) => {
-      const line = b.up_to === null ? `- above ${f(low)}: ${pct(b.rate)}` : `- ${f(low)} to ${f(b.up_to)}: ${pct(b.rate)}`;
+      const line = b.up_to === null ? `  - above ${f(low)}: ${pct(b.rate)}` : `  - ${f(low)} to ${f(b.up_to)}: ${pct(b.rate)}`;
       low = b.up_to ?? low;
       return line;
     })
     .join('\n');
+  const lines: string[] = [];
+  lines.push(`- Minimum wage (SMIG): ${f(r.minimum_wage.smig_monthly)} a month${r.minimum_wage.smig_hourly ? `, ${r.minimum_wage.smig_hourly} FCFA an hour` : ''}${cite(r.minimum_wage.ref)}.`);
+  lines.push(`- Legal working week: ${r.working_time.weekly_hours} hours${cite(r.working_time.ref_hours)}.`);
+  for (const sc of r.contributions) {
+    const emp = sc.lines.filter((l) => l.employee_rate).map((l) => `${l.label_en ?? l.label} ${pct(l.employee_rate!)}`);
+    const er = sc.lines
+      .filter((l) => l.employer_rate !== undefined)
+      .map((l) => `${l.label_en ?? l.label} ${l.work_risk && r.work_risk?.mode === 'rate' ? `${pct(r.work_risk.options[0].value)} to ${pct(r.work_risk.options[r.work_risk.options.length - 1].value)} depending on the business` : pct(l.employer_rate!)}`);
+    const floor = sc.floor === 'minimum_wage' ? ', never below the minimum wage' : '';
+    const cap = sc.ceiling === null ? ', no ceiling' : `, up to ${f(sc.ceiling)} a month`;
+    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${er.join(', ') || 'none'}${floor}${cap}${cite(sc.ref)}.`);
+  }
+  for (const et of r.employer_taxes) lines.push(`- ${et.label_en ?? et.label}: ${et.options.filter((o) => o.rate).map((o) => `${pct(o.rate)} (${o.hint?.en ?? o.label.en})`).join(', ')}, paid by the employer${cite(et.ref)}.`);
+  const steps = it.steps
+    .map((st) => {
+      if (st.kind === 'contributions') return 'minus the employee contributions';
+      if (st.kind === 'percent') return `minus a ${pct(st.rate)} allowance${st.cap_income ? ` (on the part up to ${f(st.cap_income)})` : ''}${st.cap_amount ? ` (at most ${f(st.cap_amount)})` : ''}`;
+      if (st.kind === 'per_dependant') return `minus ${f(st.amount_per_month)} a month per dependant (${st.max} at most)`;
+      return '';
+    })
+    .filter(Boolean);
+  lines.push(
+    `- ${it.label.en}, worked out on a ${period} basis and withheld monthly. Taxable income: ${period} taxable pay${steps.length ? `, ${steps.join(', ')}` : ', with nothing deducted'}${cite(it.ref_deductions ?? it.ref)}. ${it.period === 'annual' ? 'Yearly' : 'Monthly'} brackets${cite(it.ref)}:\n${brackets}`,
+  );
+  for (const lv of it.levies) lines.push(`- ${lv.label_en ?? lv.label}: ${f(lv.amount)}${cite(lv.ref)}.`);
+  return lines.join('\n');
+}
+
+export async function GET() {
+  const today = new Date().toISOString().slice(0, 10);
+  const all = LIVE.map((c) => ({ c, r: rulesFor(today, c.code) }));
+  const names = LIVE.map((c) => c.name.en).join(' and ');
 
   // Every published article, English first, with its date, theme and summary.
   const posts = (await allPosts()).sort((a, b) => (a.lang === b.lang ? 0 : a.lang === 'en' ? -1 : 1));
@@ -44,29 +78,29 @@ ${posts
 `
     : '';
 
+  const countryPages = all
+    .map(({ c }) => {
+      const home = SITE + (pathOf('fr', 'home', c.code) === '/' ? '' : pathOf('fr', 'home', c.code));
+      return `- ${c.name.en}: [simulator, French](${home}), [English](${SITE}${pathOf('en', 'home', c.code)}), [how it is computed](${SITE}${pathOf('en', 'understand', c.code)}), [official texts](${SITE}${pathOf('en', 'sources', c.code)}).`;
+    })
+    .join('\n');
+  const figures = all
+    .map(({ c, r: cr }) => `## Key figures for ${c.name.en} (${cr.valid_from.slice(0, 4)}, rules ${cr.version}, checked ${cr.verified_on})\n\n${keyFigures(cr)}`)
+    .join('\n\n');
+
   const body = `# monsalaire
 
-> Free, open-source payslip simulator for Togo, published by Aconta (${'https://aconta.io'}). It computes gross to net pay, income tax (IRPP), CNSS and AMU contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en.
+> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en. Coming next: ${['GA', 'SN', 'CI'].map((code) => countryOf(code).name.en).join(', ')}.
 
-Rules version ${r.version}, checked against the official texts on ${r.verified_on}. Indicative simulation: it does not replace an employer's payslip.
+Indicative simulation: it does not replace an employer's payslip. Each country's rules file carries its own version and checking date, given below.
 
 ## Pages
 
-- [Simulator (French)](${SITE}): type a salary, the payslip updates live.
-- [Simulator (English)](${SITE}/en)
-- [How it is computed](${SITE}/en/understand) ([French](${SITE}/comprendre)): from gross to net, step by step.
-- [Official texts](${SITE}/en/sources) ([French](${SITE}/textes)): the archived texts and the page of each rule.
+${countryPages}
 - [Articles (French)](${SITE}/articles) and [articles (English)](${SITE}/en/articles): dated, sourced articles on pay in Togo and French-speaking Africa. RSS: ${SITE}${rssPath('fr')} and ${SITE}${rssPath('en')}.
-- [Source code and rules file](https://github.com/GithAlchemist/monsalaire): MIT licence; the legal parameters live in rules/tg/${r.valid_from.slice(0, 4)}.json.
+- [Source code and rules files](https://github.com/GithAlchemist/monsalaire): MIT licence; the legal parameters live in rules/<country>/<year>.json (${all.map(({ c, r: cr }) => `rules/${c.code.toLowerCase()}/${cr.valid_from.slice(0, 4)}.json`).join(', ')}).
 
-## Key figures for Togo (${r.valid_from.slice(0, 4)})
-
-- Minimum wage (SMIG): ${f(r.minimum_wage.smig_monthly)} a month, ${r.minimum_wage.smig_hourly} FCFA an hour${cite(r.minimum_wage.ref)}.
-- CNSS, employee: ${cnss.employee.map((c) => pct(c.rate)).join(' + ')} of gross pay (pension). Employer: ${employer}${cnss.ceiling === null ? ". No ceiling" : ""}${cite(cnss.ref)}.
-- AMU (universal health insurance): ${pct(r.social.amu.employee_rate)} employee and ${pct(r.social.amu.employer_rate)} employer${cite(r.social.amu.ref)}.
-- Income tax (IRPP), computed over the year and withheld monthly. Taxable income = yearly salary minus the employee contributions, minus a ${pct(r.irpp.flat_allowance.rate)} standard deduction for work expenses (on the part up to ${f(r.irpp.flat_allowance.cap_income)}), minus ${f(r.irpp.dependents.amount_per_month)} a month per dependant (${r.irpp.dependents.max} at most)${cite(r.irpp.ref_deductions)}. Yearly brackets:
-${brackets}
-  Brackets${cite(r.irpp.ref)}.
+${figures}
 ${articles}`;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

@@ -109,6 +109,8 @@ export interface WorkRisk {
 /** A tax paid by the employer on the payroll (VPS in Benin, FDFP in Côte d'Ivoire...), outside social security. */
 export interface EmployerTax {
   id: string;
+  /** What it pays for, shown on How it works. */
+  purpose?: Text;
   label: string;
   label_en?: string;
   /** Base id: usually the income tax base. */
@@ -306,6 +308,7 @@ export interface Check {
   what: Text;
   value: Text;
   ref: Ref;
+  status?: Status;
 }
 
 export interface Rules {
@@ -346,6 +349,8 @@ export interface Rules {
   /** Refs used by some texts (other deductions...). */
   refs: Record<string, Ref>;
   checks: Check[];
+  /** Key figures of How it works, after the SMIG, hours, overtime and seniority ones built from the data. */
+  facts?: { k: Text; l: Text; ref: Ref }[];
   not_modeled: string[];
   not_modeled_en?: string[];
   open_questions: string[];
@@ -420,6 +425,8 @@ export interface PayLine {
   ref?: Ref;
   /** What the line pays for (contributions), for How it works. */
   purpose?: string;
+  /** Status of the rule behind the line: "to_verify" is shown as such on the payslip. */
+  status?: Status;
 }
 
 export interface TaxStepView {

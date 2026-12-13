@@ -1,4 +1,4 @@
-import type { Lang, Page } from './i18n';
+import { COUNTRY_PAGES, type Lang, type Page } from './i18n';
 
 /** Public address of the site: canonical links, sitemap and social previews are built from it. */
 export const SITE = 'https://monsalaire.aconta.io';
@@ -70,3 +70,50 @@ export const META: Record<Lang, Record<Page, { title: string; description: strin
     },
   },
 };
+
+type Meta = { title: string; description: string };
+
+/** Titles and descriptions of the country pages (simulator, How it works, Legal texts) of every country but Togo. */
+export const COUNTRY_META: Record<string, Record<Lang, Partial<Record<Page, Meta>>>> = {
+  BJ: {
+    fr: {
+      home: {
+        title: 'monsalaire · calcul du salaire net au Bénin (ITS, CNSS, VPS)',
+        description:
+          'Simulateur gratuit de bulletin de paie au Bénin : du brut au net, ITS, CNSS, versement patronal et coût employeur calculés sous vos yeux. Chaque ligne cite l’article et la page du texte officiel.',
+      },
+      understand: {
+        title: 'Comprendre le calcul du salaire au Bénin · monsalaire',
+        description:
+          'Comment passe-t-on du brut au net au Bénin ? Cotisations CNSS, barème mensuel de l’ITS, versement patronal et coût employeur, expliqués pas à pas avec un exemple chiffré.',
+      },
+      sources: {
+        title: 'Les textes officiels de la paie au Bénin · monsalaire',
+        description:
+          'Code général des impôts, loi de finances 2026, Code de sécurité sociale, Code du travail, décret sur le SMIG, convention collective : les textes archivés et la page où se trouve chaque règle.',
+      },
+    },
+    en: {
+      home: {
+        title: 'monsalaire · Benin net salary calculator (ITS, CNSS, VPS)',
+        description:
+          'Free payslip calculator for Benin: gross to net pay, wage tax (ITS), CNSS, the employer payroll tax and employer cost, worked out as you type. Every line cites the article and page of the official text.',
+      },
+      understand: {
+        title: 'How pay is calculated in Benin · monsalaire',
+        description:
+          'How does gross pay become net pay in Benin? CNSS contributions, the monthly ITS bands, the employer payroll tax and employer cost, explained step by step with a worked example.',
+      },
+      sources: {
+        title: 'Official texts behind payroll in Benin · monsalaire',
+        description:
+          'Tax code, 2026 finance law, social security code, labour code, minimum wage decree and collective agreement: the texts, archived, and the page where each rule is found.',
+      },
+    },
+  },
+};
+
+/** Title and description of a page: the country's own for its country pages, the site's for the others (and Togo). */
+export function metaFor(country: string, lang: Lang, page: Page): Meta {
+  return (COUNTRY_PAGES.includes(page) && COUNTRY_META[country]?.[lang]?.[page]) || META[lang][page];
+}

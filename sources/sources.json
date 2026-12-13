@@ -2,6 +2,7 @@
   {
     "id": "cgi-lpf-2025",
     "country": "TG",
+    "topic": "tax",
     "title": "Code général des impôts et Livre des procédures fiscales, mis à jour septembre 2025",
     "publisher": "Office Togolais des Recettes (OTR)",
     "date": "2025-09-18",
@@ -23,6 +24,7 @@
   {
     "id": "otr-cahier-fiscal-2026",
     "country": "TG",
+    "topic": "tax",
     "title": "Cahier fiscal : principales dispositions de la loi de finances 2026",
     "publisher": "Office Togolais des Recettes (OTR)",
     "date": "2026-10-30",
@@ -42,6 +44,7 @@
   {
     "id": "ccit-2026",
     "country": "TG",
+    "topic": "labour",
     "title": "Convention collective interprofessionnelle du Togo (2026), déposée au greffe du Tribunal du travail de Lomé le 19 mai 2026 sous le n° 001",
     "publisher": "Partenaires sociaux, Direction générale du travail",
     "date": "2026-05-19",
@@ -67,6 +70,7 @@
   {
     "id": "ccit-2011",
     "country": "TG",
+    "topic": "labour",
     "title": "Convention collective interprofessionnelle du Togo (2011), remplacée le 20 mai 2026",
     "publisher": "Partenaires sociaux",
     "date": "2011-12-12",
@@ -85,6 +89,7 @@
   {
     "id": "code-securite-sociale-2011",
     "country": "TG",
+    "topic": "social",
     "title": "Loi n° 2011-006 du 21 février 2011 portant Code de sécurité sociale au Togo",
     "publisher": "CNSS",
     "date": "2011-02-21",
@@ -107,6 +112,7 @@
   {
     "id": "decret-2012-038-taux-cnss",
     "country": "TG",
+    "topic": "social",
     "title": "Décret n° 2012-038/PR du 27 juin 2012 portant révision des taux de cotisations à la CNSS (JORT du 21 septembre 2012)",
     "publisher": "Journal officiel de la République togolaise",
     "date": "2012-06-27",
@@ -126,6 +132,7 @@
   {
     "id": "arrete-2012-003-risques-professionnels",
     "country": "TG",
+    "topic": "social",
     "title": "Arrêté n° 003/2012/MTESS/CAB/DGTLS du 19 janvier 2012 : majoration du taux de la branche risques professionnels",
     "publisher": "Ministère du Travail (CNSS)",
     "date": "2012-01-19",
@@ -145,6 +152,7 @@
   {
     "id": "arrete-2012-002-application-css",
     "country": "TG",
+    "topic": "social",
     "title": "Arrêté n° 002/2012/MTESS d'application du Code de sécurité sociale",
     "publisher": "Ministère du Travail (CNSS)",
     "date": "2012",
@@ -164,6 +172,7 @@
   {
     "id": "loi-2021-022-amu",
     "country": "TG",
+    "topic": "social",
     "title": "Loi n° 2021-022 du 18 octobre 2021 instituant l'assurance maladie universelle",
     "publisher": "Assemblée nationale (copie CNSS)",
     "date": "2021-10-18",
@@ -183,6 +192,7 @@
   {
     "id": "decret-2023-096-taux-amu",
     "country": "TG",
+    "topic": "social",
     "title": "Décret n° 2023-096/PR du 4 octobre 2023 fixant les taux, montants et modalités de recouvrement des cotisations AMU (JORT du 25 novembre 2023)",
     "publisher": "Journal officiel de la République togolaise",
     "date": "2023-10-04",
@@ -207,6 +217,7 @@
   {
     "id": "decret-2023-097-gestion-amu",
     "country": "TG",
+    "topic": "social",
     "title": "Décret n° 2023-097/PR confiant la gestion de l'AMU à l'INAM et à la CNSS",
     "publisher": "CNSS",
     "date": "2023-10-04",
@@ -226,6 +237,7 @@
   {
     "id": "code-travail-2021",
     "country": "TG",
+    "topic": "labour",
     "title": "Loi n° 2021-012 du 18 juin 2021 portant Code du travail (JORT du 18 juin 2021)",
     "publisher": "Journal officiel de la République togolaise",
     "date": "2021-06-18",
@@ -249,6 +261,7 @@
   {
     "id": "arrete-3790-smig-2022",
     "country": "TG",
+    "topic": "labour",
     "title": "Arrêté n° 3790/MFPTDS/DGT du 31 décembre 2022 portant révision du SMIG et du SMAG",
     "publisher": "Ministère de la Fonction publique, du Travail et du Dialogue social",
     "date": "2022-12-31",
@@ -268,6 +281,7 @@
   {
     "id": "bj-cgi-2025",
     "country": "BJ",
+    "topic": "tax",
     "title": "Code général des impôts de la République du Bénin, édition officielle 2025",
     "publisher": "Ministère de l'Économie et des Finances, Direction générale des impôts",
     "date": "2025-01-01",
@@ -291,6 +305,7 @@
   {
     "id": "bj-loi-finances-2026",
     "country": "BJ",
+    "topic": "tax",
     "title": "Loi n° 2025-22 du 8 décembre 2025 portant loi de finances pour la gestion 2026",
     "publisher": "Présidence de la République, publiée par la Direction générale du budget",
     "date": "2025-12-08",
@@ -311,6 +326,7 @@
   {
     "id": "bj-code-securite-sociale-2003",
     "country": "BJ",
+    "topic": "social",
     "title": "Loi n° 98-019 du 21 mars 2003 portant code de sécurité sociale en République du Bénin",
     "publisher": "Secrétariat général du Gouvernement",
     "date": "2003-03-21",
@@ -333,6 +349,7 @@
   {
     "id": "bj-cnss-taux",
     "country": "BJ",
+    "topic": "social",
     "title": "CNSS du Bénin : procédure de recouvrement des cotisations (taux de cotisation)",
     "publisher": "Caisse nationale de sécurité sociale du Bénin",
     "date": "2026-12-13",
@@ -354,6 +371,7 @@
   {
     "id": "bj-projet-code-securite-sociale-1996",
     "country": "BJ",
+    "topic": "social",
     "title": "Décret n° 96-488 du 30 octobre 1996 portant transmission à l'Assemblée nationale du projet de code de sécurité sociale",
     "publisher": "Secrétariat général du Gouvernement",
     "date": "1996-10-30",
@@ -374,6 +392,7 @@
   {
     "id": "bj-decret-2022-692-smig",
     "country": "BJ",
+    "topic": "labour",
     "title": "Décret n° 2022-692 du 7 décembre 2022 portant relèvement du salaire minimum interprofessionnel garanti",
     "publisher": "Secrétariat général du Gouvernement",
     "date": "2022-12-07",
@@ -394,6 +413,7 @@
   {
     "id": "bj-code-travail-1998",
     "country": "BJ",
+    "topic": "labour",
     "title": "Loi n° 98-004 du 27 janvier 1998 portant code du travail en République du Bénin",
     "publisher": "Secrétariat général du Gouvernement",
     "date": "1998-01-27",
@@ -416,6 +436,7 @@
   {
     "id": "bj-ccgt-2005",
     "country": "BJ",
+    "topic": "labour",
     "title": "Convention collective générale du travail du 30 décembre 2005 applicable aux entreprises des secteurs privé et parapublic",
     "publisher": "Conseil national du patronat et centrales syndicales, approuvée par le Ministre du Travail ; copie publiée par WageIndicator",
     "date": "2005-12-30",

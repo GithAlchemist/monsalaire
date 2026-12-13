@@ -1,8 +1,9 @@
 ---
 import '../styles.css';
+import { countryOf, DEFAULT_COUNTRY, LIVE } from '../countries';
 import { rulesFor } from '../engine';
-import { PATHS, type Lang, type Page } from '../i18n';
-import { ACONTA, META, SITE } from '../seo';
+import { PATHS, pathOf, type Lang, type Page } from '../i18n';
+import { ACONTA, metaFor, SITE } from '../seo';
 
 /**
  * Head of every page. The simulator pages pass `page` and get their title, description, addresses and preview
@@ -11,6 +12,8 @@ import { ACONTA, META, SITE } from '../seo';
 interface Props {
   lang: Lang;
   page?: Page;
+  /** Country of a country page (simulator, How it works, Legal texts); Togo by default. */
+  country?: string;
   title?: string;
   description?: string;
   /** Address of this page (e.g. /articles/smig-togo-2026); defaults to PATHS[lang][page]. */
@@ -29,16 +32,16 @@ interface Props {
   /** schema.org type of the page: WebPage by default, CollectionPage for lists of articles. */
   pageType?: 'WebPage' | 'CollectionPage';
 }
-const { lang, page, ogType = 'website', article, noindex = false } = Astro.props;
+const { lang, page, ogType = 'website', article, noindex = false, country = DEFAULT_COUNTRY } = Astro.props;
 const abs = (path: string) => SITE + (path === '/' ? '' : path);
-const meta = page ? META[lang][page] : { title: Astro.props.title ?? 'monsalaire', description: Astro.props.description ?? '' };
+const meta = page ? metaFor(country, lang, page) : { title: Astro.props.title ?? 'monsalaire', description: Astro.props.description ?? '' };
 const title = Astro.props.title ?? meta.title;
 const description = Astro.props.description ?? meta.description;
-const path = Astro.props.path ?? (page ? PATHS[lang][page] : '/');
+const path = Astro.props.path ?? (page ? pathOf(lang, page, country) : '/');
 const canonical = abs(path);
-const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? (page ? { fr: PATHS.fr[page], en: PATHS.en[page] } : { [lang]: path });
+const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? (page ? { fr: pathOf('fr', page, country), en: pathOf('en', page, country) } : { [lang]: path });
 const xDefault = alternates.fr ?? alternates.en;
-const rules = rulesFor(new Date().toISOString().slice(0, 10));
+const rules = rulesFor(new Date().toISOString().slice(0, 10), country);
 const ogImage = Astro.props.ogImage ?? `${SITE}/og-${lang}.png`;
 const rss = `${PATHS[lang].articles}/rss.xml`;
 
@@ -80,7 +83,7 @@ if (page === 'home') {
     license: 'https://opensource.org/licenses/MIT',
     codeRepository: 'https://github.com/GithAlchemist/monsalaire',
     inLanguage: lang,
-    areaServed: { '@type': 'Country', name: 'Togo' },
+    areaServed: { '@type': 'Country', name: countryOf(country).name[lang] },
     publisher: { '@id': `${ACONTA}/#organization` },
   });
 }
@@ -89,9 +92,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 // Before the first paint: apply the stored theme, and send a first visit to "/" from a non-French device to /en
 // (never for crawlers, so search engines index the French home as it is).
 const headScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('monsalaire-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}
-if(location.pathname!=='/')return;if(/bot|crawl|spider|slurp|google|bing|yandex|duckduck|baidu|facebook|linkedin|whatsapp|telegram|twitter|gpt|claude|anthropic|perplexity|preview/i.test(navigator.userAgent))return;
+var homes=${JSON.stringify(Object.fromEntries(LIVE.map((c) => [pathOf('fr', 'home', c.code), pathOf('en', 'home', c.code)])))};var to=homes[location.pathname.replace(/\\/+$/,'')||'/'];if(!to)return;if(/bot|crawl|spider|slurp|google|bing|yandex|duckduck|baidu|facebook|linkedin|whatsapp|telegram|twitter|gpt|claude|anthropic|perplexity|preview/i.test(navigator.userAgent))return;
 var s=null;try{s=localStorage.getItem('monsalaire-lang')}catch(e){}var n=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
-var w=s==='en'||s==='fr'?s:(n.indexOf('fr')===0?'fr':'en');if(w==='en')location.replace('/en'+location.hash)})();`;
+var w=s==='en'||s==='fr'?s:(n.indexOf('fr')===0?'fr':'en');if(w==='en')location.replace(to+location.hash)})();`;
 ---
 
 <!doctype html>

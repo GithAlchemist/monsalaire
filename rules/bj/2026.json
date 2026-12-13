@@ -182,6 +182,10 @@
       "id": "vps",
       "label": "Versement patronal sur salaires (VPS)",
       "label_en": "Employer payroll tax (VPS)",
+      "purpose": {
+        "fr": "Budget de l’État : taxe sur la masse salariale",
+        "en": "State budget: a tax on the payroll"
+      },
       "base": "tax",
       "options": [
         {
@@ -681,6 +685,66 @@
     "tax_base_note": {
       "fr": "Brut imposable, avantages en nature compris : ni abattement ni déduction des cotisations",
       "en": "Taxable gross, benefits in kind included: no standard deduction, contributions not deducted"
+    },
+    "exceptional_hint": {
+      "fr": "Imposé avec une atténuation : l'impôt du mois suit le taux moyen de vos douze derniers mois.",
+      "en": "Taxed with relief: the month’s tax follows the average rate of your last twelve months."
+    },
+    "month_hint": {
+      "fr": "La redevance ORTB s'ajoute à l'ITS en mars (1 000 F) et en juin (3 000 F).",
+      "en": "The ORTB levy is added to the ITS in March (1,000 F) and June (3,000 F)."
+    },
+    "disclaimer_scope": {
+      "fr": "C’est une simulation pour un salarié du secteur privé au régime général (CNSS, impôt sur les traitements et salaires, versement patronal), d’après les textes en vigueur au Bénin, vérifiés le",
+      "en": "This is a simulation for a private-sector employee under the general regime (CNSS, wage tax and employer payroll tax), based on the laws in force in Benin, last checked on"
+    },
+    "disclaimer_limits": {
+      "fr": "Ne sont pas couverts : agents publics, indépendants, apprentis et stagiaires, indemnités de fin de carrière. Quelques points restent à vérifier (décret des taux CNSS, prime d’ancienneté) ; ils sont signalés.",
+      "en": "Not covered: civil servants, the self-employed, apprentices and interns, and end-of-career payments. A few points still need checking (the CNSS rates decree, the seniority bonus); they are flagged."
+    },
+    "tax_group": {
+      "fr": "Impôt sur les salaires",
+      "en": "Tax on wages"
+    },
+    "tax_title": {
+      "fr": "L’impôt sur les salaires, pas à pas",
+      "en": "Tax on wages, step by step"
+    },
+    "understand_employer": {
+      "fr": "Payées par l’employeur en plus du brut : retraite, prestations familiales, accidents du travail, et le versement patronal sur les salaires.",
+      "en": "Paid by the employer on top of gross pay: pension, family benefits, workplace injury, and the employer payroll tax."
+    },
+    "understand_contributions": {
+      "fr": "Retenues sur votre brut pour votre retraite (CNSS).",
+      "en": "Withheld from your gross for your pension (CNSS)."
+    },
+    "understand_tax": {
+      "fr": "Retenu à la source chaque mois et reversé à la Direction générale des impôts.",
+      "en": "Withheld at source each month and paid to the DGI, Benin’s tax authority."
+    },
+    "understand_cost": {
+      "fr": "Le brut plus les charges patronales (CNSS et versement patronal) et les remboursements de frais. C’est ce que votre poste coûte vraiment, et ce qu’il faut avoir en tête pour négocier.",
+      "en": "Gross pay plus employer charges (CNSS and the payroll tax) and reimbursed expenses. It’s what your job really costs, worth bearing in mind when you negotiate."
+    },
+    "contributions_lead": {
+      "fr": "Elles financent votre retraite, les prestations familiales et les accidents du travail. Elles se calculent sur toute la rémunération, avantages en nature compris, sans plancher ni plafond.",
+      "en": "They fund your pension, family benefits and workplace injury cover. They’re charged on all your pay, benefits in kind included, with no floor and no cap."
+    },
+    "fact_overtime": {
+      "fr": "heures supplémentaires de jour, de la 41e à la 48e heure puis au-delà ; +50 % à +100 % la nuit, le dimanche et les jours fériés",
+      "en": "daytime overtime, from the 41st to the 48th hour, then beyond; +50% to +100% at night, on Sundays and public holidays"
+    },
+    "fact_seniority": {
+      "fr": "prime d'ancienneté : 3 % à trois ans, {ten} à dix ans, sur le salaire de base (à vérifier)",
+      "en": "seniority bonus: 3% at three years, {ten} at ten years, on the base salary (to be checked)"
+    },
+    "sources_lead": {
+      "fr": "Chaque taux du simulateur vient d’un texte officiel ou de la publication officielle de l’organisme qui l’applique ; ce qui reste à vérifier est signalé.",
+      "en": "Every rate in the simulator comes from an official text or from the official publication of the body that applies it; anything still to be checked is flagged."
+    },
+    "open_questions_lead": {
+      "fr": "Points à trancher ou à vérifier. Le choix du simulateur est indiqué.",
+      "en": "Points still to settle or check. The simulator’s choice is stated."
     }
   },
   "refs": {
@@ -695,7 +759,219 @@
       "page": 42
     }
   },
-  "checks": [],
+  "checks": [
+    {
+      "what": {
+        "fr": "SMIG",
+        "en": "Minimum wage"
+      },
+      "value": {
+        "fr": "52 000 F par mois, depuis le 1er janvier 2023",
+        "en": "52,000 F a month, since 1 January 2023"
+      },
+      "ref": {
+        "source": "bj-decret-2022-692-smig",
+        "article": "art. 1",
+        "page": 1
+      }
+    },
+    {
+      "what": {
+        "fr": "Durée du travail",
+        "en": "Working week"
+      },
+      "value": {
+        "fr": "40 h par semaine",
+        "en": "40 h a week"
+      },
+      "ref": {
+        "source": "bj-code-travail-1998",
+        "article": "art. 142",
+        "page": 27
+      }
+    },
+    {
+      "what": {
+        "fr": "Heures supplémentaires",
+        "en": "Overtime"
+      },
+      "value": {
+        "fr": "+12 %, +35 %, +50 %, +100 % au moins",
+        "en": "at least +12%, +35%, +50%, +100%"
+      },
+      "ref": {
+        "source": "bj-code-travail-1998",
+        "article": "art. 147",
+        "page": 28
+      }
+    },
+    {
+      "what": {
+        "fr": "Taux CNSS",
+        "en": "CNSS rates"
+      },
+      "value": {
+        "fr": "3,6 % salarié ; employeur 6,4 % pensions, 9 % prestations familiales, 1 à 4 % risques professionnels (publication de la CNSS)",
+        "en": "3.6% employee; employer 6.4% pension, 9% family benefits, 1% to 4% occupational risks (as published by the CNSS)"
+      },
+      "ref": {
+        "source": "bj-cnss-taux",
+        "article": "taux de cotisation",
+        "page": 1
+      }
+    },
+    {
+      "what": {
+        "fr": "Mêmes taux, texte",
+        "en": "Same rates, in a text"
+      },
+      "value": {
+        "fr": "projet de code de sécurité sociale de 1996, art. 22 (le décret d’application n’a pas été retrouvé)",
+        "en": "1996 draft social security code, art. 22 (the implementing decree was not found)"
+      },
+      "ref": {
+        "source": "bj-projet-code-securite-sociale-1996",
+        "article": "art. 22",
+        "page": 13
+      }
+    },
+    {
+      "what": {
+        "fr": "Assiette CNSS",
+        "en": "CNSS base"
+      },
+      "value": {
+        "fr": "toute la rémunération, avantages en nature compris, hors remboursements de frais ; ni plancher ni plafond",
+        "en": "all pay, benefits in kind included, expense refunds excluded; no floor, no cap"
+      },
+      "ref": {
+        "source": "bj-code-securite-sociale-2003",
+        "article": "art. 22",
+        "page": 9
+      }
+    },
+    {
+      "what": {
+        "fr": "Base de l’ITS",
+        "en": "ITS base"
+      },
+      "value": {
+        "fr": "brut imposable du mois, avantages en nature compris (forfaits de l’art. 123), sans abattement",
+        "en": "the month’s taxable gross, benefits in kind included (flat rates of art. 123), no standard deduction"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 122 à 124",
+        "page": 61
+      }
+    },
+    {
+      "what": {
+        "fr": "Barème de l’ITS",
+        "en": "ITS bands"
+      },
+      "value": {
+        "fr": "par mois : 0 % jusqu’à 60 000 F, puis 10 %, 15 %, 19 % et 30 % au-delà de 500 000 F",
+        "en": "monthly: 0% up to 60,000 F, then 10%, 15%, 19%, and 30% above 500,000 F"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 125",
+        "page": 62
+      }
+    },
+    {
+      "what": {
+        "fr": "Arrondis",
+        "en": "Rounding"
+      },
+      "value": {
+        "fr": "base au millier inférieur, impôt à la dizaine la plus proche",
+        "en": "base down to the thousand, tax to the nearest ten"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 514",
+        "page": 226
+      }
+    },
+    {
+      "what": {
+        "fr": "Redevance ORTB",
+        "en": "ORTB levy"
+      },
+      "value": {
+        "fr": "1 000 F en mars, 3 000 F en juin au-delà de la première tranche",
+        "en": "1,000 F in March, 3,000 F in June above the first band"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 125-2",
+        "page": 63
+      }
+    },
+    {
+      "what": {
+        "fr": "Treizième mois",
+        "en": "13th month"
+      },
+      "value": {
+        "fr": "impôt au taux moyen des douze derniers mois",
+        "en": "taxed at the average rate of the last twelve months"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 126",
+        "page": 63
+      }
+    },
+    {
+      "what": {
+        "fr": "Versement patronal (VPS)",
+        "en": "Employer payroll tax (VPS)"
+      },
+      "value": {
+        "fr": "4 % (2 % enseignement privé), même base que l’ITS",
+        "en": "4% (2% for private schools), same base as the ITS"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 191 à 194",
+        "page": 89
+      }
+    },
+    {
+      "what": {
+        "fr": "Loi de finances 2026",
+        "en": "2026 finance law"
+      },
+      "value": {
+        "fr": "ne modifie ni l’ITS ni le VPS",
+        "en": "changes neither the ITS nor the VPS"
+      },
+      "ref": {
+        "source": "bj-loi-finances-2026",
+        "article": "art. 14 à 17",
+        "page": 4
+      }
+    },
+    {
+      "what": {
+        "fr": "Prime d’ancienneté",
+        "en": "Seniority bonus"
+      },
+      "value": {
+        "fr": "3 % à 3 ans, 5 % à 5 ans, puis +1 point par an de la 7e à la 20e année",
+        "en": "3% at 3 years, 5% at 5, then +1 point a year from year 7 to year 20"
+      },
+      "ref": {
+        "source": "bj-ccgt-2005",
+        "article": "art. 65",
+        "page": 1
+      },
+      "status": "to_verify"
+    }
+  ],
   "not_modeled": [
     "Agents publics, travailleurs indépendants, agricoles et de l'économie informelle : autres régimes, pas encore couverts.",
     "Apprentis et élèves des écoles professionnelles (seule la cotisation des risques professionnels est due), stagiaires sous convention de stage (exonérés d'ITS et de VPS, CGI art. 120 et 192) : pas encore couverts.",
@@ -746,8 +1022,8 @@
       "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-code-securite-sociale-2003.md"
     },
     "bj-cnss-taux": {
-      "title": "CNSS : taux de cotisation",
-      "title_en": "CNSS: contribution rates",
+      "title": "Page de la CNSS sur le recouvrement des cotisations",
+      "title_en": "CNSS page on collecting contributions",
       "publisher": "Caisse nationale de sécurité sociale du Bénin",
       "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-cnss-taux.md"
     },
@@ -775,5 +1051,37 @@
       "publisher": "Conseil national du patronat et centrales syndicales",
       "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-ccgt-2005.md"
     }
-  }
+  },
+  "facts": [
+    {
+      "k": {
+        "fr": "0 % → 30 %",
+        "en": "0% → 30%"
+      },
+      "l": {
+        "fr": "barème mensuel de l’ITS, sur le brut imposable du mois, sans abattement ni charges de famille",
+        "en": "monthly ITS bands, on the month’s taxable gross, with no standard deduction and no allowance for dependants"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 125",
+        "page": 62
+      }
+    },
+    {
+      "k": {
+        "fr": "4 %",
+        "en": "4%"
+      },
+      "l": {
+        "fr": "versement patronal sur salaires, payé par l’employeur sur la même base que l’ITS",
+        "en": "employer payroll tax, paid by the employer on the same base as the ITS"
+      },
+      "ref": {
+        "source": "bj-cgi-2025",
+        "article": "art. 191 à 194",
+        "page": 89
+      }
+    }
+  ]
 }
