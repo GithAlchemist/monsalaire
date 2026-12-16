@@ -3518,48 +3518,128 @@ a.d-title:hover {
   overflow: visible;
   padding: 16px 20px 18px;
   display: grid;
-  grid-template-columns: minmax(300px, 1.5fr) minmax(190px, auto) minmax(190px, auto) auto;
-  gap: 14px 22px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 14px 24px;
+  align-items: end;
+  --ctl-h: 44px;
 }
 .cmp-controls .field {
   margin-top: 0;
+  min-width: 0;
 }
+.cmp-controls .f-label {
+  white-space: nowrap;
+  line-height: 18px;
+}
+/* Every control of the band is one box of the same height and the same dark tint as the toggles. */
 .cmp-amount {
   display: grid;
-  grid-template-columns: minmax(170px, 1fr) auto;
+  grid-template-columns: minmax(150px, 1fr) auto;
   gap: 10px;
-  align-items: center;
 }
 .cmp-amount .money.big input {
-  height: 48px;
-  font-size: 22px;
+  height: var(--ctl-h);
+  font-size: 20px;
+  border-radius: 8px;
 }
-.cmp-amount .presets {
-  margin-top: 0;
-  flex-wrap: nowrap;
+.cmp-presets,
+.cmp-controls .seg,
+.cmp-stepper {
+  height: var(--ctl-h);
+  box-sizing: border-box;
+  background: var(--forest-2);
+  border-radius: 8px;
+  padding: 4px;
 }
-.cmp-kids .counter {
-  margin: 0;
+.cmp-presets {
+  display: flex;
+  gap: 2px;
 }
-@media (max-width: 1100px) {
+.cmp-presets button {
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--on-forest-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+.cmp-presets button:hover {
+  color: var(--on-forest);
+}
+.cmp-presets button[aria-pressed='true'] {
+  background: var(--gold);
+  color: #1c1503;
+}
+.cmp-controls .seg {
+  min-width: 220px;
+}
+.cmp-controls .seg button {
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.cmp-stepper {
+  display: grid;
+  grid-template-columns: 36px 40px 36px;
+  align-items: stretch;
+  gap: 4px;
+}
+.cmp-stepper button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--forest-3);
+  color: var(--on-forest);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cmp-stepper button:hover:not(:disabled) {
+  background: #1d6e50;
+}
+.cmp-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cmp-stepper output {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--on-forest);
+}
+@media (max-width: 1180px) {
   .cmp-controls.controls {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   }
   .cmp-controls > .field:first-child {
     grid-column: 1 / -1;
   }
+  .cmp-controls .seg {
+    min-width: 0;
+  }
 }
 @media (max-width: 640px) {
   .cmp-controls.controls {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: 16px;
+    gap: 14px 16px;
+  }
+  .cmp-controls > .field:nth-child(2) {
+    grid-column: 1 / -1;
   }
   .cmp-amount {
     grid-template-columns: minmax(0, 1fr);
   }
-  .cmp-amount .presets {
-    flex-wrap: wrap;
+  .cmp-presets button {
+    flex: 1;
+    padding: 0 4px;
   }
 }
 
@@ -3614,9 +3694,32 @@ a.d-title:hover {
   border-top-left-radius: 2px;
   border-top-right-radius: 2px;
 }
+.cmp-country {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .cmp-table thead th .pill {
   display: table;
-  margin: 5px 0 0 30px;
+  margin: 6px 0 0 30px;
+}
+.flag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
 }
 .cmp-name {
   font-family: var(--font-brand);
@@ -3628,9 +3731,9 @@ a.d-title:hover {
 .cmp-rank {
   display: inline-grid;
   place-items: center;
+  flex: none;
   width: 22px;
   height: 22px;
-  margin-right: 8px;
   border-radius: 999px;
   background: var(--line);
   color: var(--ink-2);
@@ -3834,7 +3937,22 @@ td.first .cmp-kept {
     font-size: 12.5px;
   }
   .cmp-name {
-    font-size: 15px;
+    font-size: 14.5px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .cmp-rank {
+    display: none;
+  }
+  .cmp-country {
+    gap: 7px;
+  }
+  .flag {
+    width: 28px;
+    height: 21px;
+  }
+  .cmp-table thead th .pill {
+    margin-left: 0;
   }
   .cmp-kept {
     font-size: 21px;

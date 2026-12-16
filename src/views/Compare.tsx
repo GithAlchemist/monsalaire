@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { Counter, Field, Icon, MoneyInput, Seg } from '../components/fields';
+import { Field, Icon, MoneyInput, Seg } from '../components/fields';
+import { Flag } from '../components/Flag';
 import { Amount } from '../components/Payslip';
 import { compareCountries, decodeCompare, defaultCompare, encodeCompare, simHash, type CompareState, type CountryResult, type DetailLine, type Family } from '../compare';
 import { countryOf, LIVE } from '../countries';
@@ -9,6 +10,7 @@ import type { Mode } from '../state';
 
 const today = new Date().toISOString().slice(0, 10);
 const PRESETS = [150000, 250000, 500000, 1000000, 2000000];
+const MAX_CHILDREN = 6;
 
 /**
  * Home page: one salary, every live country side by side. The figures come from each country's own engine and rules
@@ -59,13 +61,13 @@ export function Compare() {
 
       <div className="cmp" id="comparer">
         <section className="controls cmp-controls" aria-label={t('Votre salaire', 'Your salary')}>
-          <Field label={net ? t('Net que vous voulez toucher', 'Net pay you want') : t('Salaire brut mensuel', 'Monthly gross salary')} aside={t('par mois', 'a month')}>
+          <Field label={net ? t('Net mensuel souhaité', 'Monthly net you want') : t('Salaire brut mensuel', 'Monthly gross salary')}>
             {(id) => (
               <div className="cmp-amount">
                 <MoneyInput id={id} big value={c.amount} onChange={(amount) => set({ amount })} />
-                <div className="presets" role="group" aria-label={t('Montants courants', 'Common amounts')}>
+                <div className="cmp-presets" role="group" aria-label={t('Montants courants', 'Common amounts')}>
                   {PRESETS.map((p) => (
-                    <button key={p} type="button" className="chip" aria-pressed={c.amount === p} onClick={() => set({ amount: p })}>
+                    <button key={p} type="button" aria-pressed={c.amount === p} onClick={() => set({ amount: p })}>
                       {p >= 1000000 ? `${p / 1000000} M` : `${p / 1000} k`}
                     </button>
                   ))}
@@ -103,8 +105,29 @@ export function Compare() {
               ]}
             />
           </div>
-          <div className="field cmp-kids">
-            <Counter label={t('Enfants à charge', 'Dependent children')} value={c.children} max={6} onChange={(children) => set({ children })} />
+          <div className="field">
+            <div className="f-label">
+              <span>{t('Enfants à charge', 'Dependent children')}</span>
+            </div>
+            <div className="cmp-stepper" role="group" aria-label={t('Enfants à charge', 'Dependent children')}>
+              <button
+                type="button"
+                aria-label={t('Un enfant de moins', 'One child fewer')}
+                disabled={c.children <= 0}
+                onClick={() => set({ children: Math.max(0, c.children - 1) })}
+              >
+                −
+              </button>
+              <output aria-live="polite">{c.children}</output>
+              <button
+                type="button"
+                aria-label={t('Un enfant de plus', 'One child more')}
+                disabled={c.children >= MAX_CHILDREN}
+                onClick={() => set({ children: Math.min(MAX_CHILDREN, c.children + 1) })}
+              >
+                +
+              </button>
+            </div>
           </div>
         </section>
 
@@ -127,10 +150,13 @@ export function Compare() {
                 </td>
                 {rows.map((r, i) => (
                   <th key={r.code} scope="col" className={cls(r)}>
-                    <span className="cmp-rank" aria-hidden="true">
-                      {i + 1}
+                    <span className="cmp-country">
+                      <span className="cmp-rank" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <Flag code={r.code} />
+                      <span className="cmp-name">{countryOf(r.code).name[lang]}</span>
                     </span>
-                    <span className="cmp-name">{countryOf(r.code).name[lang]}</span>
                     {r.toVerify && <span className="pill verify">{t('à vérifier', 'to verify')}</span>}
                   </th>
                 ))}
