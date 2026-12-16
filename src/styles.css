@@ -3510,6 +3510,7 @@ a.d-title:hover {
 }
 .cmp {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .cmp-controls.controls {
