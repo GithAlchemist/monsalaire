@@ -3366,3 +3366,138 @@ a.pop-item:hover {
   white-space: nowrap;
   vertical-align: 1px;
 }
+
+/* Legal text pages (/textes/<id>, /en/sources/<id>) and links of the library ------------------------------------------ */
+a.d-title {
+  color: var(--ink);
+  text-decoration: none;
+}
+a.d-title:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.contrib-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.contrib-note a {
+  color: var(--ink-2);
+}
+.lt-hero h1 {
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.lt-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+}
+.lt-back:hover {
+  text-decoration: underline;
+}
+.lt-meta {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+.lt-use {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.lt-use b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.lt-actions .btn {
+  text-decoration: none;
+}
+.lt-note {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.lt-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.lt-jump input {
+  width: 88px;
+  font: inherit;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+}
+.lt-count {
+  color: var(--ink-3);
+}
+.lt-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lt-page {
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 90px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.lt-page:target {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.lt-page header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lt-page header a {
+  color: var(--brand);
+  text-decoration: none;
+}
+.lt-page header a:first-child {
+  color: var(--ink);
+}
+.lt-page header a:hover {
+  text-decoration: underline;
+}
+.lt-page pre {
+  margin: 0;
+  padding: 16px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .lt-page pre {
+    padding: 14px 12px;
+    font-size: 13.5px;
+  }
+}

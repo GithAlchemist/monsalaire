@@ -18,37 +18,37 @@ sources:
     publisher: "Ministère de la Fonction publique, du Travail et du Dialogue social"
     article: "art. 1"
     page: 1
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/arrete-3790-smig-2022.md#page-1"
+    url: "https://monsalaire.aconta.io/textes/arrete-3790-smig-2022#page-1"
   - title: "Code du travail (loi n° 2021-012 du 18 juin 2021)"
     publisher: "Journal officiel de la République togolaise"
     article: "art. 158"
     page: 25
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/code-travail-2021.md#page-25"
+    url: "https://monsalaire.aconta.io/textes/code-travail-2021#page-25"
   - title: "Code du travail (loi n° 2021-012 du 18 juin 2021)"
     publisher: "Journal officiel de la République togolaise"
     article: "art. 180"
     page: 29
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/code-travail-2021.md#page-29"
+    url: "https://monsalaire.aconta.io/textes/code-travail-2021#page-29"
   - title: "Code de sécurité sociale (loi n° 2011-006)"
     publisher: "CNSS"
     article: "art. 12"
     page: 4
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/code-securite-sociale-2011.md#page-4"
+    url: "https://monsalaire.aconta.io/textes/code-securite-sociale-2011#page-4"
   - title: "Décret n° 2012-038 sur les taux de cotisation CNSS"
     publisher: "Journal officiel de la République togolaise"
     article: "art. 1 à 3"
     page: 1
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/decret-2012-038-taux-cnss.md#page-1"
+    url: "https://monsalaire.aconta.io/textes/decret-2012-038-taux-cnss#page-1"
   - title: "Décret n° 2023-096 sur les cotisations de l’assurance maladie universelle (AMU)"
     publisher: "Journal officiel de la République togolaise"
     article: "art. 9, 10, 12 et 29"
     page: "3 et 4"
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/decret-2023-096-taux-amu.md#page-3"
+    url: "https://monsalaire.aconta.io/textes/decret-2023-096-taux-amu#page-3"
   - title: "Convention collective interprofessionnelle du Togo (2026)"
     publisher: "Tribunal du travail de Lomé, dépôt n° 001"
     article: "annexe II"
     page: 72
-    url: "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ccit-2026.md#page-72"
+    url: "https://monsalaire.aconta.io/textes/ccit-2026#page-72"
 ---
 
 Au Togo, le salaire minimum interprofessionnel garanti (SMIG) est de **52 500 F CFA par mois** en 2026, soit **302,89 F de l’heure**. Ce montant a été fixé par l’arrêté n° 3790 du 31 décembre 2022 et s’applique depuis le 1er janvier 2023, dans tout le pays et dans toutes les branches d’activité. Aucun texte ne l’a modifié depuis.

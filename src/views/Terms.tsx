@@ -85,11 +85,13 @@ export function Terms() {
 
         <h2>{t('Contact', 'Contact')}</h2>
         <p>
-          {t('Pour signaler une erreur ou proposer une amélioration, ouvrez un ticket sur GitHub.', 'To report an error or suggest an improvement, open an issue on GitHub.')}{' '}
+          {t('Pour signaler une erreur, proposer une amélioration ou pour tout le reste :', 'To report an error, suggest an improvement or anything else:')}{' '}
+          <Link to="contact">{t('nous écrire', 'contact us')}</Link>.{' '}
+          {t('Les développeurs peuvent aussi ouvrir un', 'Developers can also open an')}{' '}
           <a href={`${REPO}/issues`} target="_blank" rel="noreferrer">
-            {t('Tickets du projet', 'Project issues')}
+            {t('ticket sur GitHub', 'issue on GitHub')}
           </a>
-          . {t('Pour tout le reste :', 'For anything else:')} <Link to="contact">{t('nous écrire', 'contact us')}</Link>.{' '}
+          .{' '}
           {t('monsalaire a été créé par', 'monsalaire was created by')}{' '}
           <a href="https://kevin.aconta.io" target="_blank" rel="author noopener">
             Kévin

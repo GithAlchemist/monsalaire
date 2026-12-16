@@ -180,7 +180,7 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
         </thead>
         <tbody>
           {rows.map((l) => {
-            const url = refUrl(rules, l.ref);
+            const url = refUrl(rules, l.ref, lang);
             return (
               <tr key={l.id}>
                 <td>
@@ -282,7 +282,7 @@ function Facts({ rules }: { rules: Rules }) {
   return (
     <div className="facts">
       {facts.map((f) => {
-        const url = refUrl(rules, f.ref);
+        const url = refUrl(rules, f.ref, lang);
         return (
           <div key={f.k} className="fact">
             <div className="f-k">{f.k}</div>

@@ -1193,55 +1193,55 @@
     "cgi-lpf-2025": {
       "title": "Code général des impôts 2025",
       "publisher": "OTR",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/cgi-lpf-2025.md",
+      "url": "https://monsalaire.aconta.io/textes/cgi-lpf-2025",
       "title_en": "Togo tax code 2025"
     },
     "otr-cahier-fiscal-2026": {
       "title": "Cahier fiscal, loi de finances 2026",
       "publisher": "OTR",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/otr-cahier-fiscal-2026.md",
+      "url": "https://monsalaire.aconta.io/textes/otr-cahier-fiscal-2026",
       "title_en": "2026 finance law, OTR summary"
     },
     "ccit-2026": {
       "title": "Convention collective interprofessionnelle 2026",
       "publisher": "Tribunal du travail de Lomé, dépôt n° 001",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ccit-2026.md",
+      "url": "https://monsalaire.aconta.io/textes/ccit-2026",
       "title_en": "2026 interprofessional collective agreement"
     },
     "code-securite-sociale-2011": {
       "title": "Code de sécurité sociale (loi 2011-006)",
       "publisher": "CNSS",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/code-securite-sociale-2011.md",
+      "url": "https://monsalaire.aconta.io/textes/code-securite-sociale-2011",
       "title_en": "Social Security Code (law 2011-006)"
     },
     "decret-2012-038-taux-cnss": {
       "title": "Décret 2012-038 sur les taux CNSS",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/decret-2012-038-taux-cnss.md",
+      "url": "https://monsalaire.aconta.io/textes/decret-2012-038-taux-cnss",
       "title_en": "Decree 2012-038 on CNSS rates"
     },
     "arrete-2012-003-risques-professionnels": {
       "title": "Arrêté 003/2012, majoration des risques professionnels",
       "publisher": "Ministère du Travail",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/arrete-2012-003-risques-professionnels.md",
+      "url": "https://monsalaire.aconta.io/textes/arrete-2012-003-risques-professionnels",
       "title_en": "Order 003/2012 on the occupational risk surcharge"
     },
     "decret-2023-096-taux-amu": {
       "title": "Décret 2023-096 sur les cotisations AMU",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/decret-2023-096-taux-amu.md",
+      "url": "https://monsalaire.aconta.io/textes/decret-2023-096-taux-amu",
       "title_en": "Decree 2023-096 on AMU contributions"
     },
     "code-travail-2021": {
       "title": "Code du travail (loi 2021-012)",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/code-travail-2021.md",
+      "url": "https://monsalaire.aconta.io/textes/code-travail-2021",
       "title_en": "Labour Code (law 2021-012)"
     },
     "arrete-3790-smig-2022": {
       "title": "Arrêté 3790 sur le SMIG",
       "publisher": "Ministère du Travail",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/arrete-3790-smig-2022.md",
+      "url": "https://monsalaire.aconta.io/textes/arrete-3790-smig-2022",
       "title_en": "Order 3790 on the minimum wage"
     }
   },

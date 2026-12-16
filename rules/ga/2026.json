@@ -1154,55 +1154,55 @@
       "title": "Code général des impôts 2025",
       "title_en": "Gabon tax code 2025",
       "publisher": "Direction générale des impôts",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-cgi-2025.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-cgi-2025"
     },
     "ga-loi-finances-2026": {
       "title": "Loi de finances 2026",
       "title_en": "2026 finance law",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-loi-finances-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-loi-finances-2026"
     },
     "ga-lfr-2026": {
       "title": "Loi de finances rectificative 2026",
       "title_en": "2026 amending finance law",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-lfr-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-lfr-2026"
     },
     "ga-jo-2023-lois-036-037": {
       "title": "Lois n°036 et 037/2023 (CNAMGS et Code de sécurité sociale)",
       "title_en": "Laws 036 and 037/2023 (CNAMGS and Social Security Code)",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-jo-2023-lois-036-037.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-jo-2023-lois-036-037"
     },
     "ga-decret-578-2016-cnamgs": {
       "title": "Décret n°578 de 2016 sur la CNAMGS",
       "title_en": "Decree 578 of 2016 on the CNAMGS",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-decret-578-2016-cnamgs.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-decret-578-2016-cnamgs"
     },
     "ga-conseil-ministres-2025-12-04": {
       "title": "Communiqué du Conseil des ministres du 4 décembre 2025",
       "title_en": "Council of Ministers communiqué, 4 December 2025",
       "publisher": "Secrétariat du Conseil des ministres",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-conseil-ministres-2025-12-04.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-conseil-ministres-2025-12-04"
     },
     "ga-cleiss-cotisations-2026": {
       "title": "CLEISS : les cotisations au Gabon en 2026",
       "title_en": "CLEISS: contributions in Gabon in 2026",
       "publisher": "CLEISS",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-cleiss-cotisations-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-cleiss-cotisations-2026"
     },
     "ga-code-travail-2021": {
       "title": "Code du travail (loi n°022/2021)",
       "title_en": "Labour Code (law 022/2021)",
       "publisher": "Journal officiel",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-code-travail-2021.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-code-travail-2021"
     },
     "ga-decret-855-2006-smig": {
       "title": "Décret n°855 de 2006 sur le SMIG",
       "title_en": "Decree 855 of 2006 on the minimum wage",
       "publisher": "Présidence de la République",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ga-decret-855-2006-smig.md"
+      "url": "https://monsalaire.aconta.io/textes/ga-decret-855-2006-smig"
     }
   }
 }

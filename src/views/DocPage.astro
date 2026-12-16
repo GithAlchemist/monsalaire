@@ -1,0 +1,225 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { countryOf } from '../countries';
+import { pick, rulesFor, type Ref } from '../engine';
+import { articleLabel, makeFmt } from '../format';
+import { pathOf, type Lang } from '../i18n';
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { docPath, originalPath, type Doc } from '../library';
+import { SITE } from '../seo';
+
+/**
+ * One text of the legal library, readable on the site: what it is, where it comes from, what the simulator takes from
+ * it (with the status of each rule), the original (PDF served by the site, or the web page it was read on) and the
+ * page-by-page transcription. Each page is anchored #page-N, the address every citation of the simulator links to.
+ */
+interface Props {
+  doc: Doc;
+  lang: Lang;
+}
+const { doc, lang } = Astro.props;
+const t = (fr: string, en: string) => (lang === 'en' ? en : fr);
+const { date } = makeFmt(lang);
+const country = countryOf(doc.country);
+const rules = rulesFor(new Date().toISOString().slice(0, 10), doc.country);
+const original = originalPath(doc);
+const short = lang === 'en' ? doc.short_en : doc.short_fr;
+const use = lang === 'en' ? doc.use_en : doc.use_fr;
+const back = pathOf(lang, 'sources', doc.country);
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+const host = (url?: string) => {
+  try {
+    return url ? new URL(url).hostname.replace(/^www\./, '') : '';
+  } catch {
+    return '';
+  }
+};
+
+// The transcription: a header, then one "## Page N" section per page of the original, each holding a text block.
+const md = fs.readFileSync(path.join(process.cwd(), 'sources', 'text', `${doc.id}.md`), 'utf8');
+const parts = md.split(/^## Page (\d+)\s*$/m);
+const pages: { n: number; text: string }[] = [];
+for (let i = 1; i < parts.length; i += 2) {
+  const body = parts[i + 1] ?? '';
+  const fenced = body.match(/```[a-z]*\n([\s\S]*?)\n```/);
+  pages.push({ n: Number(parts[i]), text: (fenced ? fenced[1] : body).replace(/^\n+|\s+$/g, '') });
+}
+
+// What the simulator takes from this text: the checked rules that cite it, first or as a cross-check.
+const cites = (r: Ref) => r.source === doc.id;
+const checks = rules.checks
+  .map((c) => ({ c, refs: [c.ref, ...(c.also ?? [])].filter(cites) }))
+  .filter((x) => x.refs.length > 0);
+
+const methodLabel =
+  doc.method === 'ocr'
+    ? t('Document scanné, lu par reconnaissance de caractères (OCR) : chaque chiffre utilisé a été vérifié à la main sur l’original.', 'Scanned document, read by character recognition (OCR): every figure used was checked by hand against the original.')
+    : doc.method === 'html'
+      ? t('Page web, archivée telle qu’elle s’affichait le jour de la lecture.', 'Web page, archived as it read on the day it was consulted.')
+      : t('Texte extrait du PDF d’origine.', 'Text taken from the original PDF.');
+---
+
+<BlogLayout
+  lang={lang}
+  country={doc.country}
+  navPage="sources"
+  altHref={docPath(other, doc.id)}
+  title={t(`${short}\u00a0: texte et transcription | monsalaire`, `${short}: text and transcription | monsalaire`)}
+  description={`${doc.title}. ${doc.publisher}. ${use}.`}
+  path={docPath(lang, doc.id)}
+  alternates={{ fr: docPath('fr', doc.id), en: docPath('en', doc.id) }}
+  graph={[
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('Les textes', 'Sources'), item: SITE + back },
+        { '@type': 'ListItem', position: 2, name: short, item: SITE + docPath(lang, doc.id) },
+      ],
+    },
+  ]}
+>
+  <article class="doc-page lt">
+    <header class="page-hero lt-hero">
+      <a class="lt-back" href={back}>
+        ← {t('Les textes', 'Sources')} · {country.name[lang]}
+      </a>
+      <h1>{doc.title}</h1>
+      <p class="lt-meta">
+        {doc.publisher} · {date(doc.date)}
+        {doc.pages ? ` · ${doc.pages} ${doc.pages > 1 ? 'pages' : 'page'}` : ''}
+        {doc.secondary && <span class="pill corroborated">{t('source secondaire', 'secondary source')}</span>}
+      </p>
+      <p class="lt-use"><b>{t('Utilisé pour\u00a0:', 'Used for:')}</b> {use}</p>
+      <div class="lt-actions">
+        {
+          original && (
+            <a class="btn primary" href={original} target="_blank" rel="noopener">
+              {t('Ouvrir le PDF d’origine', 'Open the original PDF')}
+            </a>
+          )
+        }
+        {
+          !original && doc.download_url && (
+            <a class="btn primary" href={doc.download_url} target="_blank" rel="noopener nofollow">
+              {t('Page d’origine', 'Original page')} ({host(doc.download_url)})
+            </a>
+          )
+        }
+        {
+          doc.official_page && host(doc.official_page) !== host(doc.download_url) && (
+            <a class="btn" href={doc.official_page} target="_blank" rel="noopener nofollow">
+              {t('Site de l’éditeur', 'Publisher’s site')} ({host(doc.official_page)})
+            </a>
+          )
+        }
+        <a class="btn" href="#texte">{t('Lire la transcription', 'Read the transcription')}</a>
+      </div>
+      {
+        !original && doc.downloaded_on && (
+          <p class="lt-note">
+            {t('Lue le', 'Read on')} {date(doc.downloaded_on)}. {t('Si la page a changé depuis, la transcription ci-dessous montre ce qu’elle disait ce jour-là.', 'If the page has changed since, the transcription below shows what it said on that day.')}
+          </p>
+        )
+      }
+    </header>
+
+    {
+      checks.length > 0 && (
+        <section class="u-section">
+          <div class="u-head">
+            <span class="u-n">01</span>
+            <div>
+              <h2>{t('Ce que le simulateur en tire', 'What the simulator takes from it')}</h2>
+              <p>{t('Chaque règle renvoie à la page du texte où elle se trouve.', 'Each rule links to the page of the text where it is found.')}</p>
+            </div>
+          </div>
+          <div class="table-wrap u-card flush">
+            <table class="u-table">
+              <thead>
+                <tr>
+                  <th>{t('Règle', 'Rule')}</th>
+                  <th>{t('Valeur', 'Value')}</th>
+                  <th>{t('Où', 'Where')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {checks.map(({ c, refs }) => (
+                  <tr>
+                    <td>
+                      <b>{pick(c.what, lang)}</b>
+                      {!c.status && <span class="pill on">{t('vérifié', 'checked')}</span>}
+                      {c.status === 'to_verify' && <span class="pill verify">{t('à vérifier', 'to check')}</span>}
+                      {c.status === 'corroborated' && <span class="pill corroborated">{t('recoupé', 'cross-checked')}</span>}
+                    </td>
+                    <td>{pick(c.value, lang)}</td>
+                    <td>
+                      {refs.map((r) => (
+                        <a class="mini-cite inline" href={r.page ? `#page-${r.page}` : '#texte'}>
+                          {articleLabel(r.article, lang)}
+                          {r.page ? `, p. ${r.page}` : ''}
+                        </a>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="u-section" id="texte">
+      <div class="u-head">
+        <span class="u-n">{checks.length > 0 ? '02' : '01'}</span>
+        <div>
+          <h2>{t('La transcription, page par page', 'The transcription, page by page')}</h2>
+          <p>
+            {methodLabel}
+            {' '}
+            {t('Transcription fidèle, sans reformulation, dans la langue du texte. Les tableaux peuvent perdre leur mise en page : l’original fait foi.', 'A faithful transcription, without rewording, in the language of the text. Tables may lose their layout: the original is the reference.')}
+          </p>
+        </div>
+      </div>
+      {
+        pages.length > 1 && (
+          <form class="lt-jump" data-pages={pages.length}>
+            <label for="lt-page">{t('Aller à la page', 'Go to page')}</label>
+            <input id="lt-page" type="number" inputmode="numeric" min="1" max={pages.length} required />
+            <button type="submit" class="btn">{t('Aller', 'Go')}</button>
+            <span class="lt-count">{t(`sur ${pages.length}`, `of ${pages.length}`)}</span>
+          </form>
+        )
+      }
+      <div class="lt-pages">
+        {
+          pages.map((p) => (
+            <section class="lt-page" id={`page-${p.n}`} aria-label={`Page ${p.n}`}>
+              <header>
+                <a href={`#page-${p.n}`}>Page {p.n}</a>
+                {original && (
+                  <a href={`${original}#page=${p.n}`} target="_blank" rel="noopener">
+                    {t('voir dans le PDF', 'see in the PDF')}
+                  </a>
+                )}
+              </header>
+              <pre>{p.text || t('(page sans texte)', '(no text on this page)')}</pre>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+  </article>
+  <script is:inline>
+    (function () {
+      var f = document.querySelector('.lt-jump');
+      if (!f) return;
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n = parseInt(f.querySelector('input').value, 10);
+        if (n > 0) location.hash = 'page-' + n;
+      });
+    })();
+  </script>
+</BlogLayout>

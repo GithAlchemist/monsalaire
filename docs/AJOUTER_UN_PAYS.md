@@ -29,6 +29,10 @@ Code du pays : ISO à deux lettres (`GA`, `SN`, `CI`). Adresse : `/gabon`, `/sen
    OCR sur l'image de la page** (`pdftoppm -r 200 -png -f N -l N`, puis regarder l'image).
 6. Vérifier la loi de finances de l'année : quels articles du CGI elle modifie (au Bénin, aucun article de l'ITS).
 7. Mettre à jour `sources/README.md` : la liste des textes du pays et le tableau « ce qui a été vérifié, et où ».
+8. Rien d'autre à faire pour le site : chaque texte de `sources.json` a sa page (`/textes/<id>`, `/en/sources/<id>`)
+   avec sa transcription, et son PDF est servi à `/sources/originals/<id>.pdf`. Dans le fichier de règles, l'`url`
+   d'une source est `https://monsalaire.aconta.io/textes/<id>` (jamais un lien GitHub : les citations du simulateur
+   mènent à la page du texte sur le site).
 
 ## 2. Les règles (`rules/<cc>/<année>.json`)
 

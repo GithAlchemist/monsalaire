@@ -1007,49 +1007,49 @@
       "title": "Code général des impôts 2025",
       "title_en": "Benin tax code 2025",
       "publisher": "Ministère de l'Économie et des Finances",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-cgi-2025.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-cgi-2025"
     },
     "bj-loi-finances-2026": {
       "title": "Loi de finances 2026",
       "title_en": "2026 finance law",
       "publisher": "Présidence de la République",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-loi-finances-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-loi-finances-2026"
     },
     "bj-code-securite-sociale-2003": {
       "title": "Code de sécurité sociale (loi 98-019)",
       "title_en": "Social Security Code (law 98-019)",
       "publisher": "Secrétariat général du Gouvernement",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-code-securite-sociale-2003.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-code-securite-sociale-2003"
     },
     "bj-cnss-taux": {
       "title": "Page de la CNSS sur le recouvrement des cotisations",
       "title_en": "CNSS page on collecting contributions",
       "publisher": "Caisse nationale de sécurité sociale du Bénin",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-cnss-taux.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-cnss-taux"
     },
     "bj-projet-code-securite-sociale-1996": {
       "title": "Projet de code de sécurité sociale (1996)",
       "title_en": "Draft Social Security Code (1996)",
       "publisher": "Secrétariat général du Gouvernement",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-projet-code-securite-sociale-1996.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-projet-code-securite-sociale-1996"
     },
     "bj-decret-2022-692-smig": {
       "title": "Décret 2022-692 sur le SMIG",
       "title_en": "Decree 2022-692 on the minimum wage",
       "publisher": "Secrétariat général du Gouvernement",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-decret-2022-692-smig.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-decret-2022-692-smig"
     },
     "bj-code-travail-1998": {
       "title": "Code du travail (loi 98-004)",
       "title_en": "Labour Code (law 98-004)",
       "publisher": "Secrétariat général du Gouvernement",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-code-travail-1998.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-code-travail-1998"
     },
     "bj-ccgt-2005": {
       "title": "Convention collective générale de 2005",
       "title_en": "2005 general collective agreement",
       "publisher": "Conseil national du patronat et centrales syndicales",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/bj-ccgt-2005.md"
+      "url": "https://monsalaire.aconta.io/textes/bj-ccgt-2005"
     }
   },
   "facts": [
