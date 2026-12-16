@@ -166,7 +166,7 @@ export function Compare() {
                 id="contributions"
                 open={open.contributions}
                 onToggle={() => toggle('contributions')}
-                label={t('Cotisations salariales', 'Employee contributions')}
+                label={t('Cotisations', 'Contributions')}
                 swatch="b-contrib"
                 rows={rows}
                 cls={cls}
@@ -178,7 +178,7 @@ export function Compare() {
                 id="taxes"
                 open={open.taxes}
                 onToggle={() => toggle('taxes')}
-                label={t('Impôts sur le salaire', 'Tax on pay')}
+                label={t('Impôts', 'Tax')}
                 swatch="b-tax"
                 rows={rows}
                 cls={cls}
