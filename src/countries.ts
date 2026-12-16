@@ -3,7 +3,8 @@ import type { Text } from './engine/types';
 /**
  * The countries of the site. A country is live when its rules file is in src/engine/index.ts (RULESETS); the others
  * show as "coming soon" in the footer, in the order of the plan (Benin, Gabon, Senegal, Côte d'Ivoire).
- * Togo keeps the root addresses (/ and /en); every other country has its own: /benin, /en/benin...
+ * Togo's simulator is at /togo and /en/togo (its explanation and texts keep /comprendre and /textes); every other country
+ * has its own: /benin, /en/benin... The root (/ and /en) is the comparison of every live country.
  */
 export interface Country {
   code: string;

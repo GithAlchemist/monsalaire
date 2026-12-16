@@ -194,6 +194,9 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   (Geist body, mono figures, Outfit headings, documents on paper). No separate design system.
 - Bilingual from the start (Kévin, 4 November 2026): site, payslip and README in French and English.
 - Home page compact: it stops at the payslip; explanations live on How it works, sources on Legal texts.
+- Home page = comparison of every live country (Kévin, 16 December 2026): one salary, gross to net or net to gross,
+  the share of gross kept, contributions, tax and employer cost, ordered by the share kept with no verdict written.
+  The simulator moved to `/togo` (`/en/togo`); old `/#b=...` links are redirected there.
 - Seniority bonus (CCIT 2026 art. 40) read as "2 % at 2 and 3 years, then one more point a year" (3 % at 4 years);
   the other reading is shown on the site as an open question.
 - AMU base excludes benefits in kind (decree 2023-096 art. 9 does not list them); CNSS includes them (code art. 12).

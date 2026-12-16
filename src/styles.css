@@ -3501,3 +3501,186 @@ a.d-title:hover {
     font-size: 13.5px;
   }
 }
+
+/* Comparison home page (/ and /en): one salary, every live country --------------------------------------------------- */
+.cmp-controls .field + .field,
+.cmp-controls .seg + .field {
+  margin-top: 18px;
+}
+.cmp-controls > .seg {
+  margin-bottom: 18px;
+}
+.cmp-kids {
+  margin-top: 12px;
+}
+.cmp-results {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.cmp-lead {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.cmp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.cmp-card {
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  border-left: 3px solid transparent;
+}
+.cmp-card.first {
+  border-left-color: var(--brand);
+}
+.cmp-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.cmp-head h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.cmp-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  flex: none;
+}
+.cmp-card.first .cmp-rank {
+  background: var(--brand);
+  color: var(--on-forest);
+}
+.cmp-kept {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.cmp-kept strong {
+  font-size: 20px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.cmp-card.first .cmp-kept strong {
+  color: var(--brand);
+}
+.cmp-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cmp-figures .k-value {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cmp-figures .k-value small {
+  margin-left: 3px;
+  font-size: 0.7em;
+  color: var(--ink-3);
+}
+.cmp-main {
+  font-size: 22px;
+  font-weight: 600;
+}
+.cmp-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+.cmp-bar i,
+.cmp-legend i {
+  display: block;
+  transition: width 300ms var(--ease);
+}
+.b-net {
+  background: var(--brand);
+}
+.b-contrib {
+  background: var(--gold);
+}
+.b-tax {
+  background: var(--ink-3);
+}
+.cmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: -6px;
+}
+.cmp-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cmp-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.cmp-warn {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cmp-warn svg {
+  color: var(--gold-ink);
+  flex: none;
+  margin-top: 2px;
+}
+.cmp-go {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.cmp-notes {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+@media (max-width: 640px) {
+  .cmp-card {
+    padding: 16px;
+  }
+  .cmp-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cmp-figures > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .cmp-kept {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}

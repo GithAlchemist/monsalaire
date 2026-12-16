@@ -2,19 +2,22 @@ import { createContext, useCallback, useContext, useEffect, useState, type Mouse
 import { DEFAULT_COUNTRY, LIVE, countryOf } from './countries';
 
 export type Lang = 'fr' | 'en';
-export type Page = 'home' | 'understand' | 'articles' | 'sources' | 'terms' | 'contact';
+export type Page = 'compare' | 'home' | 'understand' | 'articles' | 'sources' | 'terms' | 'contact';
 
-/** Every page has a French and an English address. French lives at the root, English under /en. These are Togo's. */
+/**
+ * Every page has a French and an English address. French lives at the root, English under /en. The root is the
+ * comparison of every country (compare); the simulator pages listed here are Togo's (its simulator lives at /togo).
+ */
 export const PATHS: Record<Lang, Record<Page, string>> = {
-  fr: { home: '/', understand: '/comprendre', articles: '/articles', sources: '/textes', terms: '/conditions', contact: '/contact' },
-  en: { home: '/en', understand: '/en/understand', articles: '/en/articles', sources: '/en/sources', terms: '/en/terms', contact: '/en/contact' },
+  fr: { compare: '/', home: '/togo', understand: '/comprendre', articles: '/articles', sources: '/textes', terms: '/conditions', contact: '/contact' },
+  en: { compare: '/en', home: '/en/togo', understand: '/en/understand', articles: '/en/articles', sources: '/en/sources', terms: '/en/terms', contact: '/en/contact' },
 };
 
 /**
  * Pages drawn by the React app (src/App.tsx), built by src/pages/[...path].astro and switched without reloading.
  * The articles live in static Astro pages (src/pages/articles, src/pages/en/articles): links to them always load.
  */
-export const APP_PAGES: Page[] = ['home', 'understand', 'sources', 'terms', 'contact'];
+export const APP_PAGES: Page[] = ['compare', 'home', 'understand', 'sources', 'terms', 'contact'];
 
 /** Pages that belong to a country: each live country has its own (Togo at the root, Benin under /benin...). */
 export const COUNTRY_PAGES: Page[] = ['home', 'understand', 'sources'];
@@ -37,7 +40,7 @@ export function parsePath(pathname: string): { lang: Lang; page: Page; country?:
       }
     }
   }
-  return { lang: p.startsWith('/en') ? 'en' : 'fr', page: 'home', country: DEFAULT_COUNTRY };
+  return { lang: p.startsWith('/en') ? 'en' : 'fr', page: 'compare' };
 }
 
 const LANG_KEY = 'monsalaire-lang';

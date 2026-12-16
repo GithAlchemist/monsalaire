@@ -10,6 +10,11 @@ export const acontaLink = (place: string) => `${ACONTA}/?utm_source=monsalaire&u
 /** Title and description of every page, in both languages: read by search engines, AI assistants and link previews. */
 export const META: Record<Lang, Record<Page, { title: string; description: string }>> = {
   fr: {
+    compare: {
+      title: 'monsalaire · combien gardez-vous de votre salaire ? Togo, Bénin, Gabon, Sénégal, Côte d’Ivoire',
+      description:
+        'Tapez un salaire et voyez le net, la part du brut que vous gardez, les cotisations, l’impôt et le coût employeur dans chaque pays, calculés avec les textes officiels. Du brut au net ou du net au brut.',
+    },
     home: {
       title: 'monsalaire · calcul du salaire net au Togo (IRPP, CNSS, AMU)',
       description:
@@ -40,6 +45,11 @@ export const META: Record<Lang, Record<Page, { title: string; description: strin
     },
   },
   en: {
+    compare: {
+      title: 'monsalaire · how much of your salary do you keep? Togo, Benin, Gabon, Senegal, Côte d’Ivoire',
+      description:
+        'Enter a salary and see the net pay, the share of gross you keep, contributions, income tax and employer cost in every country, worked out from the official texts. Gross to net or net to gross.',
+    },
     home: {
       title: 'monsalaire · Togo net salary calculator (income tax, CNSS, AMU)',
       description:

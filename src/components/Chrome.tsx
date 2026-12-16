@@ -151,6 +151,7 @@ export function Header({ share }: { share?: ShareInfo }) {
     dark: t('Thème : sombre', 'Theme: dark'),
   };
   const nav: { to: Page; label: string }[] = [
+    { to: 'compare', label: t('Comparer', 'Compare') },
     { to: 'home', label: t('Simulateur', 'Simulator') },
     { to: 'understand', label: t('Comprendre', 'How it works') },
     { to: 'articles', label: t('Articles', 'Articles') },
@@ -159,7 +160,7 @@ export function Header({ share }: { share?: ShareInfo }) {
   return (
     <header className={`header${scrolled ? ' scrolled' : ''}`}>
       <div className="wrap header-in">
-        <Link to="home" className="brand" aria-label={t('monsalaire, accueil', 'monsalaire, home')}>
+        <Link to="compare" className="brand" aria-label={t('monsalaire, accueil', 'monsalaire, home')}>
           <Logo />
         </Link>
         <ByAconta place="header" className="h-by" />
@@ -204,7 +205,7 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
       <div className="wrap">
         <div className="f-grid">
           <div className="f-brand">
-            <Link to="home" className="brand" aria-label="monsalaire">
+            <Link to="compare" className="brand" aria-label="monsalaire">
               <Logo size="lg" />
             </Link>
             <div className="f-brand-text">
@@ -224,6 +225,9 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
           <div>
             <h3>{t('Simulateur', 'Simulator')}</h3>
             <ul>
+              <li>
+                <Link to="compare">{t('Comparer les pays', 'Compare countries')}</Link>
+              </li>
               <li>
                 <Link to="home">{t('Calculer mon salaire', 'Calculate my pay')}</Link>
               </li>
