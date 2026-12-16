@@ -3689,7 +3689,10 @@ a.d-title:hover {
   }
 }
 
+/* position: relative keeps the screen-reader-only labels of the far columns inside the scrolling box; without it they
+   are placed against the page and make the whole page scroll sideways on a phone. */
 .cmp-scroll {
+  position: relative;
   background: var(--surface);
   border-radius: 8px;
   box-shadow: var(--shadow-card);
