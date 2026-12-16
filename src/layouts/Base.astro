@@ -69,7 +69,7 @@ const graph: Record<string, unknown>[] = [
   },
   ...(Astro.props.graph ?? []),
 ];
-if (page === 'home') {
+if (page === 'home' || page === 'compare') {
   graph.push({
     '@type': 'WebApplication',
     name: 'monsalaire',
@@ -83,16 +83,19 @@ if (page === 'home') {
     license: 'https://opensource.org/licenses/MIT',
     codeRepository: 'https://github.com/GithAlchemist/monsalaire',
     inLanguage: lang,
-    areaServed: { '@type': 'Country', name: countryOf(country).name[lang] },
+    areaServed: page === 'compare' ? LIVE.map((c) => ({ '@type': 'Country', name: c.name[lang] })) : { '@type': 'Country', name: countryOf(country).name[lang] },
     publisher: { '@id': `${ACONTA}/#organization` },
   });
 }
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 
-// Before the first paint: apply the stored theme, and send a first visit to "/" from a non-French device to /en
-// (never for crawlers, so search engines index the French home as it is).
+// Before the first paint: apply the stored theme; send an old shared simulation link (/#b=250000, made when the
+// simulator lived at the root) to its country's simulator; and send a first visit to "/" from a non-French device to
+// /en (never for crawlers, so search engines index the French home as it is).
+const simulators = { fr: Object.fromEntries(LIVE.map((c) => [c.slug, pathOf('fr', 'home', c.code)])), en: Object.fromEntries(LIVE.map((c) => [c.slug, pathOf('en', 'home', c.code)])) };
 const headScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('monsalaire-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}
-var homes=${JSON.stringify(Object.fromEntries(LIVE.map((c) => [pathOf('fr', 'home', c.code), pathOf('en', 'home', c.code)])))};var to=homes[location.pathname.replace(/\\/+$/,'')||'/'];if(!to)return;if(/bot|crawl|spider|slurp|google|bing|yandex|duckduck|baidu|facebook|linkedin|whatsapp|telegram|twitter|gpt|claude|anthropic|perplexity|preview/i.test(navigator.userAgent))return;
+var here=location.pathname.replace(/\\/+$/,'')||'/';if((here==='${PATHS.fr.compare}'||here==='${PATHS.en.compare}')&&/(^#?|&)(b|n|pays|m)=/.test(location.hash)){var sims=${JSON.stringify(simulators)}[here==='${PATHS.en.compare}'?'en':'fr'];var pm=/(?:^#|&)pays=([^&]*)/.exec(location.hash);location.replace((sims[pm?decodeURIComponent(pm[1]):'']||sims[''])+location.hash);return}
+var homes=${JSON.stringify({ [PATHS.fr.compare]: PATHS.en.compare, ...Object.fromEntries(LIVE.map((c) => [pathOf('fr', 'home', c.code), pathOf('en', 'home', c.code)])) })};var to=homes[location.pathname.replace(/\\/+$/,'')||'/'];if(!to)return;if(/bot|crawl|spider|slurp|google|bing|yandex|duckduck|baidu|facebook|linkedin|whatsapp|telegram|twitter|gpt|claude|anthropic|perplexity|preview/i.test(navigator.userAgent))return;
 var s=null;try{s=localStorage.getItem('monsalaire-lang')}catch(e){}var n=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
 var w=s==='en'||s==='fr'?s:(n.indexOf('fr')===0?'fr':'en');if(w==='en')location.replace(to+location.hash)})();`;
 ---

@@ -115,7 +115,7 @@ ${posts
 
   const countryPages = all
     .map(({ c }) => {
-      const home = SITE + (pathOf('fr', 'home', c.code) === '/' ? '' : pathOf('fr', 'home', c.code));
+      const home = SITE + pathOf('fr', 'home', c.code);
       return `- ${c.name.en}: [simulator, French](${home}), [English](${SITE}${pathOf('en', 'home', c.code)}), [how it is computed](${SITE}${pathOf('en', 'understand', c.code)}), [official texts](${SITE}${pathOf('en', 'sources', c.code)}).`;
     })
     .join('\n');
@@ -125,7 +125,7 @@ ${posts
 
   const body = `# monsalaire
 
-> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. French at ${SITE}, English at ${SITE}/en.${soon.length ? ` Coming next: ${soon.join(', ')}.` : ''}
+> Free, open-source payslip simulator for ${names}, published by Aconta (https://aconta.io). It computes gross to net pay, income tax, social contributions and the employer cost, and cites the article and page of the official text behind every line. The home page (${SITE}, English at ${SITE}/en) compares one salary across every country: net pay, the share of gross kept, contributions, income tax and employer cost, gross to net or net to gross.${soon.length ? ` Coming next: ${soon.join(', ')}.` : ''}
 
 Indicative simulation: it does not replace an employer's payslip. Each country's rules file carries its own version and checking date, given below.
 

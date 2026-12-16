@@ -4,6 +4,7 @@ import { baseForTargetNet, computePayslip, rulesFor } from './engine';
 import { makeFmt } from './format';
 import { COUNTRY_PAGES, RouterProvider, useRoute, type Lang, type Page } from './i18n';
 import { metaFor } from './seo';
+import { Compare } from './views/Compare';
 import { Contact } from './views/Contact';
 import { Home } from './views/Home';
 import { Sources } from './views/Sources';
@@ -99,6 +100,7 @@ function Shell() {
     <>
       <Header share={page === 'home' && shareUrl ? share : undefined} />
       <main className="wrap" id="contenu">
+        {page === 'compare' && <Compare />}
         {page === 'home' && <Home s={s} set={set} rules={rules} slip={slip} computedBase={computedBase} shareUrl={shareUrl} />}
         {page === 'understand' && <Understand s={s} rules={rules} slip={slip} computedBase={computedBase} />}
         {page === 'sources' && <Sources rules={rules} />}

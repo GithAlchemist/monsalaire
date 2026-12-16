@@ -24,7 +24,8 @@ then `src/App.tsx` hydrates and restores the simulation from the hash or localSt
 - `npm test` (vitest, engine only), `npm run build` (inside the command sandbox, prefix with
   `ASTRO_TELEMETRY_DISABLED=1`: Astro's telemetry writes to `~/Library/Preferences/astro`)
 - Layout: `src/pages/[...path].astro` builds the simulator addresses from `APP_PAGES`, `COUNTRY_PAGES` and `pathOf`
-  (`src/i18n.tsx`): Togo at the root, every other live country (`src/countries.ts`) under `/<slug>`; head, hreflang, Open Graph
+  (`src/i18n.tsx`): the comparison of every live country at the root (`src/views/Compare.tsx`, `src/compare.ts`), Togo's
+  simulator at `/togo`, every other live country (`src/countries.ts`) under `/<slug>`; head, hreflang, Open Graph
   and JSON-LD in `src/layouts/Base.astro`; titles and descriptions in `src/seo.ts`; `sitemap.xml` and `llms.txt`
   (key figures generated from the rules file) are endpoints in `src/pages/`; React views in `src/views/`.
 - Social previews `public/og-fr.png`, `og-en.png`: `docs/brand/og/render.sh` (headless Chrome, outside the sandbox).
@@ -42,8 +43,11 @@ then `src/App.tsx` hydrates and restores the simulation from the hash or localSt
 - Code, comments and commits in English. The site is bilingual from day one: every interface text is a pair
   `t('Français', 'English')`, every rule label has a `label_en`, the engine writes its explanations in the requested
   language. READMEs: `README.md` (English) and `README.fr.md` (French), kept in step.
-- Pages: `/`, `/comprendre`, `/textes`, `/conditions` in French; `/en`, `/en/understand`, `/en/sources`,
-  `/en/terms` in English (`src/i18n.tsx`). The home page stops at the payslip, then the site footer.
+- Pages: `/` (comparison), `/togo` (simulator), `/comprendre`, `/textes`, `/conditions` in French; `/en`, `/en/togo`,
+  `/en/understand`, `/en/sources`, `/en/terms` in English (`src/i18n.tsx`). The home page compares one salary across
+  every live country with each country's own engine (no tax logic of its own) and links to each payslip; the simulator
+  stops at the payslip, then the site footer. Old simulator links (`/#b=...`) are sent to `/togo` or the country's page
+  by the head script in `src/layouts/Base.astro`.
 - Legal parameters live only in `rules/<country>/<year>.json`, each with `source`, `article`, `status`. Never
   hard-code a rate, nor any country's sentence, in the engine. Adding a country: `docs/AJOUTER_UN_PAYS.md`. The Togo
   snapshot (`src/engine/togo-snapshot.test.ts`) is never updated to make a test pass.
