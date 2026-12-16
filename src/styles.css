@@ -291,44 +291,91 @@ a {
 .nav a[aria-current='page'] {
   font-weight: 600;
 }
-.subnav {
+/* Below 980 px the page links move into a menu at the top left (PageMenu in src/components/Chrome.tsx). */
+.page-menu {
   display: none;
+  position: relative;
 }
 @media (max-width: 980px) {
-  .subnav {
-    display: flex;
-    gap: 4px;
-    padding-bottom: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .page-menu {
+    display: block;
   }
-  .subnav a {
-    flex: none;
-    font-size: 13.5px;
-    font-weight: 550;
-    color: var(--ink-2);
-    text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .subnav a[aria-current='page'] {
-    background: var(--ink);
-    color: var(--canvas);
-    border-color: var(--ink);
+  .h-start {
+    gap: 6px;
   }
 }
-/* Four pages must fit on a 360 to 400 px phone without scrolling. */
-@media (max-width: 420px) {
-  .subnav {
-    gap: 3px;
+@media (max-width: 980px) and (min-width: 761px) {
+  .header-in {
+    grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'start brand by nav end';
   }
-  .subnav a {
-    flex: 1 1 auto;
-    text-align: center;
-    font-size: 12.5px;
-    padding: 6px 7px;
+}
+.page-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -18px rgba(10, 30, 20, 0.35);
+  display: grid;
+  gap: 2px;
+}
+.page-pop a,
+.page-pop button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.page-pop a:hover,
+.page-pop button:hover {
+  background: var(--canvas-2);
+}
+.page-pop a[aria-current='page'] {
+  background: var(--canvas-2);
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+.page-pop-foot {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.page-pop-foot a,
+.page-pop-foot button {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.page-pop-foot svg {
+  flex: none;
+  color: var(--ink-3);
+}
+@media (max-width: 760px) {
+  .page-pop {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
   }
 }
 .lang-btn {
@@ -3502,115 +3549,332 @@ a.d-title:hover {
   }
 }
 
-/* Comparison home page (/ and /en): one salary, every live country --------------------------------------------------- */
-.cmp-controls .field + .field,
-.cmp-controls .seg + .field {
-  margin-top: 18px;
+/* Comparison home page (/ and /en): one salary, every live country side by side. On a computer the controls are one
+   band and every country is a column, so the whole comparison fits in one view; the lines behind each total open on
+   demand (Kévin, 16 December 2026). ------------------------------------------------------------------------------- */
+.cmp-hero {
+  padding: 18px 0 16px;
 }
-.cmp-controls > .seg {
-  margin-bottom: 18px;
-}
-.cmp-kids {
-  margin-top: 12px;
-}
-.cmp-results {
+.cmp {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+.cmp-controls.controls {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 20px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 14px 24px;
+  align-items: end;
+  --ctl-h: 44px;
+}
+.cmp-controls .field {
+  margin-top: 0;
   min-width: 0;
 }
-.cmp-lead {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--ink-2);
+.cmp-controls .f-label {
+  white-space: nowrap;
+  line-height: 18px;
 }
-.cmp-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Every control of the band is one box of the same height and the same dark tint as the toggles. */
+.cmp-amount {
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(150px, 1fr) auto;
+  gap: 10px;
 }
-.cmp-card {
+.cmp-amount .money.big input {
+  height: var(--ctl-h);
+  font-size: 20px;
+  border-radius: 8px;
+}
+.cmp-presets,
+.cmp-controls .seg,
+.cmp-stepper {
+  height: var(--ctl-h);
+  box-sizing: border-box;
+  background: var(--forest-2);
+  border-radius: 8px;
+  padding: 4px;
+}
+.cmp-presets {
+  display: flex;
+  gap: 2px;
+}
+.cmp-presets button {
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--on-forest-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+.cmp-presets button:hover {
+  color: var(--on-forest);
+}
+.cmp-presets button[aria-pressed='true'] {
+  background: var(--gold);
+  color: #1c1503;
+}
+.cmp-controls .seg {
+  min-width: 220px;
+}
+.cmp-controls .seg button {
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.cmp-stepper {
+  display: grid;
+  grid-template-columns: 36px 40px 36px;
+  align-items: stretch;
+  gap: 4px;
+}
+.cmp-stepper button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--forest-3);
+  color: var(--on-forest);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cmp-stepper button:hover:not(:disabled) {
+  background: #1d6e50;
+}
+.cmp-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cmp-stepper output {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--on-forest);
+}
+/* On a phone only the amount and the common amounts show; the other settings fold under one line that sums them up
+   (Kévin, 16 December 2026). */
+.cmp-more {
+  display: contents;
+}
+.cmp-more-toggle {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .cmp-controls.controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .cmp-controls > .field:first-child {
+    grid-column: 1 / -1;
+  }
+  .cmp-controls .seg {
+    min-width: 0;
+  }
+}
+@media (max-width: 640px) {
+  .cmp-controls.controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 16px;
+    gap: 14px 16px;
+  }
+  .cmp-controls.controls {
+    gap: 10px;
+  }
+  .cmp-more-toggle {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    padding: 2px 0 0;
+    color: var(--on-forest-2);
+    font-size: 13px;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cmp-more-toggle svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    transition: transform 150ms var(--ease);
+  }
+  .cmp-more-toggle[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  .cmp-more {
+    display: none;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 16px;
+    padding-top: 4px;
+  }
+  .cmp-more.open {
+    display: grid;
+  }
+  .cmp-more > .field:first-child {
+    grid-column: 1 / -1;
+  }
+  .cmp-amount {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-presets button {
+    flex: 1;
+    padding: 0 4px;
+  }
+}
+
+/* position: relative keeps the screen-reader-only labels of the far columns inside the scrolling box; without it they
+   are placed against the page and make the whole page scroll sideways on a phone. */
+.cmp-scroll {
+  position: relative;
   background: var(--surface);
   border-radius: 8px;
   box-shadow: var(--shadow-card);
-  padding: 18px 20px;
-  display: grid;
-  gap: 14px;
-  border-left: 3px solid transparent;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
-.cmp-card.first {
-  border-left-color: var(--brand);
+.cmp-table {
+  width: 100%;
+  min-width: calc(190px + var(--cols, 5) * 140px);
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
 }
-.cmp-head {
+.cmp-table th,
+.cmp-table td {
+  padding: 9px 14px;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: inherit;
+}
+.cmp-table tbody tr > * {
+  border-top: 1px solid var(--line);
+}
+.cmp-table tbody th,
+.cmp-corner {
+  width: 190px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.cmp-table .first {
+  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+}
+.cmp-table thead th {
+  padding-top: 14px;
+  padding-bottom: 10px;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.cmp-table thead th.first {
+  box-shadow: inset 0 3px 0 var(--brand);
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+}
+.cmp-country {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 10px;
+  gap: 8px;
 }
-.cmp-head h2 {
-  margin: 0;
-  font-size: 18px;
+.cmp-table thead th .pill {
+  display: table;
+  margin: 6px 0 0 30px;
+}
+.flag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+.cmp-name {
+  font-family: var(--font-brand);
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  color: var(--ink);
 }
 .cmp-rank {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  flex: none;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   background: var(--line);
   color: var(--ink-2);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  flex: none;
+  vertical-align: 2px;
 }
-.cmp-card.first .cmp-rank {
+th.first .cmp-rank {
   background: var(--brand);
   color: var(--on-forest);
 }
-.cmp-kept {
-  margin-left: auto;
-  font-size: 13px;
+.cmp-corner {
+  vertical-align: top;
+  padding-top: 14px;
+  font-size: 12.5px;
+  font-weight: 450;
   color: var(--ink-3);
-  white-space: nowrap;
+  padding-bottom: 10px;
 }
-.cmp-kept strong {
-  font-size: 20px;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-}
-.cmp-card.first .cmp-kept strong {
-  color: var(--brand);
-}
-.cmp-figures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.cmp-figures .k-value {
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.cmp-figures .k-value small {
-  margin-left: 3px;
-  font-size: 0.7em;
-  color: var(--ink-3);
-}
-.cmp-main {
-  font-size: 22px;
+.cmp-corner strong {
+  display: block;
+  font-size: 15px;
   font-weight: 600;
+  color: var(--ink);
+}
+.cmp-kept {
+  display: block;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+td.first .cmp-kept {
+  color: var(--brand);
 }
 .cmp-bar {
   display: flex;
-  height: 10px;
+  height: 8px;
+  margin-top: 7px;
   border-radius: 999px;
   overflow: hidden;
   background: var(--line);
 }
-.cmp-bar i,
-.cmp-legend i {
+.cmp-bar i {
   display: block;
   transition: width 300ms var(--ease);
 }
@@ -3623,64 +3887,177 @@ a.d-title:hover {
 .b-tax {
   background: var(--ink-3);
 }
-.cmp-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  font-size: 13px;
+.cmp-money small {
+  margin-left: 3px;
+  font-size: 0.72em;
   color: var(--ink-3);
-  margin-top: -6px;
 }
-.cmp-legend span {
+.cmp-main-row td {
+  font-size: 18px;
+  font-weight: 600;
+}
+.cmp-share {
+  margin-left: 8px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.cmp-exp th button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.cmp-legend i {
+.cmp-exp th button:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+.cmp-exp th button svg {
+  flex: none;
+  transition: transform 200ms var(--ease);
+}
+.cmp-exp.open th button svg {
+  transform: rotate(90deg);
+}
+.cmp-swatch {
+  display: inline-block;
+  flex: none;
   width: 9px;
   height: 9px;
   border-radius: 2px;
 }
+.cmp-detail th,
+.cmp-detail td {
+  vertical-align: top;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.cmp-table tbody .cmp-detail > * {
+  border-top-style: dashed;
+  padding-top: 7px;
+  padding-bottom: 11px;
+}
+.cmp-detail th {
+  font-weight: 450;
+  color: var(--ink-3);
+}
+.cmp-detail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.cmp-detail li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.35;
+}
+.cmp-detail li .pill {
+  margin-left: 5px;
+  font-size: 10.5px;
+}
+.cmp-line-amount {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.cmp-none {
+  color: var(--ink-3);
+}
 .cmp-warn {
   margin: 0;
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: flex-start;
-  font-size: 13px;
+  font-size: 12.5px;
+  line-height: 1.4;
   color: var(--ink-2);
 }
 .cmp-warn svg {
   color: var(--gold-ink);
   flex: none;
-  margin-top: 2px;
+  margin-top: 1px;
+}
+.cmp-go-row > * {
+  padding-top: 10px;
+  padding-bottom: 12px;
 }
 .cmp-go {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand);
   text-decoration: none;
+}
+.cmp-go:hover {
+  text-decoration: underline;
+}
+.cmp-after {
+  display: grid;
+  gap: 14px;
 }
 .cmp-notes {
   margin: 0;
   padding-left: 18px;
   display: grid;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12.5px;
   color: var(--ink-3);
 }
 @media (max-width: 640px) {
-  .cmp-card {
-    padding: 16px;
+  .cmp-hero {
+    padding: 14px 0 12px;
   }
-  .cmp-figures {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .cmp-table {
+    min-width: calc(118px + var(--cols, 5) * 124px);
+    font-size: 13.5px;
   }
-  .cmp-figures > div:first-child {
-    grid-column: 1 / -1;
+  .cmp-table th,
+  .cmp-table td {
+    padding: 8px 10px;
+  }
+  .cmp-table tbody th,
+  .cmp-corner {
+    width: 118px;
+    font-size: 12.5px;
+  }
+  .cmp-name {
+    font-size: 14.5px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .cmp-rank {
+    display: none;
+  }
+  .cmp-country {
+    gap: 7px;
+  }
+  .flag {
+    width: 28px;
+    height: 21px;
+  }
+  .cmp-table thead th .pill {
+    margin-left: 0;
   }
   .cmp-kept {
+    font-size: 21px;
+  }
+  .cmp-main-row td {
+    font-size: 16px;
+  }
+  .cmp-share {
+    display: block;
     margin-left: 0;
-    flex-basis: 100%;
   }
 }

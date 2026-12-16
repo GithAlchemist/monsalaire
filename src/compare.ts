@@ -1,5 +1,5 @@
 import { LIVE } from './countries';
-import { baseForTargetNet, computePayslip, rulesFor, type Payslip } from './engine';
+import { baseForTargetNet, computePayslip, rulesFor, type Payslip, type Status } from './engine';
 import type { Lang } from './i18n';
 import { defaultState, encode, toInput, type AppState, type Mode } from './state';
 
@@ -16,6 +16,13 @@ export interface CompareState {
   children: number;
 }
 
+/** One line of a country's payslip, for the detail rows of the comparison. */
+export interface DetailLine {
+  label: string;
+  amount: number;
+  status?: Status;
+}
+
 export interface CountryResult {
   code: string;
   /** Gross that gives this result: the amount typed (gross mode) or the one needed to reach the net typed (net mode). */
@@ -26,6 +33,10 @@ export interface CountryResult {
   contributions: number;
   taxes: number;
   employerCost: number;
+  /** What makes up the employee contributions, the taxes and the employer's charges, line by line. */
+  contributionLines: DetailLine[];
+  taxLines: DetailLine[];
+  employerLines: DetailLine[];
   /** A rule marked "to verify" in its rules file weighs on this result. */
   toVerify: boolean;
   /** Below the minimum wage or another legal floor (the engine's own warnings). */
@@ -62,6 +73,9 @@ function resultOf(code: string, sim: AppState, slip: Payslip): CountryResult {
     contributions: slip.employeeContributions,
     taxes: slip.incomeTax + slip.otherTaxes,
     employerCost: slip.employerCost,
+    contributionLines: slip.lines.filter((l) => l.kind === 'contribution' && l.employee !== 0).map((l) => ({ label: l.label, amount: l.employee, status: l.status })),
+    taxLines: slip.lines.filter((l) => l.kind === 'tax' && l.employee !== 0).map((l) => ({ label: l.label, amount: l.employee, status: l.status })),
+    employerLines: slip.lines.filter((l) => l.employer !== 0).map((l) => ({ label: l.label, amount: l.employer, status: l.status })),
     toVerify: slip.lines.some((l) => l.status === 'to_verify' && moving(l)),
     warnings: slip.warnings,
     sim,
