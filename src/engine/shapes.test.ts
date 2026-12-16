@@ -231,6 +231,14 @@ describe('shapes added for Senegal', () => {
     expect(partsOf(p, 'divorced', 2, true)).toBe(2);
   });
 
+  it('gives a widowed parent counted as married no single-parent extra on top', () => {
+    const p = { single: 1, married: 2, widowed: 1, widowed_with_children: 2, per_child: 0.5, single_parent_extra: 0.5, max: 5 };
+    expect(partsOf(p, 'widowed', 1)).toBe(2.5);
+    expect(partsOf(p, 'single', 1)).toBe(2);
+    // Without a widowed base of its own, a widowed parent is a single parent.
+    expect(partsOf({ ...p, widowed_with_children: undefined }, 'widowed', 1)).toBe(2);
+  });
+
   it('counts a flat tax twice for a married person whose spouse has no income', () => {
     const r = fake((r) => {
       r.income_tax.flat_taxes = [
