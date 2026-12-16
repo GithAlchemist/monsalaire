@@ -1,5 +1,6 @@
 import type { Ref, Rules } from './engine';
 import { useRoute, type Lang } from './i18n';
+import { docPath } from './library';
 
 /** Number and date formats for a language: French spaces (250 000) or English commas (250,000). */
 export function makeFmt(lang: Lang) {
@@ -29,12 +30,11 @@ export const parseMoney = (s: string) => {
   return digits ? Math.min(Number(digits), 999_999_999) : 0;
 };
 
-/** Link to the transcription of a source, at the cited page (GitHub anchors "## Page 25" as #page-25). */
-export function refUrl(rules: Rules, ref?: Ref): string | null {
-  if (!ref) return null;
-  const src = rules.sources[ref.source];
-  if (!src) return null;
-  return ref.page ? `${src.url}#page-${ref.page}` : src.url;
+/** Link to the page of the text on the site, at the cited page (each page of a transcription is anchored #page-25). */
+export function refUrl(rules: Rules, ref: Ref | undefined, lang: Lang): string | null {
+  if (!ref || !rules.sources[ref.source]) return null;
+  const path = docPath(lang, ref.source);
+  return ref.page ? `${path}#page-${ref.page}` : path;
 }
 
 /** Article references are stored in French ("art. 122 à 124"); English pages read "art. 122 to 124". */

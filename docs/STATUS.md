@@ -172,6 +172,19 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   rates `corroborated` (CLEISS and five guides); the complementary scheme stays `to_verify` (sources split between
   "slice above 432 000 F" and "whole salary, managers only").
 
+- Sources on the site, no GitHub (16 December 2026, branch `claude/sources-sur-le-site`, PR to `main`, waits for
+  Kévin's yes). Kévin: visitors who want to check a source should not land on GitHub's developer interface. Every
+  text of `sources/sources.json` now has its own static page, `/textes/<id>` and `/en/sources/<id>`
+  (`src/views/DocPage.astro`): title, publisher, date, what it is used for, the rules that cite it with their status
+  (checked / to check / cross-checked) and a link to their page, the original, then the transcription page by page,
+  each page anchored `#page-N` with a link to the same page of the PDF. Original PDFs are served by the site at
+  `/sources/originals/<id>.pdf` (prerendered endpoint, no copy in `public/`); archived web pages are not served (they
+  would run another site's HTML on this domain): their page links to the address they were read at. Every citation
+  (payslip, How it works, Legal texts, articles, `llms.txt`) goes to these pages (`refUrl` in `src/format.ts`,
+  `docPath` in `src/library.ts`); the `url` of each source in the rules files is its page on the site. "Report an
+  incorrect rule" and "Suggest a country" go to the contact form. GitHub stays only where it is about the code: the
+  header icon, the footer "Open source" column, a one-line note for developers under Legal texts, and the Terms.
+
 ## Decisions taken with Kévin (do not reopen without asking him)
 
 - Name `monsalaire` (not "Togolet"): the tool will compare countries.
@@ -207,6 +220,8 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   question. CMU 500 + 500 F (spouse and children not modelled). Employer payroll taxes 2.8 % local / 12 % expatriate
   (PwC alone): `to_verify`. SMIG 75 000 F (Council of Ministers notice of 21 December 2022). Overtime rates, seniority,
   transport allowance (DGI note of April 2026, not consulted) and benefits in kind not modelled. 162 tests.
+- Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
+  page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
   master session. One page per country: Togo stays on `/` and `/en`, the others on `/<country>` and `/en/<country>`
   (real prerendered pages with their own title, description, canonical, hreflang, JSON-LD, sitemap entry and

@@ -67,8 +67,9 @@ sources:                             # au moins une source
 ```
 
 Les sources s'affichent en fin d'article et partent dans les données structurées (`citation`) que lisent Google et les
-assistants IA. Pour un texte déjà archivé dans `sources/`, le lien est celui de sa transcription sur GitHub, à la page :
-`https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/<id>.md#page-<n>`. Un nouveau texte officiel
+assistants IA. Pour un texte déjà archivé dans `sources/`, le lien est celui de sa page sur le site, à la page :
+`https://monsalaire.aconta.io/textes/<id>#page-<n>` (article en anglais : `https://monsalaire.aconta.io/en/sources/<id>#page-<n>`).
+Ne mettez pas de lien vers GitHub : les lecteurs n'en ont pas besoin pour lire un texte. Un nouveau texte officiel
 important mérite d'être archivé dans `sources/` (voir `sources/README.md`).
 
 Les thèmes (liste fixe, `src/blog/themes.ts`) :

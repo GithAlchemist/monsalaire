@@ -27,21 +27,23 @@ interface Props {
   lang: Lang;
   page: Page;
   altHref: string;
+  /** Country the page belongs to (a legal text): its links then go to that country instead of the saved one. */
+  country?: string;
 }
 
-export function BlogHeader({ lang, page, altHref }: Props) {
+export function BlogHeader({ lang, page, altHref, country }: Props) {
   return (
-    <RouterProvider lang={lang} page={page} spa={false} altHref={altHref}>
-      <SavedCountry />
+    <RouterProvider lang={lang} page={page} country={country} spa={false} altHref={altHref}>
+      {!country && <SavedCountry />}
       <Header />
     </RouterProvider>
   );
 }
 
-export function BlogFooter({ lang, page, altHref, rules }: Props & { rules: Pick<Rules, 'version' | 'verified_on'> }) {
+export function BlogFooter({ lang, page, altHref, country, rules }: Props & { rules: Pick<Rules, 'version' | 'verified_on'> }) {
   return (
-    <RouterProvider lang={lang} page={page} spa={false} altHref={altHref}>
-      <SavedCountry />
+    <RouterProvider lang={lang} page={page} country={country} spa={false} altHref={altHref}>
+      {!country && <SavedCountry />}
       <Footer rules={rules} />
     </RouterProvider>
   );

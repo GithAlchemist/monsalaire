@@ -27,7 +27,7 @@ function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules;
       : l.employerRate !== undefined
         ? pct(l.employerRate)
         : null;
-  const url = refUrl(rules, l.ref);
+  const url = refUrl(rules, l.ref, lang);
   const cols = employer ? 6 : 5;
   return (
     <Fragment>

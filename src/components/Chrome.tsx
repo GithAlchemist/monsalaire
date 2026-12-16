@@ -199,7 +199,6 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
   const { t, lang } = useRoute();
   const rss = `${PATHS[lang].articles}/rss.xml`;
   const { date } = useFmt();
-  const issue = (template: string) => `${REPO}/issues/new?template=${template}`;
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -270,9 +269,7 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
                 ),
               )}
               <li>
-                <a href={issue('new-country.yml')} target="_blank" rel="noreferrer">
-                  {t('Proposer un pays', 'Suggest a country')}
-                </a>
+                <Link to="contact">{t('Proposer un pays', 'Suggest a country')}</Link>
               </li>
             </ul>
           </div>
@@ -290,9 +287,7 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
                 </a>
               </li>
               <li>
-                <a href={issue('rule-error.yml')} target="_blank" rel="noreferrer">
-                  {t('Signaler une règle fausse', 'Report an incorrect rule')}
-                </a>
+                <Link to="contact">{t('Signaler une règle fausse', 'Report an incorrect rule')}</Link>
               </li>
               <li>
                 <a href={`${REPO}#roadmap`} target="_blank" rel="noreferrer">

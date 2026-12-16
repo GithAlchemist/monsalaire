@@ -968,55 +968,55 @@
       "title": "CGI, art. 119 bis et 120 (loidici)",
       "title_en": "Tax code, art. 119 bis and 120 (loidici)",
       "publisher": "loidici.biz",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-loidici-cgi-its.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-loidici-cgi-its"
     },
     "ci-pwc-its-2026": {
       "title": "PwC, impôt sur le revenu",
       "title_en": "PwC, personal income tax",
       "publisher": "PwC",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-pwc-its-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-pwc-its-2026"
     },
     "ci-pwc-deductions-2026": {
       "title": "PwC, déductions et RICF",
       "title_en": "PwC, deductions and RICF",
       "publisher": "PwC",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-pwc-deductions-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-pwc-deductions-2026"
     },
     "ci-pwc-other-taxes-2026": {
       "title": "PwC, CNPS et taxes employeur",
       "title_en": "PwC, CNPS and payroll taxes",
       "publisher": "PwC",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-pwc-other-taxes-2026.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-pwc-other-taxes-2026"
     },
     "ci-deel-its-reform-2024": {
       "title": "Deel, réforme de l’ITS (2024)",
       "title_en": "Deel, ITS reform (2024)",
       "publisher": "Deel Local Payroll",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-deel-its-reform-2024.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-deel-its-reform-2024"
     },
     "ci-cleiss-cotisations-2025": {
       "title": "CLEISS, cotisations 2025",
       "title_en": "CLEISS, contributions 2025",
       "publisher": "CLEISS",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-cleiss-cotisations-2025.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-cleiss-cotisations-2025"
     },
     "ci-cnps-communique-2023": {
       "title": "CNPS, communiqué de janvier 2023",
       "title_en": "CNPS, notice of January 2023",
       "publisher": "CNPS",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-cnps-communique-2023.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-cnps-communique-2023"
     },
     "ci-servicepublic-cmu": {
       "title": "Service public, cotisation CMU",
       "title_en": "Public service portal, CMU contribution",
       "publisher": "servicepublic.gouv.ci",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-servicepublic-cmu.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-servicepublic-cmu"
     },
     "ci-cm-2022-12-21-smig": {
       "title": "Conseil des ministres du 21 décembre 2022",
       "title_en": "Council of Ministers of 21 December 2022",
       "publisher": "Gouvernement de Côte d’Ivoire",
-      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-cm-2022-12-21-smig.md"
+      "url": "https://monsalaire.aconta.io/textes/ci-cm-2022-12-21-smig"
     }
   }
 }

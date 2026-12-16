@@ -1,0 +1,12 @@
+---
+import { DOCS, type Doc } from '../../library';
+import DocPage from '../../views/DocPage.astro';
+
+/** /textes/<id>: one text of the legal library, in French. */
+export function getStaticPaths() {
+  return DOCS.map((doc) => ({ params: { doc: doc.id }, props: { doc } }));
+}
+const { doc } = Astro.props as { doc: Doc };
+---
+
+<DocPage doc={doc} lang="fr" />
