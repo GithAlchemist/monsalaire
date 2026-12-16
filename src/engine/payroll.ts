@@ -63,10 +63,13 @@ export function dependentsCount(input: Pick<PayInput, 'spouses' | 'children' | '
 }
 
 /** Parts of the household for countries that count parts (quotient or reduction), 0 otherwise. */
-export function partsCount(input: Pick<PayInput, 'maritalStatus' | 'children'>, rules: Rules): number {
+export function partsCount(input: Pick<PayInput, 'maritalStatus' | 'children'> & Partial<Pick<PayInput, 'spouses'>>, rules: Rules): number {
   const f = rules.income_tax.family;
-  return f.method === 'quotient' || f.method === 'reduction' ? partsOf(f.parts, input.maritalStatus, pos(input.children)) : 0;
+  return f.method === 'quotient' || f.method === 'reduction' ? partsOf(f.parts, input.maritalStatus, pos(input.children), spouseWithoutIncome(input)) : 0;
 }
+
+/** A married person whose spouse has no income (the `spouses` count of the input, read as yes or no). */
+export const spouseWithoutIncome = (input: Partial<Pick<PayInput, 'maritalStatus' | 'spouses'>>) => input.maritalStatus === 'married' && pos(input.spouses) > 0;
 
 /** Label of a rule entry in the requested language (French is the reference text). */
 export const labelOf = (o: { label: string; label_en?: string }, lang: Lang) => (lang === 'en' && o.label_en ? o.label_en : o.label);
@@ -80,13 +83,20 @@ function schemeBase(scheme: ContributionScheme, value: number, hasBase: boolean,
 
 /** True when a scheme charges nothing on this base (Gabon's CNAMGS at or below the SMIG). */
 function schemeExempt(scheme: ContributionScheme, b: number, rules: Rules): boolean {
+  if (schemeNotCharged(scheme, b)) return true;
   const t = scheme.exempt_at_or_below;
   if (t === undefined) return false;
   return b <= (t === 'minimum_wage' ? rules.minimum_wage.smig_monthly : t);
 }
 
+/** True when a scheme only charged above an amount (Senegal's IPRES complementary scheme) does not apply to this base. */
+const schemeNotCharged = (scheme: ContributionScheme, b: number) => scheme.charged_above !== undefined && b <= scheme.charged_above;
+
+/** Part of a base a line is charged on: within its ceiling, less the amount the scheme starts above. */
+const chargedBase = (scheme: ContributionScheme, b: number, ceiling: number | null) => Math.max(0, (ceiling === null ? b : Math.min(b, ceiling)) - (scheme.charged_above ?? 0));
+
 /** Whether a scheme's employee contributions are a plain rate on an uncapped base (Togo, Benin). */
-const plainScheme = (sc: ContributionScheme) => sc.ceiling === null && sc.exempt_at_or_below === undefined && sc.lines.every((l) => l.ceiling === undefined || l.ceiling === null);
+const plainScheme = (sc: ContributionScheme) => sc.ceiling === null && sc.exempt_at_or_below === undefined && sc.charged_above === undefined && sc.lines.every((l) => l.ceiling === undefined || l.ceiling === null);
 
 /**
  * Employee contributions of a scheme on a base, as withheld: each line's rate on the base within its ceiling.
@@ -101,7 +111,7 @@ function employeeContribution(sc: ContributionScheme, b: number, rules: Rules): 
     groups.set(c, (groups.get(c) ?? 0) + l.employee_rate);
   }
   let sum = 0;
-  for (const [c, rate] of groups) sum += (c === null ? b : Math.min(b, c)) * rate;
+  for (const [c, rate] of groups) sum += chargedBase(sc, b, c) * rate;
   return round(sum);
 }
 
@@ -196,8 +206,25 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   let benefitsInKind = 0;
   let reimbursements = 0;
   for (const item of rules.pay_items) {
-    const amount = round(pos(items[item.id]));
+    let amount = round(pos(items[item.id]));
     if (!amount) continue;
+    if (item.exempt_monthly) {
+      // The exempt part is a refund of expenses (no tax, no contribution); only the excess is pay.
+      const free = Math.min(amount, item.exempt_monthly);
+      reimbursements += free;
+      lines.push({
+        id: `${item.id}_exempt`,
+        label: amount > free ? tr(`${labelOf(item, lang)} (part exonérée)`, `${labelOf(item, lang)} (exempt part)`) : labelOf(item, lang),
+        kind: 'reimbursement',
+        employee: free,
+        employer: 0,
+        explain: item.explain_exempt ? say(item.explain_exempt, { amount: fcfa(item.exempt_monthly) }) : text('item_reimbursement'),
+        ref: item.ref ?? rules.pay_items_ref.exempt,
+        status: item.status,
+      });
+      amount -= free;
+      if (!amount) continue;
+    }
     const kind = !item.cash ? 'benefit' : item.subject.length === 0 ? 'reimbursement' : 'earning';
     for (const b of item.subject) extra[b] = (extra[b] ?? 0) + amount;
     if (item.cash && kind === 'earning') cashExtra += amount;
@@ -205,12 +232,13 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     if (kind === 'reimbursement') reimbursements += amount;
     lines.push({
       id: item.id,
-      label: labelOf(item, lang),
+      label: item.exempt_monthly ? tr(`${labelOf(item, lang)} (au-delà de ${fcfa(item.exempt_monthly)})`, `${labelOf(item, lang)} (above ${fcfa(item.exempt_monthly)})`) : labelOf(item, lang),
       kind,
       employee: amount,
       employer: 0,
-      explain: text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
+      explain: item.explain ? say(item.explain, { amount: fcfa(item.exempt_monthly ?? 0) }) : text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
       ref: kind === 'reimbursement' ? rules.pay_items_ref.exempt : rules.pay_items_ref.tax,
+      status: item.status,
     });
   }
 
@@ -303,7 +331,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     const scExempt = base > 0 && schemeExempt(sc, b, rules);
     for (const l of sc.lines) {
       const ceiling = l.ceiling !== undefined ? l.ceiling : sc.ceiling;
-      const lineBase = ceiling === null ? b : Math.min(b, ceiling);
+      const lineBase = chargedBase(sc, b, ceiling);
       let erRate = l.employer_rate;
       let raised = false;
       if (l.work_risk && wr && erRate !== undefined) {
@@ -334,7 +362,12 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         employerRate: erRate,
         employee,
         employer,
-        explain: scExempt && sc.explain_exempt ? say(sc.explain_exempt, { smig: fcfa(rules.minimum_wage.smig_monthly) }) : raised && wr?.explain_raised ? say(wr.explain_raised, vars) : say(l.explain, vars),
+        explain:
+          scExempt && schemeNotCharged(sc, b) && sc.explain_not_charged
+            ? say(sc.explain_not_charged, { threshold: fcfa(sc.charged_above ?? 0) })
+            : scExempt && sc.explain_exempt
+              ? say(sc.explain_exempt, { smig: fcfa(rules.minimum_wage.smig_monthly) })
+              : raised && wr?.explain_raised ? say(wr.explain_raised, vars) : say(l.explain, vars),
         ref: scExempt && sc.ref_exempt ? sc.ref_exempt : raised && wr?.ref ? wr.ref : (l.ref ?? sc.ref),
         purpose: l.purpose ? pick(l.purpose, lang) : undefined,
         status: sc.status,
@@ -548,7 +581,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       : '';
   taxSteps.push({ kind: 'result', label: annual ? tr('Revenu net imposable', 'Net taxable income') : tr('Base imposable du mois', 'Taxable base for the month'), amount: display.taxableIncome, note: baseNote });
   if (display.familyReduction > 0)
-    taxSteps.push({ kind: 'minus', label: say(rules.texts.family_reduction, { parts }), amount: round(display.familyReduction) });
+    taxSteps.push({ kind: 'minus', label: say(rules.texts.family_reduction, { parts: fmtParts(parts, lang) }), amount: round(display.familyReduction) });
   if (averageSteps.length) taxSteps.push(...averageSteps);
   else
     taxSteps.push({
@@ -602,7 +635,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     for (const ft of it.flat_taxes) {
       const income = ft.period === 'annual' ? regularTaxable * 12 : regularTaxable;
       const row = ft.brackets.find((b) => b.up_to === null || income <= b.up_to);
-      const amount = row ? round(ft.period === 'annual' ? row.amount / 12 : row.amount) : 0;
+      const persons = ft.spouse_without_income && spouseWithoutIncome(input) ? 2 : 1;
+      const amount = row ? round(((ft.period === 'annual' ? row.amount / 12 : row.amount) * persons)) : 0;
       if (!amount) continue;
       otherTaxes += amount;
       lines.push({ id: ft.id, label: labelOf(ft, lang), kind: 'tax', employee: amount, employer: 0, explain: say(ft.explain), ref: ft.ref });

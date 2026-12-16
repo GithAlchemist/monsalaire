@@ -42,6 +42,8 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
   const perDependant = it.steps.find((st) => st.kind === 'per_dependant');
   const maxDeps = perDependant && perDependant.kind === 'per_dependant' ? perDependant.max : 0;
   const countsParts = it.family.method === 'quotient' || it.family.method === 'reduction';
+  // A married person whose spouse has no income gets more parts (Senegal): asked only where the rules say so.
+  const spouseCounts = (it.family.method === 'quotient' || it.family.method === 'reduction') && it.family.parts.spouse_without_income !== undefined;
   const voluntary = it.steps.find((st) => st.kind === 'voluntary_pension');
   const life = it.steps.find((st) => st.kind === 'life_insurance');
   const mission = rules.allowances.mission;
@@ -148,8 +150,11 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
                   { value: 'widowed', label: t('Veuf', 'Widowed') },
                 ]}
               />
-              <div className="stepper-row">
+              <div className={spouseCounts && s.maritalStatus === 'married' ? 'family' : 'stepper-row'}>
                 <Counter label={t('Enfants à charge', 'Dependent children')} value={s.children} max={20} onChange={(children) => set({ children })} />
+                {spouseCounts && s.maritalStatus === 'married' && (
+                  <Counter label={t('Conjoint sans revenus', 'Spouse with no income')} value={Math.min(s.spouses, 1)} max={1} onChange={(spouses) => set({ spouses })} />
+                )}
               </div>
             </>
           )}

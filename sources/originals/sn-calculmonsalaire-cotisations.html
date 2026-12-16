@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr-SN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('calc-salaire-theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <title>Cotisations IPRES, CSS, IPM Sénégal 2026 : taux salarié</title>
+  <meta name="description" content="Cotisations Sénégal 2026 : IPRES 5,6 % + IPM 3 %, soit 12 900 FCFA retenus sur 150 000 brut. Part employeur IPRES 8,4 %, CSS 7 %, plafonds.">
+  <meta name="author" content="calculmonsalaire.com">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#00853F">
+  <link rel="canonical" href="https://calculmonsalaire.com/senegal/cotisations-sociales">
+
+  <!-- Open Graph (partage WhatsApp, Facebook, LinkedIn) : carte de la fiche, sans montant -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalculMonSalaire">
+  <meta property="og:title" content="Cotisations IPRES, CSS, IPM Sénégal 2026 : taux salarié">
+  <meta property="og:description" content="Cotisations Sénégal 2026 : IPRES 5,6 % + IPM 3 %, soit 12 900 FCFA retenus sur 150 000 brut. Part employeur IPRES 8,4 %, CSS 7 %, plafonds.">
+  <meta property="og:url" content="https://calculmonsalaire.com/senegal/cotisations-sociales">
+  <meta property="og:image" content="https://calculmonsalaire.com/img/og/senegal/cotisations-sociales.png?v=12">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cotisations IPRES, CSS et IPM au Sénégal — CalculMonSalaire">
+  <meta property="og:locale" content="fr_SN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cotisations IPRES, CSS, IPM Sénégal 2026 : taux salarié">
+  <meta name="twitter:description" content="Cotisations Sénégal 2026 : IPRES 5,6 % + IPM 3 %, soit 12 900 FCFA retenus sur 150 000 brut. Part employeur IPRES 8,4 %, CSS 7 %, plafonds.">
+  <meta name="twitter:image" content="https://calculmonsalaire.com/img/og/senegal/cotisations-sociales.png?v=12">
+
+  <link rel="icon" href="/favicon.ico?v=g" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg?v=g">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=g">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png?v=g">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=g">
+  <link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png?v=g">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png?v=g">
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- gabarit:libelles (npm run build — ne pas modifier à la main) -->
+  <script src="/js/libelles-communs.js"></script>
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/recherche-index.js" defer></script>
+  <script src="/js/recherche.js" defer></script>
+  <script src="/js/menu-site.js" defer></script>
+  <!-- /gabarit:libelles -->
+
+  <!-- Données structurées : page, fil d’Ariane, FAQ (gabarit fiche-donnees, chiffres lus dans le moteur) -->
+  <!-- gabarit:fiche-donnees (npm run build — ne pas modifier à la main) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cotisations IPRES, CSS et IPM au Sénégal (2026)",
+    "url": "https://calculmonsalaire.com/senegal/cotisations-sociales",
+    "inLanguage": "fr-SN",
+    "isPartOf": { "@type": "WebSite", "@id": "https://calculmonsalaire.com/#website", "name": "CalculMonSalaire" },
+    "publisher": { "@type": "Organization", "@id": "https://calculmonsalaire.com/#organization", "name": "CalculMonSalaire" },
+    "breadcrumb": { "@type": "BreadcrumbList", "@id": "https://calculmonsalaire.com/senegal/cotisations-sociales#fil-ariane" },
+    "dateModified": "2026-10-29"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://calculmonsalaire.com/senegal/cotisations-sociales#fil-ariane",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://calculmonsalaire.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Sénégal", "item": "https://calculmonsalaire.com/senegal" },
+      { "@type": "ListItem", "position": 3, "name": "Cotisations IPRES et CSS", "item": "https://calculmonsalaire.com/senegal/cotisations-sociales" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quel est le taux de l’IPRES au Sénégal en 2026 ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "5,6 % pour le salarié et 8,4 % pour l’employeur, au plus sur 432 000 FCFA par mois. Au-delà s’ajoutent 2,4 % (salarié) et 3,6 % (employeur) de retraite complémentaire, sur la part du salaire comprise entre 432 000 et 1 296 000 FCFA par mois, cadre ou non (Code de la sécurité sociale, art. 243)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Que paie l’employeur à la CSS ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "7 % d’allocations familiales et 1, 3 ou 5 % d’accident du travail selon le risque de l’activité, au plus sur 63 000 FCFA par mois. Le salarié ne paie rien à la CSS." }
+      },
+      {
+        "@type": "Question",
+        "name": "Quel est le taux de l’IPM au Sénégal ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Il dépend de l’IPM de l’entreprise : regardez votre bulletin de paie. Le salaire compte au plus pour 250 000 FCFA par mois, et les deux parts réunies ne dépassent pas 15 % (arrêté n° 2159 du 18 février 2013, art. 5)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien coûte un salarié à l’employeur ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pour 400 000 FCFA de salaire brut, de 458 140 FCFA (accident du travail à 1 %, IPM à 3 %, employeur hors régime CGU) à 460 660 FCFA (accident du travail à 5 %, IPM à 3 %, employeur hors régime CGU) par mois : le salaire brut, plus 46 140 à 48 660 FCFA d’IPRES, de CSS et d’IPM, et 12 000 FCFA de taxe CFCE." }
+      },
+      {
+        "@type": "Question",
+        "name": "Les avantages en nature comptent-ils pour l’IPRES ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Ils s’ajoutent au salaire brut pour l’IPRES, la CSS et l’IPM, jusqu’aux plafonds, et pour la taxe CFCE." }
+      }
+    ]
+  }
+  </script>
+  <!-- /gabarit:fiche-donnees -->
+
+  <!-- Analytics Umami Cloud (respect de la vie privée, sans cookies) -->
+  <script defer src="https://cloud.umami.is/script.js" data-host-url="https://cloud.umami.is" data-website-id="8794ec8d-8edc-405a-832d-7c3cd6125335" data-exclude-search="true"></script>
+  <script defer src="/js/analytics.js"></script>
+</head>
+<body class="page-fiche" data-pays="senegal" data-pays-nom="Sénégal" data-devise="FCFA">
+  <!-- gabarit:entete (npm run build — ne pas modifier à la main) -->
+  <header class="barre-outil">
+    <script>document.querySelector('header.barre-outil').setAttribute('data-menu', 'ferme');</script>
+    <div class="barre-outil-ligne">
+      <a class="barre-logo" href="/" aria-label="Accueil CalculMonSalaire">
+        <img class="logo-marque" src="/img/favicon.svg?v=g" alt="" width="28" height="28">
+        <span class="barre-domaine">CalculMonSalaire</span>
+      </a>
+      <nav class="nav-pays" aria-label="Pays">
+        <a href="/benin">Bénin</a>
+        <a href="/cote-divoire">Côte d’Ivoire</a>
+        <a href="/togo">Togo</a>
+        <a href="/senegal" aria-current="true">Sénégal</a>
+        <a href="/burkina-faso">Burkina Faso</a>
+      </nav>
+      <a class="barre-employeur" href="/espace-employeur">Espace employeur</a>
+      <div class="recherche" data-recherche>
+        <a class="bouton-recherche" href="/senegal"><span class="recherche-loupe" aria-hidden="true"></span><span class="bouton-recherche-texte">Rechercher</span></a>
+      </div>
+      <button type="button" class="barre-menu" aria-expanded="false" aria-controls="menu-site" aria-label="Menu" hidden><span class="barre-menu-icone" aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu-site" id="menu-site" aria-label="Menu">
+      <a class="bouton-accueil-cta" href="/espace-employeur">Espace employeur</a>
+      <p class="menu-site-titre" id="menu-site-pays">Pays</p>
+      <ul aria-labelledby="menu-site-pays">
+        <li><a href="/benin">Bénin</a></li>
+        <li><a href="/cote-divoire">Côte d’Ivoire</a></li>
+        <li><a href="/togo">Togo</a></li>
+        <li><a href="/senegal" aria-current="true">Sénégal</a></li>
+        <li><a href="/burkina-faso">Burkina Faso</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- /gabarit:entete -->
+
+  <main class="conteneur">
+    <!-- gabarit:fil-ariane (npm run build — ne pas modifier à la main) -->
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/senegal">Sénégal</a></li>
+        <li><span aria-current="page">Cotisations IPRES et CSS</span></li>
+      </ol>
+    </nav>
+    <!-- /gabarit:fil-ariane -->
+    <div class="tete-calcul">
+      <h1 class="titre-brut-net">Cotisations IPRES, CSS et IPM au&nbsp;Sénégal&nbsp;(2026)</h1>
+
+      <!-- gabarit:intro-fiche (npm run build — ne pas modifier à la main) -->
+      <p class="fiche-chapo">Au Sénégal, les cotisations sociales vont à deux caisses&nbsp;: l’IPRES (Institution de prévoyance retraite) pour la retraite, la CSS (Caisse de sécurité sociale) pour les allocations familiales et l’accident du travail. L’assurance maladie s’y ajoute&nbsp;: elle est versée à l’IPM (institution de prévoyance maladie) de l’entreprise. Le salarié cotise à l’IPRES et à l’IPM&nbsp;; l’employeur paie l’IPRES, la CSS et l’IPM. Les cotisations se calculent sur le salaire brut, avantages compris, jusqu’à un plafond par mois. Au-delà de 432&nbsp;000&nbsp;FCFA par mois, tout salarié, cadre ou non, cotise en plus à la retraite complémentaire de l’IPRES (Code de la sécurité sociale, art. 243).</p>
+      <!-- /gabarit:intro-fiche -->
+    </div>
+
+    <!-- gabarit:fiche (npm run build — ne pas modifier à la main) -->
+    <section class="carte fiche" id="taux">
+      <h2>Taux des cotisations IPRES et CSS en&nbsp;2026</h2>
+      <p>La part du salarié est retenue sur son salaire&nbsp;; celle de l’employeur s’ajoute au salaire et ne réduit pas le net.</p>
+      <table class="tableau tableau-chiffres tableau-lignes-cartes">
+        <caption>Taux par branche, en % du salaire</caption>
+        <thead>
+          <tr><th scope="col">Branche</th><th scope="col" class="montant">Salarié</th><th scope="col" class="montant">Employeur</th><th scope="col" class="montant">Plafond par mois (FCFA)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Retraite IPRES (régime général)</th><td class="montant" data-label="Salarié">5,6&nbsp;%</td><td class="montant" data-label="Employeur">8,4&nbsp;%</td><td class="montant" data-label="Plafond par mois (FCFA)">432&nbsp;000</td></tr>
+          <tr><th scope="row">Retraite complémentaire (IPRES), sur la part du salaire au-delà de 432&nbsp;000&nbsp;FCFA</th><td class="montant" data-label="Salarié">2,4&nbsp;%</td><td class="montant" data-label="Employeur">3,6&nbsp;%</td><td class="montant" data-label="Plafond par mois (FCFA)">1&nbsp;296&nbsp;000</td></tr>
+          <tr><th scope="row">Allocations familiales (CSS)</th><td class="montant" data-label="Salarié">—</td><td class="montant" data-label="Employeur">7&nbsp;%</td><td class="montant" data-label="Plafond par mois (FCFA)">63&nbsp;000</td></tr>
+          <tr><th scope="row">Accident du travail (CSS)</th><td class="montant" data-label="Salarié">—</td><td class="montant" data-label="Employeur">1, 3 ou 5&nbsp;%</td><td class="montant" data-label="Plafond par mois (FCFA)">63&nbsp;000</td></tr>
+          <tr><th scope="row">Assurance maladie (IPM), taux de nos calculs</th><td class="montant" data-label="Salarié">3&nbsp;%</td><td class="montant" data-label="Employeur">3&nbsp;%</td><td class="montant" data-label="Plafond par mois (FCFA)">250&nbsp;000</td></tr>
+        </tbody>
+      </table>
+      <p>Au-delà du plafond, une cotisation ne monte plus. La retraite complémentaire s’ajoute au régime général pour tout salarié, cadre ou non, sur la part du salaire comprise entre 432&nbsp;000 et 1&nbsp;296&nbsp;000&nbsp;FCFA par mois (Code de la sécurité sociale, art. 243). IPM&nbsp;: chaque IPM fixe ses taux (décret <span class="numero-texte">n° 2012-832</span> du 7 août 2012, art. 16)&nbsp;; l’employeur paie au moins autant que ses salariés. L’arrêté <span class="numero-texte">n° 2159</span> du 18 février 2013 (art. 5) fixe le plafond de 250&nbsp;000&nbsp;FCFA par mois et 15&nbsp;% au plus pour les deux parts réunies.</p>
+    </section>
+
+    <section class="carte fiche" id="taxes">
+      <h2>Taxes sur les salaires, payées par l’employeur</h2>
+      <p>Ce ne sont pas des cotisations sociales, mais des impôts sur les salaires&nbsp;: l’employeur seul les paie, et ils ne donnent droit à aucune prestation au salarié.</p>
+      <p>Taxe CFCE (contribution forfaitaire à la charge de l’employeur, art. 267 du Code général des impôts)&nbsp;: 3&nbsp;% du salaire brut, avantages compris, sans plafond. Un employeur au régime de la contribution globale unique (CGU) ne la paie pas (art. 134).</p>
+      <p>Pour 400&nbsp;000&nbsp;FCFA de salaire brut, elle coûte 12&nbsp;000&nbsp;FCFA par mois.</p>
+    </section>
+
+    <section class="carte fiche" id="exemples">
+      <h2>Exemples de bulletin de paie</h2>
+      <p>Salaire brut du mois, sans avantage, accident du travail au taux de 1&nbsp;%, le taux le plus bas, IPM à 3&nbsp;% pour le salarié et pour l’employeur, employeur hors régime CGU.</p>
+      <table class="tableau tableau-chiffres tableau-lignes-cartes">
+        <caption>Retenu sur le salaire, par mois, en FCFA</caption>
+        <thead>
+          <tr><th scope="col">Salaire brut du mois</th><th scope="col" class="montant">150&nbsp;000</th><th scope="col" class="montant">400&nbsp;000</th><th scope="col" class="montant">1&nbsp;500&nbsp;000</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">IPRES du salarié (retraite)</th><td class="montant" data-label="Pour 150&nbsp;000">8&nbsp;400</td><td class="montant" data-label="Pour 400&nbsp;000">22&nbsp;400</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">44&nbsp;928</td></tr>
+          <tr><th scope="row">IPM du salarié (assurance maladie)</th><td class="montant" data-label="Pour 150&nbsp;000">4&nbsp;500</td><td class="montant" data-label="Pour 400&nbsp;000">7&nbsp;500</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">7&nbsp;500</td></tr>
+          <tr class="ligne-totale"><th scope="row">Total retenu au salarié</th><td class="montant" data-label="Pour 150&nbsp;000">12&nbsp;900</td><td class="montant" data-label="Pour 400&nbsp;000">29&nbsp;900</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">52&nbsp;428</td></tr>
+        </tbody>
+      </table>
+      <table class="tableau tableau-chiffres tableau-lignes-cartes">
+        <caption>Payé en plus par l’employeur, par mois, en FCFA</caption>
+        <thead>
+          <tr><th scope="col">Salaire brut du mois</th><th scope="col" class="montant">150&nbsp;000</th><th scope="col" class="montant">400&nbsp;000</th><th scope="col" class="montant">1&nbsp;500&nbsp;000</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">IPRES (retraite)</th><td class="montant" data-label="Pour 150&nbsp;000">12&nbsp;600</td><td class="montant" data-label="Pour 400&nbsp;000">33&nbsp;600</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">67&nbsp;392</td></tr>
+          <tr><th scope="row">Allocations familiales (CSS)</th><td class="montant" data-label="Pour 150&nbsp;000">4&nbsp;410</td><td class="montant" data-label="Pour 400&nbsp;000">4&nbsp;410</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">4&nbsp;410</td></tr>
+          <tr><th scope="row">Accident du travail (CSS)</th><td class="montant" data-label="Pour 150&nbsp;000">630</td><td class="montant" data-label="Pour 400&nbsp;000">630</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">630</td></tr>
+          <tr><th scope="row">IPM (assurance maladie)</th><td class="montant" data-label="Pour 150&nbsp;000">4&nbsp;500</td><td class="montant" data-label="Pour 400&nbsp;000">7&nbsp;500</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">7&nbsp;500</td></tr>
+          <tr><th scope="row">Taxe CFCE</th><td class="montant" data-label="Pour 150&nbsp;000">4&nbsp;500</td><td class="montant" data-label="Pour 400&nbsp;000">12&nbsp;000</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">45&nbsp;000</td></tr>
+          <tr class="ligne-totale"><th scope="row">Total payé en plus par l’employeur</th><td class="montant" data-label="Pour 150&nbsp;000">26&nbsp;640</td><td class="montant" data-label="Pour 400&nbsp;000">58&nbsp;140</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">124&nbsp;932</td></tr>
+          <tr class="ligne-totale"><th scope="row">Coût total pour l’employeur</th><td class="montant" data-label="Pour 150&nbsp;000">176&nbsp;640</td><td class="montant" data-label="Pour 400&nbsp;000">458&nbsp;140</td><td class="montant" data-label="Pour 1&nbsp;500&nbsp;000">1&nbsp;624&nbsp;932</td></tr>
+        </tbody>
+      </table>
+      <p>Au-dessus de 1&nbsp;296&nbsp;000&nbsp;FCFA, l’IPRES ne monte plus&nbsp;: pour 1&nbsp;500&nbsp;000&nbsp;FCFA, le salarié paie 44&nbsp;928&nbsp;FCFA, comme à 1&nbsp;296&nbsp;000&nbsp;FCFA. La CSS reste la même dès 63&nbsp;000&nbsp;FCFA, l’IPM dès 250&nbsp;000&nbsp;FCFA&nbsp;; seule la taxe CFCE suit tout le salaire. La part payée en plus par l’employeur baisse donc&nbsp;: 14,5&nbsp;% du salaire pour 400&nbsp;000&nbsp;FCFA, 8,3&nbsp;% pour 1&nbsp;500&nbsp;000&nbsp;FCFA.</p>
+    </section>
+
+    <section class="carte fiche" id="particularites">
+      <h2>Plafonds, base et cas particuliers</h2>
+      <ul>
+        <li>Plafonds&nbsp;: l’IPRES se calcule au plus sur 432&nbsp;000&nbsp;FCFA par mois pour le régime général, sur la part comprise entre 432&nbsp;000 et 1&nbsp;296&nbsp;000&nbsp;FCFA pour la retraite complémentaire, la CSS au plus sur 63&nbsp;000&nbsp;FCFA, l’IPM au plus sur 250&nbsp;000&nbsp;FCFA.</li>
+        <li>Retraite complémentaire&nbsp;: 2,4&nbsp;% de plus pour le salarié et 3,6&nbsp;% pour l’employeur, sur la seule part du salaire comprise entre 432&nbsp;000 et 1&nbsp;296&nbsp;000&nbsp;FCFA par mois, cadre ou non (Code de la sécurité sociale, art. 243)&nbsp;: rien de plus jusqu’à 432&nbsp;000&nbsp;FCFA. Pour 1&nbsp;500&nbsp;000&nbsp;FCFA, le salarié paie 44&nbsp;928&nbsp;FCFA d’IPRES&nbsp;: 24&nbsp;192&nbsp;FCFA de régime général et 20&nbsp;736&nbsp;FCFA de retraite complémentaire.</li>
+        <li>Accident du travail&nbsp;: 1, 3 ou 5&nbsp;% selon le risque de l’activité.</li>
+        <li>Avantages en nature&nbsp;: ils comptent dans le salaire des cotisations, jusqu’aux plafonds.</li>
+        <li>Salaire minimum&nbsp;: pour un salaire inférieur au SMIG (temps partiel…), la CSS (prestations familiales et accident du travail) se calcule quand même sur le SMIG (64&nbsp;223&nbsp;FCFA par mois).</li>
+        <li>L’IPRES du salarié n’est pas retirée avant l’impôt IR&nbsp;: la part non taxée de 30&nbsp;% la couvre déjà.</li>
+        <li>IPM&nbsp;: pas d’IPM dans l’entreprise, ou un autre taux&nbsp;? Changez le taux sur les pages de calcul (0 pour aucune IPM). Nos calculs ne retirent pas l’IPM de la base de l’impôt IR.</li>
+      </ul>
+    </section>
+
+    <section class="carte faq" id="questions">
+      <h2>Questions sur les cotisations IPRES et CSS</h2>
+
+      <details class="faq-item" open>
+        <summary>Quel est le taux de l’IPRES au Sénégal en 2026&nbsp;?</summary>
+        <p>5,6&nbsp;% pour le salarié et 8,4&nbsp;% pour l’employeur, au plus sur 432&nbsp;000&nbsp;FCFA par mois. Au-delà s’ajoutent 2,4&nbsp;% (salarié) et 3,6&nbsp;% (employeur) de retraite complémentaire, sur la part du salaire comprise entre 432&nbsp;000 et 1&nbsp;296&nbsp;000&nbsp;FCFA par mois, cadre ou non (Code de la sécurité sociale, art. 243).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Que paie l’employeur à la CSS&nbsp;?</summary>
+        <p>7&nbsp;% d’allocations familiales et 1, 3 ou 5&nbsp;% d’accident du travail selon le risque de l’activité, au plus sur 63&nbsp;000&nbsp;FCFA par mois. Le salarié ne paie rien à la CSS.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Quel est le taux de l’IPM au Sénégal&nbsp;?</summary>
+        <p>Il dépend de l’IPM de l’entreprise&nbsp;: regardez votre bulletin de paie. Le salaire compte au plus pour 250&nbsp;000&nbsp;FCFA par mois, et les deux parts réunies ne dépassent pas 15&nbsp;% (arrêté <span class="numero-texte">n° 2159</span> du 18 février 2013, art. 5).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Combien coûte un salarié à l’employeur&nbsp;?</summary>
+        <p>Pour 400&nbsp;000&nbsp;FCFA de salaire brut, de 458&nbsp;140&nbsp;FCFA (accident du travail à 1&nbsp;%, IPM à 3&nbsp;%, employeur hors régime CGU) à 460&nbsp;660&nbsp;FCFA (accident du travail à 5&nbsp;%, IPM à 3&nbsp;%, employeur hors régime CGU) par mois&nbsp;: le salaire brut, plus 46&nbsp;140 à 48&nbsp;660&nbsp;FCFA d’IPRES, de CSS et d’IPM, et 12&nbsp;000&nbsp;FCFA de taxe CFCE.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Les avantages en nature comptent-ils pour l’IPRES&nbsp;?</summary>
+        <p>Oui. Ils s’ajoutent au salaire brut pour l’IPRES, la CSS et l’IPM, jusqu’aux plafonds, et pour la taxe CFCE.</p>
+      </details>
+    </section>
+
+    <section class="carte fiche" id="aller-plus-loin">
+      <h2>Pour aller plus loin</h2>
+      <p>Pour le coût total d’un salarié avec vos chiffres, <a href="/senegal/cout-employeur">calculez le coût employeur</a>.</p>
+      <p>Pour le salaire net, après l’IPRES, l’IPM, l’impôt IR et la TRIMF, <a href="/senegal/brut-net">faites le calcul du brut au net</a>.</p>
+      <p>Pour l’impôt retenu en plus des cotisations, voyez <a href="/senegal/bareme-impot">le barème de l’IR au&nbsp;Sénégal</a>.</p>
+      <p>Pour le salaire minimum et des exemples de retenues, voyez <a href="/senegal">les chiffres clés du salaire au&nbsp;Sénégal</a>.</p>
+    </section>
+    <!-- /gabarit:fiche -->
+
+    <!-- gabarit:autres-calculs (npm run build — ne pas modifier à la main) -->
+    <section class="autres-outils autres-outils-brut-net autres-outils-impair" id="autres-outils" aria-labelledby="titre-autres-outils">
+      <h2 id="titre-autres-outils">Autres calculs au&nbsp;Sénégal</h2>
+      <ul class="liste-outils">
+        <li><a class="outil-ligne" href="/senegal/brut-net">Du brut au net<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/net-brut">Du net au brut<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/cout-employeur">Coût total pour l’employeur<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/heures-supplementaires">Heures supplémentaires<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/conges-payes">Mes jours de congé<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/indemnite-preavis">Préavis : durée et montant<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/indemnite-licenciement">Indemnité de licenciement<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/senegal/capacite-emprunt">Combien je peux emprunter<span class="outil-chev" aria-hidden="true">›</span></a></li>
+        <li><a class="outil-ligne" href="/comparateur">Comparer avec d’autres pays<span class="outil-chev" aria-hidden="true">›</span></a></li>
+      </ul>
+      <a class="lien-hub" href="/senegal"><span class="drapeau drapeau-sn" aria-hidden="true"></span><span class="lien-hub-texte">Tous les calculs au&nbsp;Sénégal <span class="lien-hub-sous">Chiffres clés, impôt, congés et préavis 2026</span></span><span class="lien-hub-chev" aria-hidden="true">›</span></a>
+    </section>
+    <!-- /gabarit:autres-calculs -->
+
+    <!-- gabarit:autres-pays (npm run build — ne pas modifier à la main) -->
+    <nav class="autres-pays" aria-labelledby="titre-autres-pays">
+      <h2 id="titre-autres-pays">Cotisations sociales dans un autre pays</h2>
+      <ul class="autres-pays-liste">
+        <li><a href="/benin/cotisations-sociales"><span class="drapeau" aria-hidden="true"></span>Bénin</a></li>
+        <li><a href="/cote-divoire/cotisations-sociales"><span class="drapeau drapeau-ci" aria-hidden="true"></span>Côte d’Ivoire</a></li>
+        <li><a href="/togo/cotisations-sociales"><span class="drapeau drapeau-tg" aria-hidden="true"></span>Togo</a></li>
+        <li><a href="/burkina-faso/cotisations-sociales"><span class="drapeau drapeau-bf" aria-hidden="true"></span>Burkina Faso</a></li>
+      </ul>
+    </nav>
+    <!-- /gabarit:autres-pays -->
+
+    <!-- gabarit:sources (npm run build — ne pas modifier à la main) -->
+    <section class="carte sources-officielles">
+      <h2>Sources officielles</h2>
+      <ul class="liste-sources">
+        <li>Portail IPRES-CSS de la sécurité sociale — Institution de prévoyance retraite (IPRES) et Caisse de sécurité sociale (CSS)</li>
+        <li><a href="https://www.cleiss.fr/docs/cotisations/senegal.html">Les cotisations au Sénégal 2026</a> — Centre des liaisons européennes et internationales de sécurité sociale (CLEISS) ; taux et plafonds au 1er janvier 2026, dont ceux de la retraite complémentaire, sur la part du salaire entre les deux plafonds de l’IPRES</li>
+        <li><a href="https://dgtss.gouv.sn/wp-content/uploads/simple-file-list/Cadre-juridique/Lois/JO-Loi-2026-19-du-03-septembre-2026-portant-CODE-SECURITE-SOCIALE.pdf">Code de la sécurité sociale, loi <span class="numero-texte">n° 2026-19</span> du 3 septembre 2026 (PDF)</a> — Journal officiel n° 7932 du 18 septembre 2026, publié par la DGTSS ; retraite complémentaire de l’IPRES pour les salariés dont le salaire dépasse le plafond du régime général (art. 243), assurance maladie des salariés gérée par des institutions de prévoyance sociale d’entreprise ou interentreprises (art. 267), affiliation obligatoire pour tout employeur (art. 268)</li>
+        <li><a href="https://icamo.sn/wp-content/uploads/2026/04/DecretSigne2012.pdf">Décret <span class="numero-texte">n° 2012-832</span> du 7 août 2012 portant organisation et fonctionnement des institutions de prévoyance maladie (IPM) d’entreprise ou interentreprises (PDF)</a> — Institution de coordination de l’assurance maladie obligatoire (ICAMO), texte signé ; salariés en CDI ou en CDD de plus de 3 mois membres de l’IPM (art. 5), cotisation sur le salaire brut retenu pour l’impôt sur le revenu, jusqu’à un plafond par mois, part de l’employeur au moins égale, taux fixés par chaque IPM (art. 16), retenue sur le salaire (art. 40)</li>
+        <li><a href="https://icamo.sn/wp-content/uploads/2026/04/arrete2013modeletype.pdf">Arrêté interministériel <span class="numero-texte">n° 2159</span> du 18 février 2013 fixant les modèles types de statuts et de règlement intérieur des institutions de prévoyance maladie (PDF)</a> — ICAMO, texte signé ; taux maximal de la cotisation globale (15 %) et plafond de salaire de 250 000 FCFA par mois (art. 5)</li>
+        <li><a href="https://www.dgid.sn/storage/docs/CGI-2025.pdf">Code général des impôts, mis à jour en janvier 2025 (PDF)</a> — Direction générale des impôts et des domaines ; barème et réduction pour charges de famille (art. 173 et 174), TRIMF (art. 282), contribution forfaitaire de l’employeur (art. 267)</li>
+      </ul>
+      <p class="mise-a-jour">Mise à jour le <time datetime="2026-10-29">29 octobre 2026</time></p>
+    </section>
+    <!-- /gabarit:sources -->
+
+  </main>
+
+  <!-- gabarit:bas-de-page (npm run build — ne pas modifier à la main) -->
+  <section class="avis" aria-labelledby="avis-titre">
+    <p class="avis-titre" id="avis-titre">Une question ou une suggestion ?</p>
+    <a class="avis-bouton" href="/#idees"><span class="icone-bulle" aria-hidden="true"></span>Écrivez-nous</a>
+  </section>
+  <!-- /gabarit:bas-de-page -->
+
+  <footer class="pied">
+    <!-- gabarit:plan-site (npm run build — ne pas modifier à la main) -->
+    <div class="conteneur">
+      <p class="pied-marque"><img class="logo-pied" src="/img/favicon.svg?v=g" alt="" width="28" height="28">CalculMonSalaire</p>
+      <nav class="plan-site" aria-label="Plan du site">
+        <div class="plan-site-col">
+          <h2>Pays</h2>
+          <ul>
+            <li><a href="/benin">Bénin</a></li>
+            <li><a href="/cote-divoire">Côte d’Ivoire</a></li>
+            <li><a href="/togo">Togo</a></li>
+            <li><a href="/senegal">Sénégal</a></li>
+            <li><a href="/burkina-faso">Burkina Faso</a></li>
+          </ul>
+        </div>
+        <div class="plan-site-col plan-site-calculs">
+          <h2>Calculs</h2>
+          <ul>
+            <li><a href="/senegal/brut-net">Du brut au net</a></li>
+            <li><a href="/senegal/net-brut">Du net au brut</a></li>
+            <li><a href="/senegal/cout-employeur">Coût employeur</a></li>
+            <li><a href="/comparateur">Comparer les 5 pays</a></li>
+            <li><a href="/smig">Le SMIG dans les 5 pays</a></li>
+          </ul>
+        </div>
+        <div class="plan-site-col plan-site-marque">
+          <h2>CalculMonSalaire</h2>
+          <ul>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/espace-employeur">Espace employeur</a></li>
+            <li><a href="/mentions-legales">Mentions légales</a></li>
+            <li><a href="/confidentialite">Confidentialité</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p class="mise-a-jour pied-date">Mise à jour le <time datetime="2026-10-29">29 octobre 2026</time></p>
+    </div>
+    <!-- /gabarit:plan-site -->
+    <p class="pied-credit" data-pied-avertissement>CalculMonSalaire est un site indépendant, sans lien avec l’État, les Impôts ni les caisses sociales. Tous les calculs de ce site sont des estimations, pas un conseil juridique ou fiscal. Les lois et les conventions peuvent changer : vérifiez auprès de votre employeur, de votre caisse sociale (CNSS, CNPS ou IPRES), des Impôts ou de l’inspection du travail. Nous ne pouvons pas être tenus responsables d’une erreur, dans les limites prévues par la loi.</p>
+  </footer>
+
+  <script src="/js/track.js"></script>
+  <script src="/js/menu-autres-outils.js"></script>
+</body>
+</html>

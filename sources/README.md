@@ -1,7 +1,8 @@
 # Legal library
 
 Every rule in [`rules/tg/2026.json`](../rules/tg/2026.json) (Togo), [`rules/bj/2026.json`](../rules/bj/2026.json)
-(Benin) and [`rules/ga/2026.json`](../rules/ga/2026.json) (Gabon) points to a document of this library, with the article and the page of the original. The library holds, for
+(Benin), [`rules/ga/2026.json`](../rules/ga/2026.json) (Gabon) and [`rules/sn/2026.json`](../rules/sn/2026.json)
+(Senegal) points to a document of this library, with the article and the page of the original. The library holds, for
 each text:
 
 - the original in [`originals/`](originals): the PDF, or for an official web page the HTML it served, with its SHA-256
@@ -9,12 +10,13 @@ each text:
 - a complete, page-by-page Markdown transcription in [`text/`](text), without rewording;
 - where it came from, its country and what the simulator uses it for, in [`sources.json`](sources.json).
 
-**Countries.** The files stay in one folder; each entry of `sources.json` has a `country` field (`TG`, `BJ`, `GA`) and a
+**Countries.** The files stay in one folder; each entry of `sources.json` has a `country` field (`TG`, `BJ`, `GA`, `SN`) and a
 `topic` (`tax`, `labour`, `social`). Togo's ids have no prefix (they were there first and the rules cite them); every
 other country's ids start with its code (`bj-cgi-2025`). The site shows each country's texts on its own Legal texts
 page. Method for a new country: [`docs/AJOUTER_UN_PAYS.md`](../docs/AJOUTER_UN_PAYS.md).
 
-Scanned documents are transcribed by OCR (macOS Vision, see [`tools/ocr.swift`](tools/ocr.swift)). OCR can misread
+Scanned documents are transcribed by OCR (macOS Vision, see [`tools/ocr.swift`](tools/ocr.swift), or tesseract on
+Linux). OCR can misread
 a digit: every figure used by the simulator was checked by hand against the page image of the original.
 
 ## Togo
@@ -185,6 +187,73 @@ Listed in [`rules/ga/2026.json`](../rules/ga/2026.json) (`open_questions`) and o
 found (CLEISS rates used, a different split in part of the press); the RMM decree not consulted; the CNAMGS base for
 bonuses exempt from income tax; the yearly bonus exemption spread over twelve months; the 13th month as the extra tax
 on the year; widowed taxpayers counted as single; no rounding rule for the tax.
+
+## Senegal
+
+Amounts are in francs CFA of West Africa (XOF, BCEAO). Two new codes came into force in September 2026: the Labour
+Code (law 2026-18) and the Social Security Code (law 2026-19). Their implementing decrees and orders were not found;
+both codes keep the earlier regulations in force until they are replaced.
+
+### The texts
+
+| Text | Date | Pages | Transcription | Used for |
+|---|---|---|---|---|
+| [Code général des impôts annoté, January 2025](text/sn-cgi-2025.md) (DGID, dgid.sn) | 23/01/2025 | 340 | text | Income tax on wages, family reduction, CFCE, TRIMF |
+| [Law 2025-17 amending the tax code](text/sn-loi-2025-17.md) (Journal officiel n° 7853, from archives.sn) | 02/10/2025 | 16 | text | Check that it leaves wages alone |
+| [Law 2025-19, 2026 finance law](text/sn-loi-finances-2026.md) (Journal officiel n° 7873, scan) | 08/01/2026 | 54 | OCR | Check that 2026 changes nothing on wages |
+| [2026 amending finance bill](text/sn-plfr-2026.md) (bill n° 40/2026, vie-publique.sn) | 10/2026 | 122 | text | Check that it leaves wages alone |
+| [Labour Code, law 2026-18](text/sn-code-travail-2026.md) (Journal officiel n° 7931) | 17/09/2026 | 72 | text | 40 h, overtime by decree, old regulations kept |
+| [Social Security Code, law 2026-19](text/sn-code-securite-sociale-2026.md) (Journal officiel n° 7932) | 18/09/2026 | 46 | text | Contribution base and split, complementary pension, IPM |
+| [Decree 2023-1710 on the SMIG](text/sn-decret-2023-1710-smig.md) (Journal officiel n° 7653) | 19/08/2023 | 14 | text | SMIG |
+| [CLEISS page on contributions in Senegal](text/sn-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | IPRES, CSS and IPM rates and ceilings |
+| [National interprofessional collective agreement of 2019](text/sn-ccni-2019.md) (Journal officiel n° 7414, with the notice of extension) | 10/04/2021 | 30 | text | Overtime, seniority, transport allowance |
+| [2016 transport allowance extension order](text/sn-dgtss-prime-transport-2016.md) (Directorate of Labour, dgtss.gouv.sn, scan) | 13/04/2016 | 2 | OCR | Transport allowance 20 800 F from May 2016 |
+| Secondary sources, to cross-check rules no official text was found for: [Senego](text/sn-senego-prime-transport-2023.md) and [Sud Quotidien](text/sn-sud-quotidien-salaires-2023.md) (press, 2023), [AfricaPaieRH](text/sn-africapaierh-cotisations.md), [Africarrières](text/sn-africarrieres-securite-sociale.md), [calculmonsalaire.com](text/sn-calculmonsalaire-cotisations.md), [VIF Workforce](text/sn-vifworkforce-cotisations.md), [WageIndicator](text/sn-wageindicator-securite-sociale.md) (payroll guides) | 2023 to 2026 | 1 each | HTML | Transport allowance 26 000 F; IPRES and CSS rates |
+
+Not found online on 16 December 2026: the texts that set the IPRES and CSS rates and ceilings (the ipres.sn and
+secusociale.sn names did not resolve), the 1970 decree on overtime pay, the decree that put the 2026 amending finance
+law in force (only the bill was found), and the IPM rates (each institution sets its own). The ISSA country profile
+sits behind a bot check.
+
+### What was checked, and where
+
+| Rule | Value | Text | Article | Page | Status |
+|---|---|---|---|---|---|
+| SMIG | 370.526 F an hour for a 40-hour week, so 64 223 F a month (173.33 h) | Decree 2023-1710 | art. 1 | 10 | verified |
+| Working week | 40 h | Labour Code 2026 | art. 241 | 37 | verified |
+| Overtime | +15 % for the first 8 hours, +40 % beyond, +60 % at night; rest days and holidays +60 % by day, +100 % at night | Collective agreement 2019 | art. 49 | 13 | verified |
+| Seniority | 2 % of the category minimum after 2 years, +1 % a year, no cap | Collective agreement 2019 | art. 52 | 14 | verified (no category grid: estimated on base pay) |
+| Transport allowance | owed to every worker, set by a joint committee and extended by order; 20 800 F from 1 May 2016; 26 000 F from 1 July 2023; a refund of expenses, so neither taxed nor subject to contributions up to that amount | Agreement art. 56; 2016 order; press 2023; CGI (order 11719) | | 14; 1; 1; 78 | corroborated |
+| Contribution base | all pay within the regulatory ceilings; family benefits and work accidents paid by the employer alone; employee share of the other branches at most half | Social Security Code 2026 | art. 73 | 14 and 15 | verified |
+| Complementary pension | for workers whose pay is above the general scheme's ceiling | Social Security Code 2026 | art. 242, 243 | 35 | verified |
+| IPRES rates | general 5.6 % and 8.4 %, ceiling 432 000 F (IPRES board decision of 25 February 2022) | CLEISS page and five payroll guides | page | 1 | corroborated (text not found) |
+| IPRES complementary | 2.4 % and 3.6 %, on the part between 432 000 and 1 296 000 F (CLEISS, calculmonsalaire.com); AfricaPaieRH and VIF Workforce charge it on the whole salary, for managers only | CLEISS page and four guides | page | 1 | to_verify (base disputed) |
+| CSS rates | family benefits 7 %, work accidents 1, 3 or 5 %, ceiling 63 000 F, base never below the SMIG | CLEISS page and three guides | page | 1 | corroborated (text not found) |
+| IPM | compulsory through a provident institution; 2 to 7.5 % each side, ceiling 250 000 F, per the CLEISS | Social Security Code 2026; CLEISS | art. 267, 268 | 38; 1 | not modelled |
+| Taxable pay | wages, allowances, bonuses, benefits in cash and in kind | CGI | art. 164, 165 | 76 | verified |
+| Benefits in kind | flat monthly values: housing per room, domestic staff, utilities, car | CGI (order 012914 of 31/07/2013) | art. 166 | 76 | verified |
+| Exemptions | family allowances, expense refunds, health insurance contributions up to 10 % of gross | CGI | art. 167 | 77 to 79 | verified |
+| Allowance | 30 % for pension contributions and work expenses, at most 900 000 F a year | CGI | art. 168, 182 | 79, 85 | verified |
+| Scale | per year, income rounded down to the thousand: 0 % to 630 000; 20 % to 1 500 000; 30 % to 4 000 000; 35 % to 8 000 000; 37 % to 13 500 000; 40 % to 50 000 000; 43 % above | CGI | art. 173 | 82 | verified |
+| Family reduction | rate of the tax with a floor and a ceiling: 1.5 parts 10 % (100 000 to 300 000) up to 5 parts 45 % (800 000 to 3 180 000); tax at most 43 % of income | CGI | art. 174 | 83 | verified |
+| Parts | 1 single, 1.5 married, half a part per child, half a part more when only one spouse has income, widowed with children as married, 5 at most | CGI | art. 174, 177 | 84 | verified |
+| Withholding | by the employer, with the TRIMF | CGI | art. 181 to 185 | 85 and 86 | verified |
+| CFCE | 3 % of gross pay incl. benefits in kind, excl. expense refunds and family benefits; exemptions for the state and some new businesses | CGI | art. 263 to 267 | 125 and 126 | verified |
+| TRIMF | by gross annual pay: 900; 3 600; 4 800; 12 000; 18 000; 36 000 F; for the employee and a spouse with no income | CGI | art. 276, 282 | 129 and 130 | verified |
+| 2025 and 2026 laws | law 2025-17 changes art. 212 quater and after, 394, 434, 439, 516 (transfers, gambling, alcohol, tobacco, cars); the 2026 finance law amends no tax code article; the amending bill changes art. 40, 220 ter and stamp duties | Laws 2025-17 and 2025-19; bill 40/2026 | | 14; 6; 21 | verified |
+
+The 2026 finance law is a scan read by tesseract: only its list of articles was used (no figure).
+
+### Open questions
+
+**Statuses.** `verified`: read in an official text. `corroborated`: no official text could be found online, but several
+independent published sources (archived here, marked secondary) give the same value; the site shows "recoupé" /
+"cross-checked" and cites them all. `to_verify`: the sources found disagree or are too few.
+
+Listed in [`rules/sn/2026.json`](../rules/sn/2026.json) (`open_questions`) and on the site: IPRES and CSS rates and
+ceilings taken from the CLEISS and payroll guides; who pays the complementary pension and on what part of the salary;
+the 1970 overtime decree not found; the 2023 transport allowance known from the press; one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
+finance law known only as a bill.
 
 ## Updating the library
 

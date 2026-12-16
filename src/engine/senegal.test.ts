@@ -1,0 +1,276 @@
+import { describe, expect, it } from 'vitest';
+import { baseForTargetNet, computePayslip, emptyInput, partsOf, rulesFor, type PayInput } from './index';
+
+const rules = rulesFor('2026-12-16', 'SN');
+const slip = (baseSalary: number, extra: Partial<PayInput> = {}, lang: 'fr' | 'en' = 'fr') => computePayslip({ ...emptyInput(), baseSalary, ...extra }, rules, lang);
+const line = (s: ReturnType<typeof slip>, id: string) => s.lines.find((l) => l.id === id);
+
+/*
+ * Reference cases worked out by hand from the texts in sources/ (see sources/README.md):
+ * - IPRES general scheme: 5.6 % employee, 8.4 % employer, capped at 432 000 F a month; complementary scheme: 2.4 %
+ *   and 3.6 % on the part of pay between 432 000 F and 1 296 000 F (Social Security Code 2026 art. 73, 243; rates
+ *   and bases from the CLEISS, to be checked against the texts);
+ * - CSS: family benefits 7 % and work accidents 1 % (1, 3 or 5 %), employer only, capped at 63 000 F, base never
+ *   below the SMIG (so 63 000 F in practice);
+ * - CFCE: 3 % of gross pay, employer (CGI art. 266, 267);
+ * - IR: yearly. Gross taxable pay minus a 30 % allowance capped at 900 000 F (art. 182), rounded down to the
+ *   thousand (art. 173), scale 0 / 20 / 30 / 35 / 37 / 40 / 43 % (art. 173), then a reduction by parts: rate of the
+ *   tax between a floor and a ceiling (art. 174), never more than the tax; divided by twelve;
+ * - TRIMF: a yearly amount by band of gross annual pay (art. 282), counted twice for a married employee whose
+ *   spouse has no income (art. 276), divided by twelve.
+ */
+describe('Senegal: payslips worked out by hand', () => {
+  it('middle pay, 300 000 F, single: IR 44 500 F, TRIMF 1 000 F, net 237 700 F, cost 339 240 F', () => {
+    // IPRES: 300 000 x 5.6 % = 16 800 (employee), x 8.4 % = 25 200 (employer); complementary: none (<= 432 000)
+    // CSS: 63 000 x 7 % = 4 410 and x 1 % = 630; CFCE: 300 000 x 3 % = 9 000
+    // IR: 3 600 000; 30 % = 1 080 000, capped at 900 000 -> 2 700 000
+    //   0 on 630 000; 20 % x 870 000 = 174 000; 30 % x 1 200 000 = 360 000 -> 534 000 a year, 44 500 a month
+    //   one part: no reduction
+    // TRIMF: 3 600 000 a year is in the 2 000 000 to 6 999 999 band: 12 000 a year, 1 000 a month
+    // Net: 300 000 - 16 800 - 44 500 - 1 000 = 237 700; cost: 300 000 + 25 200 + 4 410 + 630 + 9 000 = 339 240
+    const s = slip(300000);
+    expect(s.employeeContributions).toBe(16800);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(0);
+    expect(line(s, 'css_family')!.employer).toBe(4410);
+    expect(line(s, 'css_work_risk')!.employer).toBe(630);
+    expect(s.incomeTaxAnnual).toBe(534000);
+    expect(s.incomeTax).toBe(44500);
+    expect(line(s, 'trimf')!.employee).toBe(1000);
+    expect(s.otherTaxes).toBe(1000);
+    expect(s.netPay).toBe(237700);
+    expect(s.employerTaxes).toBe(9000);
+    expect(s.employerCost).toBe(339240);
+    expect(s.warnings).toHaveLength(0);
+  });
+
+  it('low pay, 150 000 F, married with a spouse without income and two children: 3 parts, no IR, TRIMF counted twice', () => {
+    // IPRES: 8 400 employee. IR: 1 800 000; 30 % = 540 000 -> 1 260 000; 20 % x 630 000 = 126 000
+    //   3 parts (1.5 married + 0.5 spouse without income + 2 x 0.5): reduction 25 %, at least 400 000 -> the whole tax
+    // TRIMF: 1 800 000 a year -> 4 800, for the employee and the spouse: 9 600 a year, 800 a month
+    // Net: 150 000 - 8 400 - 800 = 140 800
+    const s = slip(150000, { maritalStatus: 'married', spouses: 1, children: 2 });
+    expect(s.parts).toBe(3);
+    expect(s.incomeTax).toBe(0);
+    expect(line(s, 'trimf')!.employee).toBe(800);
+    expect(s.netPay).toBe(140800);
+    // The same household without the spouse's extra half part: 2.5 parts, TRIMF once.
+    const working = slip(150000, { maritalStatus: 'married', spouses: 0, children: 2 });
+    expect(working.parts).toBe(2.5);
+    expect(line(working, 'trimf')!.employee).toBe(400);
+  });
+
+  it('high pay, 1 500 000 F, married with one child: complementary pension, IR 429 083 F, net 1 022 989 F', () => {
+    // IPRES general: 432 000 x 5.6 % = 24 192, employer x 8.4 % = 36 288
+    // Complementary: (1 296 000 - 432 000) = 864 000 x 2.4 % = 20 736, employer x 3.6 % = 31 104
+    // IR: 18 000 000 - 900 000 = 17 100 000
+    //   174 000 + 750 000 + 1 400 000 + 2 035 000 + 40 % x 3 600 000 = 1 440 000 -> 5 799 000
+    //   2 parts: 15 % x 5 799 000 = 869 850, at most 650 000 -> 5 149 000 a year, 429 083 a month
+    // TRIMF: 12 000 000 and above: 36 000 a year, 3 000 a month (spouse with income: once)
+    // Net: 1 500 000 - 24 192 - 20 736 - 429 083 - 3 000 = 1 022 989
+    const s = slip(1500000, { maritalStatus: 'married', children: 1 });
+    expect(s.parts).toBe(2);
+    expect(line(s, 'ipres_rg_employee')!.employee).toBe(24192);
+    expect(line(s, 'ipres_rcc_employee')!.base).toBe(864000);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(20736);
+    expect(line(s, 'ipres_rcc_employer')!.employer).toBe(31104);
+    expect(s.incomeTaxAnnual).toBe(5149000);
+    expect(s.incomeTax).toBe(429083);
+    expect(line(s, 'trimf')!.employee).toBe(3000);
+    expect(s.netPay).toBe(1022989);
+  });
+
+  it('starts the complementary scheme at 432 000 F without a jump in net pay', () => {
+    // 432 001 F: the complementary scheme takes 2.4 % of 1 F, rounded to 0
+    expect(line(slip(432000), 'ipres_rcc_employee')!.employee).toBe(0);
+    expect(line(slip(432001), 'ipres_rcc_employee')!.employee).toBe(0);
+    expect(slip(432000).netPay - slip(432100).netPay).toBeLessThan(0);
+    // 500 000 F: (500 000 - 432 000) x 2.4 % = 1 632
+    expect(line(slip(500000), 'ipres_rcc_employee')!.employee).toBe(1632);
+  });
+
+  it('charges the CSS on at least the SMIG, within its 63 000 F ceiling', () => {
+    // A part-time 40 000 F: the base is floored at the SMIG, then capped at 63 000 F -> 4 410 and 630
+    const s = slip(40000);
+    expect(line(s, 'css_family')!.employer).toBe(4410);
+    expect(line(s, 'css_work_risk')!.employer).toBe(630);
+    // IPRES has no such floor: 40 000 x 5.6 %
+    expect(line(s, 'ipres_rg_employee')!.employee).toBe(2240);
+  });
+
+  it('leaves the transport allowance out of tax and contributions up to 26 000 F, and taxes the excess', () => {
+    // 200 000 F and the 26 000 F statutory allowance: nothing changes but the net, 26 000 F more
+    const s = slip(200000, { items: { prime_transport: 26000 } });
+    expect(s.bases.ipres).toBe(200000);
+    expect(s.taxableMonthly).toBe(200000);
+    expect(s.reimbursements).toBe(26000);
+    expect(s.netPay).toBe(slip(200000).netPay + 26000);
+    expect(line(s, 'prime_transport_exempt')!.explain).toMatch(/26.000 F/);
+    expect(line(s, 'prime_transport_exempt')!.status).toBe('corroborated');
+    // 30 000 F: the 4 000 F above the limit is pay, in every base but the SMIG's
+    const over = slip(200000, { items: { prime_transport: 30000 } });
+    expect(over.bases.ipres).toBe(204000);
+    expect(over.taxableMonthly).toBe(204000);
+    expect(line(over, 'prime_transport')!.employee).toBe(4000);
+    // 50 000 F plus 15 000 F of transport: below the SMIG all the same (decree 2023-1710, art. 3)
+    expect(slip(50000, { items: { prime_transport: 15000 } }).warnings).toHaveLength(1);
+    // A benefit in kind counts towards the SMIG.
+    expect(slip(60000, { items: { aen_nourriture: 10000 } }).warnings).toHaveLength(0);
+  });
+
+  it('pays overtime at the rates of the 2019 collective agreement', () => {
+    // 300 000 F: hourly rate 300 000 / 173.33 = 1 730.80 F
+    // 10 h at +15 % = 19 904.2 -> 19 904; 4 h at +40 % = 9 692.5 -> 9 692 (or 9 693 by rounding); 2 h at night +60 % = 5 538.6
+    const s = slip(300000, { overtimeHours: { ot_15: 10, ot_40: 4, ot_night_60: 2 } });
+    expect(line(s, 'ot_15')!.employee).toBe(Math.round((300000 / 173.33) * 1.15 * 10));
+    expect(line(s, 'ot_40')!.employee).toBe(Math.round((300000 / 173.33) * 1.4 * 4));
+    expect(line(s, 'ot_night_60')!.employee).toBe(Math.round((300000 / 173.33) * 1.6 * 2));
+    expect(Math.round((300000 / 173.33) * 1.15 * 10)).toBe(19904);
+  });
+
+  it('adds the seniority bonus of the agreement: 2 % at two years, then one point a year', () => {
+    // No category known: estimated on the base salary. 300 000 F: 1 year 0, 2 years 6 000, 3 years 9 000, 10 years 30 000
+    expect(slip(300000, { seniorityYears: 1 }).seniority.amount).toBe(0);
+    expect(slip(300000, { seniorityYears: 2 }).seniority.amount).toBe(6000);
+    expect(slip(300000, { seniorityYears: 3 }).seniority.amount).toBe(9000);
+    expect(slip(300000, { seniorityYears: 10 }).seniority.amount).toBe(30000);
+    expect(slip(300000, { seniorityYears: 10 }).seniority.approximate).toBe(true);
+  });
+
+  it('applies the reduction floor and ceiling of each number of parts', () => {
+    // 600 000 F, married (1.5 parts): 7 200 000 - 900 000 = 6 300 000
+    //   174 000 + 750 000 + 35 % x 2 300 000 = 805 000 -> 1 729 000; 10 % = 172 900 -> 172 900 (between 100 000 and 300 000)
+    //   1 556 100 a year, 129 675 a month
+    const s = slip(600000, { maritalStatus: 'married' });
+    expect(s.parts).toBe(1.5);
+    expect(s.incomeTaxAnnual).toBe(1556100);
+    expect(s.incomeTax).toBe(129675);
+    // 200 000 F, 1.5 parts: 2 400 000 - 720 000 = 1 680 000; 174 000 + 30 % x 180 000 = 54 000 -> 228 000
+    //   10 % = 22 800, raised to the 100 000 floor -> 128 000 a year
+    expect(slip(200000, { maritalStatus: 'married' }).incomeTaxAnnual).toBe(128000);
+  });
+
+  it('counts the parts of article 174', () => {
+    const f = rules.income_tax.family;
+    const p = f.method === 'reduction' ? f.parts : null;
+    expect(partsOf(p!, 'single', 0)).toBe(1);
+    expect(partsOf(p!, 'married', 0)).toBe(1.5);
+    expect(partsOf(p!, 'married', 0, true)).toBe(2);
+    expect(partsOf(p!, 'divorced', 1)).toBe(1.5);
+    expect(partsOf(p!, 'single', 2)).toBe(2);
+    expect(partsOf(p!, 'widowed', 0)).toBe(1);
+    expect(partsOf(p!, 'widowed', 1)).toBe(2);
+    expect(partsOf(p!, 'married', 3)).toBe(3);
+    expect(partsOf(p!, 'married', 9, true)).toBe(5);
+    // A spouse "without income" only counts for a married person.
+    expect(partsOf(p!, 'single', 0, true)).toBe(1);
+  });
+
+  it('rounds the taxable income down to the thousand', () => {
+    // 100 333 F: 1 203 996 x 70 % = 842 797.2 -> 842 000; 20 % x 212 000 = 42 400 a year
+    expect(slip(100333).incomeTaxAnnual).toBe(42400);
+  });
+
+  it('flags pay below the SMIG of 64 223 F', () => {
+    expect(slip(60000).warnings[0]).toMatch(/64.223 F/);
+    expect(slip(64223).warnings).toHaveLength(0);
+  });
+
+  it('takes the 13th month as what it adds to the year’s tax', () => {
+    // 300 000 F and a 13th month of 300 000 F: 3 900 000; 900 000 allowance -> 3 000 000
+    //   174 000 + 30 % x 1 500 000 = 450 000 -> 624 000; 534 000 without it: 90 000 more this month
+    const s = slip(300000, { exceptional: 300000 });
+    expect(s.incomeTax).toBe(44500 + 90000);
+    // IPRES on 600 000 this month, capped at 432 000; the complementary scheme takes 2.4 % of the 168 000 above it.
+    expect(line(s, 'ipres_rg_employee')!.employee).toBe(24192);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(4032);
+  });
+
+  it('lets the employer pick a work accident rate and a CFCE exemption', () => {
+    const s = slip(300000, { workRiskSurcharge: 2, employerOptions: { cfce: 1 } });
+    expect(line(s, 'css_work_risk')!.employer).toBe(3150);
+    expect(s.employerTaxes).toBe(0);
+  });
+
+  it('counts benefits in kind in the tax and contribution bases', () => {
+    // 250 000 F plus housing worth 67 000 F (two rooms in Dakar): 317 000 F in every base
+    const s = slip(250000, { items: { aen_logement: 67000 } });
+    expect(s.bases.ipres).toBe(317000);
+    expect(line(s, 'cfce')!.base).toBe(317000);
+    expect(s.taxableMonthly).toBe(317000);
+    expect(s.netPay).toBe(slip(317000).netPay - 67000);
+  });
+});
+
+describe('Senegal: nothing from another country shows', () => {
+  it('has no Togo, Benin or Gabon label or institution on a full payslip, in French and English', () => {
+    const input = {
+      maritalStatus: 'married' as const,
+      spouses: 1,
+      children: 2,
+      items: { prime_transport: 30000, prime_rendement: 50000, aen_logement: 33500, frais_rembourses: 10000 },
+      overtimeHours: { ot_15: 4 },
+      seniorityYears: 5,
+      exceptional: 200000,
+      otherDeductions: 5000,
+    };
+    for (const lang of ['fr', 'en'] as const) {
+      const s = slip(650000, input, lang);
+      const all = [...s.lines.flatMap((l) => [l.label, l.explain]), ...s.taxSteps.flatMap((x) => [x.label, x.note ?? '']), ...s.warnings].join(' ');
+      for (const word of ['Togo', 'OTR', 'AMU', 'CCIT', 'Bénin', 'Benin', 'ITS', 'VPS', 'ORTB', 'Gabon', 'CNSS', 'CNAMGS', 'TCTS', 'IRPP', 'FNH']) expect(all).not.toContain(word);
+      expect(s.lines.find((l) => l.id === 'ir')!.label).toContain('(IR)');
+    }
+  });
+
+  it('writes the payslip in English', () => {
+    const s = slip(300000, { maritalStatus: 'married', children: 1 }, 'en');
+    expect(line(s, 'trimf')!.label).toBe('Minimum tax on wages (TRIMF)');
+    expect(s.taxSteps.map((x) => x.label)).toContain('30% flat allowance');
+    expect(s.taxSteps.map((x) => x.label)).toContain('Reduction for family charges (2 parts)');
+    expect(slip(300000, { maritalStatus: 'married' }).taxSteps.map((x) => x.label)).toContain('Réduction pour charges de famille (1,5 parts)');
+  });
+
+  it('explains why the complementary scheme takes nothing below its threshold', () => {
+    expect(line(slip(300000), 'ipres_rcc_employee')!.explain).toMatch(/432.000 F/);
+  });
+
+  it('finds the base salary for a target net', () => {
+    const base = baseForTargetNet(500000, emptyInput(), rules);
+    expect(computePayslip({ ...emptyInput(), baseSalary: base }, rules).netPay).toBeGreaterThanOrEqual(500000);
+    expect(computePayslip({ ...emptyInput(), baseSalary: base - 1 }, rules).netPay).toBeLessThan(500000);
+  });
+});
+
+describe('Senegal rules file', () => {
+  it('is in francs CFA of West Africa', () => {
+    expect(rules.currency).toBe('XOF');
+  });
+
+  it('cites a source, an article and a page for every block, and a status', () => {
+    const it_ = rules.income_tax;
+    const blocks = [rules.minimum_wage, ...rules.contributions, it_, rules.overtime, rules.seniority!, ...rules.employer_taxes];
+    for (const b of blocks) {
+      expect(b.ref.source in rules.sources).toBe(true);
+      expect(b.ref.article).toBeTruthy();
+      expect(b.ref.page).toBeGreaterThan(0);
+      expect(['verified', 'corroborated', 'to_verify']).toContain(b.status);
+    }
+    const refs = [...rules.checks.flatMap((c) => [c.ref, ...(c.also ?? [])]), ...(rules.facts ?? []).map((f) => f.ref), ...Object.values(rules.refs), ...it_.flat_taxes.map((f) => f.ref)];
+    for (const ref of refs) {
+      expect(ref.source in rules.sources).toBe(true);
+      expect(ref.page).toBeGreaterThan(0);
+    }
+    for (const item of rules.pay_items) expect(item.label_en).toBeTruthy();
+    expect(rules.open_questions.length).toBe(rules.open_questions_en!.length);
+    expect(rules.not_modeled.length).toBe(rules.not_modeled_en!.length);
+  });
+
+  it('marks the IPRES and CSS rates, backed by several sources but no text found, as cross-checked, and the disputed complementary base as to be checked', () => {
+    expect(rules.contributions.find((c) => c.id === 'ipres')!.status).toBe('corroborated');
+    expect(rules.contributions.find((c) => c.id === 'css')!.status).toBe('corroborated');
+    expect(rules.contributions.find((c) => c.id === 'ipres_rcc')!.status).toBe('to_verify');
+    // Every cross-checked rule cites at least three sources.
+    for (const c of rules.checks.filter((x) => x.status === 'corroborated')) expect(1 + (c.also?.length ?? 0)).toBeGreaterThanOrEqual(3);
+    expect(rules.income_tax.status).toBe('verified');
+    expect(rules.minimum_wage.status).toBe('verified');
+  });
+});

@@ -1,11 +1,12 @@
 # monsalaire: where the project stands
 
-Last update: 13 December 2026 (Gabon, branch `claude/pays-gabon-25628c`, PR to `main`; Benin merged before it). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+Last update: 16 December 2026 (Senegal, branch `claude/hopeful-mayer-3soo8v`, PR to `main`, not merged: waiting for
+Kévin's go-ahead; Côte d'Ivoire follows on its own branch). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
 
-Free, open-source payslip simulator for Togo, Benin and Gabon (Senegal and Côte d'Ivoire next), published as "the open-source salary tool by Aconta" on
+Free, open-source payslip simulator for Togo, Benin, Gabon and Senegal (Côte d'Ivoire next; Senegal waits for Kévin's go-ahead), published as "the open-source salary tool by Aconta" on
 `monsalaire.aconta.io` (not deployed yet). The user types a salary; the payslip (gross, CNSS, AMU, IRPP, net,
 employer cost) updates live, and every line opens its explanation and a link to the article and page of the official
 text. Public repo `GithAlchemist/monsalaire` (MIT), owner Kévin. Long-term goal: compare the net of
@@ -142,6 +143,35 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   bracket table of How it works shows one part for a quotient country. Togo and Benin pages: identical text to
   `main` apart from Gabon now "live" in the footer and the Terms sentence. 119 tests.
 
+- Senegal (16 December 2026, branch `claude/hopeful-mayer-3soo8v`, PR to `main`; Kévin asked to see the preview,
+  the rates and the open points before any merge). Rules `rules/sn/2026.json`, version 2026.1, currency XOF. Tax from
+  the DGID's annotated tax code of January 2025, checked against law 2025-17, the 2026 finance law (scan, read with
+  tesseract) and the 2026 amending finance bill: none touches wages. IR yearly: 30 % allowance capped at 900 000 F,
+  base rounded down to the thousand, scale 0 to 43 %, then a reduction by parts (10 % to 45 % of the tax between a floor
+  and a ceiling, CGI art. 174): first real use of `family.method: "reduction"`. Parts: 1 single, 1.5 married, half a
+  part per child, half a part for a spouse with no income (new field in the controls), widowed with children as
+  married, 5 at most. TRIMF by band of gross annual pay, twice for a spouse with no income. CFCE 3 % (employer,
+  with an "exempt" option). SMIG 370.526 F an hour, 64 223 F a month (decree 2023-1710). New Labour Code (law
+  2026-18, 40 h, overtime rates left to a decree not found: section hidden) and new Social Security Code (law
+  2026-19). IPRES 5.6 % and 8.4 % up to 432 000 F, complementary 2.4 % and 3.6 % on the part between 432 000 and
+  1 296 000 F, CSS 7 % and 1/3/5 % up to 63 000 F with a SMIG floor: all `to_verify` (CLEISS; ipres.sn and
+  secusociale.sn do not resolve; the rate texts were not found). IPM (health) not modelled: each institution sets
+  its rate. Transport allowance outside contributions and the SMIG (order 11719 of 2009), taxed in full. New engine
+  shapes, general: `charged_above` on a scheme, `parts.spouse_without_income`, `parts.widowed_with_children`, flat tax
+  `spouse_without_income`, `explain` on a pay item, a `smig` base. Library: 8 texts (ids `sn-...`). Togo, Benin and
+  Gabon pages: identical text to `main` apart from Senegal "live" in the footer and the Terms sentence. 142 tests.
+  `build_library.py` falls back on tesseract where swiftc is missing (cloud sessions). This cloud session's network
+  needed a personal environment `monsalaire` allowing the official Senegalese and Ivorian sites.
+  Second pass the same day (Kévin: "don't ask me to verify, search until enough sources back it, else be
+  transparent"): a third rule status `corroborated` ("recoupé" / "cross-checked"): no official text found online,
+  several independent published sources agree, all archived (`"secondary": true` in `sources.json`) and cited in a
+  check's `also`. The 2019 national interprofessional collective agreement, found in the Journal officiel n° 7414
+  (2021), now gives overtime (+15/40/60 %, rest days 60/100 %) and seniority (2 % at two years, +1 % a year, estimated
+  on base pay without the category grid). Transport allowance 26 000 F a month since July 2023 (press; the 2016 order
+  at 20 800 F is on dgtss.gouv.sn), exempt up to that amount (new pay item field `exempt_monthly`). IPRES and CSS
+  rates `corroborated` (CLEISS and five guides); the complementary scheme stays `to_verify` (sources split between
+  "slice above 432 000 F" and "whole salary, managers only").
+
 ## Decisions taken with Kévin (do not reopen without asking him)
 
 - Name `monsalaire` (not "Togolet"): the tool will compare countries.
@@ -174,7 +204,16 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 1. Have a Togolese labour lawyer or payroll firm settle the reading of CCIT art. 40 (seniority).
 2. Other regimes: civil servants (CRT pension, INAM health), self-employed (21.5 % CNSS), informal economy (19.5 %).
 3. End-of-contract payments (CGI art. 21 and 22), mortgage interest deduction (art. 26-5).
-4. Next countries, in this order: Senegal, Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
+4a. Côte d'Ivoire, research started on 16 December 2026, nothing built yet. Found and readable: CNPS communiqué of
+   January 2023 (cnps.ci): contribution floor 75 000 F, pension ceiling 3 375 000 F, other branches capped at 75 000 F
+   (the CLEISS still says 70 000 F); SMIG 75 000 F from decree 2022-986 (cited by that communiqué); the 2025 fiscal
+   annex bill on dgbf.ci (art. 16: employer contributions kept at 2.8 % and 12 %, ITS base = gross pay since
+   ordinance 2023-719). Blocking: the ITS scale and the family reduction (RICF) of ordinance 2023-719 are not on a
+   reachable official site: dgi.gouv.ci and sgg.gouv.ci serve an expired TLS certificate, budget.gouv.ci stops at the
+   2023 fiscal annex, the Journal officiel copy on agp.africanlii.org answered 502. Still to find: the ordinance text
+   (JO n° 14 special of 17 October 2023), the CNPS rates decree, the CMU decree (2014-26) and contribution, the 2026
+   fiscal annex, the Labour Code (law 2015-532) and the overtime decree.
+4. Next country: Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
    already has the shapes they need). Then the country comparison with a purchasing-power correction (World Bank PPP
    conversion factors).
 4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
@@ -185,6 +224,9 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
    block and the RMM warning to `verified` (or correct them). Look for a decree on overtime rates and the main sector
    collective agreements (seniority, grid). Each January: the finance law (dgi.ga lists its PDFs in
    `/wp-json/wp/v2/media`).
+4b2b. Senegal: find the IPRES and CSS rate texts (the new Social Security Code leaves them to orders), settle the
+   complementary scheme (managers only? whole salary or slice?), the 1970 overtime decree, the transport allowance's
+   tax limit, the final text of the 2026 amending finance law; consider modelling the IPM with a rate to choose.
 4b3. Small things seen during the Gabon session, not fixed (they touch Togo too): the PDF of a payslip is cut on the
    right when the window is narrower than about 1000 px (html2canvas captures the scrolled table); "173.33 h" is not
    localised on French pages.

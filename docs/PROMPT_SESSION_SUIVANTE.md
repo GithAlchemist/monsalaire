@@ -1,7 +1,8 @@
 # Prompt de la session suivante : monsalaire
 
 Tu reprends **monsalaire** (`~/Codebase/monsalaire`, dépôt public `GithAlchemist/monsalaire`, licence MIT), le
-simulateur de bulletin de paie de Kévin, au Togo, au Bénin et au Gabon (le Sénégal et la Côte d'Ivoire suivent). Slogan : « Les salaires en perspective. » / « Salaries in
+simulateur de bulletin de paie de Kévin, au Togo, au Bénin et au Gabon, avec le Sénégal en PR (en attente de l'accord
+de Kévin) et la Côte d'Ivoire ensuite. Slogan : « Les salaires en perspective. » / « Salaries in
 perspective. ». Kévin travaille avec deux comptes Claude sur le même Mac et n'est pas sûr de garder l'abonnement perso :
 cette session doit pouvoir être reprise à tout moment, par n'importe lequel des deux.
 
@@ -56,10 +57,18 @@ Lis d'abord, dans cet ordre : `CLAUDE.md`, `docs/STATUS.md` (état, décisions, 
   80 000 F, alerte RMM 150 000 F (à vérifier). Monnaie XAF. Pas de majoration d'heures supplémentaires trouvée : la
   section est masquée, les heures se saisissent comme une prime. 9 textes (606 pages), identifiants `ga-...`.
 
+- **Sénégal** (16/12/2026, branche `claude/hopeful-mayer-3soo8v`, PR vers `main` **non fusionnée** : Kévin veut voir
+  l'aperçu Vercel, les taux et les points à vérifier avant d'accepter). IR annuel (abattement 30 % plafonné à
+  900 000 F, barème 0 à 43 %, réduction pour charges de famille par parts), TRIMF, CFCE 3 %, SMIG 64 223 F, nouveaux
+  Code du travail et Code de la sécurité sociale de septembre 2026. IPRES (5,6 % et 8,4 % jusqu'à 432 000 F,
+  complémentaire 2,4 % et 3,6 % entre 432 000 et 1 296 000 F) et CSS (7 % et 1, 3 ou 5 % jusqu'à 63 000 F) **à
+  vérifier** (CLEISS, textes introuvables). IPM non modélisée. 8 textes, identifiants `sn-...`.
+
 ## À faire ensuite, par ordre de valeur
 
-00. **Pays suivants, dans l'ordre : Sénégal, Côte d'Ivoire**, une session chacun, en suivant
-   `docs/AJOUTER_UN_PAYS.md` (section « Ce que le Gabon a appris »). Gabon, à compléter : décret CNSS de décembre 2025
+00. **Pays suivant : Côte d'Ivoire**, en suivant `docs/AJOUTER_UN_PAYS.md` (sections « Ce que le Gabon a appris » et
+   « Ce que le Sénégal a appris »). Sénégal, à compléter : textes des taux IPRES et CSS, régime complémentaire, décret
+   de 1970 sur les heures supplémentaires, limite de l'indemnité de transport. Gabon, à compléter : décret CNSS de décembre 2025
    (annoncé comme n°0487/PR/MASI) et décret RMM de 2010 sur journal-officiel.ga (en panne le 13/12/2026), majorations
    d'heures supplémentaires. Bénin, à compléter : décret des taux CNSS (Code de sécurité sociale art. 24), copie
    officielle de la convention collective de 2005, cotisation santé (ARCH) éventuelle, édition 2026 du CGI de la DGI.
