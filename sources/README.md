@@ -206,6 +206,9 @@ both codes keep the earlier regulations in force until they are replaced.
 | [Social Security Code, law 2026-19](text/sn-code-securite-sociale-2026.md) (Journal officiel n° 7932) | 18/09/2026 | 46 | text | Contribution base and split, complementary pension, IPM |
 | [Decree 2023-1710 on the SMIG](text/sn-decret-2023-1710-smig.md) (Journal officiel n° 7653) | 19/08/2023 | 14 | text | SMIG |
 | [CLEISS page on contributions in Senegal](text/sn-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | IPRES, CSS and IPM rates and ceilings |
+| [National interprofessional collective agreement of 2019](text/sn-ccni-2019.md) (Journal officiel n° 7414, with the notice of extension) | 10/04/2021 | 30 | text | Overtime, seniority, transport allowance |
+| [2016 transport allowance extension order](text/sn-dgtss-prime-transport-2016.md) (Directorate of Labour, dgtss.gouv.sn, scan) | 13/04/2016 | 2 | OCR | Transport allowance 20 800 F from May 2016 |
+| Secondary sources, to cross-check rules no official text was found for: [Senego](text/sn-senego-prime-transport-2023.md) and [Sud Quotidien](text/sn-sud-quotidien-salaires-2023.md) (press, 2023), [AfricaPaieRH](text/sn-africapaierh-cotisations.md), [Africarrières](text/sn-africarrieres-securite-sociale.md), [calculmonsalaire.com](text/sn-calculmonsalaire-cotisations.md), [VIF Workforce](text/sn-vifworkforce-cotisations.md), [WageIndicator](text/sn-wageindicator-securite-sociale.md) (payroll guides) | 2023 to 2026 | 1 each | HTML | Transport allowance 26 000 F; IPRES and CSS rates |
 
 Not found online on 16 December 2026: the texts that set the IPRES and CSS rates and ceilings (the ipres.sn and
 secusociale.sn names did not resolve), the 1970 decree on overtime pay, the decree that put the 2026 amending finance
@@ -218,11 +221,14 @@ sits behind a bot check.
 |---|---|---|---|---|---|
 | SMIG | 370.526 F an hour for a 40-hour week, so 64 223 F a month (173.33 h) | Decree 2023-1710 | art. 1 | 10 | verified |
 | Working week | 40 h | Labour Code 2026 | art. 241 | 37 | verified |
-| Overtime | rates set by collective agreements or a decree; earlier regulations stay in force | Labour Code 2026 | art. 244, 461 | 37, 71 | to_verify (no rate found) |
+| Overtime | +15 % for the first 8 hours, +40 % beyond, +60 % at night; rest days and holidays +60 % by day, +100 % at night | Collective agreement 2019 | art. 49 | 13 | verified |
+| Seniority | 2 % of the category minimum after 2 years, +1 % a year, no cap | Collective agreement 2019 | art. 52 | 14 | verified (no category grid: estimated on base pay) |
+| Transport allowance | owed to every worker, set by a joint committee and extended by order; 20 800 F from 1 May 2016; 26 000 F from 1 July 2023; a refund of expenses, so neither taxed nor subject to contributions up to that amount | Agreement art. 56; 2016 order; press 2023; CGI (order 11719) | | 14; 1; 1; 78 | corroborated |
 | Contribution base | all pay within the regulatory ceilings; family benefits and work accidents paid by the employer alone; employee share of the other branches at most half | Social Security Code 2026 | art. 73 | 14 and 15 | verified |
 | Complementary pension | for workers whose pay is above the general scheme's ceiling | Social Security Code 2026 | art. 242, 243 | 35 | verified |
-| IPRES rates | general 5.6 % and 8.4 %, ceiling 432 000 F; complementary 2.4 % and 3.6 %, ceiling 1 296 000 F | CLEISS page | page | 1 | to_verify (text not found) |
-| CSS rates | family benefits 7 %, work accidents 1, 3 or 5 %, ceiling 63 000 F | CLEISS page | page | 1 | to_verify (text not found) |
+| IPRES rates | general 5.6 % and 8.4 %, ceiling 432 000 F (IPRES board decision of 25 February 2022) | CLEISS page and five payroll guides | page | 1 | corroborated (text not found) |
+| IPRES complementary | 2.4 % and 3.6 %, on the part between 432 000 and 1 296 000 F (CLEISS, calculmonsalaire.com); AfricaPaieRH and VIF Workforce charge it on the whole salary, for managers only | CLEISS page and four guides | page | 1 | to_verify (base disputed) |
+| CSS rates | family benefits 7 %, work accidents 1, 3 or 5 %, ceiling 63 000 F, base never below the SMIG | CLEISS page and three guides | page | 1 | corroborated (text not found) |
 | IPM | compulsory through a provident institution; 2 to 7.5 % each side, ceiling 250 000 F, per the CLEISS | Social Security Code 2026; CLEISS | art. 267, 268 | 38; 1 | not modelled |
 | Taxable pay | wages, allowances, bonuses, benefits in cash and in kind | CGI | art. 164, 165 | 76 | verified |
 | Benefits in kind | flat monthly values: housing per room, domestic staff, utilities, car | CGI (order 012914 of 31/07/2013) | art. 166 | 76 | verified |
@@ -240,9 +246,13 @@ The 2026 finance law is a scan read by tesseract: only its list of articles was 
 
 ### Open questions
 
+**Statuses.** `verified`: read in an official text. `corroborated`: no official text could be found online, but several
+independent published sources (archived here, marked secondary) give the same value; the site shows "recoupé" /
+"cross-checked" and cites them all. `to_verify`: the sources found disagree or are too few.
+
 Listed in [`rules/sn/2026.json`](../rules/sn/2026.json) (`open_questions`) and on the site: IPRES and CSS rates and
-ceilings taken from the CLEISS; who pays the complementary pension and on what part of the salary; overtime rates;
-one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
+ceilings taken from the CLEISS and payroll guides; who pays the complementary pension and on what part of the salary;
+the 1970 overtime decree not found; the 2023 transport allowance known from the press; one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
 finance law known only as a bill.
 
 ## Updating the library

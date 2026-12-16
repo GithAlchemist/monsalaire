@@ -3349,6 +3349,15 @@ a.pop-item:hover {
   color: var(--on-forest-3);
 }
 
+/* A rule backed by several published sources but no official text found: shown like a rule to check, in green. */
+.pill.corroborated {
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand);
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
 /* A rule still to be checked: shown on its payslip line and in the verification table. */
 .pill.verify {
   background: var(--gold-soft);

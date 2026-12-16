@@ -21,8 +21,12 @@ export interface Text {
   en: string;
 }
 
-/** Rule status: verified against an official text, or published but still to be checked (shown as such). */
-export type Status = 'verified' | 'to_verify';
+/**
+ * Rule status: verified against an official text; corroborated, when no official text was found but several
+ * independent published sources agree (they are cited); or to_verify, when the sources found do not settle it.
+ * Anything but "verified" is shown as such.
+ */
+export type Status = 'verified' | 'corroborated' | 'to_verify';
 
 export interface Bracket {
   /** Upper bound of the bracket (same period as the scale), null for the last one. */
@@ -42,6 +46,12 @@ export interface PayItemRule {
   hint_en?: string;
   /** Explanation of the line when it differs from the general one of its kind (an allowance taxed but not subject to contributions). */
   explain?: Text;
+  /** Part of the monthly amount that is an exempt refund of expenses (no tax, no contribution); only the excess counts in `subject` (Senegal's transport allowance). */
+  exempt_monthly?: number;
+  /** Explanation of the exempt part's line, with {amount} for the monthly limit. */
+  explain_exempt?: Text;
+  status?: Status;
+  ref?: Ref;
 }
 
 export interface RateLine {
@@ -378,6 +388,8 @@ export interface Check {
   what: Text;
   value: Text;
   ref: Ref;
+  /** Other sources that back the value (corroborated rules: several independent publications). */
+  also?: Ref[];
   status?: Status;
 }
 

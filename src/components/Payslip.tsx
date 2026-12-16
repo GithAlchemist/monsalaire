@@ -36,6 +36,11 @@ function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules;
           <button type="button" className="line-btn" aria-expanded={open} onClick={onToggle}>
             {l.label}
             {l.status === 'to_verify' && <span className="pill verify">{lang === 'en' ? 'to check' : 'à vérifier'}</span>}
+            {l.status === 'corroborated' && (
+              <span className="pill corroborated" title={lang === 'en' ? 'No official text found: several published sources agree' : 'Pas de texte officiel trouvé : plusieurs sources publiées concordent'}>
+                {lang === 'en' ? 'cross-checked' : 'recoupé'}
+              </span>
+            )}
             {l.quantity !== undefined && (
               <span className="q">
                 {l.quantity}

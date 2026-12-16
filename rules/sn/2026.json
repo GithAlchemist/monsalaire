@@ -71,8 +71,8 @@
             "en": "Your future retirement pension"
           },
           "explain": {
-            "fr": "Votre part de la cotisation au régime général de retraite, versée à l’IPRES : {employee_rate} de la rémunération, dans la limite de 432 000 F par mois. Taux et plafond publiés par le CLEISS, à vérifier : le texte qui les fixe n’a pas été trouvé.",
-            "en": "Your share of the general pension scheme contribution, paid to the IPRES (the pension fund for private-sector employees): {employee_rate} of your pay, up to 432,000 F a month. Rate and ceiling as published by the CLEISS, still to be checked: the text that sets them hasn’t been found."
+            "fr": "Votre part de la cotisation au régime général de retraite, versée à l’IPRES : {employee_rate} de la rémunération, dans la limite de 432 000 F par mois. Le texte qui les fixe n’a pas été trouvé en ligne ; ce taux et ce plafond (décidé par le conseil d’administration de l’IPRES en 2022) sont donnés de la même façon par le CLEISS et plusieurs guides de paie.",
+            "en": "Your share of the general pension scheme contribution, paid to the IPRES (the pension fund for private-sector employees): {employee_rate} of your pay, up to 432,000 F a month. The text that sets them couldn’t be found online; this rate and ceiling (set by the IPRES board in 2022) are given in the same way by the CLEISS and several payroll guides."
           }
         },
         {
@@ -100,7 +100,7 @@
         "article": "art. 73",
         "page": 14
       },
-      "status": "to_verify"
+      "status": "corroborated"
     },
     {
       "id": "ipres_rcc",
@@ -125,8 +125,8 @@
             "en": "A top-up pension"
           },
           "explain": {
-            "fr": "Votre part de la retraite complémentaire : {employee_rate} de la part du salaire comprise entre 432 000 F et 1 296 000 F par mois. Taux et assiette publiés par le CLEISS, à vérifier : le texte qui les fixe n’a pas été trouvé.",
-            "en": "Your share of the complementary pension: {employee_rate} of the part of your pay between 432,000 F and 1,296,000 F a month. Rate and base as published by the CLEISS, still to be checked: the text that sets them hasn’t been found."
+            "fr": "Votre part de la retraite complémentaire : {employee_rate} de la part du salaire comprise entre 432 000 F et 1 296 000 F par mois. Les taux sont confirmés par plusieurs sources ; l’assiette ne l’est pas : certains guides la calculent sur tout le salaire jusqu’à 1 296 000 F, et la réservent aux cadres.",
+            "en": "Your share of the complementary pension: {employee_rate} of the part of your pay between 432,000 F and 1,296,000 F a month. Several sources confirm the rates, not the base: some guides charge it on the whole salary up to 1,296,000 F, and only for managers."
           }
         },
         {
@@ -174,8 +174,8 @@
             "en": "Family allowances and maternity"
           },
           "explain": {
-            "fr": "Payée par l’employeur seul (Code de la sécurité sociale, art. 73), {employer_rate} du salaire dans la limite de 63 000 F par mois. Le plafond étant sous le SMIG, au-dessous duquel la base ne peut descendre, elle se calcule en pratique sur 63 000 F. Elle ne réduit pas votre net. Taux et plafond publiés par le CLEISS, à vérifier.",
-            "en": "Paid by the employer alone (Social Security Code, art. 73), {employer_rate} of pay up to 63,000 F a month. As the ceiling is below the minimum wage, under which the base can’t fall, it works out on 63,000 F in practice. It doesn’t reduce your net pay. Rate and ceiling as published by the CLEISS, still to be checked."
+            "fr": "Payée par l’employeur seul (Code de la sécurité sociale, art. 73), {employer_rate} du salaire dans la limite de 63 000 F par mois. Le plafond étant sous le SMIG, au-dessous duquel la base ne peut descendre, elle se calcule en pratique sur 63 000 F. Elle ne réduit pas votre net. Taux et plafond donnés par le CLEISS et plusieurs guides de paie, le texte qui les fixe n’ayant pas été trouvé.",
+            "en": "Paid by the employer alone (Social Security Code, art. 73), {employer_rate} of pay up to 63,000 F a month. As the ceiling is below the minimum wage, under which the base can’t fall, it works out on 63,000 F in practice. It doesn’t reduce your net pay. Rate and ceiling as given by the CLEISS and several payroll guides, as the text that sets them couldn’t be found."
           }
         },
         {
@@ -204,7 +204,7 @@
         "article": "art. 73",
         "page": 14
       },
-      "status": "to_verify"
+      "status": "corroborated"
     }
   ],
   "work_risk": {
@@ -524,23 +524,91 @@
     "status": "verified"
   },
   "overtime": {
-    "rates": [],
+    "rates": [
+      {
+        "id": "ot_15",
+        "label": "8 premières heures supplémentaires de la semaine",
+        "label_en": "First 8 overtime hours of the week",
+        "rate": 0.15
+      },
+      {
+        "id": "ot_40",
+        "label": "Au-delà des 8 premières heures",
+        "label_en": "Beyond the first 8 overtime hours",
+        "rate": 0.4
+      },
+      {
+        "id": "ot_night_60",
+        "label": "Heures supplémentaires de nuit",
+        "label_en": "Overtime at night",
+        "rate": 0.6
+      },
+      {
+        "id": "ot_rest_60",
+        "label": "Jour de repos ou férié, de jour",
+        "label_en": "Rest day or public holiday, daytime",
+        "rate": 0.6
+      },
+      {
+        "id": "ot_rest_night_100",
+        "label": "Jour de repos ou férié, de nuit",
+        "label_en": "Rest day or public holiday, at night",
+        "rate": 1.0
+      }
+    ],
     "explain": {
-      "fr": "{label}. {hours} h.",
-      "en": "{label}. {hours} h."
+      "fr": "{label}. {hours} h au taux horaire de {hourly} (salaire de base divisé par {monthly_hours} h), majoré de {pct} % (convention collective nationale interprofessionnelle, art. 49).",
+      "en": "{label}. {hours} h at an hourly rate of {hourly} (base salary divided by {monthly_hours} h), plus {pct}% (national interprofessional collective agreement, art. 49)."
     },
     "hint": {
-      "fr": "Le Code du travail de 2026 (art. 244) renvoie les majorations des heures supplémentaires aux conventions collectives et à un décret, qui n’a pas été trouvé : ajoutez le montant payé dans « Heures supplémentaires » parmi les primes.",
-      "en": "The 2026 Labour Code (art. 244) leaves overtime rates to collective agreements and to a decree that could not be found: add the amount paid as “Overtime” among the bonuses."
+      "fr": "Heures du mois. Taux horaire : salaire de base divisé par {monthly_hours} h. La nuit va de 22 h à 5 h.",
+      "en": "Hours this month. Hourly rate: base salary divided by {monthly_hours} h. Night runs from 10 pm to 5 am."
     },
     "ref": {
-      "source": "sn-code-travail-2026",
-      "article": "art. 244",
-      "page": 37
+      "source": "sn-ccni-2019",
+      "article": "art. 49",
+      "page": 13
     },
-    "status": "to_verify"
+    "status": "verified"
   },
-  "seniority": null,
+  "seniority": {
+    "base": "category_minimum",
+    "steps": [
+      {
+        "years": 2,
+        "rate": 0.02
+      }
+    ],
+    "increment": {
+      "from_year": 3,
+      "rate": 0.01,
+      "until_year": null
+    },
+    "cap": 1,
+    "explain": {
+      "fr": "{rate} après {years} ans dans l’entreprise : 2 % à partir de deux ans, puis un point de plus chaque année. ",
+      "en": "{rate} after {years} years with the company: 2% from year two, then one more point every year. "
+    },
+    "explain_category": {
+      "fr": "Elle se calcule sur le minimum de la catégorie {category} ({min}), pas sur le salaire réel.",
+      "en": "It’s based on the minimum pay for category {category} ({min}), not on your actual salary."
+    },
+    "explain_no_category": {
+      "fr": "Elle se calcule sur le salaire minimum de votre catégorie, que le simulateur ne connaît pas : elle est estimée ici sur le salaire de base, ce qui la surestime si vous êtes payé au-dessus du minimum.",
+      "en": "It’s based on your category’s minimum pay, which the simulator doesn’t know: it’s estimated here from your base salary, which overstates it if you’re paid above the minimum."
+    },
+    "hint": {
+      "fr": "prime dès 2 ans",
+      "en": "bonus after 2 years"
+    },
+    "ref": {
+      "source": "sn-ccni-2019",
+      "article": "art. 52",
+      "page": 14
+    },
+    "interpretation": "« 2 % du salaire minimum de la catégorie du travailleur après deux années de présence effective, avec une progression de 1 % par année de présence en sus, jusqu'à l'âge d'admission à la retraite » : 2 % at 2 years, 3 % at 3 years, no cap.",
+    "status": "verified"
+  },
   "categories": null,
   "allowances": {
     "meal": null,
@@ -548,33 +616,6 @@
     "status": "to_verify"
   },
   "pay_items": [
-    {
-      "id": "prime_anciennete",
-      "label": "Prime d’ancienneté",
-      "label_en": "Seniority bonus",
-      "subject": [
-        "ipres",
-        "css",
-        "tax",
-        "smig"
-      ],
-      "cash": true,
-      "hint": "Selon votre convention collective ou votre contrat",
-      "hint_en": "Under your collective agreement or contract"
-    },
-    {
-      "id": "heures_supplementaires",
-      "label": "Heures supplémentaires",
-      "label_en": "Overtime",
-      "subject": [
-        "ipres",
-        "css",
-        "tax"
-      ],
-      "cash": true,
-      "hint": "Montant payé, selon votre convention collective",
-      "hint_en": "Amount paid, under your collective agreement"
-    },
     {
       "id": "prime_rendement",
       "label": "Prime de rendement ou de performance",
@@ -628,14 +669,27 @@
       "label": "Indemnité de transport",
       "label_en": "Transport allowance",
       "subject": [
+        "ipres",
+        "css",
         "tax"
       ],
       "cash": true,
-      "hint": "Hors cotisations (remboursement de frais, arrêté n° 11719 de 2009) ; comptée ici en entier pour l’IR",
-      "hint_en": "No contributions (an expense refund, order 11719 of 2009); counted in full here for income tax",
+      "exempt_monthly": 26000,
+      "status": "corroborated",
+      "ref": {
+        "source": "sn-senego-prime-transport-2023",
+        "article": "page",
+        "page": 1
+      },
+      "hint": "Due à tout salarié : 26 000 F par mois depuis juillet 2023, ni imposés ni cotisés ; le surplus est du salaire",
+      "hint_en": "Owed to every employee: 26,000 F a month since July 2023, neither taxed nor subject to contributions; anything above is pay",
+      "explain_exempt": {
+        "fr": "Indemnité de transport due à tout salarié, fixée par les partenaires sociaux et étendue par arrêté (convention collective, art. 56) : 20 800 F depuis 2016, {amount} par mois depuis le 1er juillet 2023 selon la presse. Comme remboursement de frais (arrêté n° 11719 de 2009), elle n’est ni imposée ni soumise aux cotisations dans cette limite.",
+        "en": "A transport allowance owed to every employee, set by the social partners and extended by order (collective agreement, art. 56): 20,800 F from 2016, {amount} a month since 1 July 2023 according to the press. As a refund of expenses (order 11719 of 2009), it is neither taxed nor subject to contributions up to that amount."
+      },
       "explain": {
-        "fr": "Indemnité de transport : l’arrêté n° 11719 du 17 décembre 2009 la range parmi les remboursements de frais, qui n’ont pas le caractère de salaire pour les cotisations sociales ni pour le SMIG. Le simulateur la compte en entier dans l’IR : son exonération (CGI art. 167, 3° et 4°) dépend de justificatifs ou de limites qui n’ont pas été trouvées.",
-        "en": "Transport allowance: order 11719 of 17 December 2009 lists it among expense refunds, which don’t count as pay for social contributions or the minimum wage. The simulator counts it in full for income tax: its exemption (tax code art. 167, 3° and 4°) depends on receipts or limits that haven’t been found."
+        "fr": "Part de l’indemnité de transport au-delà de {amount} par mois : traitée comme du salaire, soumise à l’IR et aux cotisations.",
+        "en": "The part of the transport allowance above {amount} a month: treated as pay, subject to income tax and contributions."
       }
     },
     {
@@ -790,8 +844,8 @@
       "en": "This is a simulation for a private-sector employee under the general regime (IPRES, CSS, income tax, TRIMF and CFCE), based on the laws in force in Senegal, last checked on"
     },
     "disclaimer_limits": {
-      "fr": "Ne sont pas couverts : l’assurance maladie (IPM), dont le taux dépend de chaque institution, les agents publics, les indépendants, les indemnités de fin de contrat et les majorations d’heures supplémentaires. Les taux IPRES et CSS restent à vérifier sur les textes ; ils sont signalés.",
-      "en": "Not covered: health insurance (IPM), whose rate depends on each institution, civil servants, the self-employed, end-of-contract payments and overtime rates. The IPRES and CSS rates still need checking against the texts; they are flagged."
+      "fr": "Ne sont pas couverts : l’assurance maladie (IPM), dont le taux dépend de chaque institution, les agents publics, les indépendants, les indemnités de fin de contrat et la grille des salaires par catégorie. Les taux IPRES et CSS, faute de texte trouvé en ligne, reposent sur plusieurs sources concordantes ; ils sont signalés.",
+      "en": "Not covered: health insurance (IPM), whose rate depends on each institution, civil servants, the self-employed, end-of-contract payments and the pay scale by category. With no text found online, the IPRES and CSS rates rest on several sources that agree; they are flagged."
     },
     "tax_group": {
       "fr": "Impôts sur les salaires",
@@ -822,8 +876,12 @@
       "en": "They fund your pension, family benefits and workplace injury cover. The IPRES general scheme is capped at 432,000 F a month; the complementary scheme covers the part of pay between 432,000 F and 1,296,000 F; the CSS is capped at 63,000 F."
     },
     "fact_overtime": {
-      "fr": "heures supplémentaires : majorations fixées par les conventions collectives ou un décret",
-      "en": "overtime: rates set by collective agreements or a decree"
+      "fr": "heures supplémentaires : +15 % les 8 premières, +40 % au-delà, +60 % la nuit",
+      "en": "overtime: +15% for the first 8 hours, +40% beyond, +60% at night"
+    },
+    "fact_seniority": {
+      "fr": "prime d’ancienneté : 2 % à deux ans, {ten} à dix ans, sur le minimum de la catégorie",
+      "en": "seniority bonus: 2% at two years, {ten} at ten years, on the category minimum"
     },
     "sources_lead": {
       "fr": "Chaque taux du simulateur vient d’un texte officiel ou de la publication d’un organisme public ; ce qui reste à vérifier est signalé.",
@@ -883,15 +941,89 @@
         "en": "Overtime"
       },
       "value": {
-        "fr": "majorations fixées par les conventions collectives ou un décret, non trouvé",
-        "en": "rates set by collective agreements or a decree, not found"
+        "fr": "+15 % les 8 premières heures, +40 % au-delà, +60 % la nuit ; jour de repos ou férié +60 % le jour, +100 % la nuit",
+        "en": "+15% for the first 8 hours, +40% beyond, +60% at night; rest day or public holiday +60% by day, +100% at night"
       },
       "ref": {
-        "source": "sn-code-travail-2026",
-        "article": "art. 244",
-        "page": 37
+        "source": "sn-ccni-2019",
+        "article": "art. 49",
+        "page": 13
+      }
+    },
+    {
+      "what": {
+        "fr": "Prime d’ancienneté",
+        "en": "Seniority bonus"
       },
-      "status": "to_verify"
+      "value": {
+        "fr": "2 % du minimum de la catégorie après deux ans, puis 1 % de plus par an",
+        "en": "2% of the category minimum after two years, then 1% more a year"
+      },
+      "ref": {
+        "source": "sn-ccni-2019",
+        "article": "art. 52",
+        "page": 14
+      }
+    },
+    {
+      "what": {
+        "fr": "Convention collective",
+        "en": "Collective agreement"
+      },
+      "value": {
+        "fr": "toutes les entreprises du territoire ; publiée au Journal officiel avec l’avis d’extension à tous les secteurs",
+        "en": "every business in the country; published in the Journal officiel with the notice of extension to every sector"
+      },
+      "ref": {
+        "source": "sn-ccni-2019",
+        "article": "art. 1 ; avis d’extension",
+        "page": 4
+      },
+      "also": [
+        {
+          "source": "sn-ccni-2019",
+          "article": "avis d’extension",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "what": {
+        "fr": "Indemnité de transport",
+        "en": "Transport allowance"
+      },
+      "value": {
+        "fr": "26 000 F par mois depuis le 1er juillet 2023 (20 800 F depuis 2016), ni imposée ni cotisée dans cette limite",
+        "en": "26,000 F a month since 1 July 2023 (20,800 F from 2016), neither taxed nor subject to contributions up to that amount"
+      },
+      "ref": {
+        "source": "sn-dgtss-prime-transport-2016",
+        "article": "arrêté d’extension",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "sn-senego-prime-transport-2023",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-sud-quotidien-salaires-2023",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-ccni-2019",
+          "article": "art. 56",
+          "page": 14
+        },
+        {
+          "source": "sn-cgi-2025",
+          "article": "art. 167, arrêté 11719",
+          "page": 78
+        }
+      ],
+      "status": "corroborated"
     },
     {
       "what": {
@@ -914,15 +1046,42 @@
         "en": "IPRES, general scheme"
       },
       "value": {
-        "fr": "5,6 % salarié, 8,4 % employeur, plafond 432 000 F par mois (publication du CLEISS)",
-        "en": "5.6% employee, 8.4% employer, ceiling 432,000 F a month (as published by the CLEISS)"
+        "fr": "5,6 % salarié, 8,4 % employeur, plafond 432 000 F par mois (CLEISS et cinq guides concordants)",
+        "en": "5.6% employee, 8.4% employer, ceiling 432,000 F a month (CLEISS and five guides that agree)"
       },
       "ref": {
         "source": "sn-cleiss-cotisations-2026",
         "article": "taux au 1er janvier 2026",
         "page": 1
       },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "sn-africapaierh-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-africarrieres-securite-sociale",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-calculmonsalaire-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-vifworkforce-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-wageindicator-securite-sociale",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
     },
     {
       "what": {
@@ -930,14 +1089,36 @@
         "en": "IPRES, complementary scheme"
       },
       "value": {
-        "fr": "2,4 % salarié, 3,6 % employeur, sur la part du salaire comprise entre 432 000 F et 1 296 000 F (publication du CLEISS)",
-        "en": "2.4% employee, 3.6% employer, on the part of pay between 432,000 F and 1,296,000 F (as published by the CLEISS)"
+        "fr": "2,4 % salarié, 3,6 % employeur, sur la part du salaire comprise entre 432 000 F et 1 296 000 F (CLEISS, calculmonsalaire.com) ; d’autres guides l’appliquent aux seuls cadres, sur tout le salaire",
+        "en": "2.4% employee, 3.6% employer, on the part of pay between 432,000 F and 1,296,000 F (CLEISS, calculmonsalaire.com); other guides apply it to managers only, on the whole salary"
       },
       "ref": {
         "source": "sn-cleiss-cotisations-2026",
         "article": "taux au 1er janvier 2026",
         "page": 1
       },
+      "also": [
+        {
+          "source": "sn-calculmonsalaire-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-africapaierh-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-africarrieres-securite-sociale",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-vifworkforce-cotisations",
+          "article": "page",
+          "page": 1
+        }
+      ],
       "status": "to_verify"
     },
     {
@@ -946,15 +1127,32 @@
         "en": "CSS"
       },
       "value": {
-        "fr": "prestations familiales 7 %, accidents du travail 1, 3 ou 5 %, à la charge de l’employeur, plafond 63 000 F par mois, base jamais sous le SMIG (publication du CLEISS)",
-        "en": "family benefits 7%, work accidents 1, 3 or 5%, paid by the employer, ceiling 63,000 F a month, base never below the minimum wage (as published by the CLEISS)"
+        "fr": "prestations familiales 7 %, accidents du travail 1, 3 ou 5 %, à la charge de l’employeur, plafond 63 000 F par mois, base jamais sous le SMIG (CLEISS et guides de paie)",
+        "en": "family benefits 7%, work accidents 1, 3 or 5%, paid by the employer, ceiling 63,000 F a month, base never below the minimum wage (CLEISS and payroll guides)"
       },
       "ref": {
         "source": "sn-cleiss-cotisations-2026",
         "article": "taux au 1er janvier 2026",
         "page": 1
       },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "sn-africapaierh-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-africarrieres-securite-sociale",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "sn-calculmonsalaire-cotisations",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
     },
     {
       "what": {
@@ -962,14 +1160,26 @@
         "en": "Health insurance (IPM)"
       },
       "value": {
-        "fr": "obligatoire, taux propre à chaque institution (entre 2 % et 7,5 % de chaque côté selon le CLEISS) : non compris dans le simulateur",
-        "en": "compulsory, at a rate set by each institution (between 2% and 7.5% on each side according to the CLEISS): not included in the simulator"
+        "fr": "obligatoire, taux propre à chaque institution (entre 2 % et 7,5 % de chaque côté selon le CLEISS, environ 3 % chacun le plus souvent selon les guides) : non compris dans le simulateur",
+        "en": "compulsory, at a rate set by each institution (between 2% and 7.5% on each side according to the CLEISS, often about 3% each according to guides): not included in the simulator"
       },
       "ref": {
         "source": "sn-code-securite-sociale-2026",
         "article": "art. 267, 268",
         "page": 38
       },
+      "also": [
+        {
+          "source": "sn-cleiss-cotisations-2026",
+          "article": "taux au 1er janvier 2026",
+          "page": 1
+        },
+        {
+          "source": "sn-africarrieres-securite-sociale",
+          "article": "page",
+          "page": 1
+        }
+      ],
       "status": "to_verify"
     },
     {
@@ -1142,35 +1352,33 @@
   ],
   "not_modeled": [
     "Assurance maladie obligatoire (IPM) : chaque institution de prévoyance maladie fixe son taux (entre 2 % et 7,5 % de chaque côté, plafond 250 000 F, selon le CLEISS), avec un prélèvement de 2 % pour l’ICAMO. Non comprise dans le simulateur ; la cotisation salariale peut être ajoutée dans « Avances et autres retenues » (elle est exonérée d’IR dans la limite de 10 % du brut, CGI art. 167, 15°, ce que le simulateur ne déduit pas).",
-    "Majorations des heures supplémentaires : le Code du travail de 2026 (art. 244) les renvoie aux conventions collectives et à un décret qui n’a pas été trouvé. Le montant payé s’ajoute comme une prime.",
-    "Prime d’ancienneté et grille des salaires par catégorie : fixées par les conventions collectives, non intégrées ; l’ancienneté s’ajoute comme une prime.",
-    "Indemnités exonérées comme remboursements de frais (CGI art. 167, 3° et 4°, transport, panier...) et indemnité kilométrique (art. 168) : comptées en entier dans le simulateur.",
+    "Grille des salaires minimums par catégorie (fixée en commission mixte paritaire, revalorisée en juillet 2023) : non intégrée ; la prime d’ancienneté est donc estimée sur le salaire de base.",
+    "Autres indemnités exonérées comme remboursements de frais (CGI art. 167, 3° et 4° : panier, déplacement...) et indemnité kilométrique (art. 168) : comptées en entier dans le simulateur ; seule l’indemnité de transport légale est exonérée.",
     "Agents de l’État en poste à l’étranger (abattement spécial, art. 168), pensions, indemnités de fin de contrat (art. 167, 5° et 12°) et non-résidents (1,5 part au plus, art. 176) : pas couverts.",
     "Parts particulières de l’article 175 (enfant décédé, invalidité, adoption) : non prises en compte."
   ],
   "not_modeled_en": [
     "Compulsory health insurance (IPM): each provident institution sets its own rate (between 2% and 7.5% on each side, ceiling 250,000 F, according to the CLEISS), plus a 2% levy for the ICAMO. Not included in the simulator; the employee contribution can be entered under “Advances and other deductions” (it is exempt from income tax up to 10% of gross, tax code art. 167, 15°, which the simulator doesn’t deduct).",
-    "Overtime rates: the 2026 Labour Code (art. 244) leaves them to collective agreements and to a decree that could not be found. The amount paid is added as a bonus.",
-    "Seniority bonus and pay scale by category: set by collective agreements, not built in; seniority is added as a bonus.",
-    "Allowances exempt as expense refunds (tax code art. 167, 3° and 4°: transport, meals...) and mileage allowance (art. 168): counted in full by the simulator.",
+    "Minimum pay scale by category (set by a joint committee, raised in July 2023): not built in, so the seniority bonus is estimated from the base salary.",
+    "Other allowances exempt as expense refunds (tax code art. 167, 3° and 4°: meals, travel...) and mileage allowance (art. 168): counted in full by the simulator; only the statutory transport allowance is exempt.",
     "State employees posted abroad (special allowance, art. 168), pensions, end-of-contract payments (art. 167, 5° and 12°) and non-residents (1.5 parts at most, art. 176): not covered.",
     "Special parts of article 175 (a child who has died, disability, adoption): not included."
   ],
   "open_questions": [
-    "Taux et plafonds de l’IPRES et de la CSS : le Code de la sécurité sociale de 2026 (art. 73) renvoie le partage des cotisations à un arrêté, et les taux et plafonds aux textes réglementaires, qui n’ont pas été trouvés ; les sites de l’IPRES et de la CSS ne répondaient pas le 16/12/2026. Le simulateur applique les taux publiés par le CLEISS au 1er janvier 2026 : IPRES 5,6 % et 8,4 % jusqu’à 432 000 F ; régime complémentaire 2,4 % et 3,6 % jusqu’à 1 296 000 F ; CSS 7 % et 1, 3 ou 5 % jusqu’à 63 000 F. Il reste à vérifier que ces taux n’ont pas changé avec le nouveau code.",
+    "Taux et plafonds de l’IPRES et de la CSS : le Code de la sécurité sociale de 2026 (art. 73) renvoie le partage des cotisations à un arrêté, et les taux et plafonds aux textes réglementaires, qui n’ont pas été trouvés en ligne (les sites de l’IPRES et de la CSS ne répondaient pas le 16/12/2026). Les valeurs appliquées sont celles que donnent, toutes de la même façon, le CLEISS au 1er janvier 2026 et cinq guides de paie archivés : IPRES 5,6 % et 8,4 % jusqu’à 432 000 F (plafond fixé par le conseil d’administration de l’IPRES le 25 février 2022) ; CSS 7 % et 1, 3 ou 5 % jusqu’à 63 000 F. Aucune source ne signale de changement avec le nouveau code.",
     "Régime complémentaire de l’IPRES : le nouveau code (art. 243) le réserve aux travailleurs dont le salaire dépasse le plafond du régime général, sans parler de cadres ; le CLEISS le présente comme le régime des cadres, avec une assiette « entre 432 000 et 1 296 000 FCFA par mois ». Le simulateur l’applique à tout salaire au-delà de 432 000 F, sur la part comprise entre ces deux montants. Deux points restent à vérifier : s’il vise encore les seuls cadres en pratique, et si certaines institutions le calculent sur tout le salaire jusqu’à 1 296 000 F.",
-    "Indemnité de transport : l’arrêté n° 11719 de 2009 (reproduit sous l’article 167 du CGI) en fait un remboursement de frais, hors cotisations et hors SMIG. Son exonération d’IR (art. 167, 3° et 4°) suppose des justificatifs ou une limite fixée par le ministre, non trouvée : le simulateur la compte en entier dans l’IR.",
-    "Heures supplémentaires : l’ancien décret de 1970 sur leur rémunération reste en vigueur tant qu’il n’est pas remplacé (Code du travail de 2026, art. 461), mais son texte n’a pas été trouvé dans une source officielle. Les guides citent 15 % de la 41e à la 48e heure et 40 % au-delà, avec des chiffres différents pour la nuit et les jours fériés : le simulateur ne les applique pas.",
+    "Indemnité de transport : son montant de 26 000 F par mois depuis le 1er juillet 2023 vient de la presse (Senego, Sud Quotidien) ; la décision de la commission mixte et son arrêté d’extension n’ont pas été trouvés en ligne (celui de 2016, à 20 800 F, l’a été). Son exonération dans cette limite repose sur l’arrêté n° 11719 de 2009 et sur la pratique décrite par les guides de paie.",
+    "Heures supplémentaires : le simulateur applique la convention collective nationale interprofessionnelle de 2019 (art. 49), publiée au Journal officiel en 2021. Le décret de 1970 sur leur rémunération, maintenu par le Code du travail de 2026 (art. 461), n’a pas été trouvé ; certains guides citent d’autres taux pour la nuit (40 % ou 75 %).",
     "Conjoint sans revenus : le CGI (art. 174, 3) accorde une demi-part de plus quand un seul conjoint a des revenus, et la TRIMF (art. 276) est due pour le salarié et son conjoint sans revenus. Le simulateur compte un seul conjoint.",
     "Treizième mois : le CGI impose les salaires de l’année ensemble (art. 165) mais ne dit pas comment la retenue mensuelle traite un versement ponctuel. Le simulateur calcule ce qu’il ajoute à l’impôt de l’année. La TRIMF est calculée sur le salaire régulier.",
     "Arrondis : le CGI (art. 173) arrondit le revenu imposable au millier inférieur ; il ne fixe pas d’arrondi pour l’impôt, que le simulateur arrondit au franc. Le plafond de l’impôt à 43 % du revenu imposable (art. 174) ne peut pas jouer avec ce barème.",
     "Loi de finances rectificative 2026 : mise en vigueur par décret en novembre 2026 selon la presse ; seul le projet a été trouvé. Ses mesures fiscales (impôt minimum forfaitaire, monnaie électronique, timbre) ne touchent pas aux salaires."
   ],
   "open_questions_en": [
-    "IPRES and CSS rates and ceilings: the 2026 Social Security Code (art. 73) leaves the split of contributions to a ministerial order, and the rates and ceilings to regulations, none of which could be found; the IPRES and CSS sites were not answering on 16/12/2026. The simulator applies the rates published by the CLEISS on 1 January 2026: IPRES 5.6% and 8.4% up to 432,000 F; complementary scheme 2.4% and 3.6% up to 1,296,000 F; CSS 7% and 1, 3 or 5% up to 63,000 F. Whether the new code changed them is still to be checked.",
+    "IPRES and CSS rates and ceilings: the 2026 Social Security Code (art. 73) leaves the split of contributions to a ministerial order, and the rates and ceilings to regulations, none of which could be found online (the IPRES and CSS sites were not answering on 16/12/2026). The values applied are those given, all in the same way, by the CLEISS on 1 January 2026 and five archived payroll guides: IPRES 5.6% and 8.4% up to 432,000 F (ceiling set by the IPRES board on 25 February 2022); CSS 7% and 1, 3 or 5% up to 63,000 F. No source reports a change with the new code.",
     "IPRES complementary scheme: the new code (art. 243) reserves it for workers whose pay is above the general scheme’s ceiling, without mentioning managers; the CLEISS presents it as the managers’ scheme, with a base “between 432,000 and 1,296,000 FCFA a month”. The simulator applies it to any pay above 432,000 F, on the part between those two amounts. Two points remain to be checked: whether in practice it still covers managers only, and whether some institutions charge it on the whole salary up to 1,296,000 F.",
-    "Transport allowance: order 11719 of 2009 (reproduced under article 167 of the tax code) makes it an expense refund, outside contributions and the minimum wage. Its income tax exemption (art. 167, 3° and 4°) requires receipts or a limit set by the minister, which wasn’t found: the simulator counts it in full for income tax.",
-    "Overtime: the 1970 decree on overtime pay stays in force until it is replaced (2026 Labour Code, art. 461), but its text could not be found in an official source. Guides quote 15% from the 41st to the 48th hour and 40% beyond, with differing figures for nights and public holidays: the simulator doesn’t apply them.",
+    "Transport allowance: its amount of 26,000 F a month from 1 July 2023 comes from the press (Senego, Sud Quotidien); the joint committee's decision and its extension order couldn't be found online (the 2016 one, at 20,800 F, could). Its exemption up to that amount rests on order 11719 of 2009 and on the practice described by payroll guides.",
+    "Overtime: the simulator applies the 2019 national interprofessional collective agreement (art. 49), published in the Journal officiel in 2021. The 1970 decree on overtime pay, kept in force by the 2026 Labour Code (art. 461), couldn’t be found; some guides give other night rates (40% or 75%).",
     "Spouse with no income: the tax code (art. 174, 3) grants an extra half part when only one spouse has income, and the TRIMF (art. 276) is due for the employee and a spouse with no income. The simulator counts one spouse.",
     "13th month: the tax code taxes the year’s pay together (art. 165) but doesn’t say how monthly withholding treats a one-off payment. The simulator works out what it adds to the year’s tax. The TRIMF is worked out on regular pay.",
     "Rounding: the tax code (art. 173) rounds taxable income down to the thousand; it sets no rounding for the tax, which the simulator rounds to the franc. The cap on tax at 43% of taxable income (art. 174) can never bite with these brackets.",
@@ -1224,6 +1432,60 @@
       "title_en": "CLEISS: contributions in Senegal in 2026",
       "publisher": "CLEISS",
       "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-cleiss-cotisations-2026.md"
+    },
+    "sn-ccni-2019": {
+      "title": "Convention collective nationale interprofessionnelle de 2019",
+      "title_en": "2019 national interprofessional collective agreement",
+      "publisher": "Journal officiel",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-ccni-2019.md"
+    },
+    "sn-dgtss-prime-transport-2016": {
+      "title": "Prime de transport 2016, arrêté d’extension",
+      "title_en": "2016 transport allowance extension order",
+      "publisher": "Direction générale du Travail",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-dgtss-prime-transport-2016.md"
+    },
+    "sn-senego-prime-transport-2023": {
+      "title": "Senego : prime de transport à 26 000 F",
+      "title_en": "Senego: transport allowance at 26,000 F",
+      "publisher": "Senego",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-senego-prime-transport-2023.md"
+    },
+    "sn-sud-quotidien-salaires-2023": {
+      "title": "Sud Quotidien : hausse des salaires de 2023",
+      "title_en": "Sud Quotidien: the 2023 pay rise",
+      "publisher": "Sud Quotidien",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-sud-quotidien-salaires-2023.md"
+    },
+    "sn-africapaierh-cotisations": {
+      "title": "AfricaPaieRH : cotisations au Sénégal",
+      "title_en": "AfricaPaieRH: contributions in Senegal",
+      "publisher": "AfricaPaieRH",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-africapaierh-cotisations.md"
+    },
+    "sn-africarrieres-securite-sociale": {
+      "title": "Africarrières : sécurité sociale au Sénégal",
+      "title_en": "Africarrières: social security in Senegal",
+      "publisher": "Africarrières",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-africarrieres-securite-sociale.md"
+    },
+    "sn-calculmonsalaire-cotisations": {
+      "title": "calculmonsalaire.com : cotisations au Sénégal",
+      "title_en": "calculmonsalaire.com: contributions in Senegal",
+      "publisher": "calculmonsalaire.com",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-calculmonsalaire-cotisations.md"
+    },
+    "sn-vifworkforce-cotisations": {
+      "title": "VIF Workforce : cotisations au Sénégal",
+      "title_en": "VIF Workforce: contributions in Senegal",
+      "publisher": "VIF Workforce",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-vifworkforce-cotisations.md"
+    },
+    "sn-wageindicator-securite-sociale": {
+      "title": "WageIndicator : sécurité sociale au Sénégal",
+      "title_en": "WageIndicator: social security in Senegal",
+      "publisher": "WageIndicator",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/sn-wageindicator-securite-sociale.md"
     }
   }
 }

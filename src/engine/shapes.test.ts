@@ -244,3 +244,18 @@ describe('shapes added for Senegal', () => {
     expect(ft({ maritalStatus: 'single', spouses: 1 })).toBe(500);
   });
 });
+
+describe('an allowance exempt up to a monthly amount', () => {
+  it('treats the part up to the limit as a refund and the excess as pay', () => {
+    const r = fake((r) => {
+      r.pay_items.push({ id: 'transport', label: 'Transport', label_en: 'Transport', subject: [r.income_tax.base, r.contributions[0].base], cash: true, exempt_monthly: 10_000 });
+    });
+    const under = pay(r, 200_000, { items: { transport: 8_000 } });
+    expect(under.reimbursements).toBe(8_000);
+    expect(under.taxableMonthly).toBe(200_000);
+    const over = pay(r, 200_000, { items: { transport: 15_000 } });
+    expect(over.reimbursements).toBe(10_000);
+    expect(over.taxableMonthly).toBe(205_000);
+    expect(over.grossTotal).toBe(205_000);
+  });
+});

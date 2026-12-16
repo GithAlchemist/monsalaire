@@ -14,6 +14,8 @@ interface Doc {
   date: string;
   pages?: number;
   method: string;
+  /** A press article, a payroll guide or a foreign body's page, used to cross-check a rule no official text was found for. */
+  secondary?: boolean;
   short_fr: string;
   use_fr: string;
   short_en: string;
@@ -88,6 +90,7 @@ export function Sources({ rules }: { rules: Rules }) {
                   </a>
                   {d.method === 'ocr' && <span className="ocr">{t('scan, lu par OCR', 'scanned, read by OCR')}</span>}
                   {d.method === 'html' && <span className="ocr">{t('page web archivée', 'archived web page')}</span>}
+                  {d.secondary && <span className="ocr">{t('source secondaire', 'secondary source')}</span>}
                 </span>
               </span>
             </div>
@@ -101,6 +104,14 @@ export function Sources({ rules }: { rules: Rules }) {
           <div>
             <h2>{t('Ce qui a été vérifié, et où', 'What was checked, and where')}</h2>
             <p>{t('Chaque ligne renvoie à la page exacte du texte.', 'Each line links to the exact page of the text.')}</p>
+            {checks.some((c) => c.status === 'corroborated') && (
+              <p>
+                {t(
+                  '« Recoupé » : aucun texte officiel n’a été trouvé en ligne, mais plusieurs sources publiées et indépendantes donnent la même valeur ; elles sont toutes citées. « À vérifier » : les sources trouvées ne suffisent pas à trancher.',
+                  '“Cross-checked”: no official text could be found online, but several independent published sources give the same value; all of them are cited. “To check”: the sources found aren’t enough to settle it.',
+                )}
+              </p>
+            )}
           </div>
         </div>
         <div className="table-wrap u-card flush">
@@ -118,6 +129,7 @@ export function Sources({ rules }: { rules: Rules }) {
                   <td>
                     <b>{pick(c.what, lang)}</b>
                     {c.status === 'to_verify' && <span className="pill verify">{t('à vérifier', 'to check')}</span>}
+                    {c.status === 'corroborated' && <span className="pill corroborated">{t('recoupé', 'cross-checked')}</span>}
                   </td>
                   <td>{pick(c.value, lang)}</td>
                   <td>
@@ -125,6 +137,12 @@ export function Sources({ rules }: { rules: Rules }) {
                       {srcTitle(c.ref.source)}, {articleLabel(c.ref.article, lang)}
                       {c.ref.page ? `, p. ${c.ref.page}` : ''}
                     </a>
+                    {c.also?.map((r) => (
+                      <a key={`${r.source}-${r.article}`} href={refUrl(rules, r) ?? '#'} target="_blank" rel="noreferrer" className="mini-cite">
+                        {srcTitle(r.source)}
+                        {r.page && r.page > 1 ? `, p. ${r.page}` : ''}
+                      </a>
+                    ))}
                   </td>
                 </tr>
               ))}

@@ -97,18 +97,43 @@ describe('Senegal: payslips worked out by hand', () => {
     expect(line(s, 'ipres_rg_employee')!.employee).toBe(2240);
   });
 
-  it('leaves the transport allowance out of contributions and the SMIG, and taxes it', () => {
-    // 200 000 F and a 20 000 F transport allowance: IPRES on 200 000 F, IR on 220 000 F
-    const s = slip(200000, { items: { prime_transport: 20000 } });
+  it('leaves the transport allowance out of tax and contributions up to 26 000 F, and taxes the excess', () => {
+    // 200 000 F and the 26 000 F statutory allowance: nothing changes but the net, 26 000 F more
+    const s = slip(200000, { items: { prime_transport: 26000 } });
     expect(s.bases.ipres).toBe(200000);
-    expect(line(s, 'ipres_rg_employee')!.employee).toBe(11200);
-    expect(s.taxableMonthly).toBe(220000);
-    expect(line(s, 'prime_transport')!.explain).toContain('11719');
+    expect(s.taxableMonthly).toBe(200000);
+    expect(s.reimbursements).toBe(26000);
+    expect(s.netPay).toBe(slip(200000).netPay + 26000);
+    expect(line(s, 'prime_transport_exempt')!.explain).toMatch(/26.000 F/);
+    expect(line(s, 'prime_transport_exempt')!.status).toBe('corroborated');
+    // 30 000 F: the 4 000 F above the limit is pay, in every base but the SMIG's
+    const over = slip(200000, { items: { prime_transport: 30000 } });
+    expect(over.bases.ipres).toBe(204000);
+    expect(over.taxableMonthly).toBe(204000);
+    expect(line(over, 'prime_transport')!.employee).toBe(4000);
     // 50 000 F plus 15 000 F of transport: below the SMIG all the same (decree 2023-1710, art. 3)
     expect(slip(50000, { items: { prime_transport: 15000 } }).warnings).toHaveLength(1);
-    // Overtime pay doesn't count towards the SMIG either; a benefit in kind does.
-    expect(slip(60000, { items: { heures_supplementaires: 10000 } }).warnings).toHaveLength(1);
+    // A benefit in kind counts towards the SMIG.
     expect(slip(60000, { items: { aen_nourriture: 10000 } }).warnings).toHaveLength(0);
+  });
+
+  it('pays overtime at the rates of the 2019 collective agreement', () => {
+    // 300 000 F: hourly rate 300 000 / 173.33 = 1 730.80 F
+    // 10 h at +15 % = 19 904.2 -> 19 904; 4 h at +40 % = 9 692.5 -> 9 692 (or 9 693 by rounding); 2 h at night +60 % = 5 538.6
+    const s = slip(300000, { overtimeHours: { ot_15: 10, ot_40: 4, ot_night_60: 2 } });
+    expect(line(s, 'ot_15')!.employee).toBe(Math.round((300000 / 173.33) * 1.15 * 10));
+    expect(line(s, 'ot_40')!.employee).toBe(Math.round((300000 / 173.33) * 1.4 * 4));
+    expect(line(s, 'ot_night_60')!.employee).toBe(Math.round((300000 / 173.33) * 1.6 * 2));
+    expect(Math.round((300000 / 173.33) * 1.15 * 10)).toBe(19904);
+  });
+
+  it('adds the seniority bonus of the agreement: 2 % at two years, then one point a year', () => {
+    // No category known: estimated on the base salary. 300 000 F: 1 year 0, 2 years 6 000, 3 years 9 000, 10 years 30 000
+    expect(slip(300000, { seniorityYears: 1 }).seniority.amount).toBe(0);
+    expect(slip(300000, { seniorityYears: 2 }).seniority.amount).toBe(6000);
+    expect(slip(300000, { seniorityYears: 3 }).seniority.amount).toBe(9000);
+    expect(slip(300000, { seniorityYears: 10 }).seniority.amount).toBe(30000);
+    expect(slip(300000, { seniorityYears: 10 }).seniority.approximate).toBe(true);
   });
 
   it('applies the reduction floor and ceiling of each number of parts', () => {
@@ -182,7 +207,9 @@ describe('Senegal: nothing from another country shows', () => {
       maritalStatus: 'married' as const,
       spouses: 1,
       children: 2,
-      items: { prime_transport: 20000, prime_rendement: 50000, aen_logement: 33500, frais_rembourses: 10000 },
+      items: { prime_transport: 30000, prime_rendement: 50000, aen_logement: 33500, frais_rembourses: 10000 },
+      overtimeHours: { ot_15: 4 },
+      seniorityYears: 5,
       exceptional: 200000,
       otherDeductions: 5000,
     };
@@ -220,14 +247,14 @@ describe('Senegal rules file', () => {
 
   it('cites a source, an article and a page for every block, and a status', () => {
     const it_ = rules.income_tax;
-    const blocks = [rules.minimum_wage, ...rules.contributions, it_, rules.overtime, ...rules.employer_taxes];
+    const blocks = [rules.minimum_wage, ...rules.contributions, it_, rules.overtime, rules.seniority!, ...rules.employer_taxes];
     for (const b of blocks) {
       expect(b.ref.source in rules.sources).toBe(true);
       expect(b.ref.article).toBeTruthy();
       expect(b.ref.page).toBeGreaterThan(0);
-      expect(['verified', 'to_verify']).toContain(b.status);
+      expect(['verified', 'corroborated', 'to_verify']).toContain(b.status);
     }
-    const refs = [...rules.checks.map((c) => c.ref), ...(rules.facts ?? []).map((f) => f.ref), ...Object.values(rules.refs), ...it_.flat_taxes.map((f) => f.ref)];
+    const refs = [...rules.checks.flatMap((c) => [c.ref, ...(c.also ?? [])]), ...(rules.facts ?? []).map((f) => f.ref), ...Object.values(rules.refs), ...it_.flat_taxes.map((f) => f.ref)];
     for (const ref of refs) {
       expect(ref.source in rules.sources).toBe(true);
       expect(ref.page).toBeGreaterThan(0);
@@ -237,8 +264,12 @@ describe('Senegal rules file', () => {
     expect(rules.not_modeled.length).toBe(rules.not_modeled_en!.length);
   });
 
-  it('marks the IPRES and CSS rates, not found in a text, as to be checked, and the tax as verified', () => {
-    for (const c of rules.contributions) expect(c.status).toBe('to_verify');
+  it('marks the IPRES and CSS rates, backed by several sources but no text found, as cross-checked, and the disputed complementary base as to be checked', () => {
+    expect(rules.contributions.find((c) => c.id === 'ipres')!.status).toBe('corroborated');
+    expect(rules.contributions.find((c) => c.id === 'css')!.status).toBe('corroborated');
+    expect(rules.contributions.find((c) => c.id === 'ipres_rcc')!.status).toBe('to_verify');
+    // Every cross-checked rule cites at least three sources.
+    for (const c of rules.checks.filter((x) => x.status === 'corroborated')) expect(1 + (c.also?.length ?? 0)).toBeGreaterThanOrEqual(3);
     expect(rules.income_tax.status).toBe('verified');
     expect(rules.minimum_wage.status).toBe('verified');
   });

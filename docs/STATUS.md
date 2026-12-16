@@ -162,6 +162,15 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   Gabon pages: identical text to `main` apart from Senegal "live" in the footer and the Terms sentence. 142 tests.
   `build_library.py` falls back on tesseract where swiftc is missing (cloud sessions). This cloud session's network
   needed a personal environment `monsalaire` allowing the official Senegalese and Ivorian sites.
+  Second pass the same day (Kévin: "don't ask me to verify, search until enough sources back it, else be
+  transparent"): a third rule status `corroborated` ("recoupé" / "cross-checked"): no official text found online,
+  several independent published sources agree, all archived (`"secondary": true` in `sources.json`) and cited in a
+  check's `also`. The 2019 national interprofessional collective agreement, found in the Journal officiel n° 7414
+  (2021), now gives overtime (+15/40/60 %, rest days 60/100 %) and seniority (2 % at two years, +1 % a year, estimated
+  on base pay without the category grid). Transport allowance 26 000 F a month since July 2023 (press; the 2016 order
+  at 20 800 F is on dgtss.gouv.sn), exempt up to that amount (new pay item field `exempt_monthly`). IPRES and CSS
+  rates `corroborated` (CLEISS and five guides); the complementary scheme stays `to_verify` (sources split between
+  "slice above 432 000 F" and "whole salary, managers only").
 
 ## Decisions taken with Kévin (do not reopen without asking him)
 

@@ -75,6 +75,8 @@ Formes que le moteur sait déjà calculer (testées dans `src/engine/shapes.test
 | Veuf avec enfants compté comme un marié (Sénégal) | `parts.widowed_with_children` |
 | Taxe forfaitaire due aussi pour le conjoint sans revenus (TRIMF) | `spouse_without_income: true` sur la taxe de `flat_taxes` |
 | Prime hors cotisations mais imposable, avec sa propre explication (indemnité de transport) | `subject: ["tax"]` et `explain` sur l'élément de paie |
+| Indemnité exonérée jusqu'à un montant mensuel, le surplus étant du salaire (transport au Sénégal) | `exempt_monthly`, `explain_exempt`, `status` et `ref` sur l'élément de paie |
+| Règle sans texte officiel trouvé mais recoupée par plusieurs sources | `status: "corroborated"` et `also: [refs]` dans `checks` ; sources marquées `"secondary": true` dans `sources.json` |
 | SMIG comparé à une partie seulement de la paie (sans heures sup ni frais) | une base dédiée (`smig`) dans le `subject` des éléments qui comptent, et `minimum_wage.compare_base: "smig"` |
 
 Si un pays demande une forme nouvelle, l'ajouter au moteur de façon générale (jamais `if (country === ...)`), avec
@@ -116,6 +118,14 @@ un test dans `shapes.test.ts`, et relancer l'instantané du Togo : il ne doit ja
   `apt-get install tesseract-ocr tesseract-ocr-fra`.
 - **Réduction par parts** : utilisée pour la première fois par un vrai pays (CGI sénégalais art. 174), calcul relu sur
   le texte : taux appliqué à l'impôt du barème, borné par un minimum et un maximum, jamais plus que l'impôt.
+- **Rien n'est renvoyé à Kévin pour vérification** (Kévin, 16/12/2026) : il n'est pas dans ces pays. Quand le texte
+  officiel est introuvable, chercher jusqu'à trouver plusieurs sources publiées et indépendantes (CLEISS, presse,
+  guides de paie, cabinets), les archiver dans `sources/` avec `"secondary": true`, les citer dans `also` des
+  `checks`, et donner à la règle le statut `corroborated` (« recoupé » sur le site). Si elles se contredisent ou
+  sont trop peu nombreuses : `to_verify`, avec la question ouverte qui nomme chaque lecture et ses sources.
+- **Conventions collectives** : la convention nationale interprofessionnelle de 2019 est au Journal officiel
+  n° 7414 (heures supplémentaires, ancienneté, transport). Chercher la convention de chaque pays au Journal officiel
+  avant les guides.
 - **Revue de code** : elle a trouvé quatre écarts avec les textes cités (assiette du régime complémentaire, plancher
   SMIG de la CSS, indemnité de transport hors cotisations, base du SMIG). Relire chaque note de bas de page de la
   source, pas seulement le tableau des taux.

@@ -206,8 +206,25 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   let benefitsInKind = 0;
   let reimbursements = 0;
   for (const item of rules.pay_items) {
-    const amount = round(pos(items[item.id]));
+    let amount = round(pos(items[item.id]));
     if (!amount) continue;
+    if (item.exempt_monthly) {
+      // The exempt part is a refund of expenses (no tax, no contribution); only the excess is pay.
+      const free = Math.min(amount, item.exempt_monthly);
+      reimbursements += free;
+      lines.push({
+        id: `${item.id}_exempt`,
+        label: amount > free ? tr(`${labelOf(item, lang)} (part exonérée)`, `${labelOf(item, lang)} (exempt part)`) : labelOf(item, lang),
+        kind: 'reimbursement',
+        employee: free,
+        employer: 0,
+        explain: item.explain_exempt ? say(item.explain_exempt, { amount: fcfa(item.exempt_monthly) }) : text('item_reimbursement'),
+        ref: item.ref ?? rules.pay_items_ref.exempt,
+        status: item.status,
+      });
+      amount -= free;
+      if (!amount) continue;
+    }
     const kind = !item.cash ? 'benefit' : item.subject.length === 0 ? 'reimbursement' : 'earning';
     for (const b of item.subject) extra[b] = (extra[b] ?? 0) + amount;
     if (item.cash && kind === 'earning') cashExtra += amount;
@@ -215,12 +232,13 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     if (kind === 'reimbursement') reimbursements += amount;
     lines.push({
       id: item.id,
-      label: labelOf(item, lang),
+      label: item.exempt_monthly ? tr(`${labelOf(item, lang)} (au-delà de ${fcfa(item.exempt_monthly)})`, `${labelOf(item, lang)} (above ${fcfa(item.exempt_monthly)})`) : labelOf(item, lang),
       kind,
       employee: amount,
       employer: 0,
-      explain: item.explain ? say(item.explain) : text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
+      explain: item.explain ? say(item.explain, { amount: fcfa(item.exempt_monthly ?? 0) }) : text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
       ref: kind === 'reimbursement' ? rules.pay_items_ref.exempt : rules.pay_items_ref.tax,
+      status: item.status,
     });
   }
 
