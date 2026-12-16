@@ -1,12 +1,12 @@
 # monsalaire: where the project stands
 
-Last update: 16 December 2026 (Senegal, branch `claude/hopeful-mayer-3soo8v`, PR to `main`, not merged: waiting for
-Kévin's go-ahead; Côte d'Ivoire follows on its own branch). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+Last update: 16 December 2026 (Senegal merged and live; Côte d'Ivoire on branch `claude/pays-cote-divoire`, PR to
+`main`, not merged: waiting for Kévin's go-ahead). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
 
-Free, open-source payslip simulator for Togo, Benin, Gabon and Senegal (Côte d'Ivoire next; Senegal waits for Kévin's go-ahead), published as "the open-source salary tool by Aconta" on
+Free, open-source payslip simulator for Togo, Benin, Gabon, Senegal and Côte d'Ivoire (Côte d'Ivoire waits for Kévin's go-ahead), published as "the open-source salary tool by Aconta" on
 `monsalaire.aconta.io` (not deployed yet). The user types a salary; the payslip (gross, CNSS, AMU, IRPP, net,
 employer cost) updates live, and every line opens its explanation and a link to the article and page of the official
 text. Public repo `GithAlchemist/monsalaire` (MIT), owner Kévin. Long-term goal: compare the net of
@@ -192,6 +192,21 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   article here. Aim: become the reference source on salaries, cited by search engines and AI assistants.
 - Home: no "laws in force" badge above the title (the date is in the disclaimer); title on one line at every width,
   subtitle on one line from 700 px. A country selector inside the calculation controls (Kévin; built 13/12/2026).
+- Senegal merged on 16 December 2026 (PR #6, squash `c121bcf`), production deploy checked: `/senegal` answers, the
+  Togo, Benin and Gabon pages unchanged.
+- Côte d'Ivoire (16 December 2026, branch `claude/pays-cote-divoire`, PR to `main`, waits for Kévin's yes). Rules
+  `rules/ci/2026.json`, version 2026.1, XOF. No official site could be downloaded from the cloud session (dgi.gouv.ci
+  timed out, the proxy refused the rest): 9 pages read in the remote browser and archived as text (`download_note`
+  says so). ITS (reform of 13 September 2023, in force 1 January 2024): monthly scale on gross pay, no allowance, no
+  contribution deduction, 0/16/21/24/28/32 %, then a fixed RICF by parts (5 500 F per half part, 44 000 F at 5 parts);
+  corroborated by the CGI text on loidici, PwC and Deel (the ordinance's number differs: 2023-719/718/179). Parts: 1
+  single, 2 married, +0.5 per child, +0.5 single parent, widowed parent as married, 5 at most. Engine fix: a widowed
+  parent counted on `widowed_with_children` gets no `single_parent_extra` on top (test in `shapes.test.ts`). CNPS
+  pension 6.3/7.7 % up to 3 375 000 F, floor SMIG: corroborated. Other branches (PF 5 %, maternity 0.75 %, AT 2 to
+  5 %) capped at 75 000 F per the CNPS notice of January 2023, 70 000 F per CLEISS and PwC: `to_verify` with an open
+  question. CMU 500 + 500 F (spouse and children not modelled). Employer payroll taxes 2.8 % local / 12 % expatriate
+  (PwC alone): `to_verify`. SMIG 75 000 F (Council of Ministers notice of 21 December 2022). Overtime rates, seniority,
+  transport allowance (DGI note of April 2026, not consulted) and benefits in kind not modelled. 162 tests.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
   master session. One page per country: Togo stays on `/` and `/en`, the others on `/<country>` and `/en/<country>`
   (real prerendered pages with their own title, description, canonical, hreflang, JSON-LD, sitemap entry and

@@ -27,6 +27,8 @@ export const roundTax = (tax: number, r: Rounding) =>
 /** Number of parts of a household, for the family quotient or a reduction by parts. */
 export function partsOf(p: Parts, marital: MaritalStatus = 'single', children = 0, spouseWithoutIncome = false): number {
   const kids = Math.min(Math.max(0, Math.floor(children)), p.max_children ?? Infinity);
+  // A widowed parent counted on their own base (as married) gets no single-parent extra on top (Côte d'Ivoire).
+  const widowedParent = marital === 'widowed' && kids > 0 && p.widowed_with_children !== undefined;
   const base =
     marital === 'married'
       ? p.married
@@ -37,7 +39,7 @@ export function partsOf(p: Parts, marital: MaritalStatus = 'single', children = 
         : marital === 'divorced'
           ? (p.divorced ?? p.single)
           : p.single;
-  const extra = marital !== 'married' && kids > 0 ? (p.single_parent_extra ?? 0) : 0;
+  const extra = marital !== 'married' && kids > 0 && !widowedParent ? (p.single_parent_extra ?? 0) : 0;
   const spouse = marital === 'married' && spouseWithoutIncome ? (p.spouse_without_income ?? 0) : 0;
   return Math.min(base + kids * p.per_child + extra + spouse, p.max);
 }

@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Salaries in perspective.</b> Your payslip in Togo, Benin, Gabon and Senegal, worked out as you type. By <a href="https://aconta.io">Aconta</a>.</p>
+<p align="center"><b>Salaries in perspective.</b> Your payslip in Togo, Benin, Gabon, Senegal and Côte d'Ivoire, worked out as you type. By <a href="https://aconta.io">Aconta</a>.</p>
 
 <p align="center">
   <a href="https://monsalaire.aconta.io/en"><b>Open the simulator: monsalaire.aconta.io</b></a><br>
@@ -17,7 +17,7 @@
   <img alt="119 tests passing" src="https://img.shields.io/badge/tests-119%20passing-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Rules checked on 4 November 2026" src="https://img.shields.io/badge/rules%20checked-2026--11--04-e9b730?style=flat-square"></a>
   <a href="sources/README.md"><img alt="21 official texts, 1,166 pages" src="https://img.shields.io/badge/official%20texts-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
-  <img alt="Togo, Benin, Gabon and Senegal" src="https://img.shields.io/badge/countries-Togo%20%C2%B7%20Benin%20%C2%B7%20Gabon%20%C2%B7%20Senegal-209b44?style=flat-square">
+  <img alt="Togo, Benin, Gabon, Senegal and Côte d'Ivoire" src="https://img.shields.io/badge/countries-Togo%20%C2%B7%20Benin%20%C2%B7%20Gabon%20%C2%B7%20Senegal%20%C2%B7%20C%C3%B4te%20d'Ivoire-209b44?style=flat-square">
   <img alt="French and English" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN-14201a?style=flat-square">
 </p>
 
@@ -35,7 +35,7 @@
 
 ## Why
 
-In Togo, Benin, Gabon and Senegal, most people only find out what their salary is really worth when their first payslip arrives. Online calculators,
+In Togo, Benin, Gabon, Senegal and Côte d'Ivoire, most people only find out what their salary is really worth when their first payslip arrives. Online calculators,
 where they exist, give a number without saying where it comes from, and often use another country's rates.
 
 **monsalaire** does the opposite: it is a complete payroll engine built solely from each country's own law, it runs
@@ -46,16 +46,16 @@ and it tells you why, with the article and the page.
 
 | | |
 |---|---|
-| **Four countries** | Togo (`/`, `/en`), Benin (`/benin`, `/en/benin`), Gabon (`/gabon`, `/en/gabon`) and Senegal (`/senegal`, `/en/senegal`), each with its own rules, texts and pages. Pick the country in the calculation settings: your figures follow. Côte d'Ivoire comes next. |
-| **Live payslip** | Gross, social contributions, income tax, net pay and employer cost, recalculated as you type. Togo: CNSS, AMU and IRPP. Benin: CNSS, the monthly wage tax (ITS), the ORTB levy and the employer payroll tax (VPS). Gabon: CNSS, CNAMGS, the supplementary wage tax (TCTS), IRPP with the family quotient, and the FNH and CFP employer levies. Senegal: IPRES (general and complementary pension schemes), CSS, income tax (IR) with its reduction for family charges, the TRIMF and the employer's flat-rate contribution (CFCE). |
+| **Five countries** | Togo (`/`, `/en`), Benin (`/benin`, `/en/benin`), Gabon (`/gabon`, `/en/gabon`), Senegal (`/senegal`, `/en/senegal`) and Côte d'Ivoire (`/cote-divoire`, `/en/cote-divoire`), each with its own rules, texts and pages. Pick the country in the calculation settings: your figures follow. |
+| **Live payslip** | Gross, social contributions, income tax, net pay and employer cost, recalculated as you type. Togo: CNSS, AMU and IRPP. Benin: CNSS, the monthly wage tax (ITS), the ORTB levy and the employer payroll tax (VPS). Gabon: CNSS, CNAMGS, the supplementary wage tax (TCTS), IRPP with the family quotient, and the FNH and CFP employer levies. Senegal: IPRES (general and complementary pension schemes), CSS, income tax (IR) with its reduction for family charges, the TRIMF and the employer's flat-rate contribution (CFCE). Côte d'Ivoire: CNPS, CMU, the tax on salaries (ITS) with its reduction for family charges (RICF), and the employer payroll taxes. |
 | **Gross to net, net to gross** | Enter the net pay you want and the engine finds the base salary to ask for, to the franc. |
 | **Everything on a real payslip** | Bonuses and allowances, benefits in kind, overtime at the five legal rates, 13th month taxed as each country's law says, seniority bonus, meal and travel allowances (Togo), advances. |
 | **Togo's 2026 collective agreement** | Categories E1 to C4 with their minimum wages, seniority bonus based on the category minimum, a warning when pay falls below it. |
-| **Family and savings** | Togo: spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. Benin's wage tax has no allowance for dependants. Gabon: family quotient in parts, six children at most, and bonuses exempt up to 4,000,000 F a year. Senegal: tax reduction by parts (married, children, a spouse with no income), 5 parts at most. |
+| **Family and savings** | Togo: spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. Benin's wage tax has no allowance for dependants. Gabon: family quotient in parts, six children at most, and bonuses exempt up to 4,000,000 F a year. Senegal: tax reduction by parts (married, children, a spouse with no income), 5 parts at most. Côte d'Ivoire: a fixed tax reduction by parts (married, children, single parent), 5 parts at most. |
 | **Explained** | A How it works page: where every franc goes, the tax step by step, and what contributions pay for. |
-| **Sourced** | 38 official texts and public-body pages (13 for Togo, 8 for Benin, 9 for Gabon, 8 for Senegal) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
+| **Sourced** | 56 official texts, public-body pages and cross-checking publications (13 for Togo, 8 for Benin, 9 for Gabon, 17 for Senegal, 9 for Côte d'Ivoire) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
 | **Private by design** | No sign-up, no server, no cookies. The figures you type never leave the browser; only anonymous, cookie-free page views and load times are counted (Vercel Web Analytics and Speed Insights). Shareable links carry the simulation in the URL. |
-| **Articles** | Dated, sourced articles on pay in Togo, Benin, Gabon, Senegal and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
+| **Articles** | Dated, sourced articles on pay in Togo, Benin, Gabon, Senegal, Côte d'Ivoire and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
 | **Bilingual** | French and English, site and payslip alike. Light and dark themes, built for phones first, print-ready. |
 
 <p align="center">
@@ -118,6 +118,18 @@ Senegal, checked on 16 December 2026 (amounts in West African CFA francs, XOF):
 | Overtime | rates left to collective agreements and a decree not found: entered as an amount | Labour Code 2026, art. 244 |
 | Health insurance (IPM) | rate set by each institution: not included | Social Security Code 2026, art. 267, 268 |
 
+Côte d'Ivoire, checked on 16 December 2026 (amounts in West African CFA francs, XOF):
+
+| Rule | Value | Where it comes from |
+|---|---|---|
+| CNPS (pension) | 6.3% employee, 7.7% employer, capped at 3,375,000 F a month, base never below the minimum wage | CNPS notice of January 2023 · CLEISS · PwC |
+| CNPS (other branches) | employer only: family benefits 5%, maternity 0.75%, work accidents 2% to 5%; capped at 75,000 F (70,000 F for the CLEISS and PwC: to be checked) | CNPS notice of January 2023 · CLEISS · PwC |
+| CMU (health) | 1,000 F a month, half each; spouse and children not included | Public service portal · CLEISS |
+| Tax on salaries (ITS) | monthly, on gross pay with no allowance; brackets from 0 to 32%; fixed reduction by parts (RICF), 5,500 F per half part | Tax code art. 119 bis and 120 (loidici) · PwC · Deel |
+| Employer payroll taxes | 2.8% for a local employee, 12% for an expatriate (to be checked) | PwC |
+| Minimum wage | 75,000 F a month | Council of Ministers, 21 December 2022 |
+| Overtime | rates not found in a source that can be cited: entered as an amount | |
+
 Where the law is open to interpretation, the simulator says so and states its reading. Nothing is borrowed from
 another country's calculator.
 
@@ -167,8 +179,8 @@ src/assets/articles/      article covers and images (optimised at build time)
 ```
 
 The site has five sections, in both languages: `/` and `/en` (simulator), `/comprendre` and `/en/understand`,
-`/articles` and `/en/articles`, `/textes` and `/en/sources`, `/conditions` and `/en/terms`. Benin, Gabon and Senegal
-have their own simulator, How it works and Sources pages under `/benin`, `/gabon`, `/senegal` and `/en/...`. Adding a country (in French):
+`/articles` and `/en/articles`, `/textes` and `/en/sources`, `/conditions` and `/en/terms`. Benin, Gabon, Senegal and Côte d'Ivoire
+have their own simulator, How it works and Sources pages under `/benin`, `/gabon`, `/senegal`, `/cote-divoire` and `/en/...`. Adding a country (in French):
 [`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md). How to publish an
 article (in French): [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 
@@ -179,11 +191,12 @@ article (in French): [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 - [x] **Benin**, private sector, general regime: CNSS, ITS, ORTB levy, VPS (8 texts), and an engine that describes each country by its rules file
 - [x] **Gabon**, private sector, general regime: CNSS, CNAMGS, TCTS, IRPP with the family quotient, FNH and CFP (9 texts)
 - [x] **Senegal**, private sector, general regime: IPRES, CSS, IR with the family reduction, TRIMF and CFCE (8 texts)
+- [x] **Côte d'Ivoire**, private sector, general regime: CNPS, CMU, ITS with the RICF, employer payroll taxes (9 texts and publications)
 - [x] French and English
 - [x] Articles: dated and sourced, with themes, RSS feeds and structured data for search engines and AI assistants
 - [ ] Civil servants (CRT pension, INAM health), the self-employed and informal workers
 - [ ] End-of-contract payments (retirement payments and severance pay)
-- [ ] **Other countries**: Côte d'Ivoire, then Burkina Faso and Ghana
+- [ ] **Other countries**: Burkina Faso and Ghana
 - [ ] **Compare countries**: the same income after tax, adjusted for the cost of living (purchasing power parity)
 
 ## Contributing

@@ -183,6 +183,42 @@ export const COUNTRY_META: Record<string, Record<Lang, Partial<Record<Page, Meta
       },
     },
   },
+  CI: {
+    fr: {
+      home: {
+        title: 'monsalaire · calcul du salaire net en Côte d’Ivoire (ITS, CNPS, CMU)',
+        description:
+          'Simulateur gratuit de bulletin de paie en Côte d’Ivoire : du brut au net, ITS, CNPS, CMU et coût employeur calculés sous vos yeux. Chaque ligne cite sa source.',
+      },
+      understand: {
+        title: 'Comprendre le calcul du salaire en Côte d’Ivoire · monsalaire',
+        description:
+          'Comment passe-t-on du brut au net en Côte d’Ivoire ? Cotisations CNPS et CMU, barème mensuel de l’ITS, réduction pour charges de famille (RICF) et impôts de l’employeur, expliqués pas à pas avec un exemple chiffré.',
+      },
+      sources: {
+        title: 'Les sources de la paie en Côte d’Ivoire · monsalaire',
+        description:
+          'Communiqués du Conseil des ministres et de la CNPS, CMU, articles 119 bis et 120 du CGI, publications de recoupement : les pages archivées et ce que chacune établit.',
+      },
+    },
+    en: {
+      home: {
+        title: 'monsalaire · Côte d’Ivoire net salary calculator (ITS, CNPS, CMU)',
+        description:
+          'Free payslip calculator for Côte d’Ivoire: gross to net pay, tax on salaries (ITS), CNPS, CMU and employer cost, worked out as you type. Every line cites its source.',
+      },
+      understand: {
+        title: 'How pay is calculated in Côte d’Ivoire · monsalaire',
+        description:
+          'How does gross pay become net pay in Côte d’Ivoire? CNPS and CMU contributions, the monthly ITS brackets, the family-charge reduction (RICF) and the employer’s payroll taxes, explained step by step with a worked example.',
+      },
+      sources: {
+        title: 'Sources behind payroll in Côte d’Ivoire · monsalaire',
+        description:
+          'Council of Ministers and CNPS notices, CMU, tax code art. 119 bis and 120, cross-checking publications: the archived pages and what each one establishes.',
+      },
+    },
+  },
 };
 
 /** Title and description of a page: the country's own for its country pages, the site's for the others (and Togo). */

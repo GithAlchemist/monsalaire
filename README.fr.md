@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Les salaires en perspective.</b> Votre bulletin de paie au Togo, au Bénin, au Gabon et au Sénégal, calculé sous vos yeux. Par <a href="https://aconta.io">Aconta</a>.</p>
+<p align="center"><b>Les salaires en perspective.</b> Votre bulletin de paie au Togo, au Bénin, au Gabon, au Sénégal et en Côte d'Ivoire, calculé sous vos yeux. Par <a href="https://aconta.io">Aconta</a>.</p>
 
 <p align="center">
   <a href="https://monsalaire.aconta.io"><b>Ouvrir le simulateur : monsalaire.aconta.io</b></a><br>
@@ -17,7 +17,7 @@
   <img alt="119 tests" src="https://img.shields.io/badge/tests-119%20r%C3%A9ussis-0d6b47?style=flat-square">
   <a href="sources/README.md"><img alt="Règles vérifiées le 4 novembre 2026" src="https://img.shields.io/badge/r%C3%A8gles%20v%C3%A9rifi%C3%A9es-2026--11--04-e9b730?style=flat-square"></a>
   <a href="sources/README.md"><img alt="21 textes officiels, 1 166 pages" src="https://img.shields.io/badge/textes%20officiels-21%20%C2%B7%201166%20pages-c8102e?style=flat-square"></a>
-  <img alt="Togo, Bénin, Gabon et Sénégal" src="https://img.shields.io/badge/pays-Togo%20%C2%B7%20B%C3%A9nin%20%C2%B7%20Gabon%20%C2%B7%20S%C3%A9n%C3%A9gal-209b44?style=flat-square">
+  <img alt="Togo, Bénin, Gabon, Sénégal et Côte d'Ivoire" src="https://img.shields.io/badge/pays-Togo%20%C2%B7%20B%C3%A9nin%20%C2%B7%20Gabon%20%C2%B7%20S%C3%A9n%C3%A9gal%20%C2%B7%20C%C3%B4te%20d'Ivoire-209b44?style=flat-square">
   <img alt="Français et anglais" src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN-14201a?style=flat-square">
 </p>
 
@@ -35,7 +35,7 @@
 
 ## Pourquoi
 
-Au Togo, au Bénin, au Gabon comme au Sénégal, la plupart des gens découvrent leur vrai salaire en recevant leur premier bulletin. Les calculateurs en
+Au Togo, au Bénin, au Gabon, au Sénégal comme en Côte d'Ivoire, la plupart des gens découvrent leur vrai salaire en recevant leur premier bulletin. Les calculateurs en
 ligne, quand ils existent, donnent un chiffre sans dire d'où il vient, et appliquent souvent les taux d'un autre pays.
 
 **monsalaire** fait l'inverse : un vrai moteur de paie, construit uniquement à partir des textes de chaque pays,
@@ -46,16 +46,16 @@ négocier. Touchez une ligne, il vous dit pourquoi, avec l'article et la page.
 
 | | |
 |---|---|
-| **Quatre pays** | Le Togo (`/`, `/en`), le Bénin (`/benin`, `/en/benin`), le Gabon (`/gabon`, `/en/gabon`) et le Sénégal (`/senegal`, `/en/senegal`), chacun avec ses règles, ses textes et ses pages. Le pays se choisit dans les paramètres du calcul, vos montants suivent. La Côte d'Ivoire suivra. |
-| **Bulletin en direct** | Brut, cotisations sociales, impôt, net à payer et coût employeur, recalculés à chaque frappe. Togo : CNSS, AMU et IRPP. Bénin : CNSS, impôt mensuel sur les salaires (ITS), redevance ORTB et versement patronal (VPS). Gabon : CNSS, CNAMGS, taxe complémentaire sur salaires (TCTS), IRPP au quotient familial, prélèvements FNH et CFP de l'employeur. Sénégal : IPRES (régime général et complémentaire), CSS, impôt sur le revenu (IR) avec sa réduction pour charges de famille, TRIMF et contribution forfaitaire de l'employeur (CFCE). |
+| **Cinq pays** | Le Togo (`/`, `/en`), le Bénin (`/benin`, `/en/benin`), le Gabon (`/gabon`, `/en/gabon`), le Sénégal (`/senegal`, `/en/senegal`) et la Côte d'Ivoire (`/cote-divoire`, `/en/cote-divoire`), chacun avec ses règles, ses textes et ses pages. Le pays se choisit dans les paramètres du calcul, vos montants suivent. |
+| **Bulletin en direct** | Brut, cotisations sociales, impôt, net à payer et coût employeur, recalculés à chaque frappe. Togo : CNSS, AMU et IRPP. Bénin : CNSS, impôt mensuel sur les salaires (ITS), redevance ORTB et versement patronal (VPS). Gabon : CNSS, CNAMGS, taxe complémentaire sur salaires (TCTS), IRPP au quotient familial, prélèvements FNH et CFP de l'employeur. Sénégal : IPRES (régime général et complémentaire), CSS, impôt sur le revenu (IR) avec sa réduction pour charges de famille, TRIMF et contribution forfaitaire de l'employeur (CFCE). Côte d'Ivoire : CNPS, CMU, impôt sur les traitements et salaires (ITS) avec sa réduction pour charges de famille (RICF), et impôts sur salaires de l'employeur. |
 | **Du brut au net, du net au brut** | Tapez le net voulu : le moteur trouve le salaire de base à demander, au franc près. |
 | **Tout ce qu'il y a sur un vrai bulletin** | Primes et indemnités, avantages en nature, heures sup aux cinq taux, treizième mois imposé selon la loi de chaque pays, prime d'ancienneté, primes de panier et frais de mission (Togo), avances. |
 | **La convention collective togolaise de 2026** | Catégories E1 à C4 et leurs minimums, ancienneté sur le minimum de la catégorie, alerte sous le minimum. |
-| **Famille et épargne** | Togo : conjoint, enfants et autres personnes à charge (6 au plus), épargne retraite et assurance vie, exonération des apprentis. L'ITS béninois ne tient pas compte des charges de famille. Gabon : quotient familial en parts, six enfants au plus, et primes exonérées jusqu'à 4 000 000 F par an. Sénégal : réduction d'impôt selon les parts (mariage, enfants, conjoint sans revenus), 5 parts au plus. |
+| **Famille et épargne** | Togo : conjoint, enfants et autres personnes à charge (6 au plus), épargne retraite et assurance vie, exonération des apprentis. L'ITS béninois ne tient pas compte des charges de famille. Gabon : quotient familial en parts, six enfants au plus, et primes exonérées jusqu'à 4 000 000 F par an. Sénégal : réduction d'impôt selon les parts (mariage, enfants, conjoint sans revenus), 5 parts au plus. Côte d'Ivoire : réduction d'impôt d'un montant fixe selon les parts (mariage, enfants, parent seul), 5 parts au plus. |
 | **Expliqué** | Une page Comprendre : où va chaque franc, l'impôt pas à pas, les cotisations et ce qu'elles financent. |
-| **Sourcé** | 38 textes officiels et pages d'organismes publics (13 pour le Togo, 8 pour le Bénin, 9 pour le Gabon, 8 pour le Sénégal) archivés dans le dépôt, transcrits page par page ; chaque règle cite `{ source, article, page }`, et une règle encore à vérifier le dit. |
+| **Sourcé** | 56 textes officiels, pages d'organismes publics et publications de recoupement (13 pour le Togo, 8 pour le Bénin, 9 pour le Gabon, 17 pour le Sénégal, 9 pour la Côte d'Ivoire) archivés dans le dépôt, transcrits page par page ; chaque règle cite `{ source, article, page }`, et une règle encore à vérifier le dit. |
 | **Confidentiel** | Ni compte, ni serveur, ni cookie. Les montants saisis ne quittent pas le navigateur ; seules les pages vues et leur vitesse sont comptées, de façon anonyme et sans cookie (Vercel Web Analytics et Speed Insights). Un lien partagé contient la simulation. |
-| **Articles** | Des articles datés et sourcés sur les salaires au Togo, au Bénin, au Gabon, au Sénégal et en Afrique francophone (SMIG, impôt, comparaisons entre pays), avec un flux RSS par langue. |
+| **Articles** | Des articles datés et sourcés sur les salaires au Togo, au Bénin, au Gabon, au Sénégal, en Côte d'Ivoire et en Afrique francophone (SMIG, impôt, comparaisons entre pays), avec un flux RSS par langue. |
 | **Bilingue** | Français et anglais, site et bulletin. Thème clair ou sombre, pensé pour le téléphone, prêt à imprimer. |
 
 <p align="center">
@@ -119,6 +119,18 @@ Sénégal, vérifiées le 16 décembre 2026 (montants en francs CFA d'Afrique de
 | Heures sup | majorations renvoyées aux conventions collectives et à un décret non trouvé : saisies en montant | Code du travail 2026, art. 244 |
 | Assurance maladie (IPM) | taux propre à chaque institution : non comprise | Code de la sécurité sociale 2026, art. 267, 268 |
 
+Côte d'Ivoire, vérifiées le 16 décembre 2026 (montants en francs CFA d'Afrique de l'Ouest, XOF) :
+
+| Règle | Valeur | D'où elle vient |
+|---|---|---|
+| CNPS (retraite) | 6,3 % salarié, 7,7 % employeur, plafond 3 375 000 F par mois, assiette jamais sous le SMIG | Communiqué CNPS de janvier 2023 · CLEISS · PwC |
+| CNPS (autres branches) | employeur seul : prestations familiales 5 %, maternité 0,75 %, accidents du travail 2 à 5 % ; plafond 75 000 F (70 000 F pour le CLEISS et PwC : à vérifier) | Communiqué CNPS de janvier 2023 · CLEISS · PwC |
+| CMU (santé) | 1 000 F par mois, moitié chacun ; conjoint et enfants non compris | Service public · CLEISS |
+| Impôt sur les salaires (ITS) | mensuel, sur le brut sans abattement ; barème de 0 à 32 % ; réduction fixe selon les parts (RICF), 5 500 F par demi-part | CGI art. 119 bis et 120 (loidici) · PwC · Deel |
+| Impôts de l'employeur | 2,8 % pour un salarié local, 12 % pour un expatrié (à vérifier) | PwC |
+| SMIG | 75 000 F par mois | Conseil des ministres du 21 décembre 2022 |
+| Heures supplémentaires | majorations non trouvées dans une source citable : saisies en montant | |
+
 Quand un texte admet deux lectures, le simulateur le dit et indique son choix. Rien n'est repris du calculateur
 d'un autre pays.
 
@@ -168,8 +180,8 @@ src/assets/articles/      couvertures et images des articles (optimisées à la 
 ```
 
 Le site a cinq rubriques, dans les deux langues : `/` et `/en` (simulateur), `/comprendre` et `/en/understand`,
-`/articles` et `/en/articles`, `/textes` et `/en/sources`, `/conditions` et `/en/terms`. Le Bénin, le Gabon et le
-Sénégal ont leur simulateur, leur page Comprendre et leurs textes sous `/benin`, `/gabon`, `/senegal` et `/en/...`. Ajouter un pays :
+`/articles` et `/en/articles`, `/textes` et `/en/sources`, `/conditions` et `/en/terms`. Le Bénin, le Gabon, le
+Sénégal et la Côte d'Ivoire ont leur simulateur, leur page Comprendre et leurs textes sous `/benin`, `/gabon`, `/senegal`, `/cote-divoire` et `/en/...`. Ajouter un pays :
 [`docs/AJOUTER_UN_PAYS.md`](docs/AJOUTER_UN_PAYS.md). Pour publier un article :
 [`docs/PUBLIER_UN_ARTICLE.md`](docs/PUBLIER_UN_ARTICLE.md).
 
@@ -180,11 +192,12 @@ Sénégal ont leur simulateur, leur page Comprendre et leurs textes sous `/benin
 - [x] **Bénin**, secteur privé, régime général : CNSS, ITS, redevance ORTB, VPS (8 textes), et un moteur qui décrit chaque pays par son fichier de règles
 - [x] **Gabon**, secteur privé, régime général : CNSS, CNAMGS, TCTS, IRPP au quotient familial, FNH et CFP (9 textes)
 - [x] **Sénégal**, secteur privé, régime général : IPRES, CSS, IR avec la réduction pour charges de famille, TRIMF et CFCE (8 textes)
+- [x] **Côte d'Ivoire**, secteur privé, régime général : CNPS, CMU, ITS avec la RICF, impôts de l'employeur (9 textes et publications)
 - [x] Français et anglais
 - [x] Articles datés et sourcés, classés par thème, avec flux RSS et données structurées pour les moteurs de recherche et les assistants IA
 - [ ] Agents publics (CRT, INAM), indépendants et économie informelle
 - [ ] Indemnités de fin de contrat (retraite, licenciement)
-- [ ] **D'autres pays** : Côte d'Ivoire, puis Burkina Faso et Ghana
+- [ ] **D'autres pays** : Burkina Faso et Ghana
 - [ ] **Comparer les pays** : le même revenu, net d'impôt, corrigé du coût de la vie (parité de pouvoir d'achat)
 
 ## Contribuer

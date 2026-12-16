@@ -1,8 +1,8 @@
 # Legal library
 
 Every rule in [`rules/tg/2026.json`](../rules/tg/2026.json) (Togo), [`rules/bj/2026.json`](../rules/bj/2026.json)
-(Benin), [`rules/ga/2026.json`](../rules/ga/2026.json) (Gabon) and [`rules/sn/2026.json`](../rules/sn/2026.json)
-(Senegal) points to a document of this library, with the article and the page of the original. The library holds, for
+(Benin), [`rules/ga/2026.json`](../rules/ga/2026.json) (Gabon) [`rules/sn/2026.json`](../rules/sn/2026.json)
+(Senegal) and [`rules/ci/2026.json`](../rules/ci/2026.json) (Côte d'Ivoire) points to a document of this library, with the article and the page of the original. The library holds, for
 each text:
 
 - the original in [`originals/`](originals): the PDF, or for an official web page the HTML it served, with its SHA-256
@@ -10,7 +10,7 @@ each text:
 - a complete, page-by-page Markdown transcription in [`text/`](text), without rewording;
 - where it came from, its country and what the simulator uses it for, in [`sources.json`](sources.json).
 
-**Countries.** The files stay in one folder; each entry of `sources.json` has a `country` field (`TG`, `BJ`, `GA`, `SN`) and a
+**Countries.** The files stay in one folder; each entry of `sources.json` has a `country` field (`TG`, `BJ`, `GA`, `SN`, `CI`) and a
 `topic` (`tax`, `labour`, `social`). Togo's ids have no prefix (they were there first and the rules cite them); every
 other country's ids start with its code (`bj-cgi-2025`). The site shows each country's texts on its own Legal texts
 page. Method for a new country: [`docs/AJOUTER_UN_PAYS.md`](../docs/AJOUTER_UN_PAYS.md).
@@ -254,6 +254,53 @@ Listed in [`rules/sn/2026.json`](../rules/sn/2026.json) (`open_questions`) and o
 ceilings taken from the CLEISS and payroll guides; who pays the complementary pension and on what part of the salary;
 the 1970 overtime decree not found; the 2023 transport allowance known from the press; one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
 finance law known only as a bill.
+
+## Côte d'Ivoire
+
+Amounts are in francs CFA of West Africa (XOF, BCEAO). The tax on salaries was reformed by an ordinance of
+13 September 2023, in force on 1 January 2024: one tax on salaries (ITS) replaces the salary tax, the national
+contribution and the general income tax, on a monthly scale, with a reduction for family charges (RICF) instead of the
+family quotient. None of the official sites (dgi.gouv.ci, cnps.ci, the Journal officiel) could be downloaded from the
+build environment on 16 December 2026, so every page below was read in a browser and its main text kept as text
+(`originals/<id>.html` holds that text, not the HTML served; `download_note` in `sources.json` says so).
+
+### The texts
+
+| Text | Date | Pages | Transcription | Used for |
+|---|---|---|---|---|
+| [Council of Ministers notice of 21 December 2022](text/ci-cm-2022-12-21-smig.md) (gouv.ci, page 4 of the PDF) | 21/12/2022 | 1 | text | SMIG 75 000 F from 1 January 2023 |
+| [CNPS notice to employers, January 2023](text/ci-cnps-communique-2023.md) (republished on abidjan.net) | 11/01/2023 | 1 | text | Contribution floor, pension ceiling, other branches' ceiling |
+| [CMU contributions](text/ci-servicepublic-cmu.md) (servicepublic.gouv.ci) | 08/11/2016 | 1 | text | CMU 1 000 F a person, half each |
+| Secondary sources, to cross-check rules no official text could be downloaded for: [tax code art. 119 bis and 120](text/ci-loidici-cgi-its.md) (loidici.biz), [PwC, personal income tax](text/ci-pwc-its-2026.md), [PwC, deductions](text/ci-pwc-deductions-2026.md), [PwC, other taxes](text/ci-pwc-other-taxes-2026.md), [Deel Local Payroll, ITS reform](text/ci-deel-its-reform-2024.md), [CLEISS page on contributions](text/ci-cleiss-cotisations-2025.md) | 2024 to 2026 | 1 each | text | ITS scale, RICF, parts, CNPS rates, employer payroll taxes |
+
+Not found or not downloadable on 16 December 2026: the tax code and the ordinance of 13 September 2023 themselves
+(dgi.gouv.ci did not answer; the ordinance's number is given as 2023-719, 2023-718 or 2023-179 depending on the
+source), decree 2022-986 on the SMIG, the decree that sets the CNPS rates, the 2025 budget law annex on employer
+payroll taxes, the DGI note of April 2026 on the transport allowance, and the Labour Code and the collective agreement
+(overtime, seniority, category grid).
+
+### What was checked, and where
+
+| Rule | Value | Text | Article | Page | Status |
+|---|---|---|---|---|---|
+| SMIG | 75 000 F a month from 1 January 2023 | Council of Ministers notice; CNPS notice; CLEISS | general measures, 4 | 4; 1; 1 | verified |
+| Working week | 40 h | CLEISS | SMIG | 1 | to_verify (one source) |
+| ITS scale | monthly, on gross pay: 0 % to 75 000; 16 % to 240 000; 21 % to 800 000; 24 % to 2 400 000; 28 % to 8 000 000; 32 % above | tax code (loidici), PwC, Deel | art. 119 bis | 1 | corroborated |
+| No allowance | the work-expense and standard deductions were removed; contributions are not deducted | PwC, Deel | deductions | 1 | corroborated |
+| RICF | monthly: 1 part 0; 1.5 5 500; 2 11 000; 2.5 16 500; 3 22 000; 3.5 27 500; 4 33 000; 4.5 38 500; 5 44 000 F (loidici's yearly column misprints 5 parts as 328 000) | tax code (loidici), PwC | art. 120, 1° | 1 | corroborated |
+| Parts | 1 single, divorced or widowed without children; 2 married; half a part per child; a single parent has half a part more; a widowed parent counts as married; 5 at most | tax code (loidici), PwC | art. 120, 2° | 1 | corroborated |
+| CNPS pension | 6.3 % employee, 7.7 % employer, ceiling 3 375 000 F (45 times the SMIG), floor the SMIG | CNPS notice, CLEISS, PwC | | 1 | corroborated |
+| CNPS other branches | family benefits 5 %, maternity 0.75 %, work accidents 2 to 5 %, employer only; ceiling 75 000 F (CNPS) or 70 000 F (CLEISS, PwC) | CNPS notice, CLEISS, PwC | | 1 | to_verify (ceiling disputed) |
+| CMU | 1 000 F a month per person, half employee, half employer; the employer also pays half for a spouse and up to six children under 21 | public service portal, CLEISS | | 1 | corroborated |
+| Employer payroll taxes | 2.8 % for a local employee, 12 % for an expatriate, on gross pay without the former 20 % reduction | PwC | payroll taxes | 1 | to_verify (one source) |
+
+### Open questions
+
+Listed in [`rules/ci/2026.json`](../rules/ci/2026.json) (`open_questions`) and on the site: the ceiling of the other
+CNPS branches (75 000 F for the CNPS, 70 000 F for the CLEISS and PwC; the simulator uses 75 000 F); the employer
+payroll taxes known from PwC alone; the ordinance's number; the 40-hour week known from the CLEISS alone. Not
+modelled: CMU for a spouse and children, special parts (disabled child, 1.5 parts without a child, retirees over 70),
+the transport allowance exemption, benefits in kind, overtime rates and seniority.
 
 ## Updating the library
 

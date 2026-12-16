@@ -1,0 +1,1022 @@
+{
+  "country": "CI",
+  "currency": "XOF",
+  "version": "2026.1",
+  "valid_from": "2026-01-01",
+  "valid_to": null,
+  "status": "in_force",
+  "verified_on": "2026-12-16",
+  "notes": "Private-sector employees under the general regime (CNPS pension, family benefits, maternity and work accidents; CMU health cover; tax on salaries (ITS) since the reform of 1 January 2024; employer payroll taxes). Amounts in francs CFA of West Africa (XOF, BCEAO). The tax code and the CNPS texts could not be downloaded from the build environment; every value rests on official notices or on several independent publications that agree, and anything that rests on one publication or where they disagree is marked to_verify.",
+  "minimum_wage": {
+    "smig_monthly": 75000,
+    "valid_from": "2023-01-01",
+    "compare_base": "cnps",
+    "below": {
+      "fr": "Le salaire est inférieur au SMIG ({smig} par mois depuis le 1er janvier 2023, décret n° 2022-986 du 21 décembre 2022).",
+      "en": "This salary is below the minimum wage ({smig} a month since 1 January 2023, Decree 2022-986 of 21 December 2022)."
+    },
+    "ref": {
+      "source": "ci-cm-2022-12-21-smig",
+      "article": "Conseil des ministres du 21 décembre 2022, mesures générales, 4",
+      "page": 4
+    },
+    "status": "verified"
+  },
+  "working_time": {
+    "weekly_hours": 40,
+    "monthly_hours": 173.33,
+    "hourly_base_items": [],
+    "ref": {
+      "source": "ci-cleiss-cotisations-2025",
+      "article": "SMIG, 40 heures hebdomadaires",
+      "page": 1
+    },
+    "ref_hours": {
+      "source": "ci-cleiss-cotisations-2025",
+      "article": "SMIG, 40 heures hebdomadaires",
+      "page": 1
+    },
+    "status": "to_verify"
+  },
+  "statuses": [
+    {
+      "id": "employee",
+      "label": {
+        "fr": "Salarié du privé",
+        "en": "Private-sector employee"
+      },
+      "payslip": {
+        "fr": "Salarié du secteur privé",
+        "en": "Private-sector employee"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "cnps_retraite",
+      "label": "CNPS, retraite",
+      "label_en": "CNPS, pension",
+      "base": "cnps",
+      "floor": "minimum_wage",
+      "ceiling": 3375000,
+      "lines": [
+        {
+          "id": "cnps_retraite_employee",
+          "label": "CNPS, retraite (part salariale)",
+          "label_en": "CNPS, pension (employee share)",
+          "employee_rate": 0.063,
+          "purpose": {
+            "fr": "Votre future pension de retraite",
+            "en": "Your future retirement pension"
+          },
+          "explain": {
+            "fr": "Votre part de la cotisation de retraite versée à la CNPS : {employee_rate} du salaire brut, dans la limite de 3 375 000 F par mois (45 fois le SMIG). Le salaire retenu ne peut pas être inférieur au SMIG.",
+            "en": "Your share of the pension contribution paid to the CNPS (the national social security fund): {employee_rate} of gross pay, up to 3,375,000 F a month (45 times the minimum wage). The pay used can’t be lower than the minimum wage."
+          }
+        },
+        {
+          "id": "cnps_retraite_employer",
+          "label": "CNPS, retraite (part patronale)",
+          "label_en": "CNPS, pension (employer share)",
+          "employer_rate": 0.077,
+          "purpose": {
+            "fr": "Votre future pension de retraite",
+            "en": "Your future retirement pension"
+          },
+          "explain": {
+            "fr": "La part de l’employeur, {employer_rate} dans la limite de 3 375 000 F par mois. Elle ne réduit pas votre net, mais elle fait partie de ce que vous coûtez.",
+            "en": "The employer’s share, {employer_rate} up to 3,375,000 F a month. It doesn’t reduce your net pay, but it’s part of what you cost them."
+          }
+        }
+      ],
+      "ref": {
+        "source": "ci-cnps-communique-2023",
+        "article": "plafond de la branche retraite",
+        "page": 1
+      },
+      "ref_base": {
+        "source": "ci-cleiss-cotisations-2025",
+        "article": "assiette au moins égale au SMIG",
+        "page": 1
+      },
+      "status": "corroborated"
+    },
+    {
+      "id": "cnps_autres",
+      "label": "CNPS, prestations familiales, maternité et accidents du travail",
+      "label_en": "CNPS, family benefits, maternity and work accidents",
+      "base": "cnps",
+      "floor": "minimum_wage",
+      "ceiling": 75000,
+      "lines": [
+        {
+          "id": "cnps_pf",
+          "label": "CNPS, prestations familiales",
+          "label_en": "CNPS, family benefits",
+          "employer_rate": 0.05,
+          "purpose": {
+            "fr": "Allocations familiales",
+            "en": "Family allowances"
+          },
+          "explain": {
+            "fr": "À la charge de l’employeur seul : {employer_rate} d’un salaire plafonné à 75 000 F par mois. Le plafond de ces branches est à vérifier (75 000 F pour la CNPS en 2023, 70 000 F pour le CLEISS et PwC).",
+            "en": "Paid by the employer alone: {employer_rate} of pay capped at 75,000 F a month. The ceiling of these branches still needs checking (75,000 F for the CNPS in 2023, 70,000 F for the CLEISS and PwC)."
+          }
+        },
+        {
+          "id": "cnps_maternite",
+          "label": "CNPS, assurance maternité",
+          "label_en": "CNPS, maternity insurance",
+          "employer_rate": 0.0075,
+          "purpose": {
+            "fr": "Congé et prestations de maternité",
+            "en": "Maternity leave and benefits"
+          },
+          "explain": {
+            "fr": "À la charge de l’employeur seul : {employer_rate} du salaire plafonné à 75 000 F par mois.",
+            "en": "Paid by the employer alone: {employer_rate} of pay capped at 75,000 F a month."
+          }
+        },
+        {
+          "id": "cnps_at",
+          "label": "CNPS, accidents du travail",
+          "label_en": "CNPS, work accidents",
+          "employer_rate": 0.02,
+          "work_risk": true,
+          "purpose": {
+            "fr": "Accidents du travail et maladies professionnelles",
+            "en": "Workplace injuries and occupational illness"
+          },
+          "explain": {
+            "fr": "À la charge de l’employeur seul : {employer_rate} du salaire plafonné à 75 000 F par mois, selon le secteur d’activité (de 2 à 5 %).",
+            "en": "Paid by the employer alone: {employer_rate} of pay capped at 75,000 F a month, depending on the business sector (2% to 5%)."
+          }
+        }
+      ],
+      "ref": {
+        "source": "ci-cleiss-cotisations-2025",
+        "article": "taux au 1er janvier 2025",
+        "page": 1
+      },
+      "ref_base": {
+        "source": "ci-cnps-communique-2023",
+        "article": "plafond des autres branches",
+        "page": 1
+      },
+      "status": "to_verify"
+    },
+    {
+      "id": "cmu",
+      "label": "Couverture maladie universelle (CMU)",
+      "label_en": "Universal health cover (CMU)",
+      "base": "cnps",
+      "floor": null,
+      "ceiling": null,
+      "lines": [
+        {
+          "id": "cmu_employee",
+          "label": "CMU (part salariale)",
+          "label_en": "CMU (employee share)",
+          "employee_flat": 500,
+          "purpose": {
+            "fr": "Votre assurance maladie de base",
+            "en": "Your basic health insurance"
+          },
+          "explain": {
+            "fr": "La moitié de la cotisation de 1 000 F par mois et par personne, prélevée par la CNPS pour la CNAM. Seule la vôtre est comptée ici, pas celles du conjoint et des enfants.",
+            "en": "Half of the 1,000 F a month contribution per person, collected by the CNPS for the national health insurance fund. Only yours is counted here, not your spouse’s or children’s."
+          }
+        },
+        {
+          "id": "cmu_employer",
+          "label": "CMU (part patronale)",
+          "label_en": "CMU (employer share)",
+          "employer_flat": 500,
+          "purpose": {
+            "fr": "Votre assurance maladie de base",
+            "en": "Your basic health insurance"
+          },
+          "explain": {
+            "fr": "L’autre moitié de la cotisation de 1 000 F, payée par l’employeur.",
+            "en": "The other half of the 1,000 F contribution, paid by the employer."
+          }
+        }
+      ],
+      "ref": {
+        "source": "ci-servicepublic-cmu",
+        "article": "paiement des cotisations",
+        "page": 1
+      },
+      "ref_base": {
+        "source": "ci-cleiss-cotisations-2025",
+        "article": "CMU obligatoire",
+        "page": 1
+      },
+      "status": "corroborated"
+    }
+  ],
+  "work_risk": {
+    "mode": "rate",
+    "options": [
+      {
+        "label": {
+          "fr": "2 %",
+          "en": "2%"
+        },
+        "value": 0.02
+      },
+      {
+        "label": {
+          "fr": "3 %",
+          "en": "3%"
+        },
+        "value": 0.03
+      },
+      {
+        "label": {
+          "fr": "4 %",
+          "en": "4%"
+        },
+        "value": 0.04
+      },
+      {
+        "label": {
+          "fr": "5 %",
+          "en": "5%"
+        },
+        "value": 0.05
+      }
+    ],
+    "label": {
+      "fr": "Taux accidents du travail",
+      "en": "Work accident rate"
+    },
+    "hint": {
+      "fr": "De 2 à 5 % selon le secteur d’activité de l’entreprise (publication du CLEISS).",
+      "en": "2% to 5% depending on the business sector (as published by the CLEISS)."
+    },
+    "ref": {
+      "source": "ci-cleiss-cotisations-2025",
+      "article": "taux au 1er janvier 2025",
+      "page": 1
+    }
+  },
+  "employer_taxes": [
+    {
+      "id": "impots_employeur",
+      "label": "Impôts sur salaires à la charge de l’employeur",
+      "label_en": "Employer payroll taxes",
+      "purpose": {
+        "fr": "Recette de l’État, dont la formation professionnelle",
+        "en": "Government revenue, including vocational training"
+      },
+      "base": "tax",
+      "options": [
+        {
+          "label": {
+            "fr": "2,8 %",
+            "en": "2.8%"
+          },
+          "rate": 0.028,
+          "hint": {
+            "fr": "Salarié local",
+            "en": "Local employee"
+          }
+        },
+        {
+          "label": {
+            "fr": "12 %",
+            "en": "12%"
+          },
+          "rate": 0.12,
+          "hint": {
+            "fr": "Salarié expatrié",
+            "en": "Expatriate employee"
+          }
+        }
+      ],
+      "explain": {
+        "fr": "Payés par l’employeur : {rate} ({option}) de la rémunération brute imposable, avantages en nature compris, sans l’abattement de 20 % supprimé par la réforme. Ils ne réduisent pas votre net.",
+        "en": "Paid by the employer: {rate} ({option}) of gross taxable pay, benefits in kind included, without the 20% reduction removed by the reform. They don’t reduce your net pay."
+      },
+      "ref": {
+        "source": "ci-pwc-other-taxes-2026",
+        "article": "Payroll taxes",
+        "page": 1
+      },
+      "status": "to_verify"
+    }
+  ],
+  "income_tax": {
+    "id": "its",
+    "short": "ITS",
+    "label": {
+      "fr": "Impôt sur les traitements et salaires (ITS)",
+      "en": "Tax on salaries (ITS)"
+    },
+    "base": "tax",
+    "period": "monthly",
+    "steps": [],
+    "family": {
+      "method": "reduction",
+      "parts": {
+        "single": 1,
+        "married": 2,
+        "widowed": 1,
+        "widowed_with_children": 2,
+        "divorced": 1,
+        "per_child": 0.5,
+        "single_parent_extra": 0.5,
+        "max": 5
+      },
+      "table": [
+        {
+          "parts": 1,
+          "amount": 0
+        },
+        {
+          "parts": 1.5,
+          "amount": 5500
+        },
+        {
+          "parts": 2,
+          "amount": 11000
+        },
+        {
+          "parts": 2.5,
+          "amount": 16500
+        },
+        {
+          "parts": 3,
+          "amount": 22000
+        },
+        {
+          "parts": 3.5,
+          "amount": 27500
+        },
+        {
+          "parts": 4,
+          "amount": 33000
+        },
+        {
+          "parts": 4.5,
+          "amount": 38500
+        },
+        {
+          "parts": 5,
+          "amount": 44000
+        }
+      ],
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 120",
+        "page": 1
+      }
+    },
+    "brackets": [
+      {
+        "up_to": 75000,
+        "rate": 0
+      },
+      {
+        "up_to": 240000,
+        "rate": 0.16
+      },
+      {
+        "up_to": 800000,
+        "rate": 0.21
+      },
+      {
+        "up_to": 2400000,
+        "rate": 0.24
+      },
+      {
+        "up_to": 8000000,
+        "rate": 0.28
+      },
+      {
+        "up_to": null,
+        "rate": 0.32
+      }
+    ],
+    "rounding": {
+      "base_down_to": 1,
+      "tax_step": 1,
+      "tax_mode": "nearest"
+    },
+    "flat_taxes": [],
+    "levies": [],
+    "exempt_statuses": [],
+    "exceptional": {
+      "method": "annual_marginal",
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 119 bis",
+        "page": 1
+      },
+      "explain": {
+        "fr": "Versement ponctuel, ajouté au salaire du mois où il est payé : le barème étant mensuel, son impôt est ce qu’il ajoute à l’impôt du mois. Il est aussi soumis aux cotisations, dans la limite des plafonds.",
+        "en": "A one-off payment, added to the pay of the month it’s paid in: as the scale is monthly, its tax is what it adds to the month’s tax. Contributions apply too, within their ceilings."
+      }
+    },
+    "explain": {
+      "fr": "Retenu chaque mois par l’employeur. Depuis le 1er janvier 2024, un seul impôt remplace l’impôt sur salaire, la contribution nationale et l’IGR : le barème mensuel s’applique au salaire brut imposable, sans abattement ni déduction des cotisations, puis l’impôt baisse d’un montant fixe selon le nombre de parts (RICF).",
+      "en": "Withheld by your employer every month. Since 1 January 2024 a single tax replaces the salary tax, the national contribution and the general income tax: the monthly scale applies to gross taxable pay, with no allowance and no deduction for contributions, then the tax comes down by a fixed amount that depends on your number of parts (the family-charge reduction, RICF)."
+    },
+    "lead": {
+      "fr": "L’ITS se calcule sur le mois, sur tout le salaire brut imposable. La famille compte par une réduction d’impôt : le barème s’applique au salaire entier, puis l’impôt baisse d’un montant fixe selon le nombre de parts (1 part seul, 2 marié, une demi-part par enfant, 5 parts au plus).",
+      "en": "ITS is worked out on the month, on all your gross taxable pay. Family counts through a tax reduction: the brackets apply to the whole pay, then the tax comes down by a fixed amount that depends on your number of parts (1 part single, 2 married, half a part per child, 5 parts at most)."
+    },
+    "ref": {
+      "source": "ci-loidici-cgi-its",
+      "article": "art. 119 bis",
+      "page": 1
+    },
+    "ref_deductions": {
+      "source": "ci-pwc-deductions-2026",
+      "article": "Standard deductions",
+      "page": 1
+    },
+    "ref_dependents": {
+      "source": "ci-loidici-cgi-its",
+      "article": "art. 120, 2°",
+      "page": 1
+    },
+    "status": "corroborated"
+  },
+  "overtime": {
+    "rates": [],
+    "explain": {
+      "fr": "{label}. {hours} h.",
+      "en": "{label}. {hours} h."
+    },
+    "hint": {
+      "fr": "Les majorations des heures supplémentaires n’ont pas été trouvées dans une source citable ici : ajoutez le montant payé dans « Heures supplémentaires » parmi les primes.",
+      "en": "Overtime rates couldn’t be found in a source that can be cited here: add the amount paid as “Overtime” among the bonuses."
+    },
+    "ref": {
+      "source": "ci-cleiss-cotisations-2025",
+      "article": "SMIG, 40 heures hebdomadaires",
+      "page": 1
+    },
+    "status": "to_verify"
+  },
+  "seniority": null,
+  "categories": null,
+  "allowances": {
+    "meal": null,
+    "mission": null,
+    "status": "to_verify"
+  },
+  "pay_items": [
+    {
+      "id": "prime_rendement",
+      "label": "Prime de rendement ou de performance",
+      "label_en": "Performance bonus",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "gratification",
+      "label": "Gratification ou bonus",
+      "label_en": "Gratuity or bonus",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "heures_supplementaires",
+      "label": "Heures supplémentaires",
+      "label_en": "Overtime",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true,
+      "hint": "Montant payé, selon votre convention collective",
+      "hint_en": "Amount paid, under your collective agreement"
+    },
+    {
+      "id": "prime_anciennete",
+      "label": "Prime d’ancienneté",
+      "label_en": "Seniority bonus",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true,
+      "hint": "Montant payé, selon votre convention collective",
+      "hint_en": "Amount paid, under your collective agreement"
+    },
+    {
+      "id": "prime_fonction",
+      "label": "Indemnité de fonction ou de responsabilité",
+      "label_en": "Position or responsibility allowance",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "indemnite_logement",
+      "label": "Indemnité de logement",
+      "label_en": "Housing allowance",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "commissions",
+      "label": "Commissions sur ventes",
+      "label_en": "Sales commissions",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "autre_prime",
+      "label": "Autre prime imposable",
+      "label_en": "Other taxable bonus",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true
+    },
+    {
+      "id": "frais_rembourses",
+      "label": "Remboursement de frais réels",
+      "label_en": "Expenses reimbursed",
+      "subject": [],
+      "cash": true
+    }
+  ],
+  "pay_items_ref": {
+    "tax": {
+      "source": "ci-loidici-cgi-its",
+      "article": "art. 119 bis",
+      "page": 1
+    },
+    "exempt": {
+      "source": "ci-pwc-deductions-2026",
+      "article": "Standard deductions",
+      "page": 1
+    }
+  },
+  "texts": {
+    "base_salary": {
+      "fr": "Le salaire fixe du contrat pour un mois complet. Il ne peut pas être inférieur au SMIG.",
+      "en": "The fixed monthly salary in your contract for a full month’s work. It can’t be lower than the minimum wage (SMIG)."
+    },
+    "item_benefit": {
+      "fr": "Avantage en nature : il n’est pas versé en argent, mais il compte dans le brut. Il est soumis à l’ITS et aux cotisations pour sa valeur, puis retiré du net à payer.",
+      "en": "Benefit in kind: not paid in cash, but counted in gross pay. It’s subject to ITS and contributions at its value, then deducted from net pay."
+    },
+    "item_reimbursement": {
+      "fr": "Les frais réellement engagés pour le travail et remboursés sur justificatifs ne sont pas du salaire : ni ITS, ni cotisations.",
+      "en": "Work expenses reimbursed against receipts aren’t pay: no ITS and no contributions."
+    },
+    "item_earning": {
+      "fr": "Élément de salaire : il est soumis à l’ITS et aux cotisations CNPS, comme le salaire de base.",
+      "en": "Part of your pay: subject to ITS and CNPS contributions, just like the base salary."
+    },
+    "other_deductions": {
+      "fr": "Avances sur salaire, remboursement de prêt, mutuelle : retirés du net à payer.",
+      "en": "Salary advances, loan repayments, top-up health insurance: taken off your net pay."
+    },
+    "dependants_hint": {
+      "fr": "Une demi-part par enfant à charge (mineur, ou de moins de 27 ans qui étudie). Un parent seul a une demi-part de plus ; un veuf avec enfants compte comme un marié. 5 parts au plus.",
+      "en": "Half a part per dependent child (under 18, or under 27 and studying). A single parent gets another half part; a widowed parent counts as married. 5 parts at most."
+    },
+    "family_reduction": {
+      "fr": "Réduction pour charges de famille, RICF ({parts} parts)",
+      "en": "Family-charge reduction, RICF ({parts} parts)"
+    },
+    "exceptional_hint": {
+      "fr": "Imposé avec le salaire du mois ; soumis aux cotisations dans la limite des plafonds.",
+      "en": "Taxed with the month’s pay; contributions apply within their ceilings."
+    },
+    "disclaimer_scope": {
+      "fr": "C’est une simulation pour un salarié du secteur privé au régime général (CNPS, CMU, ITS, impôts de l’employeur), d’après les textes en vigueur en Côte d’Ivoire, vérifiés le",
+      "en": "This is a simulation for a private-sector employee under the general regime (CNPS, CMU, ITS and the employer’s taxes), based on the laws in force in Côte d’Ivoire, last checked on"
+    },
+    "disclaimer_limits": {
+      "fr": "Ne sont pas couverts : agents publics, indépendants, stagiaires, indemnités de fin de contrat, majorations d’heures supplémentaires, CMU du conjoint et des enfants. Le plafond des prestations familiales et les impôts de l’employeur restent à vérifier ; ils sont signalés.",
+      "en": "Not covered: civil servants, the self-employed, interns, end-of-contract payments, overtime rates, and CMU for a spouse and children. The family-benefits ceiling and the employer’s taxes still need checking; they are flagged."
+    },
+    "tax_group": {
+      "fr": "Impôt sur les salaires",
+      "en": "Tax on salaries"
+    },
+    "tax_title": {
+      "fr": "L’ITS, pas à pas",
+      "en": "Tax on salaries (ITS), step by step"
+    },
+    "understand_employer": {
+      "fr": "Payées par l’employeur en plus du brut : retraite, prestations familiales, maternité, accidents du travail, la moitié de la CMU, et les impôts sur salaires de l’employeur.",
+      "en": "Paid by the employer on top of gross pay: pension, family benefits, maternity, workplace injury, half of the CMU, and the employer’s payroll taxes."
+    },
+    "understand_contributions": {
+      "fr": "Retenues sur votre brut pour votre retraite (CNPS) et votre assurance maladie (CMU).",
+      "en": "Withheld from your gross for your pension (CNPS) and your health insurance (CMU)."
+    },
+    "understand_tax": {
+      "fr": "L’ITS, retenu à la source chaque mois et reversé aux impôts.",
+      "en": "ITS, withheld at source each month and paid to the tax office."
+    },
+    "understand_cost": {
+      "fr": "Le brut plus les charges patronales (CNPS, CMU, impôts de l’employeur) et les remboursements de frais. C’est ce que votre poste coûte vraiment, et ce qu’il faut avoir en tête pour négocier.",
+      "en": "Gross pay plus employer charges (CNPS, CMU, employer taxes) and reimbursed expenses. It’s what your job really costs, worth bearing in mind when you negotiate."
+    },
+    "contributions_lead": {
+      "fr": "Elles financent votre retraite, les prestations familiales, la maternité, les accidents du travail et votre assurance maladie. La retraite est plafonnée à 3 375 000 F par mois, les autres branches à 75 000 F.",
+      "en": "They fund your pension, family benefits, maternity, workplace injury cover and your health insurance. The pension is capped at 3,375,000 F a month, the other branches at 75,000 F."
+    },
+    "fact_overtime": {
+      "fr": "heures supplémentaires : majorations non trouvées dans une source citable",
+      "en": "overtime: rates not found in a source that can be cited"
+    },
+    "sources_lead": {
+      "fr": "Chaque taux du simulateur vient d’un communiqué officiel ou de plusieurs publications indépendantes qui concordent ; ce qui reste à vérifier est signalé.",
+      "en": "Every rate in the simulator comes from an official notice or from several independent publications that agree; anything still to be checked is flagged."
+    },
+    "open_questions_lead": {
+      "fr": "Points à trancher ou à vérifier. Le choix du simulateur est indiqué.",
+      "en": "Points still to settle or check. The simulator’s choice is stated."
+    }
+  },
+  "refs": {
+    "base_salary": {
+      "source": "ci-cm-2022-12-21-smig",
+      "article": "Conseil des ministres du 21 décembre 2022, mesures générales, 4",
+      "page": 4
+    },
+    "other_deductions": {
+      "source": "ci-cleiss-cotisations-2025",
+      "article": "taux au 1er janvier 2025",
+      "page": 1
+    }
+  },
+  "checks": [
+    {
+      "what": {
+        "fr": "SMIG",
+        "en": "Minimum wage"
+      },
+      "value": {
+        "fr": "75 000 F par mois depuis le 1er janvier 2023 (décret n° 2022-986 du 21 décembre 2022)",
+        "en": "75,000 F a month since 1 January 2023 (Decree 2022-986 of 21 December 2022)"
+      },
+      "ref": {
+        "source": "ci-cm-2022-12-21-smig",
+        "article": "Conseil des ministres du 21 décembre 2022, mesures générales, 4",
+        "page": 4
+      },
+      "also": [
+        {
+          "source": "ci-cnps-communique-2023",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-cleiss-cotisations-2025",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "what": {
+        "fr": "Durée du travail",
+        "en": "Working week"
+      },
+      "value": {
+        "fr": "40 h par semaine (CLEISS, seule source trouvée)",
+        "en": "40 h a week (CLEISS, the only source found)"
+      },
+      "ref": {
+        "source": "ci-cleiss-cotisations-2025",
+        "article": "SMIG, 40 heures hebdomadaires",
+        "page": 1
+      },
+      "status": "to_verify"
+    },
+    {
+      "what": {
+        "fr": "Barème de l’ITS",
+        "en": "ITS scale"
+      },
+      "value": {
+        "fr": "mensuel, sur le brut : 0 % jusqu’à 75 000 F, puis 16, 21, 24, 28 et 32 % au-delà de 8 000 000 F",
+        "en": "monthly, on gross pay: 0% up to 75,000 F, then 16, 21, 24, 28 and 32% above 8,000,000 F"
+      },
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 119 bis",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-pwc-its-2026",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-deel-its-reform-2024",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "Réduction pour charges de famille (RICF)",
+        "en": "Family-charge reduction (RICF)"
+      },
+      "value": {
+        "fr": "de 0 F pour 1 part à 44 000 F par mois pour 5 parts, 5 500 F par demi-part",
+        "en": "from 0 F for 1 part to 44,000 F a month for 5 parts, 5,500 F per half part"
+      },
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 120, 1°",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-pwc-deductions-2026",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "Parts",
+        "en": "Parts"
+      },
+      "value": {
+        "fr": "1 seul, 2 marié, une demi-part par enfant, une demi-part de plus pour un parent seul, 5 au plus",
+        "en": "1 single, 2 married, half a part per child, another half part for a single parent, 5 at most"
+      },
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 120, 2°",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-pwc-deductions-2026",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "Abattements et frais professionnels",
+        "en": "Allowances and work expenses"
+      },
+      "value": {
+        "fr": "supprimés par la réforme du 1er janvier 2024 ; les cotisations ne se déduisent pas",
+        "en": "removed by the reform of 1 January 2024; contributions aren’t deducted"
+      },
+      "ref": {
+        "source": "ci-pwc-deductions-2026",
+        "article": "Standard deductions",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-deel-its-reform-2024",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "CNPS, retraite",
+        "en": "CNPS, pension"
+      },
+      "value": {
+        "fr": "6,3 % salarié, 7,7 % employeur, plafond 3 375 000 F par mois, plancher le SMIG",
+        "en": "6.3% employee, 7.7% employer, ceiling 3,375,000 F a month, floor the minimum wage"
+      },
+      "ref": {
+        "source": "ci-cnps-communique-2023",
+        "article": "plafond de la branche retraite",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-cleiss-cotisations-2025",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-pwc-other-taxes-2026",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "CNPS, autres branches",
+        "en": "CNPS, other branches"
+      },
+      "value": {
+        "fr": "prestations familiales 5 %, maternité 0,75 %, accidents du travail 2 à 5 %, à la charge de l’employeur ; plafond 75 000 F selon la CNPS, 70 000 F selon le CLEISS et PwC",
+        "en": "family benefits 5%, maternity 0.75%, work accidents 2 to 5%, paid by the employer; ceiling 75,000 F according to the CNPS, 70,000 F according to the CLEISS and PwC"
+      },
+      "ref": {
+        "source": "ci-cnps-communique-2023",
+        "article": "plafond des autres branches",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-cleiss-cotisations-2025",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-pwc-other-taxes-2026",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "to_verify"
+    },
+    {
+      "what": {
+        "fr": "CMU",
+        "en": "CMU"
+      },
+      "value": {
+        "fr": "1 000 F par mois et par personne, moitié salarié, moitié employeur",
+        "en": "1,000 F a month per person, half employee, half employer"
+      },
+      "ref": {
+        "source": "ci-servicepublic-cmu",
+        "article": "paiement des cotisations",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-cleiss-cotisations-2025",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "Impôts de l’employeur",
+        "en": "Employer payroll taxes"
+      },
+      "value": {
+        "fr": "2,8 % pour un salarié local, 12 % pour un expatrié, sur le brut sans abattement (PwC, seule source citable)",
+        "en": "2.8% for a local employee, 12% for an expatriate, on gross pay with no reduction (PwC, the only source that can be cited)"
+      },
+      "ref": {
+        "source": "ci-pwc-other-taxes-2026",
+        "article": "Payroll taxes",
+        "page": 1
+      },
+      "status": "to_verify"
+    }
+  ],
+  "facts": [
+    {
+      "k": {
+        "fr": "0 % → 32 %",
+        "en": "0% → 32%"
+      },
+      "l": {
+        "fr": "barème mensuel de l’ITS, sur tout le salaire brut imposable",
+        "en": "monthly ITS brackets, on all gross taxable pay"
+      },
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 119 bis",
+        "page": 1
+      }
+    },
+    {
+      "k": {
+        "fr": "5 500 F",
+        "en": "5,500 F"
+      },
+      "l": {
+        "fr": "de réduction d’impôt par demi-part, 44 000 F au plus",
+        "en": "tax reduction per half part, 44,000 F at most"
+      },
+      "ref": {
+        "source": "ci-loidici-cgi-its",
+        "article": "art. 120, 1°",
+        "page": 1
+      }
+    }
+  ],
+  "not_modeled": [
+    "CMU du conjoint et des enfants : 1 000 F par mois et par personne, la moitié à la charge de l’employeur pour le conjoint et jusqu’à six enfants de moins de 21 ans, le tout à la charge du salarié au-delà (CLEISS, service public). Le simulateur ne compte que la cotisation du salarié lui-même.",
+    "Parts particulières de l’ITS : un point entier (au lieu d’une demi-part) par enfant infirme, 1,5 part pour certains contribuables sans enfant à charge (enfants majeurs, enfant décédé, pension d’invalidité, adoption), veuf dont les enfants ne sont pas issus du mariage (compté comme célibataire), abattement de 75 % pour les retraités de plus de 70 ans (CGI art. 120).",
+    "Indemnité de transport : une note de la DGI d’avril 2026 l’exonérerait jusqu’à 30 000 F par mois, mais ce texte n’a pas pu être consulté. Saisissez seulement la part imposable dans « Autre prime imposable ».",
+    "Avantages en nature et leurs évaluations forfaitaires : non intégrés.",
+    "Majorations d’heures supplémentaires, prime d’ancienneté et grille des salaires minimums par catégorie (convention collective interprofessionnelle) : non intégrées ; saisissez les montants payés parmi les primes."
+  ],
+  "not_modeled_en": [
+    "CMU for a spouse and children: 1,000 F a month per person, half paid by the employer for the spouse and up to six children under 21, all paid by the employee beyond that (CLEISS, public service portal). The simulator counts only the employee’s own contribution.",
+    "Special ITS parts: a whole part (instead of half) per disabled child, 1.5 parts for some taxpayers with no dependent child (adult children, a child who died, a disability pension, an adoption), a widowed person whose children aren’t from the marriage (counted as single), and a 75% reduction for retirees over 70 (tax code art. 120).",
+    "Transport allowance: a DGI note of April 2026 reportedly exempts it up to 30,000 F a month, but that note couldn’t be consulted. Enter only the taxable part under “Other taxable bonus”.",
+    "Benefits in kind and their flat-rate values: not included.",
+    "Overtime rates, the seniority bonus and the minimum pay grid by category (interprofessional collective agreement): not included; enter the amounts paid among the bonuses."
+  ],
+  "open_questions": [
+    "Plafond des prestations familiales, de la maternité et des accidents du travail : le communiqué de la CNPS de janvier 2023 (décret n° 2022-986) le fixe à 75 000 F par mois, alors que le CLEISS (au 1er janvier 2025) et PwC (revu en septembre 2026) donnent 70 000 F. Le simulateur retient 75 000 F, la valeur de l’organisme qui encaisse les cotisations, et le signale.",
+    "Impôts sur salaires à la charge de l’employeur : 2,8 % pour un salarié local et 12 % pour un expatrié, sur le brut sans l’abattement de 20 %, selon PwC seul ; l’annexe fiscale et le Code général des impôts n’ont pas pu être téléchargés. Le simulateur applique ces taux et les signale.",
+    "Numéro de l’ordonnance qui a réformé l’impôt sur les salaires le 13 septembre 2023 : 2023-719 selon Deloitte, 2023-718 selon PwC, 2023-179 selon Deel. Les montants du barème et de la RICF sont les mêmes partout ; le simulateur cite l’ordonnance par sa date.",
+    "Durée du travail : 40 heures par semaine selon le CLEISS, seule source trouvée ; le Code du travail n’a pas pu être consulté."
+  ],
+  "open_questions_en": [
+    "Ceiling for family benefits, maternity and work accidents: the CNPS notice of January 2023 (Decree 2022-986) sets it at 75,000 F a month, while the CLEISS (as of 1 January 2025) and PwC (reviewed in September 2026) give 70,000 F. The simulator uses 75,000 F, the figure from the body that collects the contributions, and flags it.",
+    "Employer payroll taxes: 2.8% for a local employee and 12% for an expatriate, on gross pay without the 20% reduction, according to PwC alone; the budget law annex and the tax code couldn’t be downloaded. The simulator applies these rates and flags them.",
+    "Number of the ordinance that reformed the tax on salaries on 13 September 2023: 2023-719 according to Deloitte, 2023-718 according to PwC, 2023-179 according to Deel. The scale and RICF amounts are the same everywhere; the simulator cites the ordinance by its date.",
+    "Working week: 40 hours according to the CLEISS, the only source found; the Labour Code couldn’t be consulted."
+  ],
+  "sources": {
+    "ci-loidici-cgi-its": {
+      "title": "CGI, art. 119 bis et 120 (loidici)",
+      "title_en": "Tax code, art. 119 bis and 120 (loidici)",
+      "publisher": "loidici.biz",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-loidici-cgi-its.md"
+    },
+    "ci-pwc-its-2026": {
+      "title": "PwC, impôt sur le revenu",
+      "title_en": "PwC, personal income tax",
+      "publisher": "PwC",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-pwc-its-2026.md"
+    },
+    "ci-pwc-deductions-2026": {
+      "title": "PwC, déductions et RICF",
+      "title_en": "PwC, deductions and RICF",
+      "publisher": "PwC",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-pwc-deductions-2026.md"
+    },
+    "ci-pwc-other-taxes-2026": {
+      "title": "PwC, CNPS et taxes employeur",
+      "title_en": "PwC, CNPS and payroll taxes",
+      "publisher": "PwC",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-pwc-other-taxes-2026.md"
+    },
+    "ci-deel-its-reform-2024": {
+      "title": "Deel, réforme de l’ITS (2024)",
+      "title_en": "Deel, ITS reform (2024)",
+      "publisher": "Deel Local Payroll",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-deel-its-reform-2024.md"
+    },
+    "ci-cleiss-cotisations-2025": {
+      "title": "CLEISS, cotisations 2025",
+      "title_en": "CLEISS, contributions 2025",
+      "publisher": "CLEISS",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-cleiss-cotisations-2025.md"
+    },
+    "ci-cnps-communique-2023": {
+      "title": "CNPS, communiqué de janvier 2023",
+      "title_en": "CNPS, notice of January 2023",
+      "publisher": "CNPS",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-cnps-communique-2023.md"
+    },
+    "ci-servicepublic-cmu": {
+      "title": "Service public, cotisation CMU",
+      "title_en": "Public service portal, CMU contribution",
+      "publisher": "servicepublic.gouv.ci",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-servicepublic-cmu.md"
+    },
+    "ci-cm-2022-12-21-smig": {
+      "title": "Conseil des ministres du 21 décembre 2022",
+      "title_en": "Council of Ministers of 21 December 2022",
+      "publisher": "Gouvernement de Côte d’Ivoire",
+      "url": "https://github.com/GithAlchemist/monsalaire/blob/main/sources/text/ci-cm-2022-12-21-smig.md"
+    }
+  }
+}
