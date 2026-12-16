@@ -195,6 +195,15 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 1. Have a Togolese labour lawyer or payroll firm settle the reading of CCIT art. 40 (seniority).
 2. Other regimes: civil servants (CRT pension, INAM health), self-employed (21.5 % CNSS), informal economy (19.5 %).
 3. End-of-contract payments (CGI art. 21 and 22), mortgage interest deduction (art. 26-5).
+4a. Côte d'Ivoire, research started on 16 December 2026, nothing built yet. Found and readable: CNPS communiqué of
+   January 2023 (cnps.ci): contribution floor 75 000 F, pension ceiling 3 375 000 F, other branches capped at 75 000 F
+   (the CLEISS still says 70 000 F); SMIG 75 000 F from decree 2022-986 (cited by that communiqué); the 2025 fiscal
+   annex bill on dgbf.ci (art. 16: employer contributions kept at 2.8 % and 12 %, ITS base = gross pay since
+   ordinance 2023-719). Blocking: the ITS scale and the family reduction (RICF) of ordinance 2023-719 are not on a
+   reachable official site: dgi.gouv.ci and sgg.gouv.ci serve an expired TLS certificate, budget.gouv.ci stops at the
+   2023 fiscal annex, the Journal officiel copy on agp.africanlii.org answered 502. Still to find: the ordinance text
+   (JO n° 14 special of 17 October 2023), the CNPS rates decree, the CMU decree (2014-26) and contribution, the 2026
+   fiscal annex, the Labour Code (law 2015-532) and the overtime decree.
 4. Next country: Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
    already has the shapes they need). Then the country comparison with a purchasing-power correction (World Bank PPP
    conversion factors).
