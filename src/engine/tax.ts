@@ -25,12 +25,21 @@ export const roundTax = (tax: number, r: Rounding) =>
   r.tax_mode === 'down' ? Math.floor(tax / r.tax_step) * r.tax_step : Math.round(tax / r.tax_step) * r.tax_step;
 
 /** Number of parts of a household, for the family quotient or a reduction by parts. */
-export function partsOf(p: Parts, marital: MaritalStatus = 'single', children = 0): number {
-  const base =
-    marital === 'married' ? p.married : marital === 'widowed' ? (p.widowed ?? p.single) : marital === 'divorced' ? (p.divorced ?? p.single) : p.single;
+export function partsOf(p: Parts, marital: MaritalStatus = 'single', children = 0, spouseWithoutIncome = false): number {
   const kids = Math.min(Math.max(0, Math.floor(children)), p.max_children ?? Infinity);
+  const base =
+    marital === 'married'
+      ? p.married
+      : marital === 'widowed'
+        ? kids > 0 && p.widowed_with_children !== undefined
+          ? p.widowed_with_children
+          : (p.widowed ?? p.single)
+        : marital === 'divorced'
+          ? (p.divorced ?? p.single)
+          : p.single;
   const extra = marital !== 'married' && kids > 0 ? (p.single_parent_extra ?? 0) : 0;
-  return Math.min(base + kids * p.per_child + extra, p.max);
+  const spouse = marital === 'married' && spouseWithoutIncome ? (p.spouse_without_income ?? 0) : 0;
+  return Math.min(base + kids * p.per_child + extra + spouse, p.max);
 }
 
 export interface PeriodTaxInput {

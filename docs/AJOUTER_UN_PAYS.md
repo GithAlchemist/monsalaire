@@ -1,6 +1,7 @@
 # Ajouter un pays à monsalaire
 
-Méthode suivie pour le Bénin puis le Gabon (13/12/2026), à reprendre telle quelle pour le Sénégal et la Côte d'Ivoire.
+Méthode suivie pour le Bénin, le Gabon (13/12/2026) et le Sénégal (16/12/2026), à reprendre telle quelle pour la Côte
+d'Ivoire.
 Un pays ouvre quand son cœur repose sur des textes officiels : cotisations salarié et employeur, assiette et barème
 de l'impôt sur salaire, SMIG, durée du travail. Le reste peut être publié avec `status: "to_verify"`, affiché comme
 tel, avec sa question ouverte. Un taux trouvé dans un seul guide non sourcé n'est jamais une règle.
@@ -69,6 +70,12 @@ Formes que le moteur sait déjà calculer (testées dans `src/engine/shapes.test
 | Taxe patronale plafonnée (FNH, CFP du Gabon) | `ceiling` sur la taxe ; une taxe à un seul taux n'est pas proposée dans les réglages |
 | Revenu minimum distinct du SMIG (RMM du Gabon) | `minimum_wage.income_minimum` (une alerte) |
 | Pas de majoration d'heures supplémentaires dans les textes | `overtime.rates: []` : la section est masquée, les heures se saisissent en prime |
+| Régime perçu seulement sur la part du salaire au-delà d'un seuil (retraite complémentaire IPRES du Sénégal) | `charged_above` sur le régime, avec `explain_not_charged` |
+| Demi-part du conjoint sans revenus (Sénégal) | `parts.spouse_without_income` ; le champ « Conjoint sans revenus » s'affiche pour un marié |
+| Veuf avec enfants compté comme un marié (Sénégal) | `parts.widowed_with_children` |
+| Taxe forfaitaire due aussi pour le conjoint sans revenus (TRIMF) | `spouse_without_income: true` sur la taxe de `flat_taxes` |
+| Prime hors cotisations mais imposable, avec sa propre explication (indemnité de transport) | `subject: ["tax"]` et `explain` sur l'élément de paie |
+| SMIG comparé à une partie seulement de la paie (sans heures sup ni frais) | une base dédiée (`smig`) dans le `subject` des éléments qui comptent, et `minimum_wage.compare_base: "smig"` |
 
 Si un pays demande une forme nouvelle, l'ajouter au moteur de façon générale (jamais `if (country === ...)`), avec
 un test dans `shapes.test.ts`, et relancer l'instantané du Togo : il ne doit jamais changer.
@@ -97,6 +104,21 @@ un test dans `shapes.test.ts`, et relancer l'instantané du Togo : il ne doit ja
 - **PDF** : intercepter le téléchargement en remplaçant `HTMLAnchorElement.prototype.dispatchEvent` et
   `URL.createObjectURL` dans la page, puis lire le blob (`%PDF`, taille, lien `/URI`). Le tester avec une fenêtre de
   1440 px : plus étroite, la capture coupe la colonne Employeur (défaut connu, commun à tous les pays).
+
+### Ce que le Sénégal a appris, pour la Côte d'Ivoire
+
+- **Nouveaux codes** : le Sénégal a remplacé son Code du travail et son Code de la sécurité sociale en septembre 2026
+  (lois 2026-18 et 2026-19). Chercher d'abord au Journal officiel de l'année en cours avant de citer un vieux code.
+- **Sites** : vie-publique.sn sert les Journaux officiels en PDF (`/docs/<uuid>/JO-....pdf`, lien dans la page
+  `/documents/<n>/...`), archives.sn aussi (`/api/fichiers/<uuid>?download=1`) ; la DGID publie le CGI annoté
+  (`dgid.sn/storage/docs/CGI-2025.pdf`). Les noms ipres.sn et secusociale.sn ne se résolvaient pas.
+- **OCR hors macOS** : `build_library.py` passe par tesseract (français) quand swiftc manque. Sur Linux :
+  `apt-get install tesseract-ocr tesseract-ocr-fra`.
+- **Réduction par parts** : utilisée pour la première fois par un vrai pays (CGI sénégalais art. 174), calcul relu sur
+  le texte : taux appliqué à l'impôt du barème, borné par un minimum et un maximum, jamais plus que l'impôt.
+- **Revue de code** : elle a trouvé quatre écarts avec les textes cités (assiette du régime complémentaire, plancher
+  SMIG de la CSS, indemnité de transport hors cotisations, base du SMIG). Relire chaque note de bas de page de la
+  source, pas seulement le tableau des taux.
 
 ## 3. Le moteur et les tests
 

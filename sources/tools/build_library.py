@@ -4,20 +4,23 @@ Build the legal library: download each source listed in sources/sources.json (wh
 and write a full Markdown transcription in sources/text/<id>.md, page by page.
 
 Text PDFs are transcribed with pdftotext (poppler). Scanned PDFs are read with the macOS Vision OCR tool in
-tools/ocr.swift (compiled on first use). Official web pages (method "html") are kept as the HTML that was served,
-in originals/<id>.html, and transcribed as one page of text. Transcriptions are faithful to the document: no
-rewording, page breaks kept, so a rule can cite "page N" and anyone can check it against the original.
+tools/ocr.swift (compiled on first use), or with tesseract (French) where swiftc is not available (Linux).
+Official web pages (method "html") are kept as the HTML that was served, in originals/<id>.html, and transcribed as
+one page of text. Transcriptions are faithful to the document: no rewording, page breaks kept, so a rule can cite
+"page N" and anyone can check it against the original.
 
 Each entry of sources.json carries a "country" (ISO code, e.g. TG, BJ): the site shows a country's texts only.
 
 Usage: python3 sources/tools/build_library.py [--force] [id ...]
-Requires: curl, poppler (pdftotext, pdftoppm, pdfinfo); swiftc on macOS for scanned documents.
+Requires: curl, poppler (pdftotext, pdftoppm, pdfinfo); swiftc on macOS, or tesseract with French data, for
+scanned documents.
 """
 import hashlib
 import html
 import json
 import re
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -55,7 +58,16 @@ def text_pages(pdf: pathlib.Path, n: int) -> list[str]:
     return out
 
 
+def ocr_engine() -> str:
+    """macOS Vision when swiftc is there (or the tool is already built), tesseract otherwise."""
+    return "vision" if OCR_BIN.exists() or shutil.which("swiftc") else "tesseract"
+
+
 def ocr_pages(pdf: pathlib.Path) -> list[str]:
+    if ocr_engine() == "tesseract":
+        with tempfile.TemporaryDirectory() as tmp:
+            sh("pdftoppm", "-r", "200", "-png", str(pdf), f"{tmp}/p")
+            return [sh("tesseract", str(img), "-", "-l", "fra") for img in sorted(pathlib.Path(tmp).glob("p-*.png"))]
     if not OCR_BIN.exists():
         sh("swiftc", "-O", str(TOOLS / "ocr.swift"), "-o", str(OCR_BIN))
     with tempfile.TemporaryDirectory() as tmp:
@@ -99,7 +111,7 @@ def build(src: dict, force: bool) -> dict:
         return {"sha256": digest, "pages": n}
     body = html_pages(pdf) if ext == "html" else ocr_pages(pdf) if src["method"] == "ocr" else text_pages(pdf, n)
     method = {
-        "ocr": "OCR (macOS Vision), check figures against the original page",
+        "ocr": f"OCR ({'macOS Vision' if ocr_engine() == 'vision' else 'tesseract, French'}), check figures against the original page",
         "html": "visible text of the web page as served on the download date (scripts and styles left out)",
     }.get(src["method"], "text layer of the PDF (pdftotext)")
     head = [

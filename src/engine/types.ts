@@ -40,6 +40,8 @@ export interface PayItemRule {
   cash: boolean;
   hint?: string;
   hint_en?: string;
+  /** Explanation of the line when it differs from the general one of its kind (an allowance taxed but not subject to contributions). */
+  explain?: Text;
 }
 
 export interface RateLine {
@@ -92,6 +94,10 @@ export interface ContributionScheme {
   lines: ContributionLine[];
   /** No contribution at all, employee or employer, when the scheme's base is at or below this amount (Gabon's CNAMGS: the SMIG). */
   exempt_at_or_below?: number | 'minimum_wage';
+  /** The scheme is charged only on the part of its base above this amount, within the ceiling (Senegal's IPRES complementary scheme, between the general scheme's ceiling and its own). */
+  charged_above?: number;
+  /** Explanation of the lines when the base is not above `charged_above`. */
+  explain_not_charged?: Text;
   /** Explanation of the lines when the salary is exempt. */
   explain_exempt?: Text;
   ref_exempt?: Ref;
@@ -240,6 +246,10 @@ export interface Parts {
   max_children?: number;
   /** Extra half-part for a single parent with children, when the law grants one. */
   single_parent_extra?: number;
+  /** Parts of a widowed person with at least one child, when the law counts them as for a married person (Senegal). */
+  widowed_with_children?: number;
+  /** Extra parts for a married person whose spouse has no income (Senegal: half a part). */
+  spouse_without_income?: number;
   max: number;
 }
 
@@ -260,6 +270,8 @@ export interface FlatTax {
   /** Period of the bracket bounds and amounts. */
   period: 'monthly' | 'annual';
   brackets: { up_to: number | null; amount: number }[];
+  /** Also due for a spouse without income: the amount is counted twice for a married person whose spouse has none (Senegal's TRIMF). */
+  spouse_without_income?: boolean;
   explain: Text;
   ref: Ref;
 }

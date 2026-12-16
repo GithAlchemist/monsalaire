@@ -200,3 +200,47 @@ describe('wage taxes and exempt statuses', () => {
     expect(s.taxSteps.find((x) => x.label === 'Taxe')?.amount ?? 0).toBe(0);
   });
 });
+
+describe('shapes added for Senegal', () => {
+  it('charges a scheme only on the part of its base above a threshold, within its ceiling', () => {
+    const r = fake((r) => {
+      const sc = structuredClone(r.contributions[0]);
+      sc.id = 'top';
+      sc.ceiling = 900_000;
+      sc.charged_above = 300_000;
+      sc.explain_not_charged = { fr: 'Rien sous {threshold}', en: 'Nothing below {threshold}' };
+      sc.lines = [{ id: 'top_line', label: 'Complémentaire', label_en: 'Top-up', employee_rate: 0.02, employer_rate: 0.03, explain: { fr: 'x', en: 'x' } }];
+      r.contributions.push(sc);
+    });
+    const at = pay(r, 300_000).lines.find((l) => l.id === 'top_line')!;
+    expect(at.employee).toBe(0);
+    expect(at.employer).toBe(0);
+    expect(at.explain).toMatch(/Rien sous 300.000 F/);
+    const above = pay(r, 1_000_000).lines.find((l) => l.id === 'top_line')!;
+    // (900 000 - 300 000) = 600 000 x 2 % and 3 %
+    expect(above.base).toBe(600_000);
+    expect(above.employee).toBe(12_000);
+    expect(above.employer).toBe(18_000);
+  });
+
+  it('counts a widowed parent as married and adds a part for a spouse without income', () => {
+    const p = { single: 1, married: 1.5, widowed: 1, widowed_with_children: 1.5, per_child: 0.5, spouse_without_income: 0.5, max: 5 };
+    expect(partsOf(p, 'widowed', 0)).toBe(1);
+    expect(partsOf(p, 'widowed', 2)).toBe(2.5);
+    expect(partsOf(p, 'married', 2, true)).toBe(3);
+    expect(partsOf(p, 'divorced', 2, true)).toBe(2);
+  });
+
+  it('counts a flat tax twice for a married person whose spouse has no income', () => {
+    const r = fake((r) => {
+      r.income_tax.flat_taxes = [
+        { id: 'ft', label: 'Forfait', label_en: 'Flat', period: 'monthly', spouse_without_income: true, brackets: [{ up_to: null, amount: 500 }], explain: { fr: 'x', en: 'x' }, ref: r.income_tax.ref },
+      ];
+    });
+    const ft = (extra: Partial<PayInput>) => pay(r, 200_000, extra).lines.find((l) => l.id === 'ft')!.employee;
+    expect(ft({})).toBe(500);
+    expect(ft({ maritalStatus: 'married', spouses: 0 })).toBe(500);
+    expect(ft({ maritalStatus: 'married', spouses: 1 })).toBe(1000);
+    expect(ft({ maritalStatus: 'single', spouses: 1 })).toBe(500);
+  });
+});

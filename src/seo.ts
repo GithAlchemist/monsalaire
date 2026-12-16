@@ -147,6 +147,42 @@ export const COUNTRY_META: Record<string, Record<Lang, Partial<Record<Page, Meta
       },
     },
   },
+  SN: {
+    fr: {
+      home: {
+        title: 'monsalaire · calcul du salaire net au Sénégal (IR, TRIMF, IPRES, CSS)',
+        description:
+          'Simulateur gratuit de bulletin de paie au Sénégal : du brut au net, impôt sur le revenu, TRIMF, IPRES, CSS et coût employeur calculés sous vos yeux. Chaque ligne cite l’article et la page du texte officiel.',
+      },
+      understand: {
+        title: 'Comprendre le calcul du salaire au Sénégal · monsalaire',
+        description:
+          'Comment passe-t-on du brut au net au Sénégal ? Cotisations IPRES et CSS, abattement de 30 %, barème de l’IR, réduction pour charges de famille, TRIMF et CFCE, expliqués pas à pas avec un exemple chiffré.',
+      },
+      sources: {
+        title: 'Les textes officiels de la paie au Sénégal · monsalaire',
+        description:
+          'Code général des impôts, lois de finances 2025 et 2026, Code du travail et Code de la sécurité sociale de 2026, décret sur le SMIG : les textes archivés et la page où se trouve chaque règle.',
+      },
+    },
+    en: {
+      home: {
+        title: 'monsalaire · Senegal net salary calculator (IR, TRIMF, IPRES, CSS)',
+        description:
+          'Free payslip calculator for Senegal: gross to net pay, income tax, TRIMF, IPRES, CSS and employer cost, worked out as you type. Every line cites the article and page of the official text.',
+      },
+      understand: {
+        title: 'How pay is calculated in Senegal · monsalaire',
+        description:
+          'How does gross pay become net pay in Senegal? IPRES and CSS contributions, the 30% allowance, income tax brackets, the family reduction, TRIMF and CFCE, explained step by step with a worked example.',
+      },
+      sources: {
+        title: 'Official texts behind payroll in Senegal · monsalaire',
+        description:
+          'Tax code, 2025 and 2026 finance laws, the 2026 labour and social security codes, minimum wage decree: the texts, archived, and the page where each rule is found.',
+      },
+    },
+  },
 };
 
 /** Title and description of a page: the country's own for its country pages, the site's for the others (and Togo). */

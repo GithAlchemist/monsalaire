@@ -43,7 +43,8 @@ function keyFigures(r: Rules): string {
     const floor = sc.floor === 'minimum_wage' ? ', never below the minimum wage' : '';
     const exempt = sc.exempt_at_or_below === 'minimum_wage' ? ', nothing due on pay at or below the minimum wage' : sc.exempt_at_or_below ? `, nothing due on pay up to ${f(sc.exempt_at_or_below)}` : '';
     const cap = sc.ceiling === null ? ', no ceiling' : `, up to ${f(sc.ceiling)} a month`;
-    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${er.join(', ') || 'none'}${floor}${cap}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : ''}.`);
+    const above = sc.charged_above !== undefined ? `, due only when pay is above ${f(sc.charged_above)} a month` : '';
+    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${er.join(', ') || 'none'}${floor}${cap}${above}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : ''}.`);
   }
   for (const et of r.employer_taxes)
     lines.push(`- ${et.label_en ?? et.label}: ${et.options.filter((o) => o.rate).map((o) => `${pct(o.rate)} (${o.hint?.en ?? o.label.en})`).join(', ')}, paid by the employer${et.ceiling ? ` on pay up to ${f(et.ceiling)} a month` : ''}${cite(et.ref)}.`);
@@ -69,6 +70,21 @@ function keyFigures(r: Rules): string {
       `- Family quotient: taxable income is divided into parts (${p.single} single, ${p.married} married, ${p.per_child} per child${p.max_children ? `, ${p.max_children} children at most` : ''}${p.single_parent_extra ? `, ${p.single_parent_extra} more for a single parent` : ''}), the brackets apply to one part and the tax is multiplied by the parts${cite(it.family.ref)}.`,
     );
   }
+  if (it.family.method === 'reduction') {
+    const fam = it.family;
+    const p = fam.parts;
+    const rows = fam.table
+      .filter((row) => row.rate || row.amount)
+      .map((row) => (row.amount !== undefined ? `${row.parts} parts: ${f(row.amount)} a month` : `${row.parts} parts: ${pct(row.rate ?? 0)}${row.min !== undefined ? `, at least ${f(row.min)}` : ''}${row.max !== undefined ? `, at most ${f(row.max)}` : ''}`))
+      .join('; ');
+    lines.push(
+      `- Family reduction: the tax from the brackets is reduced according to the number of parts (${p.single} single, ${p.married} married, ${p.per_child} per child${p.spouse_without_income ? `, ${p.spouse_without_income} more for a spouse with no income` : ''}, ${p.max} at most): ${rows}${cite(fam.ref)}.`,
+    );
+  }
+  for (const ft of it.flat_taxes)
+    lines.push(
+      `- ${ft.label_en ?? ft.label}: a fixed ${ft.period === 'annual' ? 'yearly' : 'monthly'} amount by band of gross pay, from ${f(ft.brackets[0].amount)} to ${f(ft.brackets[ft.brackets.length - 1].amount)}${ft.spouse_without_income ? ', also due for a spouse with no income' : ''}${cite(ft.ref)}.`,
+    );
   for (const lv of it.levies) lines.push(`- ${lv.label_en ?? lv.label}: ${f(lv.amount)}${cite(lv.ref)}.`);
   return lines.join('\n');
 }
