@@ -26,6 +26,17 @@ describe('compareCountries', () => {
     }
   });
 
+  it('breaks the totals down into lines that add up to them', () => {
+    const sum = (ls: { amount: number }[]) => ls.reduce((a, l) => a + l.amount, 0);
+    for (const c of [defaultCompare(), { mode: 'gross', amount: 2000000, family: 'married', children: 3 } as CompareState]) {
+      for (const r of compareCountries(c, DATE)) {
+        expect(sum(r.contributionLines)).toBe(r.contributions);
+        expect(sum(r.taxLines)).toBe(r.taxes);
+        expect(r.gross + sum(r.employerLines)).toBe(r.employerCost);
+      }
+    }
+  });
+
   it('finds, in net to gross, the gross that pays at least the net typed in every country', () => {
     const c: CompareState = { mode: 'net', amount: 400000, family: 'single', children: 0 };
     for (const r of compareCountries(c, DATE)) {
