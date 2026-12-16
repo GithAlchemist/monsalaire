@@ -134,6 +134,58 @@ function ShareMenu({ share }: { share: ShareInfo }) {
   );
 }
 
+/**
+ * Phones and tablets: the pages sit behind a menu button at the top left instead of a row of links. The menu also
+ * carries the theme and the source code, whose buttons have no room in the header on a phone.
+ */
+function PageMenu({ nav, theme, nextTheme, themeLabel }: { nav: { to: Page; label: string }[]; theme: Theme; nextTheme: () => void; themeLabel: string }) {
+  const { t, page } = useRoute();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [open]);
+  const pages: { to: Page; label: string }[] = [...nav, { to: 'contact', label: t('Contact', 'Contact') }];
+  return (
+    <div className="page-menu" ref={box}>
+      <button type="button" className="btn icon" aria-expanded={open} aria-controls="page-menu" onClick={() => setOpen(!open)} aria-label={open ? t('Fermer le menu', 'Close the menu') : t('Menu', 'Menu')}>
+        {open ? <Icon.x /> : <Icon.menu />}
+      </button>
+      {open && (
+        <nav id="page-menu" className="page-pop" aria-label={t('Pages', 'Pages')}>
+          {pages.map((n) => (
+            <Link key={n.to} to={n.to} aria-current={page === n.to ? 'page' : undefined} onClick={() => setOpen(false)}>
+              {n.label}
+            </Link>
+          ))}
+          <div className="page-pop-foot">
+            <button type="button" onClick={nextTheme} title={themeLabel}>
+              {theme === 'light' ? <Icon.sun /> : theme === 'dark' ? <Icon.moon /> : <Icon.auto />}
+              <span>{themeLabel}</span>
+            </button>
+            <a href={REPO} target="_blank" rel="noreferrer">
+              <Icon.github />
+              <span>{t('Code source', 'Source code')}</span>
+            </a>
+          </div>
+        </nav>
+      )}
+    </div>
+  );
+}
+
 export function Header({ share }: { share?: ShareInfo }) {
   const { t, page } = useRoute();
   const [theme, setTheme] = useTheme();
@@ -172,6 +224,7 @@ export function Header({ share }: { share?: ShareInfo }) {
           ))}
         </nav>
         <div className="h-start">
+          <PageMenu nav={nav} theme={theme} nextTheme={() => setTheme(next[theme])} themeLabel={label[theme]} />
           {share && <ShareMenu share={share} />}
         </div>
         <div className="header-actions">
@@ -185,13 +238,6 @@ export function Header({ share }: { share?: ShareInfo }) {
           </a>
         </div>
       </div>
-      <nav className="subnav wrap" aria-label={t('Pages', 'Pages')}>
-        {nav.map((n) => (
-          <Link key={n.to} to={n.to} aria-current={page === n.to ? 'page' : undefined}>
-            {n.label}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }

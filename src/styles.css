@@ -291,44 +291,91 @@ a {
 .nav a[aria-current='page'] {
   font-weight: 600;
 }
-.subnav {
+/* Below 980 px the page links move into a menu at the top left (PageMenu in src/components/Chrome.tsx). */
+.page-menu {
   display: none;
+  position: relative;
 }
 @media (max-width: 980px) {
-  .subnav {
-    display: flex;
-    gap: 4px;
-    padding-bottom: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .page-menu {
+    display: block;
   }
-  .subnav a {
-    flex: none;
-    font-size: 13.5px;
-    font-weight: 550;
-    color: var(--ink-2);
-    text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .subnav a[aria-current='page'] {
-    background: var(--ink);
-    color: var(--canvas);
-    border-color: var(--ink);
+  .h-start {
+    gap: 6px;
   }
 }
-/* Four pages must fit on a 360 to 400 px phone without scrolling. */
-@media (max-width: 420px) {
-  .subnav {
-    gap: 3px;
+@media (max-width: 980px) and (min-width: 761px) {
+  .header-in {
+    grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'start brand by nav end';
   }
-  .subnav a {
-    flex: 1 1 auto;
-    text-align: center;
-    font-size: 12.5px;
-    padding: 6px 7px;
+}
+.page-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -18px rgba(10, 30, 20, 0.35);
+  display: grid;
+  gap: 2px;
+}
+.page-pop a,
+.page-pop button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.page-pop a:hover,
+.page-pop button:hover {
+  background: var(--canvas-2);
+}
+.page-pop a[aria-current='page'] {
+  background: var(--canvas-2);
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+.page-pop-foot {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.page-pop-foot a,
+.page-pop-foot button {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.page-pop-foot svg {
+  flex: none;
+  color: var(--ink-3);
+}
+@media (max-width: 760px) {
+  .page-pop {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
   }
 }
 .lang-btn {
