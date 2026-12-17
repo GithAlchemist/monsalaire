@@ -22,5 +22,7 @@ export function formats(lang: Lang) {
   return {
     pct: (r: number) => `${(r * 100).toLocaleString(loc, { maximumFractionDigits: 2 })}${lang === 'en' ? '' : ' '}%`,
     fcfa: (n: number) => `${Math.round(n).toLocaleString(loc)} F`,
+    /** A plain number with its decimals: 173,33 in French, 173.33 in English. */
+    num: (n: number) => n.toLocaleString(loc, { maximumFractionDigits: 2 }),
   };
 }

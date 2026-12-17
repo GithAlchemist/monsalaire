@@ -899,6 +899,73 @@
     "pages": 2
   },
   {
+    "id": "sn-decision-792-2023",
+    "country": "SN",
+    "topic": "labour",
+    "title": "Décision n° 00000792/MTDSRI/DGTSS/DRTOP/DNRP du 23 juin 2023 de la commission mixte paritaire portant revalorisation des salaires catégoriels et de la prime de transport",
+    "publisher": "Ministère du Travail, du Dialogue social et des Relations avec les Institutions, Direction générale du Travail et de la Sécurité sociale (scan reproduit dans le Recueil des conventions collectives applicables au Sénégal, tome 3, pages 371 et 372)",
+    "date": "2023-06-23",
+    "download_url": "https://kof-experts.sn/wp-content/uploads/2025/04/T-O-M-E-3_Convventions-collectives-du-Senegal_de-2012_a_2024-1.pdf",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://dgtss.gouv.sn",
+    "method": "ocr",
+    "download_note": "The decision itself, signed by the employers' and workers' organisations and the Director General of Labour, is reproduced as a scan in the third volume of the collection of collective agreements compiled with the DGTSS (technical review by its Director General) and posted by Kof Experts. Only its two pages (PDF pages 356 and 357 of the 377-page volume) are kept here. The volume's 2023 pay scales are sector scales (banks, bakeries, insurance, private security...), not an interprofessional grid.",
+    "used_for": [
+      "Transport allowance fixed at 26,000 F a month (art. 2), from 1 July 2023 (art. 3)",
+      "Category wages raised by 10 % (1st to 4th category), 8 % (5th to AM2) and 5 % (AM3 and above) from 1 July 2023 (art. 1)"
+    ],
+    "short_fr": "Décision n° 792 (transport, 2023)",
+    "use_fr": "Prime de transport 26 000 F",
+    "short_en": "Decision 792 (transport, 2023)",
+    "use_en": "Transport allowance 26,000 F",
+    "sha256": "58b83f4ee1848640a17a36c61af9f6c7078bf6912402ed5894660ad1c4fefe3c",
+    "pages": 2
+  },
+  {
+    "id": "sn-plf-2027",
+    "country": "SN",
+    "topic": "tax",
+    "title": "Projet de loi de finances pour l'année 2027 (mis en vigueur par le décret n° 2026-2809 du 14 décembre 2026)",
+    "publisher": "Ministère des Finances et du Budget, publié par vie-publique.sn",
+    "date": "2026-10-13",
+    "download_url": "https://www.vie-publique.sn/docs/8ff2ab7d-c73b-43d4-8843-c6ff36ec8906/projet-loi-finances-2027-senegal.pdf",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://www.vie-publique.sn",
+    "method": "text",
+    "download_note": "The National Assembly rejected the bill on 18 November 2026; the President put it into force by decree n° 2026-2809 of 14 December 2026 (press). Its articles authorise revenue and spending; none amends the tax code, so the income tax on salaries, the TRIMF and the CFCE are unchanged for 2027. The new tax code announced by the government was not yet adopted. Date: that of the PDF published by the government (13 October 2026).",
+    "used_for": [
+      "Check: the 2027 finance law does not amend the tax code (no measure on the income tax on wages, the TRIMF or the CFCE)"
+    ],
+    "short_fr": "Loi de finances 2027 (projet)",
+    "use_fr": "Aucun changement de l’IR en 2027",
+    "short_en": "2027 finance law (bill)",
+    "use_en": "No change to income tax in 2027",
+    "sha256": "33a1f4d3854a4de1d31b982cb229550b8b55987e6413a098f46a7d739e65df24",
+    "pages": 113
+  },
+  {
+    "id": "sn-lfr-2026-rapport",
+    "country": "SN",
+    "topic": "tax",
+    "title": "Rapport de la commission des finances sur le projet de loi n° 40/2026 portant loi de finances rectificative pour l'année 2026 (mis en vigueur par le décret n° 2026-2416 du 19 novembre 2026)",
+    "publisher": "Assemblée nationale du Sénégal, publié par vie-publique.sn",
+    "date": "2026-10-23",
+    "download_url": "https://www.vie-publique.sn/docs/6ad65351-baec-42ff-bf84-a21cb92c4f3f/projet-loi-40-2026-lfr-loi-finances-rectificative-2026.pdf",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://www.vie-publique.sn",
+    "method": "text",
+    "download_note": "The Assembly rejected the bill on 3 November 2026; decree n° 2026-2416 of 19 November 2026 put bill n° 40/2026 into force (vie-publique.sn, whose page does not serve the decree's PDF). The committee report lists the bill's tax measures: transfer taxes removed, minimum flat tax set at 0.5 % of turnover, solidarity contribution on turnover. None touches wages.",
+    "used_for": [
+      "Check: the 2026 amending finance law has no measure on the income tax on wages, the TRIMF or the CFCE"
+    ],
+    "short_fr": "LFR 2026 (rapport de commission)",
+    "use_fr": "Aucune mesure sur les salaires",
+    "short_en": "2026 amending finance law (report)",
+    "use_en": "No measure on wages",
+    "sha256": "5f26bb8faad34e9c0abc781d980b584e3dacef1c3a51c79b60af727cf7aae826",
+    "pages": 26
+  },
+  {
     "id": "sn-senego-prime-transport-2023",
     "country": "SN",
     "topic": "labour",

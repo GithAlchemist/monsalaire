@@ -119,7 +119,7 @@ function employeeContribution(sc: ContributionScheme, b: number, rules: Rules): 
 export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr'): Payslip {
   const en = lang === 'en';
   const tr = (fr: string, e: string) => (en ? e : fr);
-  const { pct, fcfa } = formats(lang);
+  const { pct, fcfa, num } = formats(lang);
   const say = (t: Parameters<typeof pick>[0], vars?: Record<string, string | number>) => fill(pick(t, lang), vars);
   const text = (key: string, vars?: Record<string, string | number>) => say(rules.texts[key], vars);
 
@@ -190,9 +190,10 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       employer: 0,
       explain: say(rules.overtime.explain, {
         label: labelOf(ot, lang),
-        hours,
+        hours: num(hours),
         hourly: fcfa(hourlyRate),
         with: withItems ? say(rules.overtime.with_items) : '',
+        // Kept as a raw number: the Togo snapshot records it so ("173.33 h" in French); see docs/STATUS.md.
         monthly_hours: wt.monthly_hours,
         pct: Math.round(ot.rate * 100),
       }),

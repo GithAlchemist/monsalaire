@@ -5,8 +5,8 @@
   "valid_from": "2026-01-01",
   "valid_to": null,
   "status": "in_force",
-  "verified_on": "2026-12-16",
-  "notes": "Private-sector employees under the general regime (IPRES pensions, CSS family benefits and work accidents, income tax and TRIMF on wages, CFCE paid by the employer). Amounts in francs CFA of West Africa (XOF, BCEAO). The tax rules come from the DGID's January 2025 tax code, checked against the 2025 amending law, the 2026 finance law and the 2026 amending finance bill (none of them touches wages). The IPRES and CSS rates and ceilings rest on the CLEISS publication because the decrees and orders that set them were not found online, so they are marked to_verify. Health insurance (IPM) is not modelled: each provident institution sets its own rate.",
+  "verified_on": "2026-12-17",
+  "notes": "Private-sector employees under the general regime (IPRES pensions, CSS family benefits and work accidents, income tax and TRIMF on wages, CFCE paid by the employer). Amounts in francs CFA of West Africa (XOF, BCEAO). The tax rules come from the DGID's January 2025 tax code, checked against the 2025 amending law, the 2026 finance law, the 2026 amending finance law and the 2027 finance law, both put into force by decree (none of them touches wages). The IPRES and CSS rates and ceilings rest on the CLEISS publication because the decrees and orders that set them were not found online, so they are marked corroborated where several sources agree, to_verify where they don't. Health insurance (IPM) is not modelled: each provident institution sets its own rate.",
   "minimum_wage": {
     "smig_monthly": 64223,
     "smig_hourly": 370.526,
@@ -675,17 +675,17 @@
       ],
       "cash": true,
       "exempt_monthly": 26000,
-      "status": "corroborated",
+      "status": "verified",
       "ref": {
-        "source": "sn-senego-prime-transport-2023",
-        "article": "page",
+        "source": "sn-decision-792-2023",
+        "article": "art. 2 et 3",
         "page": 1
       },
       "hint": "Due à tout salarié : 26 000 F par mois depuis juillet 2023, ni imposés ni cotisés ; le surplus est du salaire",
       "hint_en": "Owed to every employee: 26,000 F a month since July 2023, neither taxed nor subject to contributions; anything above is pay",
       "explain_exempt": {
-        "fr": "Indemnité de transport due à tout salarié, fixée par les partenaires sociaux et étendue par arrêté (convention collective, art. 56) : 20 800 F depuis 2016, {amount} par mois depuis le 1er juillet 2023 selon la presse. Comme remboursement de frais (arrêté n° 11719 de 2009), elle n’est ni imposée ni soumise aux cotisations dans cette limite.",
-        "en": "A transport allowance owed to every employee, set by the social partners and extended by order (collective agreement, art. 56): 20,800 F from 2016, {amount} a month since 1 July 2023 according to the press. As a refund of expenses (order 11719 of 2009), it is neither taxed nor subject to contributions up to that amount."
+        "fr": "Indemnité de transport due à tout salarié, fixée par la commission mixte paritaire (convention collective, art. 56) : {amount} par mois depuis le 1er juillet 2023 (décision n° 792 du 23 juin 2023). Remboursement de frais (arrêté n° 11719 de 2009, CGI art. 167), elle n’est ni imposée ni soumise aux cotisations dans cette limite.",
+        "en": "A transport allowance owed to every employee, set by the joint committee (collective agreement, art. 56): {amount} a month since 1 July 2023 (decision 792 of 23 June 2023). As a refund of expenses (order 11719 of 2009, tax code art. 167), it is neither taxed nor subject to contributions up to that amount."
       },
       "explain": {
         "fr": "Part de l’indemnité de transport au-delà de {amount} par mois : traitée comme du salaire, soumise à l’IR et aux cotisations.",
@@ -993,24 +993,19 @@
         "en": "Transport allowance"
       },
       "value": {
-        "fr": "26 000 F par mois depuis le 1er juillet 2023 (20 800 F depuis 2016), ni imposée ni cotisée dans cette limite",
-        "en": "26,000 F a month since 1 July 2023 (20,800 F from 2016), neither taxed nor subject to contributions up to that amount"
+        "fr": "26 000 F par mois depuis le 1er juillet 2023 (décision n° 792 de la commission mixte paritaire), ni imposée ni cotisée dans cette limite (arrêté n° 11719 de 2009)",
+        "en": "26,000 F a month since 1 July 2023 (joint committee decision 792), neither taxed nor subject to contributions up to that amount (order 11719 of 2009)"
       },
       "ref": {
-        "source": "sn-dgtss-prime-transport-2016",
-        "article": "arrêté d’extension",
+        "source": "sn-decision-792-2023",
+        "article": "art. 2 et 3",
         "page": 1
       },
       "also": [
         {
-          "source": "sn-senego-prime-transport-2023",
-          "article": "page",
-          "page": 1
-        },
-        {
-          "source": "sn-sud-quotidien-salaires-2023",
-          "article": "page",
-          "page": 1
+          "source": "sn-cgi-2025",
+          "article": "art. 167, arrêté 11719",
+          "page": 78
         },
         {
           "source": "sn-ccni-2019",
@@ -1018,12 +1013,17 @@
           "page": 14
         },
         {
-          "source": "sn-cgi-2025",
-          "article": "art. 167, arrêté 11719",
-          "page": 78
+          "source": "sn-dgtss-prime-transport-2016",
+          "article": "arrêté d’extension",
+          "page": 1
+        },
+        {
+          "source": "sn-senego-prime-transport-2023",
+          "article": "page",
+          "page": 1
         }
       ],
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "what": {
@@ -1089,8 +1089,8 @@
         "en": "IPRES, complementary scheme"
       },
       "value": {
-        "fr": "2,4 % salarié, 3,6 % employeur, sur la part du salaire comprise entre 432 000 F et 1 296 000 F (CLEISS, calculmonsalaire.com) ; d’autres guides l’appliquent aux seuls cadres, sur tout le salaire",
-        "en": "2.4% employee, 3.6% employer, on the part of pay between 432,000 F and 1,296,000 F (CLEISS, calculmonsalaire.com); other guides apply it to managers only, on the whole salary"
+        "fr": "2,4 % salarié, 3,6 % employeur. Deux lectures : sur la part du salaire comprise entre 432 000 et 1 296 000 F, pour tout salarié (CLEISS, calculmonsalaire.com, qui cite l’art. 243 du Code de 2026), ce que le simulateur applique ; ou dès le premier franc jusqu’à 1 296 000 F, pour les seuls cadres (AfricaPaieRH, Africarrières)",
+        "en": "2.4% employee, 3.6% employer. Two readings: on the part of pay between 432,000 and 1,296,000 F, for every employee (CLEISS, calculmonsalaire.com, citing art. 243 of the 2026 Code), which the simulator applies; or from the first franc up to 1,296,000 F, for managers only (AfricaPaieRH, Africarrières)"
       },
       "ref": {
         "source": "sn-cleiss-cotisations-2026",
@@ -1114,9 +1114,9 @@
           "page": 1
         },
         {
-          "source": "sn-vifworkforce-cotisations",
-          "article": "page",
-          "page": 1
+          "source": "sn-code-securite-sociale-2026",
+          "article": "art. 243",
+          "page": 35
         }
       ],
       "status": "to_verify"
@@ -1274,18 +1274,30 @@
     },
     {
       "what": {
-        "fr": "Lois fiscales de 2025 et 2026",
-        "en": "2025 and 2026 tax laws"
+        "fr": "Lois fiscales de 2025 à 2027",
+        "en": "Tax laws from 2025 to 2027"
       },
       "value": {
-        "fr": "la loi n° 2025-17, la loi de finances 2026 et le projet de loi de finances rectificative 2026 ne modifient ni l’IR sur salaires, ni la TRIMF, ni la CFCE",
-        "en": "Law 2025-17, the 2026 finance law and the 2026 amending finance bill change neither the income tax on wages, nor the TRIMF, nor the CFCE"
+        "fr": "la loi n° 2025-17, la loi de finances 2026, la loi de finances rectificative 2026 et la loi de finances 2027 (toutes deux mises en vigueur par décret) ne modifient ni l’IR sur salaires, ni la TRIMF, ni la CFCE",
+        "en": "Law 2025-17, the 2026 finance law, the 2026 amending finance law and the 2027 finance law (both put into force by decree) change neither the income tax on wages, nor the TRIMF, nor the CFCE"
       },
       "ref": {
         "source": "sn-loi-finances-2026",
         "article": "art. 1 à 26",
         "page": 6
-      }
+      },
+      "also": [
+        {
+          "source": "sn-lfr-2026-rapport",
+          "article": "mesures fiscales",
+          "page": 3
+        },
+        {
+          "source": "sn-plf-2027",
+          "article": "table des matières, articles 1 à 19",
+          "page": 2
+        }
+      ]
     }
   ],
   "facts": [
@@ -1352,37 +1364,35 @@
   ],
   "not_modeled": [
     "Assurance maladie obligatoire (IPM) : chaque institution de prévoyance maladie fixe son taux (entre 2 % et 7,5 % de chaque côté, plafond 250 000 F, selon le CLEISS), avec un prélèvement de 2 % pour l’ICAMO. Non comprise dans le simulateur ; la cotisation salariale peut être ajoutée dans « Avances et autres retenues » (elle est exonérée d’IR dans la limite de 10 % du brut, CGI art. 167, 15°, ce que le simulateur ne déduit pas).",
-    "Grille des salaires minimums par catégorie (fixée en commission mixte paritaire, revalorisée en juillet 2023) : non intégrée ; la prime d’ancienneté est donc estimée sur le salaire de base.",
+    "Grille des salaires minimums par catégorie : il n’y a pas de grille interprofessionnelle unique, chaque branche a la sienne (banques, commerce, boulangerie, assurances...), revalorisée de 10 %, 8 % ou 5 % selon la catégorie au 1er juillet 2023 (décision n° 792). Non intégrée ; la prime d’ancienneté est donc estimée sur le salaire de base.",
     "Autres indemnités exonérées comme remboursements de frais (CGI art. 167, 3° et 4° : panier, déplacement...) et indemnité kilométrique (art. 168) : comptées en entier dans le simulateur ; seule l’indemnité de transport légale est exonérée.",
     "Agents de l’État en poste à l’étranger (abattement spécial, art. 168), pensions, indemnités de fin de contrat (art. 167, 5° et 12°) et non-résidents (1,5 part au plus, art. 176) : pas couverts.",
     "Parts particulières de l’article 175 (enfant décédé, invalidité, adoption) : non prises en compte."
   ],
   "not_modeled_en": [
     "Compulsory health insurance (IPM): each provident institution sets its own rate (between 2% and 7.5% on each side, ceiling 250,000 F, according to the CLEISS), plus a 2% levy for the ICAMO. Not included in the simulator; the employee contribution can be entered under “Advances and other deductions” (it is exempt from income tax up to 10% of gross, tax code art. 167, 15°, which the simulator doesn’t deduct).",
-    "Minimum pay scale by category (set by a joint committee, raised in July 2023): not built in, so the seniority bonus is estimated from the base salary.",
+    "Minimum pay scale by category: there is no single interprofessional scale, each sector has its own (banks, commerce, bakeries, insurance...), raised by 10%, 8% or 5% depending on the category on 1 July 2023 (decision 792). Not built in, so the seniority bonus is estimated on the base salary.",
     "Other allowances exempt as expense refunds (tax code art. 167, 3° and 4°: meals, travel...) and mileage allowance (art. 168): counted in full by the simulator; only the statutory transport allowance is exempt.",
     "State employees posted abroad (special allowance, art. 168), pensions, end-of-contract payments (art. 167, 5° and 12°) and non-residents (1.5 parts at most, art. 176): not covered.",
     "Special parts of article 175 (a child who has died, disability, adoption): not included."
   ],
   "open_questions": [
     "Taux et plafonds de l’IPRES et de la CSS : le Code de la sécurité sociale de 2026 (art. 73) renvoie le partage des cotisations à un arrêté, et les taux et plafonds aux textes réglementaires, qui n’ont pas été trouvés en ligne (les sites de l’IPRES et de la CSS ne répondaient pas le 16/12/2026). Les valeurs appliquées sont celles que donnent, toutes de la même façon, le CLEISS au 1er janvier 2026 et cinq guides de paie archivés : IPRES 5,6 % et 8,4 % jusqu’à 432 000 F (plafond fixé par le conseil d’administration de l’IPRES le 25 février 2022) ; CSS 7 % et 1, 3 ou 5 % jusqu’à 63 000 F. Aucune source ne signale de changement avec le nouveau code.",
-    "Régime complémentaire de l’IPRES : le nouveau code (art. 243) le réserve aux travailleurs dont le salaire dépasse le plafond du régime général, sans parler de cadres ; le CLEISS le présente comme le régime des cadres, avec une assiette « entre 432 000 et 1 296 000 FCFA par mois ». Le simulateur l’applique à tout salaire au-delà de 432 000 F, sur la part comprise entre ces deux montants. Deux points restent à vérifier : s’il vise encore les seuls cadres en pratique, et si certaines institutions le calculent sur tout le salaire jusqu’à 1 296 000 F.",
-    "Indemnité de transport : son montant de 26 000 F par mois depuis le 1er juillet 2023 vient de la presse (Senego, Sud Quotidien) ; la décision de la commission mixte et son arrêté d’extension n’ont pas été trouvés en ligne (celui de 2016, à 20 800 F, l’a été). Son exonération dans cette limite repose sur l’arrêté n° 11719 de 2009 et sur la pratique décrite par les guides de paie.",
+    "Régime complémentaire de l’IPRES : le Code de la sécurité sociale de 2026 (art. 243) y fait relever « les travailleurs dont les salaires dépassent le plafond du régime général », sans parler de cadres et sans fixer l’assiette. Deux lectures publiées : sur la seule part du salaire comprise entre 432 000 et 1 296 000 F, pour tout salarié (CLEISS, calculmonsalaire.com) ; ou dès le premier franc jusqu’à 1 296 000 F, pour les seuls cadres (AfricaPaieRH, qui cite le règlement de l’IPRES, et Africarrières). Le simulateur applique la première. Pour un cadre à 500 000 F, la seconde donne 12 000 F de retenue au lieu de 1 632 F.",
     "Heures supplémentaires : le simulateur applique la convention collective nationale interprofessionnelle de 2019 (art. 49), publiée au Journal officiel en 2021. Le décret de 1970 sur leur rémunération, maintenu par le Code du travail de 2026 (art. 461), n’a pas été trouvé ; certains guides citent d’autres taux pour la nuit (40 % ou 75 %).",
     "Conjoint sans revenus : le CGI (art. 174, 3) accorde une demi-part de plus quand un seul conjoint a des revenus, et la TRIMF (art. 276) est due pour le salarié et son conjoint sans revenus. Le simulateur compte un seul conjoint.",
     "Treizième mois : le CGI impose les salaires de l’année ensemble (art. 165) mais ne dit pas comment la retenue mensuelle traite un versement ponctuel. Le simulateur calcule ce qu’il ajoute à l’impôt de l’année. La TRIMF est calculée sur le salaire régulier.",
     "Arrondis : le CGI (art. 173) arrondit le revenu imposable au millier inférieur ; il ne fixe pas d’arrondi pour l’impôt, que le simulateur arrondit au franc. Le plafond de l’impôt à 43 % du revenu imposable (art. 174) ne peut pas jouer avec ce barème.",
-    "Loi de finances rectificative 2026 : mise en vigueur par décret en novembre 2026 selon la presse ; seul le projet a été trouvé. Ses mesures fiscales (impôt minimum forfaitaire, monnaie électronique, timbre) ne touchent pas aux salaires."
+    "Lois de finances rectificative 2026 et initiale 2027 : rejetées par l’Assemblée nationale, elles ont été mises en vigueur par décret (n° 2026-2416 du 19 novembre 2026 et n° 2026-2809 du 14 décembre 2026, selon vie-publique.sn et la presse). Le texte en vigueur est celui des projets archivés ; aucune de leurs mesures ne touche aux salaires. Le nouveau Code général des impôts annoncé n’est pas encore adopté."
   ],
   "open_questions_en": [
     "IPRES and CSS rates and ceilings: the 2026 Social Security Code (art. 73) leaves the split of contributions to a ministerial order, and the rates and ceilings to regulations, none of which could be found online (the IPRES and CSS sites were not answering on 16/12/2026). The values applied are those given, all in the same way, by the CLEISS on 1 January 2026 and five archived payroll guides: IPRES 5.6% and 8.4% up to 432,000 F (ceiling set by the IPRES board on 25 February 2022); CSS 7% and 1, 3 or 5% up to 63,000 F. No source reports a change with the new code.",
-    "IPRES complementary scheme: the new code (art. 243) reserves it for workers whose pay is above the general scheme’s ceiling, without mentioning managers; the CLEISS presents it as the managers’ scheme, with a base “between 432,000 and 1,296,000 FCFA a month”. The simulator applies it to any pay above 432,000 F, on the part between those two amounts. Two points remain to be checked: whether in practice it still covers managers only, and whether some institutions charge it on the whole salary up to 1,296,000 F.",
-    "Transport allowance: its amount of 26,000 F a month from 1 July 2023 comes from the press (Senego, Sud Quotidien); the joint committee's decision and its extension order couldn't be found online (the 2016 one, at 20,800 F, could). Its exemption up to that amount rests on order 11719 of 2009 and on the practice described by payroll guides.",
+    "IPRES complementary scheme: the 2026 Social Security Code (art. 243) covers “workers whose pay exceeds the general scheme’s ceiling”, without mentioning managers or setting the base. Two published readings: only on the part of pay between 432,000 and 1,296,000 F, for every employee (CLEISS, calculmonsalaire.com); or from the first franc up to 1,296,000 F, for managers only (AfricaPaieRH, citing the IPRES rules, and Africarrières). The simulator applies the first. For a manager on 500,000 F, the second gives a 12,000 F deduction instead of 1,632 F.",
     "Overtime: the simulator applies the 2019 national interprofessional collective agreement (art. 49), published in the Journal officiel in 2021. The 1970 decree on overtime pay, kept in force by the 2026 Labour Code (art. 461), couldn’t be found; some guides give other night rates (40% or 75%).",
     "Spouse with no income: the tax code (art. 174, 3) grants an extra half part when only one spouse has income, and the TRIMF (art. 276) is due for the employee and a spouse with no income. The simulator counts one spouse.",
     "13th month: the tax code taxes the year’s pay together (art. 165) but doesn’t say how monthly withholding treats a one-off payment. The simulator works out what it adds to the year’s tax. The TRIMF is worked out on regular pay.",
     "Rounding: the tax code (art. 173) rounds taxable income down to the thousand; it sets no rounding for the tax, which the simulator rounds to the franc. The cap on tax at 43% of taxable income (art. 174) can never bite with these brackets.",
-    "2026 amending finance law: put in force by decree in November 2026 according to the press; only the bill was found. Its tax measures (minimum flat tax, electronic money, stamp duty) leave wages alone."
+    "2026 amending and 2027 finance laws: rejected by the National Assembly, they were put into force by decree (n° 2026-2416 of 19 November 2026 and n° 2026-2809 of 14 December 2026, per vie-publique.sn and the press). The text in force is that of the archived bills; none of their measures touches wages. The new tax code the government announced isn’t adopted yet."
   ],
   "sources": {
     "sn-cgi-2025": {
@@ -1486,6 +1496,24 @@
       "title_en": "WageIndicator: social security in Senegal",
       "publisher": "WageIndicator",
       "url": "https://monsalaire.aconta.io/textes/sn-wageindicator-securite-sociale"
+    },
+    "sn-decision-792-2023": {
+      "title": "Décision n° 792 (transport, 2023)",
+      "title_en": "Decision 792 (transport, 2023)",
+      "publisher": "Ministère du Travail (DGTSS)",
+      "url": "https://monsalaire.aconta.io/textes/sn-decision-792-2023"
+    },
+    "sn-plf-2027": {
+      "title": "Loi de finances 2027 (projet mis en vigueur)",
+      "title_en": "2027 finance law (bill put into force)",
+      "publisher": "Ministère des Finances et du Budget",
+      "url": "https://monsalaire.aconta.io/textes/sn-plf-2027"
+    },
+    "sn-lfr-2026-rapport": {
+      "title": "LFR 2026 (rapport de commission)",
+      "title_en": "2026 amending finance law (committee report)",
+      "publisher": "Assemblée nationale",
+      "url": "https://monsalaire.aconta.io/textes/sn-lfr-2026-rapport"
     }
   }
 }

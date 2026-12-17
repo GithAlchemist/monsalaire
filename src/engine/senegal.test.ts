@@ -105,7 +105,7 @@ describe('Senegal: payslips worked out by hand', () => {
     expect(s.reimbursements).toBe(26000);
     expect(s.netPay).toBe(slip(200000).netPay + 26000);
     expect(line(s, 'prime_transport_exempt')!.explain).toMatch(/26.000 F/);
-    expect(line(s, 'prime_transport_exempt')!.status).toBe('corroborated');
+    expect(line(s, 'prime_transport_exempt')!.status).toBe('verified');
     // 30 000 F: the 4 000 F above the limit is pay, in every base but the SMIG's
     const over = slip(200000, { items: { prime_transport: 30000 } });
     expect(over.bases.ipres).toBe(204000);
@@ -198,6 +198,107 @@ describe('Senegal: payslips worked out by hand', () => {
     expect(line(s, 'cfce')!.base).toBe(317000);
     expect(s.taxableMonthly).toBe(317000);
     expect(s.netPay).toBe(slip(317000).netPay - 67000);
+  });
+});
+
+/*
+ * Review of 17 December 2026: more payslips worked out by hand from the CGI (art. 168, 173, 174, 282), the CCNI 2019
+ * and decision n° 792 of 23 June 2023 (transport allowance 26 000 F), and a published example.
+ */
+describe('Senegal: review payslips (17 December 2026)', () => {
+  it('at the SMIG, 64 223 F, single: no IR, TRIMF 300 F, net 60 327 F', () => {
+    // IPRES 5.6 % x 64 223 = 3 596.5 -> 3 596. IR: 770 676 a year - 30 % (231 203) = 539 473 -> 539 000: 0
+    // TRIMF: 770 676 a year is in the 600 000 to 999 999 band: 3 600 a year, 300 a month
+    // Net 64 223 - 3 596 - 300 = 60 327
+    const s = slip(64223);
+    expect(s.incomeTax).toBe(0);
+    expect(line(s, 'trimf')!.employee).toBe(300);
+    expect(s.netPay).toBe(60327);
+    expect(s.warnings).toHaveLength(0);
+  });
+
+  it('at the IPRES ceiling, 432 000 F, single: IR 85 283 F, net 321 525 F', () => {
+    // IPRES 5.6 % x 432 000 = 24 192; complementary: nothing. IR: 5 184 000 - 900 000 (cap) = 4 284 000
+    //   174 000 + 30 % x 2 500 000 = 750 000 + 35 % x 284 000 = 99 400 -> 1 023 400 a year, 85 283 a month
+    // TRIMF 12 000 a year, 1 000 a month. Net 432 000 - 24 192 - 85 283 - 1 000 = 321 525
+    const s = slip(432000);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(0);
+    expect(s.incomeTaxAnnual).toBe(1023400);
+    expect(s.netPay).toBe(321525);
+  });
+
+  it('above every IPRES ceiling, 2 000 000 F, single: IR 683 250 F, net 1 268 822 F', () => {
+    // IPRES 24 192 + 2.4 % x 864 000 = 20 736 -> 44 928. IR: 24 000 000 - 900 000 = 23 100 000
+    //   174 000 + 750 000 + 1 400 000 + 37 % x 5 500 000 = 2 035 000 + 40 % x 9 600 000 = 3 840 000 -> 8 199 000
+    //   683 250 a month. TRIMF 36 000 a year, 3 000 a month. Net 2 000 000 - 44 928 - 683 250 - 3 000 = 1 268 822
+    const s = slip(2000000);
+    expect(s.employeeContributions).toBe(44928);
+    expect(s.incomeTax).toBe(683250);
+    expect(s.netPay).toBe(1268822);
+  });
+
+  it('single parent of two, 400 000 F: 2 parts, the reduction floor of 200 000 F applies, net 318 767 F', () => {
+    // Parts: 1 + 2 x 0.5 = 2 (art. 174: "célibataire ou divorcé ayant 2 enfants : 2")
+    // IR: 4 800 000 - 900 000 = 3 900 000 -> 174 000 + 30 % x 2 400 000 = 720 000 -> 894 000
+    //   15 % = 134 100, below the 200 000 floor -> 694 000 a year, 57 833 a month
+    // IPRES 22 400; TRIMF 12 000 a year, 1 000 a month. Net 400 000 - 22 400 - 57 833 - 1 000 = 318 767
+    const s = slip(400000, { maritalStatus: 'divorced', children: 2 });
+    expect(s.parts).toBe(2);
+    expect(s.incomeTaxAnnual).toBe(694000);
+    expect(s.netPay).toBe(318767);
+  });
+
+  it('married, spouse with no income, three children, 800 000 F: 3.5 parts, IR 150 675 F, net 613 301 F', () => {
+    // Parts 1.5 + 0.5 + 3 x 0.5 = 3.5 -> 30 %, between 500 000 and 2 030 000
+    // IR: 9 600 000 - 900 000 = 8 700 000 -> 174 000 + 750 000 + 1 400 000 + 37 % x 700 000 = 259 000 -> 2 583 000
+    //   minus 30 % (774 900) -> 1 808 100 a year, 150 675 a month
+    // IPRES 24 192 + 2.4 % x 368 000 = 8 832 -> 33 024; TRIMF 18 000 x 2 (spouse) = 36 000 a year, 3 000 a month
+    // Net 800 000 - 33 024 - 150 675 - 3 000 = 613 301
+    const s = slip(800000, { maritalStatus: 'married', spouses: 1, children: 3 });
+    expect(s.parts).toBe(3.5);
+    expect(s.incomeTax).toBe(150675);
+    expect(line(s, 'trimf')!.employee).toBe(3000);
+    expect(s.netPay).toBe(613301);
+  });
+
+  it('transport allowance above 26 000 F, housing provided and overtime on 250 000 F: net 224 124 F', () => {
+    // Overtime: 250 000 / 173.33 = 1 442.34 an hour; 4 h at +15 % = 6 634.7 -> 6 635
+    // Transport 30 000: 26 000 exempt (decision n° 792), 4 000 is pay. Housing 40 000 (benefit in kind).
+    // Bases: 250 000 + 6 635 + 4 000 + 40 000 = 300 635; IPRES 5.6 % = 16 835.6 -> 16 836
+    // IR: 3 607 620 - 900 000 = 2 707 620 -> 2 707 000; 174 000 + 30 % x 1 207 000 = 362 100 -> 536 100, 44 675 a month
+    // TRIMF 12 000 a year, 1 000 a month. Net paid: 250 000 + 6 635 + 30 000 - 16 836 - 44 675 - 1 000 = 224 124
+    const s = slip(250000, { items: { prime_transport: 30000, aen_logement: 40000 }, overtimeHours: { ot_15: 4 } });
+    expect(line(s, 'ot_15')!.employee).toBe(6635);
+    expect(s.reimbursements).toBe(26000);
+    expect(line(s, 'ipres_rg_employee')!.employee).toBe(16836);
+    expect(s.incomeTax).toBe(44675);
+    expect(s.netPay).toBe(224124);
+  });
+
+  it('finds a base salary for a net of 237 700 F even where the net is not monotonic', () => {
+    // The taxable income is rounded down to the thousand (art. 173): 299 999 F gives 2 699 000 F of yearly
+    // income, 300 000 F gives 2 700 000 F, so net pay drops by 24 F from 299 999 F (237 724 F) to 300 000 F
+    // (237 700 F). The search returns a base whose net is exactly the target, below 300 000 F.
+    const base = baseForTargetNet(237700, emptyInput(), rules);
+    expect(base).toBeLessThanOrEqual(300000);
+    expect(slip(base).netPay).toBe(237700);
+    expect(slip(299999).netPay).toBe(237724);
+  });
+
+  it('matches calculmonsalaire.com on IPRES, CSS and CFCE at 150 000, 400 000 and 1 500 000 F (IPM left out)', () => {
+    // Guide: employee IPRES 8 400 / 22 400 / 44 928; employer IPRES 12 600 / 33 600 / 67 392; CSS 4 410 + 630;
+    // CFCE 4 500 / 12 000 / 45 000. The guide adds an IPM of 3 %, which the simulator leaves out (not modelled).
+    for (const [gross, ipres, ipresEmployer, cfce] of [
+      [150000, 8400, 12600, 4500],
+      [400000, 22400, 33600, 12000],
+      [1500000, 44928, 67392, 45000],
+    ]) {
+      const s = slip(gross);
+      expect(s.employeeContributions).toBe(ipres);
+      expect(line(s, 'ipres_rg_employer')!.employer + line(s, 'ipres_rcc_employer')!.employer).toBe(ipresEmployer);
+      expect(line(s, 'css_family')!.employer + line(s, 'css_work_risk')!.employer).toBe(5040);
+      expect(s.employerTaxes).toBe(cfce);
+    }
   });
 });
 

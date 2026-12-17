@@ -310,72 +310,139 @@ a {
     grid-template-areas: 'start brand by nav end';
   }
 }
-.page-pop {
+/* Page menu drawer: half the screen from the left, the rest dimmed (PageMenu in src/components/Chrome.tsx). */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  visibility: hidden;
+  transition: visibility 0s linear 280ms;
+}
+.drawer.open {
+  visibility: visible;
+  transition: none;
+}
+.drawer-scrim {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 60;
-  width: 280px;
-  max-width: calc(100vw - 24px);
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  inset: 0;
+  background: rgba(8, 20, 14, 0.42);
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+}
+.drawer.open .drawer-scrim {
+  opacity: 1;
+}
+.drawer-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50vw;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
   background: var(--surface);
-  box-shadow: 0 18px 40px -18px rgba(10, 30, 20, 0.35);
+  border-right: 1px solid var(--line);
+  transform: translateX(-100%);
+  transition: transform 280ms var(--ease);
+  overflow-y: auto;
+}
+.drawer.open .drawer-panel {
+  transform: none;
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.drawer-x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.drawer-x:hover {
+  background: var(--canvas-2);
+  color: var(--ink);
+}
+.drawer-links {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
   display: grid;
   gap: 2px;
 }
-.page-pop a,
-.page-pop button {
+.drawer-links a {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 7px;
-  background: none;
+  padding: 9px 0;
+  font-family: var(--font-brand);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.drawer-links a:hover {
   color: var(--ink);
+}
+.drawer-links a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.drawer-links a[aria-current='page']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.drawer-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+.drawer-foot a,
+.drawer-foot button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
   font: inherit;
-  font-size: 15px;
-  font-weight: 550;
+  font-size: 14px;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
-.page-pop a:hover,
-.page-pop button:hover {
-  background: var(--canvas-2);
+.drawer-foot a:hover,
+.drawer-foot button:hover {
+  color: var(--ink);
 }
-.page-pop a[aria-current='page'] {
-  background: var(--canvas-2);
-  font-weight: 650;
-  box-shadow: inset 3px 0 0 var(--brand);
-}
-.page-pop-foot {
-  display: grid;
-  gap: 2px;
-  margin-top: 4px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
-.page-pop-foot a,
-.page-pop-foot button {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-.page-pop-foot svg {
+.drawer-foot svg {
   flex: none;
   color: var(--ink-3);
 }
-@media (max-width: 760px) {
-  .page-pop {
-    position: fixed;
-    top: 64px;
-    left: 12px;
-    right: 12px;
-    width: auto;
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer-scrim,
+  .drawer-panel {
+    transition: none;
   }
 }
 .lang-btn {
@@ -1353,6 +1420,11 @@ details.sec[open] > summary .chev {
   .slip th {
     padding-left: 4px;
     padding-right: 4px;
+  }
+  /* The label, its status pill and its "?" wrap rather than push the amounts past the screen (320 px). */
+  .slip .line-btn {
+    flex-wrap: wrap;
+    row-gap: 2px;
   }
 }
 .netbox {

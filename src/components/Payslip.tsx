@@ -16,7 +16,7 @@ const dot = <span className="dim">·</span>;
 
 function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules; employer: boolean; open: boolean; onToggle: () => void }) {
   const { lang } = useRoute();
-  const { money, pct } = useFmt();
+  const { money, pct, num } = useFmt();
   const flash = useChanged(l.employee + l.employer * 1e-3);
   const isGain = l.kind === 'earning' || l.kind === 'benefit' || l.kind === 'reimbursement';
   const rate =
@@ -43,7 +43,7 @@ function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules;
             )}
             {l.quantity !== undefined && (
               <span className="q">
-                {l.quantity}
+                {num(l.quantity)}
                 {l.unit === 'h' ? ' h' : l.unit === 'j' ? (lang === 'en' ? ' d' : ' j') : l.unit === '×' ? ' ×' : ''}
               </span>
             )}

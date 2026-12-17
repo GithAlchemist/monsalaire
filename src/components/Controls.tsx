@@ -26,7 +26,7 @@ const MONTHS: Record<number, [string, string]> = {
 /** Every field comes from the country's rules: a field the country has no rule for is not shown. */
 export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Set; rules: Rules; computedBase: number }) {
   const { t, lang, go } = useRoute();
-  const { fcfa, pct } = useFmt();
+  const { fcfa, pct, num } = useFmt();
   const say = (text: Parameters<typeof pick>[0], vars?: Record<string, string | number>) => fill(pick(text, lang), vars);
   const countryLabel = useId();
   const it = rules.income_tax;
@@ -266,7 +266,7 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
             <MoneyInput id={`ot-${ot.id}`} unit="h" max={300} value={s.overtime[ot.id] || 0} onChange={(v) => set({ overtime: { ...s.overtime, [ot.id]: v } })} />
           </div>
         ))}
-        <p className="f-hint">{say(rules.overtime.hint, { monthly_hours: rules.working_time.monthly_hours })}</p>
+        <p className="f-hint">{say(rules.overtime.hint, { monthly_hours: num(rules.working_time.monthly_hours) })}</p>
       </Section>
       )}
 
