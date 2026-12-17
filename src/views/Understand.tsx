@@ -260,7 +260,7 @@ function Brackets({ slip, monthly, perPart }: { slip: Payslip; monthly: boolean;
 
 function Facts({ rules }: { rules: Rules }) {
   const { t, lang } = useRoute();
-  const { fcfa, pct } = useFmt();
+  const { fcfa, pct, num } = useFmt();
   const mw = rules.minimum_wage;
   const ot = rules.overtime.rates;
   const sen = rules.seniority;
@@ -273,7 +273,7 @@ function Facts({ rules }: { rules: Rules }) {
         : t('SMIG par mois', 'minimum wage a month'),
       ref: mw.ref,
     },
-    { k: `${rules.working_time.weekly_hours} h`, l: t(`par semaine ; le taux horaire divise le salaire par ${rules.working_time.monthly_hours} h`, `a week; the hourly rate is the monthly salary divided by ${rules.working_time.monthly_hours} h`), ref: rules.working_time.ref_hours },
+    { k: `${rules.working_time.weekly_hours} h`, l: t(`par semaine ; le taux horaire divise le salaire par ${num(rules.working_time.monthly_hours)} h`, `a week; the hourly rate is the monthly salary divided by ${num(rules.working_time.monthly_hours)} h`), ref: rules.working_time.ref_hours },
   ];
   // Overtime rates, when the rules carry any (Gabon leaves them to collective agreements).
   if (ot.length) facts.push({ k: ot.slice(0, 2).map((r) => t(`+${Math.round(r.rate * 100)} %`, `+${Math.round(r.rate * 100)}%`)).join(' · '), l: pick(rules.texts.fact_overtime, lang), ref: rules.overtime.ref });

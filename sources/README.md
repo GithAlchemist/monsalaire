@@ -208,6 +208,8 @@ both codes keep the earlier regulations in force until they are replaced.
 | [CLEISS page on contributions in Senegal](text/sn-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | IPRES, CSS and IPM rates and ceilings |
 | [National interprofessional collective agreement of 2019](text/sn-ccni-2019.md) (Journal officiel n° 7414, with the notice of extension) | 10/04/2021 | 30 | text | Overtime, seniority, transport allowance |
 | [2016 transport allowance extension order](text/sn-dgtss-prime-transport-2016.md) (Directorate of Labour, dgtss.gouv.sn, scan) | 13/04/2016 | 2 | OCR | Transport allowance 20 800 F from May 2016 |
+| [Joint committee decision n° 792 of 23 June 2023](text/sn-decision-792-2023.md) (Ministry of Labour, DGTSS; scan reproduced in the collection of collective agreements, volume 3, pages 371 and 372) | 23/06/2023 | 2 | OCR | Transport allowance 26 000 F from 1 July 2023 (art. 2, 3); category wages +10, +8, +5 % (art. 1) |
+| [2026 amending finance law, committee report on bill n° 40/2026](text/sn-lfr-2026-rapport.md) (put into force by decree 2026-2416) and [2027 finance bill](text/sn-plf-2027.md) (put into force by decree 2026-2809), vie-publique.sn | 10/2026 | 26; 113 | text | Check: neither touches the income tax on wages, the TRIMF or the CFCE |
 | Secondary sources, to cross-check rules no official text was found for: [Senego](text/sn-senego-prime-transport-2023.md) and [Sud Quotidien](text/sn-sud-quotidien-salaires-2023.md) (press, 2023), [AfricaPaieRH](text/sn-africapaierh-cotisations.md), [Africarrières](text/sn-africarrieres-securite-sociale.md), [calculmonsalaire.com](text/sn-calculmonsalaire-cotisations.md), [VIF Workforce](text/sn-vifworkforce-cotisations.md), [WageIndicator](text/sn-wageindicator-securite-sociale.md) (payroll guides) | 2023 to 2026 | 1 each | HTML | Transport allowance 26 000 F; IPRES and CSS rates |
 
 Not found online on 16 December 2026: the texts that set the IPRES and CSS rates and ceilings (the ipres.sn and
@@ -223,7 +225,7 @@ sits behind a bot check.
 | Working week | 40 h | Labour Code 2026 | art. 241 | 37 | verified |
 | Overtime | +15 % for the first 8 hours, +40 % beyond, +60 % at night; rest days and holidays +60 % by day, +100 % at night | Collective agreement 2019 | art. 49 | 13 | verified |
 | Seniority | 2 % of the category minimum after 2 years, +1 % a year, no cap | Collective agreement 2019 | art. 52 | 14 | verified (no category grid: estimated on base pay) |
-| Transport allowance | owed to every worker, set by a joint committee and extended by order; 20 800 F from 1 May 2016; 26 000 F from 1 July 2023; a refund of expenses, so neither taxed nor subject to contributions up to that amount | Agreement art. 56; 2016 order; press 2023; CGI (order 11719) | | 14; 1; 1; 78 | corroborated |
+| Transport allowance | owed to every worker, set by a joint committee and extended by order; 26 000 F from 1 July 2023 (20 800 F from 2016); a refund of expenses (order 11719 of 2009), so neither taxed nor subject to contributions up to that amount | Decision n° 792; CGI (order 11719); agreement art. 56 | art. 2, 3 | 1; 78; 14 | verified |
 | Contribution base | all pay within the regulatory ceilings; family benefits and work accidents paid by the employer alone; employee share of the other branches at most half | Social Security Code 2026 | art. 73 | 14 and 15 | verified |
 | Complementary pension | for workers whose pay is above the general scheme's ceiling | Social Security Code 2026 | art. 242, 243 | 35 | verified |
 | IPRES rates | general 5.6 % and 8.4 %, ceiling 432 000 F (IPRES board decision of 25 February 2022) | CLEISS page and five payroll guides | page | 1 | corroborated (text not found) |
@@ -252,8 +254,8 @@ independent published sources (archived here, marked secondary) give the same va
 
 Listed in [`rules/sn/2026.json`](../rules/sn/2026.json) (`open_questions`) and on the site: IPRES and CSS rates and
 ceilings taken from the CLEISS and payroll guides; who pays the complementary pension and on what part of the salary;
-the 1970 overtime decree not found; the 2023 transport allowance known from the press; one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
-finance law known only as a bill.
+the 1970 overtime decree not found; one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
+finance law and the 2027 finance law, rejected by the Assembly and put into force by decree, known as the bills annexed to those decrees (no measure on wages). Review of 17 December 2026: `docs/revues/2026-12-17-senegal.md`.
 
 ## Côte d'Ivoire
 

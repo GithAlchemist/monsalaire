@@ -1,8 +1,8 @@
 # monsalaire: where the project stands
 
 Last update: 17 December 2026 (Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; full review of the tool
-under way, prompt in `docs/PROMPT_REVUE_OUTIL.md`: Côte d'Ivoire done on branch `claude/revue-cote-divoire-k7`, PR to
-`main`, report `docs/revues/2026-12-17-cote-divoire.md`; Senegal, Gabon, Benin, Togo and the common parts next). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+under way, prompt in `docs/PROMPT_REVUE_OUTIL.md`: Côte d'Ivoire merged (#13); Senegal on branch `claude/revue-senegal-k7`,
+report `docs/revues/2026-12-17-senegal.md`; Gabon, Benin, Togo and the remaining common parts next). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
@@ -239,6 +239,14 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   the hash as `io.<item>`). The 70 000 F ceiling of the CNPS website is explained (pre-2023 page). Engine, every
   country: the minimum-wage warning no longer counts overtime or a one-off payment (Togo snapshot unchanged). 2026
   fiscal annex checked: nothing on wages; 2027 annex not yet published. 184 tests.
+- Senegal, review (17 December 2026, branch `claude/revue-senegal-k7`, PR to `main`; report
+  `docs/revues/2026-12-17-senegal.md`). Transport allowance 26 000 F now `verified` on joint committee decision n° 792
+  of 23 June 2023 (scan in the collection of collective agreements) and order 11719 of 2009. The 2026 amending and 2027
+  finance laws, put into force by decree, touch nothing on wages. The IPRES complementary base stays `to_verify`, its
+  question names both readings and their sources. Common to every country: payslip labels wrap on phones (no table
+  wider than 320 px any more); numbers such as 173,33 h localised (except in the overtime explanation, frozen by the
+  Togo snapshot: Kévin to decide); the page menu on tablets and phones is now a drawer from the left, half the screen
+  wide (Kévin, 17 December 2026). 194 tests.
 - Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
   page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
@@ -271,9 +279,8 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 4b2b. Senegal: find the IPRES and CSS rate texts (the new Social Security Code leaves them to orders), settle the
    complementary scheme (managers only? whole salary or slice?), the 1970 overtime decree, the transport allowance's
    tax limit, the final text of the 2026 amending finance law; consider modelling the IPM with a rate to choose.
-4b3. Small things seen during the Gabon session, not fixed (they touch Togo too): the PDF of a payslip is cut on the
-   right when the window is narrower than about 1000 px (html2canvas captures the scrolled table); "173.33 h" is not
-   localised on French pages.
+4b3. Still open, common to every country: the PDF of a payslip is cut on the right when the window is narrower than
+   about 1000 px (html2canvas captures the scrolled table); "173.33 h" in the overtime explanation (Togo snapshot).
 4c. The category, step and "add a bonus" lists of the controls are still native selects (Kévin's rule: lists drawn
    by the page); only the country picker is drawn so far.
 5. Every January: fetch the new finance law and the OTR "Cahier fiscal", check CGI art. 17 to 26 and 72 to 74, add

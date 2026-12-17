@@ -10,6 +10,8 @@ export function makeFmt(lang: Lang) {
   return {
     money,
     fcfa: (n: number) => `${money(n)} F`,
+    /** A plain number with its decimals: 173,33 in French, 173.33 in English. */
+    num: (n: number) => n.toLocaleString(loc, { maximumFractionDigits: 2 }),
     pct: (r: number, digits = 2) => `${(r * 100).toLocaleString(loc, { maximumFractionDigits: digits })}${lang === 'en' ? '' : '\u00a0'}%`,
     date: (iso: string) => new Date(iso).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
     monthLabel: (d = new Date()) => {
