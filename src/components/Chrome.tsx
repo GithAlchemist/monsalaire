@@ -152,15 +152,32 @@ function PageMenu({ nav, theme, nextTheme, themeLabel }: { nav: { to: Page; labe
   useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!open) return;
-    const esc = (e: KeyboardEvent) => {
+    const keys = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Tab' || !panel.current) return;
+      // Keep the focus inside the drawer: Tab wraps from the last element to the first, and back.
+      const items = [...panel.current.querySelectorAll<HTMLElement>('a, button')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    document.addEventListener('keydown', esc);
+    // A tablet turned to landscape loses the menu button: close the drawer rather than leave the page locked.
+    const wide = window.matchMedia('(min-width: 981px)');
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener('change', onWide);
+    document.addEventListener('keydown', keys);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     panel.current?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
     return () => {
-      document.removeEventListener('keydown', esc);
+      document.removeEventListener('keydown', keys);
+      wide.removeEventListener('change', onWide);
       document.body.style.overflow = overflow;
       toggle.current?.focus({ preventScroll: true });
     };
@@ -176,7 +193,7 @@ function PageMenu({ nav, theme, nextTheme, themeLabel }: { nav: { to: Page; labe
         createPortal(
           <div className={`drawer${open ? ' open' : ''}`} inert={!open}>
             <div className="drawer-scrim" onClick={close} aria-hidden="true" />
-            <nav id="page-menu" ref={panel} className="drawer-panel" aria-label={t('Pages', 'Pages')}>
+            <nav id="page-menu" ref={panel} className="drawer-panel" role="dialog" aria-modal="true" aria-label={t('Menu des pages', 'Page menu')}>
               <div className="drawer-head">
                 <span>{t('Menu', 'Menu')}</span>
                 <button type="button" className="drawer-x" onClick={close} aria-label={t('Fermer le menu', 'Close the menu')}>
