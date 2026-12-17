@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon } from './fields';
 
+/** Highest the open list grows (`.picker-list` max-height in styles.css). */
+const LIST_MAX = 320;
+
 export interface PickOption {
   value: string;
   label: string;
@@ -51,7 +54,7 @@ export function ListPicker({
     document.addEventListener('mousedown', close);
     // Open upwards when the space below the button is too short for the list.
     const r = btn.current?.getBoundingClientRect();
-    setUp(!!r && window.innerHeight - r.bottom < 260 && r.top > 260);
+    setUp(!!r && window.innerHeight - r.bottom < LIST_MAX + 12 && r.top > LIST_MAX + 12);
     requestAnimationFrame(() => {
       list.current?.focus();
       list.current?.querySelector('.active')?.scrollIntoView({ block: 'nearest' });
@@ -128,6 +131,7 @@ export function ListPicker({
           role="listbox"
           tabIndex={-1}
           aria-label={placeholder}
+          aria-labelledby={placeholder || !id ? undefined : `${id}-label`}
           aria-activedescendant={`${listId}-${active}`}
           onKeyDown={onKey}
         >
