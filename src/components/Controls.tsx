@@ -1,9 +1,10 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { categoryMinimum, fill, labelOf, pick, seniorityRate, type Rules } from '../engine';
 import { useFmt } from '../format';
 import { useRoute } from '../i18n';
 import { defaultState, type AppState } from '../state';
 import { CountryPicker } from './CountryPicker';
+import { ListPicker } from './ListPicker';
 import { Counter, Field, Icon, MoneyInput, Section, Seg } from './fields';
 
 type Set = (patch: Partial<AppState>) => void;
@@ -203,31 +204,30 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 96px', gap: 8 }}>
                 <Field label={say(cats.label)}>
                   {(id) => (
-                    <select id={id} className="select" value={cats.grid[s.category] ? s.category : ''} onChange={(e) => set({ category: e.target.value, echelon: 0 })}>
-                      <option value="">{t('Je ne sais pas', "I don't know")}</option>
-                      {cats.groups.map((g) => (
-                        <optgroup key={g.id} label={labelOf(g, lang)}>
-                          {Object.keys(cats.grid)
+                    <ListPicker
+                      id={id}
+                      value={cats.grid[s.category] ? s.category : ''}
+                      onPick={(category) => set({ category, echelon: 0 })}
+                      options={[
+                        { value: '', label: t('Je ne sais pas', "I don't know") },
+                        ...cats.groups.flatMap((g) =>
+                          Object.keys(cats.grid)
                             .filter((c) => c.startsWith(g.id))
-                            .map((c) => (
-                              <option key={c} value={c}>
-                                {c} · {examples[c]}
-                              </option>
-                            ))}
-                        </optgroup>
-                      ))}
-                    </select>
+                            .map((c) => ({ value: c, label: `${c} · ${examples[c]}`, group: labelOf(g, lang) })),
+                        ),
+                      ]}
+                    />
                   )}
                 </Field>
                 <Field label={t('Échelon', 'Step')}>
                   {(id) => (
-                    <select id={id} className="select" value={s.echelon} disabled={(cats.grid[s.category]?.length ?? 0) < 2} onChange={(e) => set({ echelon: Number(e.target.value) })}>
-                      {(cats.grid[s.category] ?? [0]).map((_, i) => (
-                        <option key={i} value={i}>
-                          {'ABC'[i]}
-                        </option>
-                      ))}
-                    </select>
+                    <ListPicker
+                      id={id}
+                      value={String(s.echelon)}
+                      disabled={(cats.grid[s.category]?.length ?? 0) < 2}
+                      onPick={(v) => set({ echelon: Number(v) })}
+                      options={(cats.grid[s.category] ?? [0]).map((_, i) => ({ value: String(i), label: 'ABC'[i] }))}
+                    />
                   )}
                 </Field>
               </div>
@@ -396,7 +396,6 @@ function Presets({ smig, value, onPick }: { smig: number; value: number; onPick:
 
 function ItemList({ list, s, set, placeholder }: { list: Rules['pay_items']; s: AppState; set: Set; placeholder: string }) {
   const { t, lang } = useRoute();
-  const [choice, setChoice] = useState('');
   const present = list.filter((i) => i.id in s.items);
   const missing = list.filter((i) => !(i.id in s.items));
   return (
@@ -435,24 +434,16 @@ function ItemList({ list, s, set, placeholder }: { list: Rules['pay_items']; s: 
         </div>
       ))}
       {missing.length > 0 && (
-        <select
-          className="select add-select"
-          aria-label={placeholder}
-          value={choice}
-          onChange={(e) => {
-            const id = e.target.value;
-            if (id) set({ items: { ...s.items, [id]: 0 } });
-            setChoice('');
+        <ListPicker
+          action
+          placeholder={placeholder}
+          value=""
+          options={missing.map((i) => ({ value: i.id, label: labelOf(i, lang) }))}
+          onPick={(id) => {
+            set({ items: { ...s.items, [id]: 0 } });
             requestAnimationFrame(() => document.getElementById(`it-${id}`)?.focus());
           }}
-        >
-          <option value="">+ {placeholder}</option>
-          {missing.map((i) => (
-            <option key={i.id} value={i.id}>
-              {labelOf(i, lang)}
-            </option>
-          ))}
-        </select>
+        />
       )}
     </>
   );

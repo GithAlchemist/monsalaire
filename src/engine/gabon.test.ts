@@ -243,3 +243,12 @@ describe('Gabon rules file', () => {
     expect(rules.contributions.find((c) => c.id === 'cnamgs')!.status).toBe('verified');
   });
 });
+
+describe('Gabon: minimum-wage warning (review of 17 December 2026)', () => {
+  it('does not let overtime, entered as a bonus here, lift a pay below the SMIG of 80 000 F', () => {
+    // No overtime rates in the texts found: overtime is entered as the "heures supplémentaires" item.
+    expect(slip(70000, { items: { heures_supplementaires: 20000 } }).warnings.some((w) => /80.000/.test(w))).toBe(true);
+    // Other bonuses still count, as before.
+    expect(slip(70000, { items: { prime_assiduite: 20000 } }).warnings.some((w) => /SMIG/.test(w))).toBe(false);
+  });
+});

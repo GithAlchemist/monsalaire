@@ -1008,11 +1008,6 @@ details.sec[open] > summary .chev {
   background: var(--forest-3);
   color: var(--on-forest);
 }
-.add-select {
-  border-style: dashed;
-  color: var(--on-forest-2);
-  height: 40px;
-}
 .note {
   font-size: 12.5px;
   color: var(--on-forest-3);
@@ -3312,6 +3307,39 @@ body {
 .print-only {
   display: none;
 }
+/* The PDF is always laid out as on a desktop (src/pdf.ts), whatever the width of the screen it is made on. */
+.pdf-capture .sheet {
+  width: 820px;
+  max-width: none;
+  padding: 34px 36px calc(28px + var(--zig));
+}
+.pdf-capture .stamp {
+  display: block;
+}
+.pdf-capture .parties {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pdf-capture .parties > div:last-child {
+  grid-column: auto;
+}
+.pdf-capture .slip {
+  font-size: 13.5px;
+}
+.pdf-capture .slip .hide-sm {
+  display: table-cell;
+}
+.pdf-capture .slip td,
+.pdf-capture .slip th {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.pdf-capture .slip td:first-child,
+.pdf-capture .slip th:first-child {
+  padding-left: 0;
+}
+.pdf-capture .slip .line-btn {
+  flex-wrap: nowrap;
+}
 .pdf-capture .sheet .no-print {
   display: none !important;
 }
@@ -3418,7 +3446,11 @@ a.pop-item:hover {
 }
 .picker-value {
   flex: 1;
+  min-width: 0;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .picker-chev {
   display: inline-flex;
@@ -3476,6 +3508,34 @@ a.pop-item:hover {
 .picker-opt .pill {
   background: rgba(244, 239, 226, 0.1);
   color: var(--on-forest-3);
+}
+
+.picker-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.picker-group {
+  padding: 10px 10px 4px;
+  font-size: 12px;
+  color: var(--on-forest-3);
+}
+.picker-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.picker-btn:disabled:hover {
+  border-color: var(--forest-line);
+}
+/* An "add" menu: dashed like the empty rows it creates, a plus instead of the chevron. */
+.picker-action .picker-btn {
+  height: 40px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--on-forest-2);
+}
+.picker-action .picker-chev,
+.picker-action .picker-btn[aria-expanded='true'] .picker-chev {
+  transform: none;
 }
 
 /* A rule backed by several published sources but no official text found: shown like a rule to check, in green. */

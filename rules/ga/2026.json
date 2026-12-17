@@ -10,7 +10,7 @@
   "minimum_wage": {
     "smig_monthly": 80000,
     "valid_from": "2006-10-01",
-    "compare_base": "cnss",
+    "compare_base": "smig",
     "below": {
       "fr": "Le salaire est inférieur au SMIG ({smig} par mois, décret n°855/PR/MTE du 9 novembre 2006). Le SMIG est le minimum absolu en dessous duquel il est interdit de rémunérer un travailleur (Code du travail, art. 179).",
       "en": "This salary is below the minimum wage ({smig} a month, Decree 855/PR/MTE of 9 November 2006). The minimum wage is the absolute floor below which no worker may be paid (Labour Code, art. 179)."
@@ -524,7 +524,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true,
       "hint": "Exonérée d’IRPP et de TCTS jusqu’à 4 000 000 F par an (CGI art. 91)",
@@ -537,7 +538,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true,
       "hint": "Exonérée d’IRPP et de TCTS jusqu’à 4 000 000 F par an, avec les primes de rendement",
@@ -563,7 +565,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true,
       "hint": "Selon votre convention collective ou votre contrat",
@@ -576,7 +579,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true
     },
@@ -587,7 +591,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true
     },
@@ -598,7 +603,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true,
       "hint": "Comptée ici en entier ; une petite part peut être exonérée d’IRPP (CGI art. 91 bis)",
@@ -611,7 +617,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true
     },
@@ -622,7 +629,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true
     },
@@ -633,7 +641,8 @@
       "subject": [
         "cnss",
         "cnamgs",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": true
     },
@@ -650,7 +659,8 @@
       "label_en": "Housing provided",
       "subject": [
         "cnss",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": false,
       "hint": "Forfait : 15 % du salaire après cotisations (CGI art. 93)",
@@ -662,7 +672,8 @@
       "label_en": "Domestic staff",
       "subject": [
         "cnss",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": false,
       "hint": "Forfait : 5 % du salaire après cotisations (CGI art. 93)",
@@ -674,7 +685,8 @@
       "label_en": "Water and electricity",
       "subject": [
         "cnss",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": false,
       "hint": "Forfait : 5 % du salaire après cotisations (CGI art. 93)",
@@ -686,7 +698,8 @@
       "label_en": "Food",
       "subject": [
         "cnss",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": false,
       "hint": "Forfait : 25 %, au plus 120 000 F par mois (CGI art. 93)",
@@ -698,7 +711,8 @@
       "label_en": "Company car",
       "subject": [
         "cnss",
-        "tax"
+        "tax",
+        "smig"
       ],
       "cash": false,
       "hint": "Valeur réelle de l’usage privé",

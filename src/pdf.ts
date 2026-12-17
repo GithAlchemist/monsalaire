@@ -10,7 +10,15 @@ export async function payslipPdf(opts: { url: string; fileName: string; linkText
   document.documentElement.classList.add('pdf-capture');
   let canvas: HTMLCanvasElement;
   try {
-    canvas = await html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+    // Laid out as on a desktop whatever the screen (`.pdf-capture` rules in styles.css): on a phone or a narrow window
+    // the table was wider than the sheet, and the capture cut the columns on the right.
+    canvas = await html2canvas(sheet, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      logging: false,
+      windowWidth: 1280,
+    });
   } finally {
     document.documentElement.classList.remove('pdf-capture');
   }

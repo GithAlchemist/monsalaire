@@ -247,6 +247,10 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   wider than 320 px any more); numbers such as 173,33 h localised (except in the overtime explanation, frozen by the
   Togo snapshot: Kévin to decide); the page menu on tablets and phones is now a drawer from the left, half the screen
   wide (Kévin, 17 December 2026). 194 tests.
+- Common defects (17 December 2026, branch `claude/defauts-communs-k7`, PR to `main`): the PDF is always laid out as
+  on a desktop (`.pdf-capture` rules), so it is no longer cut on narrow screens; the category, step and "add a bonus"
+  lists are drawn by the page (`src/components/ListPicker.tsx`, same keys as the country picker): no native select
+  is left; Gabon's minimum-wage warning no longer counts the "overtime" pay item (base `smig`). 195 tests.
 - Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
   page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
@@ -279,10 +283,9 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 4b2b. Senegal: find the IPRES and CSS rate texts (the new Social Security Code leaves them to orders), settle the
    complementary scheme (managers only? whole salary or slice?), the 1970 overtime decree, the transport allowance's
    tax limit, the final text of the 2026 amending finance law; consider modelling the IPM with a rate to choose.
-4b3. Still open, common to every country: the PDF of a payslip is cut on the right when the window is narrower than
-   about 1000 px (html2canvas captures the scrolled table); "173.33 h" in the overtime explanation (Togo snapshot).
-4c. The category, step and "add a bonus" lists of the controls are still native selects (Kévin's rule: lists drawn
-   by the page); only the country picker is drawn so far.
+4b3. Still open, common to every country: "173.33 h" in the overtime explanation (frozen by the Togo snapshot,
+   Kévin's decision).
+4c. Done (17 December 2026): every list of the controls is drawn by the page.
 5. Every January: fetch the new finance law and the OTR "Cahier fiscal", check CGI art. 17 to 26 and 72 to 74, add
    `rules/tg/<year>.json` with its `valid_from` if anything changed, and a test.
 6. After the Cloudflare CNAME is in place: check https://monsalaire.aconta.io, then Google Search Console (a domain property on aconta.io covers the subdomains) and
