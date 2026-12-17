@@ -53,7 +53,7 @@ and it tells you why, with the article and the page.
 | **Togo's 2026 collective agreement** | Categories E1 to C4 with their minimum wages, seniority bonus based on the category minimum, a warning when pay falls below it. |
 | **Family and savings** | Togo: spouse, children and other dependants (up to 6), voluntary pension and life insurance deductions, apprentice exemption. Benin's wage tax has no allowance for dependants. Gabon: family quotient in parts, six children at most, and bonuses exempt up to 4,000,000 F a year. Senegal: tax reduction by parts (married, children, a spouse with no income), 5 parts at most. Côte d'Ivoire: a fixed tax reduction by parts (married, children, single parent), 5 parts at most. |
 | **Explained** | A How it works page: where every franc goes, the tax step by step, and what contributions pay for. |
-| **Sourced** | 56 official texts, public-body pages and cross-checking publications (13 for Togo, 8 for Benin, 9 for Gabon, 17 for Senegal, 9 for Côte d'Ivoire) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
+| **Sourced** | 82 official texts, public-body pages and cross-checking publications (13 for Togo, 8 for Benin, 14 for Gabon, 20 for Senegal, 27 for Côte d'Ivoire) archived in the repo with page-by-page transcriptions; every rule cites `{ source, article, page }`, and a rule still to be checked says so. |
 | **Private by design** | No sign-up, no server, no cookies. The figures you type never leave the browser; only anonymous, cookie-free page views and load times are counted (Vercel Web Analytics and Speed Insights). Shareable links carry the simulation in the URL. |
 | **Articles** | Dated, sourced articles on pay in Togo, Benin, Gabon, Senegal, Côte d'Ivoire and French-speaking Africa (minimum wage, tax, country comparisons), with an RSS feed per language. |
 | **Bilingual** | French and English, site and payslip alike. Light and dark themes, built for phones first, print-ready. |
@@ -93,17 +93,17 @@ Benin, checked on 13 December 2026:
 | Minimum wage | 52,000 F a month | Decree 2022-692 of 7 December 2022 |
 | Overtime | at least +12%, +35%, +50%, +100% | Labour Code, art. 147 |
 
-Gabon, checked on 13 December 2026 (amounts in Central African CFA francs, XAF):
+Gabon, checked on 17 December 2026 (amounts in Central African CFA francs, XAF):
 
 | Rule | Value | Where it comes from |
 |---|---|---|
-| CNSS | 5% employee; employer 11% pension, 5% family benefits, 2% occupational risks; capped at 1,500,000 F a month (to be checked against the December 2025 decree) | CLEISS · Council of Ministers, 4 December 2025 · Social Security Code, art. 26 |
+| CNSS | 5% employee; employer 11% pension, 5% family benefits, 2% occupational risks; capped at 1,500,000 F a month | Decree 0487/PR/MASI of 18 December 2025, art. 2 to 4 |
 | CNAMGS (health) | 2% employee, 4.1% employer; capped at 2,500,000 F; nothing at or below the minimum wage | Decree 578 of 2016, art. 2 to 6 |
 | Supplementary wage tax (TCTS) | 5% of monthly pay after contributions above 150,000 F | Tax code 2025, art. 346 to 351 |
 | Income tax (IRPP) | yearly; minus contributions, the TCTS and 20% (10,000,000 F at most); family quotient; brackets from 0 to 35% per part; bonuses exempt up to 4,000,000 F a year | Tax code 2025, art. 91 to 94 and 168 to 174 |
 | Employer levies | FNH 3% and CFP 0.5%, within the CNSS ceiling | 2026 amending finance law · 2017 finance law, art. 5 to 12 |
-| Minimum wage | 80,000 F a month | Decree 855 of 9 November 2006 |
-| Overtime | rates left to collective agreements: entered as an amount | Labour Code 2021, art. 196 and 197 |
+| Minimum wage | 80,000 F a month; minimum monthly income (RMM) 150,000 F, without overtime or one-off bonuses | Decree 855 of 9 November 2006 · Decree 0127 of 22 April 2010, art. 2 and 3 |
+| Overtime | no national rate, set by each sector's collective agreement: entered as an amount (cross-checked) | Labour Code 2021, art. 196 and 197 · AfricaPaieRH · Labour Rights Index |
 
 Senegal, checked on 16 December 2026 (amounts in West African CFA francs, XOF):
 

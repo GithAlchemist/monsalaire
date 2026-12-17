@@ -165,7 +165,7 @@ a bot check: the copy used reproduces the decree as published in Hebdo informati
 | SMIG | 80 000 F a month, from 1 October 2006, general and farm regimes | Decree 855 | art. 2 and 6 | 1 and 2 | verified |
 | Working week | 40 h (6 h 40 a day) | Labour Code; Decree 855 | art. 195; art. 3 | 57; 1 | verified |
 | RMM | 150 000 F, owed to any worker whose gross monthly pay is lower; gross = base plus allowances, without overtime or one-off bonuses | Decree 0127 of 2010; Labour Code | art. 2 and 3; art. 180 | 1; 53 | verified |
-| Overtime | no national rate: set by each sector agreement (forestry +10 % then +30 %, oil and gas +15 % then +30 %, trade 1983) | Labour Code; AfricaPaieRH; Labour Rights Index | art. 196 and 197 | 58; 1; 1 | corroborated (two guides give +25 %/+50 % without a text: not followed) |
+| Overtime | no national rate: set by each sector agreement (forestry +10 % then +30 %, oil and gas +15 % then +30 %, trade 1983) | Labour Code; AfricaPaieRH; Labour Rights Index | art. 196 and 197 | 58; 1; 1 | corroborated (two guides give +25 %/+50 % without a decree or Code article: not followed) |
 | CNSS base | all pay incl. allowances, bonuses and benefits in kind (valued as in the tax code); excludes expense refunds and social benefits; within a ceiling | Law 037/2023 (Social Security Code) | art. 26 | 9 | verified |
 | CNSS split | family and work-risk branches paid by the employer alone; employee pension share at most half | Law 037/2023 | art. 27 and 28 | 10 | verified |
 | CNSS rates | pension 5 % employee and 11 % employer, family and maternity 5 %, work risks 2 %; ceiling 1 500 000 F a month | Decree 0487/PR/MASI (CLEISS agrees) | art. 2 and 4 | 1 | verified |

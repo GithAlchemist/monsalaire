@@ -53,7 +53,7 @@ négocier. Touchez une ligne, il vous dit pourquoi, avec l'article et la page.
 | **La convention collective togolaise de 2026** | Catégories E1 à C4 et leurs minimums, ancienneté sur le minimum de la catégorie, alerte sous le minimum. |
 | **Famille et épargne** | Togo : conjoint, enfants et autres personnes à charge (6 au plus), épargne retraite et assurance vie, exonération des apprentis. L'ITS béninois ne tient pas compte des charges de famille. Gabon : quotient familial en parts, six enfants au plus, et primes exonérées jusqu'à 4 000 000 F par an. Sénégal : réduction d'impôt selon les parts (mariage, enfants, conjoint sans revenus), 5 parts au plus. Côte d'Ivoire : réduction d'impôt d'un montant fixe selon les parts (mariage, enfants, parent seul), 5 parts au plus. |
 | **Expliqué** | Une page Comprendre : où va chaque franc, l'impôt pas à pas, les cotisations et ce qu'elles financent. |
-| **Sourcé** | 56 textes officiels, pages d'organismes publics et publications de recoupement (13 pour le Togo, 8 pour le Bénin, 9 pour le Gabon, 17 pour le Sénégal, 9 pour la Côte d'Ivoire) archivés dans le dépôt, transcrits page par page ; chaque règle cite `{ source, article, page }`, et une règle encore à vérifier le dit. |
+| **Sourcé** | 82 textes officiels, pages d'organismes publics et publications de recoupement (13 pour le Togo, 8 pour le Bénin, 14 pour le Gabon, 20 pour le Sénégal, 27 pour la Côte d'Ivoire) archivés dans le dépôt, transcrits page par page ; chaque règle cite `{ source, article, page }`, et une règle encore à vérifier le dit. |
 | **Confidentiel** | Ni compte, ni serveur, ni cookie. Les montants saisis ne quittent pas le navigateur ; seules les pages vues et leur vitesse sont comptées, de façon anonyme et sans cookie (Vercel Web Analytics et Speed Insights). Un lien partagé contient la simulation. |
 | **Articles** | Des articles datés et sourcés sur les salaires au Togo, au Bénin, au Gabon, au Sénégal, en Côte d'Ivoire et en Afrique francophone (SMIG, impôt, comparaisons entre pays), avec un flux RSS par langue. |
 | **Bilingue** | Français et anglais, site et bulletin. Thème clair ou sombre, pensé pour le téléphone, prêt à imprimer. |
@@ -94,17 +94,17 @@ Bénin, vérifiées le 13 décembre 2026 :
 | SMIG | 52 000 F par mois | Décret 2022-692 du 7 décembre 2022 |
 | Heures sup | au moins +12 %, +35 %, +50 %, +100 % | Code du travail, art. 147 |
 
-Gabon, vérifiées le 13 décembre 2026 (montants en francs CFA d'Afrique centrale, XAF) :
+Gabon, vérifiées le 17 décembre 2026 (montants en francs CFA d'Afrique centrale, XAF) :
 
 | Règle | Valeur | Texte |
 |---|---|---|
-| CNSS | 5 % salarié ; employeur 11 % pensions, 5 % prestations familiales, 2 % risques professionnels ; plafond 1 500 000 F par mois (à vérifier sur le décret de décembre 2025) | CLEISS · Conseil des ministres du 4 décembre 2025 · Code de sécurité sociale, art. 26 |
+| CNSS | 5 % salarié ; employeur 11 % pensions, 5 % prestations familiales, 2 % risques professionnels ; plafond 1 500 000 F par mois | Décret n° 0487/PR/MASI du 18 décembre 2025, art. 2 à 4 |
 | CNAMGS | 2 % salarié, 4,1 % employeur ; plafond 2 500 000 F ; rien au niveau du SMIG | Décret 578 de 2016, art. 2 à 6 |
 | TCTS | 5 % du salaire du mois, après cotisations, au-delà de 150 000 F | CGI 2025, art. 346 à 351 |
 | IRPP | annuel ; moins les cotisations, la TCTS et 20 % (10 000 000 F au plus) ; quotient familial ; barème de 0 à 35 % par part ; primes exonérées jusqu'à 4 000 000 F par an | CGI 2025, art. 91 à 94 et 168 à 174 |
 | Prélèvements de l'employeur | FNH 3 % et CFP 0,5 %, dans la limite du plafond CNSS | Loi de finances rectificative 2026 · loi de finances 2017, art. 5 à 12 |
-| SMIG | 80 000 F par mois | Décret 855 du 9 novembre 2006 |
-| Heures sup | majorations renvoyées aux conventions collectives : saisies en montant | Code du travail 2021, art. 196 et 197 |
+| SMIG | 80 000 F par mois ; revenu minimum mensuel (RMM) 150 000 F, sans heures sup ni primes exceptionnelles | Décret 855 du 9 novembre 2006 · Décret 0127 du 22 avril 2010, art. 2 et 3 |
+| Heures sup | aucun taux national, fixé par chaque convention de branche : saisies en montant (recoupé) | Code du travail 2021, art. 196 et 197 · AfricaPaieRH · Labour Rights Index |
 
 Sénégal, vérifiées le 16 décembre 2026 (montants en francs CFA d'Afrique de l'Ouest, XOF) :
 

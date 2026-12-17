@@ -24,6 +24,11 @@ le dire clairement sur le site.
 consultables sur le site (#8) ; accueil comparatif des cinq pays (#9, #10). En session cloud, choisir l'environnement
 `monsalaire` (accès aux sites officiels).
 
+Revue en cours (17/12/2026) : Côte d'Ivoire (#13), Sénégal (#14), défauts communs (#15, #16) fusionnés. **Gabon**
+revu (PR #17, non fusionnée, rapport `docs/revues/2026-12-17-gabon.md`) : décrets CNSS 0487/PR/MASI de 2025 et RMM
+0127 de 2010 trouvés au Journal officiel (sa recherche marche : POST `/recherche`, champ `smallSearch`), heures
+supplémentaires recoupées (aucun taux national). Restent : Bénin, Togo, puis la partie commune.
+
 ## Où on en est (historique, fin du 04/11/2026)
 
 - Tout est sur `main` et poussé. Pas de déploiement : **ne pas déployer sur Vercel sans que Kévin le demande**
@@ -82,7 +87,7 @@ consultables sur le site (#8) ; accueil comparatif des cinq pays (#9, #10). En s
 
 00. **Pays suivant : Côte d'Ivoire**, en suivant `docs/AJOUTER_UN_PAYS.md` (sections « Ce que le Gabon a appris » et
    « Ce que le Sénégal a appris »). Sénégal, à compléter : textes des taux IPRES et CSS, régime complémentaire, décret
-   de 1970 sur les heures supplémentaires, limite de l'indemnité de transport. Gabon, à compléter : décret CNSS de décembre 2025
+   de 1970 sur les heures supplémentaires, limite de l'indemnité de transport. Gabon (décrets CNSS et RMM trouvés le 17/12/2026, PR #17), à compléter : conventions de branche ; ancienne note : décret CNSS de décembre 2025
    (annoncé comme n°0487/PR/MASI) et décret RMM de 2010 sur journal-officiel.ga (en panne le 13/12/2026), majorations
    d'heures supplémentaires. Bénin, à compléter : décret des taux CNSS (Code de sécurité sociale art. 24), copie
    officielle de la convention collective de 2005, cotisation santé (ARCH) éventuelle, édition 2026 du CGI de la DGI.
