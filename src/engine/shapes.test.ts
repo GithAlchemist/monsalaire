@@ -267,3 +267,34 @@ describe('an allowance exempt up to a monthly amount', () => {
     expect(over.grossTotal).toBe(205_000);
   });
 });
+
+describe('an exempt limit chosen among several (by town)', () => {
+  it('uses the first limit by default, the chosen one otherwise, the last one past the end', () => {
+    const r = fake((r) => {
+      r.pay_items.push({
+        id: 'transport', label: 'Transport', label_en: 'Transport', subject: [r.income_tax.base, r.contributions[0].base], cash: true,
+        exempt_options: [{ label: { fr: 'A', en: 'A' }, amount: 10_000 }, { label: { fr: 'B', en: 'B' }, amount: 6_000 }],
+        explain_exempt: { fr: '{amount} ({option})', en: '{amount} ({option})' },
+      });
+    });
+    const at = (k?: number) => pay(r, 200_000, { items: { transport: 15_000 }, ...(k === undefined ? {} : { itemOptions: { transport: k } }) });
+    expect(at().reimbursements).toBe(10_000);
+    expect(at().taxableMonthly).toBe(205_000);
+    expect(at(1).reimbursements).toBe(6_000);
+    expect(at(1).taxableMonthly).toBe(209_000);
+    expect(at(1).lines.find((l) => l.id === 'transport_exempt')!.explain).toContain('(B)');
+    expect(at(7).reimbursements).toBe(6_000);
+  });
+});
+
+describe('the minimum-wage warning', () => {
+  it('ignores overtime and a one-off payment', () => {
+    const r = fake((r) => {
+      r.overtime.rates = [{ id: 'ot', label: 'OT', label_en: 'OT', rate: 0.5 }];
+    });
+    const smig = r.minimum_wage.smig_monthly;
+    expect(pay(r, smig - 1, { overtimeHours: { ot: 20 } }).warnings.length).toBeGreaterThan(0);
+    expect(pay(r, smig - 1, { exceptional: smig }).warnings.length).toBeGreaterThan(0);
+    expect(pay(r, smig, { overtimeHours: { ot: 20 } }).warnings).toHaveLength(0);
+  });
+});

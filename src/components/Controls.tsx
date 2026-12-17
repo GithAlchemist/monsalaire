@@ -422,6 +422,7 @@ function ItemList({ list, s, set, placeholder }: { list: Rules['pay_items']; s: 
           </button>
           {i.exempt_options && i.exempt_options.length > 1 && (
             <div className="item-option">
+              <small>{pick(i.exempt_options_label, lang)}</small>
               <Seg
                 small
                 label={pick(i.exempt_options_label, lang)}

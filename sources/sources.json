@@ -1615,7 +1615,7 @@
     "downloaded_on": "2026-12-17",
     "official_page": "https://www.dgi.gouv.ci",
     "method": "text",
-    "download_note": "The DGI's own copy could not be fetched (dgi.gouv.ci served an expired TLS certificate on 16 and 17 December 2026). This copy, posted by the accounting firm Socogec in January 2025, is the DGI booklet itself: it opens with the DGI note of service n° 0071 of 7 January 2025 stating that the annex was published in the Official Journal n° 21 of 26 December 2024 and took effect on 10 January 2025, followed by the adopted text. It replaces the bill (ci-annexe-fiscale-2025) as the source of CGI art. 146.",
+    "download_note": "The DGI's own copy could not be fetched (dgi.gouv.ci served an expired TLS certificate on 16 and 17 December 2026). This copy, posted by Socogec (socogec.ci) in January 2025, is the DGI booklet itself: it opens with the DGI note of service n° 0071 of 7 January 2025 stating that the annex was published in the Official Journal n° 21 of 26 December 2024 and took effect on 10 January 2025, followed by the adopted text. It replaces the bill (ci-annexe-fiscale-2025) as the source of CGI art. 146.",
     "used_for": [
       "Employer contribution on wages (CGI art. 146 as amended by annex art. 16): local staff 2.8 % (national contribution 1.2 %, apprenticeship tax 0.4 %, continuing training tax 1.2 %), expatriate staff 12 % (plus 9.2 % employer contribution proper), on gross pay with no 20 % allowance"
     ],

@@ -759,8 +759,8 @@
       "en": "They fund your pension, family benefits, maternity, workplace injury cover and your health insurance. The pension is capped at 3,375,000 F a month, the other branches at 75,000 F."
     },
     "fact_overtime": {
-      "fr": "heures supplémentaires : +15 % de la 41e à la 46e heure, +50 % au-delà, +75 % la nuit, +100 % la nuit du dimanche",
-      "en": "overtime: +15% from the 41st to the 46th hour, +50% beyond, +75% at night, +100% on Sunday nights"
+      "fr": "heures supplémentaires : +15 % de la 41e à la 46e heure, +50 % au-delà, +75 % la nuit, +100 % la nuit des dimanches et jours fériés",
+      "en": "overtime: +15% from the 41st to the 46th hour, +50% beyond, +75% at night, +100% at night on Sundays and public holidays"
     },
     "sources_lead": {
       "fr": "Chaque taux du simulateur vient d’un texte officiel, d’un organisme public ou de plusieurs publications indépendantes qui concordent ; ce qui reste discuté est signalé.",
@@ -1074,8 +1074,8 @@
       "also": [
         {
           "source": "ci-lf-2026-annexe-fiscale",
-          "article": "aucune mesure sur les salaires",
-          "page": 1
+          "article": "sommaire : aucune mesure sur les salaires",
+          "page": 39
         },
         {
           "source": "ci-pwc-other-taxes-2026",

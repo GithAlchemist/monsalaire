@@ -920,6 +920,12 @@ details.sec[open] > summary .chev {
   grid-column: 1 / -1;
   margin-top: -2px;
 }
+.item-row .item-option small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--on-forest-3);
+  font-size: 11.5px;
+}
 .x-btn {
   width: 28px;
   height: 28px;
