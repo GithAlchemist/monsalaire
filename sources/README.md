@@ -274,45 +274,50 @@ build environment on 16 December 2026, so every page below was read in a browser
 | [Ordinance 2023-719 reforming the wage tax](text/ci-ordonnance-2023-719.md) (Presidency text, copy from cotedivoirepaie.ci; OCR typos settled by [Loidici's copy](text/ci-loidici-ordonnance-2023-719.md)) | 13/09/2023 | 5 | text | ITS base, scale, RICF, parts; settles the ordinance's number |
 | [CNPS employer page](text/ci-cnps-employeur.md) (cnps.ci, kept as served) | 16/12/2026 | 1 | HTML | CNPS rates, split, base (its floor and ceilings predate the 2023 communiqué) |
 | [CNPS communiqué on the 2023 floor and ceilings](text/ci-cnps-plafonds-2023.md) (cnps.ci, the original PDF) | 01/2023 | 1 | text | Floor 75 000 F, ceilings 3 375 000 F and 75 000 F |
-| [2025 fiscal annex bill](text/ci-annexe-fiscale-2025.md) and [2023 fiscal annex bill](text/ci-annexe-fiscale-2023.md) (dgbf.ci) | 2024; 2022 | 150; 46 | text | Employer payroll taxes 2.8 % and 12 % (art. 16); exempt transport allowance by order (art. 1) |
-| More secondary sources: [AfricaPaieRH ITS](text/ci-africapaierh-its.md), [contributions](text/ci-africapaierh-cotisations.md) and [working time](text/ci-africapaierh-duree-travail.md), [Africarrières social security](text/ci-africarrieres-securite-sociale.md) and [hours](text/ci-africarrieres-heures.md), [Uptimise overtime](text/ci-uptimise-heures-sup.md), [Ivoire-Juriste hours](text/ci-ivoire-juriste-horaires.md), [Jate ITS](text/ci-jate-its.md) | 2025 to 2026 | 1 each | HTML | Overtime, 40 h, CMU, employer taxes, transport |
-| Secondary sources, to cross-check rules no official text could be downloaded for: [tax code art. 119 bis and 120](text/ci-loidici-cgi-its.md) (loidici.biz), [PwC, personal income tax](text/ci-pwc-its-2026.md), [PwC, deductions](text/ci-pwc-deductions-2026.md), [PwC, other taxes](text/ci-pwc-other-taxes-2026.md), [Deel Local Payroll, ITS reform](text/ci-deel-its-reform-2024.md), [CLEISS page on contributions](text/ci-cleiss-cotisations-2025.md) | 2024 to 2026 | 1 each | text | ITS scale, RICF, parts, CNPS rates, employer payroll taxes |
+| [2025 fiscal annex as adopted](text/ci-lf-2025-annexe-fiscale.md) (the DGI's own booklet, with its note of 7 January 2025 on entry into force; copy posted by Socogec, dgi.gouv.ci having an expired certificate) | 18/12/2024 | 116 | text | Employer payroll taxes 2.8 % and 12 % (art. 16, CGI art. 146, PDF page 63) |
+| [2026 fiscal annex](text/ci-lf-2026-annexe-fiscale.md) (finance law 2025-987, dgbf.ci) | 19/12/2025 | 148 | text | Check: no measure on the tax on salaries, the RICF, art. 116 or art. 146 |
+| [Decree 2024-898 on working time](text/ci-decret-2024-898.md) (text reproduced by loidici.biz) | 16/10/2024 | 1 | HTML | 40-hour week (art. 2), overtime rates (art. 25); repeals decree 96-203 (art. 36) |
+| [2025 fiscal annex bill](text/ci-annexe-fiscale-2025.md) and [2023 fiscal annex bill](text/ci-annexe-fiscale-2023.md) (dgbf.ci) | 2024; 2022 | 150; 46 | text | 2023: exempt transport allowance left to an order, with the amounts by town (art. 1); 2025: replaced by the adopted text |
+| [Educarrière, transport allowance 2020](text/ci-educarriere-transport-2020.md) (secondary, press) | 07/02/2020 | 1 | HTML | Order 2020-012/MEPS: 30 000 F Abidjan, 24 000 F Bouaké, 20 000 F elsewhere |
+| More secondary sources: [AfricaPaieRH ITS](text/ci-africapaierh-its.md), [contributions](text/ci-africapaierh-cotisations.md) and [working time](text/ci-africapaierh-duree-travail.md), [Africarrières social security](text/ci-africarrieres-securite-sociale.md) and [hours](text/ci-africarrieres-heures.md), [Uptimise overtime](text/ci-uptimise-heures-sup.md), [Ivoire-Juriste hours](text/ci-ivoire-juriste-horaires.md), [Jate ITS](text/ci-jate-its.md) | 2025 to 2026 | 1 each | HTML | Cross-checks; worked examples compared with the engine |
+| Secondary sources: [tax code art. 119 bis and 120](text/ci-loidici-cgi-its.md) (loidici.biz), [PwC, personal income tax](text/ci-pwc-its-2026.md), [PwC, deductions](text/ci-pwc-deductions-2026.md), [PwC, other taxes](text/ci-pwc-other-taxes-2026.md), [Deel Local Payroll, ITS reform](text/ci-deel-its-reform-2024.md), [CLEISS page on contributions](text/ci-cleiss-cotisations-2025.md) | 2024 to 2026 | 1 each | text | ITS scale, RICF, parts, CNPS rates |
 
-Not found or not downloadable on 16 December 2026: the tax code and the ordinance of 13 September 2023 themselves
-(dgi.gouv.ci did not answer; the ordinance's number is given as 2023-719, 2023-718 or 2023-179 depending on the
-source), decree 2022-986 on the SMIG, the decree that sets the CNPS rates, the 2025 budget law annex on employer
-payroll taxes, the DGI note of April 2026 on the transport allowance, and the Labour Code and the collective agreement
-(overtime, seniority, category grid).
+Not found or not downloadable on 17 December 2026: the DGI's edition of the tax code (dgi.gouv.ci served an expired
+TLS certificate; it was not bypassed), the Official Journal issue of the ordinance 2023-719, order 2020-012/MEPS on the
+transport allowance and the DGI note of 24 April 2026 cited by Jatè, the decree that sets the CNPS rates, the decree on
+the CMU, the 2015 Labour Code, and the interprofessional collective agreement of 1977 (seniority, category grid). The
+2027 fiscal annex had been voted in committee on 13 November 2026; its text was not online, and the press reports no
+measure on wages.
 
 ### What was checked, and where
+
+Review of 17 December 2026 (`docs/revues/2026-12-17-cote-divoire.md`):
 
 | Rule | Value | Text | Article | Page | Status |
 |---|---|---|---|---|---|
 | SMIG | 75 000 F a month from 1 January 2023 | Council of Ministers notice; CNPS notice; CLEISS | general measures, 4 | 4; 1; 1 | verified |
-| Working week | 40 h | CLEISS | SMIG | 1 | to_verify (one source) |
-| ITS scale | monthly, on gross pay: 0 % to 75 000; 16 % to 240 000; 21 % to 800 000; 24 % to 2 400 000; 28 % to 8 000 000; 32 % above | tax code (loidici), PwC, Deel | art. 119 bis | 1 | corroborated |
-| No allowance | the work-expense and standard deductions were removed; contributions are not deducted | PwC, Deel | deductions | 1 | corroborated |
-| RICF | monthly: 1 part 0; 1.5 5 500; 2 11 000; 2.5 16 500; 3 22 000; 3.5 27 500; 4 33 000; 4.5 38 500; 5 44 000 F (loidici's yearly column misprints 5 parts as 328 000) | tax code (loidici), PwC | art. 120, 1° | 1 | corroborated |
-| Parts | 1 single, divorced or widowed without children; 2 married; half a part per child; a single parent has half a part more; a widowed parent counts as married; 5 at most | tax code (loidici), PwC | art. 120, 2° | 1 | corroborated |
-| CNPS pension | 6.3 % employee, 7.7 % employer, ceiling 3 375 000 F (45 times the SMIG), floor the SMIG | CNPS notice, CLEISS, PwC | | 1 | corroborated |
-| CNPS other branches | family benefits 5 %, maternity 0.75 %, work accidents 2 to 5 %, employer only; ceiling 75 000 F (CNPS) or 70 000 F (CLEISS, PwC) | CNPS notice, CLEISS, PwC | | 1 | to_verify (ceiling disputed) |
-| CMU | 1 000 F a month per person, half employee, half employer; the employer also pays half for a spouse and up to six children under 21 | public service portal, CLEISS | | 1 | corroborated |
-| Employer payroll taxes | 2.8 % for a local employee, 12 % for an expatriate, on gross pay without the former 20 % reduction | PwC | payroll taxes | 1 | to_verify (one source) |
+| Working week | 40 h (173.33 h a month) | decree 2024-898 | art. 2 | 1 | verified |
+| Overtime | at least +15 % from the 41st to the 46th hour, +50 % beyond, +75 % at night, +75 % Sunday or holiday by day, +100 % at night | decree 2024-898 | art. 25 | 1 | verified |
+| ITS scale | monthly, on gross pay: 0 % to 75 000; 16 % to 240 000; 21 % to 800 000; 24 % to 2 400 000; 28 % to 8 000 000; 32 % above | ordinance 2023-719 | art. 1 (CGI art. 119 bis) | 2 | verified |
+| RICF | monthly: 1 part 0; 1.5 5 500; 2 11 000; 2.5 16 500; 3 22 000; 3.5 27 500; 4 33 000; 4.5 38 500; 5 44 000 F. The cotedivoirepaie.ci copy reads 27 600 F (and 196 000 F a year for 2.5 parts): checked on the PDF itself, it is a typo of that retyped copy; Loidici's copy of the ordinance, PwC and the yearly column (330 000 F) give 27 500 F | ordinance 2023-719; Loidici; PwC | art. 1 (CGI art. 120) | 2 | verified |
+| Parts | 1 single; 2 married; half a part per child; single parent half a part more; widowed parent as married; 5 at most | ordinance 2023-719 | art. 1 (CGI art. 120, 2°) | 3 | verified |
+| CNPS pension | 6.3 % employee, 7.7 % employer, ceiling 3 375 000 F, floor the SMIG | CNPS page and 2023 communiqué | | 1 | verified |
+| CNPS other branches | 5 %, 0.75 %, 2 to 5 %, employer only, ceiling 75 000 F (the CNPS Employer page still shows the pre-2023 figures, 70 000 F and a 60 000 F SMIG, which the CLEISS and PwC repeat; AfricaPaieRH's worked example uses 75 000 F) | CNPS 2023 communiqué | | 1 | verified |
+| CMU | 1 000 F a month per person, half each; spouse and up to six children under 21 shared, the employee alone beyond | public service portal; CLEISS | | 1 | verified |
+| Employer payroll taxes | 2.8 % local (1.2 + 0.4 + 1.2 %), 12 % expatriate, on gross pay | 2025 fiscal annex as adopted | art. 16 (CGI art. 146) | 63 | verified |
+| Transport allowance | exempt from ITS and CNPS up to the order's amount: 30 000 F Abidjan, 24 000 F Bouaké, 20 000 F elsewhere (chosen in the simulator) | 2023 annex bill; Educarrière; CNPS page | art. 1 (CGI art. 116, 10°) | 15; 1; 1 | corroborated |
 
-Second pass (17 December 2026), from the cnps.ci, dgbf.ci and cotedivoirepaie.ci downloads above: ITS scale, RICF
-and parts now `verified` on the ordinance text (no. 2023-719); CNPS rates `verified` on the fund's own page and its
-ceilings on its 2023 communiqué; CMU per person covered (spouse with no income, six children shared, the employee
-alone beyond), overtime (+15 % 41st to 46th hour, +50 %, +75 % night or Sunday, +100 % Sunday night), the
-40-hour week, the employer payroll taxes (2025 annex bill, PwC, Jate, AfricaPaieRH) and the transport allowance
-exempt up to 30 000 F (2023 annex bill, Jate) all `corroborated`.
+The engine was compared with published worked examples: AfricaPaieRH (150 000 F, single) to the franc, employer
+charges included; Jatè's three examples to the franc except the CMU of the family, which Jatè leaves out on purpose.
 
 ### Open questions
 
-Listed in [`rules/ci/2026.json`](../rules/ci/2026.json) (`open_questions`) and on the site: the ceiling of the other
-CNPS branches (75 000 F for the CNPS, 70 000 F for the CLEISS and PwC; the simulator uses 75 000 F); the employer
-payroll taxes known from PwC alone; the ordinance's number; the 40-hour week known from the CLEISS alone. Not
-modelled: CMU for a spouse and children, special parts (disabled child, 1.5 parts without a child, retirees over 70),
-the transport allowance exemption, benefits in kind, overtime rates and seniority.
+Listed in [`rules/ci/2026.json`](../rules/ci/2026.json) (`open_questions`) and on the site: the transport allowance
+outside Abidjan (amounts by town under the 2020 order, or 30 000 F everywhere under a DGI note of April 2026 known from
+one guide); the hourly base of overtime (not defined by the decree); the 70 000 F ceiling still shown by the CNPS
+website. Not modelled: special parts (disabled child, 1.5 parts without a child), retirees over 70, the CMU age limit
+(21) differing from the ITS one (27 for students), the yearly true-up of the CNPS ceilings, meal and tool allowances,
+seniority and the category grid of the collective agreement.
 
 ## Updating the library
 

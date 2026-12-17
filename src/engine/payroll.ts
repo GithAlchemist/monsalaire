@@ -208,9 +208,13 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   for (const item of rules.pay_items) {
     let amount = round(pos(items[item.id]));
     if (!amount) continue;
-    if (item.exempt_monthly) {
+    const option = item.exempt_options?.length
+      ? item.exempt_options[Math.min(Math.max(0, Math.floor(input.itemOptions?.[item.id] ?? 0)), item.exempt_options.length - 1)]
+      : undefined;
+    const limit = option ? option.amount : item.exempt_monthly;
+    if (limit) {
       // The exempt part is a refund of expenses (no tax, no contribution); only the excess is pay.
-      const free = Math.min(amount, item.exempt_monthly);
+      const free = Math.min(amount, limit);
       reimbursements += free;
       lines.push({
         id: `${item.id}_exempt`,
@@ -218,7 +222,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         kind: 'reimbursement',
         employee: free,
         employer: 0,
-        explain: item.explain_exempt ? say(item.explain_exempt, { amount: fcfa(item.exempt_monthly) }) : text('item_reimbursement'),
+        explain: item.explain_exempt ? say(item.explain_exempt, { amount: fcfa(limit), option: option ? pick(option.label, lang) : '' }) : text('item_reimbursement'),
         ref: item.ref ?? rules.pay_items_ref.exempt,
         status: item.status,
       });
@@ -232,11 +236,11 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     if (kind === 'reimbursement') reimbursements += amount;
     lines.push({
       id: item.id,
-      label: item.exempt_monthly ? tr(`${labelOf(item, lang)} (au-delà de ${fcfa(item.exempt_monthly)})`, `${labelOf(item, lang)} (above ${fcfa(item.exempt_monthly)})`) : labelOf(item, lang),
+      label: limit ? tr(`${labelOf(item, lang)} (au-delà de ${fcfa(limit)})`, `${labelOf(item, lang)} (above ${fcfa(limit)})`) : labelOf(item, lang),
       kind,
       employee: amount,
       employer: 0,
-      explain: item.explain ? say(item.explain, { amount: fcfa(item.exempt_monthly ?? 0) }) : text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
+      explain: item.explain ? say(item.explain, { amount: fcfa(limit ?? 0) }) : text(kind === 'benefit' ? 'item_benefit' : kind === 'reimbursement' ? 'item_reimbursement' : 'item_earning'),
       ref: kind === 'reimbursement' ? rules.pay_items_ref.exempt : rules.pay_items_ref.tax,
       status: item.status,
     });
@@ -308,7 +312,8 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
 
   // 3. Social contributions --------------------------------------------------------------------------------------
   const smig = rules.minimum_wage.smig_monthly;
-  if (base > 0 && regularIn(rules.minimum_wage.compare_base) + exceptional < smig) {
+  // The SMIG pays the normal hours of a month: overtime and one-off payments don't make up for a pay below it.
+  if (base > 0 && regularIn(rules.minimum_wage.compare_base) - overtimeTotal < smig) {
     warnings.push(say(rules.minimum_wage.below, { smig: fcfa(smig) }));
   }
   const im = rules.minimum_wage.income_minimum;

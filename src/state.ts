@@ -29,6 +29,8 @@ export interface AppState {
   workRisk: number;
   /** Option chosen for each employer tax (Benin's VPS: 4 %, 2 %, exempt), by tax id. */
   employerOptions: Record<string, number>;
+  /** Exempt limit chosen for a pay item that offers several (Côte d'Ivoire's transport allowance: by town), by item id. */
+  itemOptions: Record<string, number>;
   /** Month of the payslip (1 to 12) for levies due in given months; 0 = another month. */
   month: number;
 }
@@ -56,6 +58,7 @@ export const defaultState = (): AppState => ({
   otherDeductions: 0,
   workRisk: 0,
   employerOptions: {},
+  itemOptions: {},
   month: 0,
 });
 
@@ -81,6 +84,7 @@ export function toInput(s: AppState): PayInput {
     otherDeductions: s.otherDeductions,
     workRiskSurcharge: s.workRisk,
     employerOptions: s.employerOptions,
+    itemOptions: s.itemOptions,
     month: s.month,
   };
 }
@@ -114,6 +118,7 @@ export function encode(s: AppState): string {
   put('r', s.otherDeductions);
   put('rp', s.workRisk);
   for (const [k, v] of Object.entries(s.employerOptions)) put(`o.${k}`, v);
+  for (const [k, v] of Object.entries(s.itemOptions)) if (k in s.items) put(`io.${k}`, v);
   put('mo', s.month);
   if (s.maritalStatus !== 'single') p.set('sf', s.maritalStatus);
   return p.toString();
@@ -157,6 +162,7 @@ export function decode(hash: string): AppState {
   s.otherDeductions = num('r');
   s.workRisk = num('rp', 3);
   for (const [k, v] of p.entries()) if (k.startsWith('o.')) s.employerOptions[k.slice(2)] = Math.min(Math.max(0, Math.floor(Number(v) || 0)), 9);
+  for (const [k, v] of p.entries()) if (k.startsWith('io.')) s.itemOptions[k.slice(3)] = Math.min(Math.max(0, Math.floor(Number(v) || 0)), 9);
   s.month = Math.floor(num('mo', 12));
   const sf = p.get('sf');
   if (sf === 'married' || sf === 'widowed' || sf === 'divorced') s.maritalStatus = sf;

@@ -396,7 +396,7 @@ function Presets({ smig, value, onPick }: { smig: number; value: number; onPick:
 
 function ItemList({ list, s, set, placeholder }: { list: Rules['pay_items']; s: AppState; set: Set; placeholder: string }) {
   const { t, lang } = useRoute();
-  const [pick, setPick] = useState('');
+  const [choice, setChoice] = useState('');
   const present = list.filter((i) => i.id in s.items);
   const missing = list.filter((i) => !(i.id in s.items));
   return (
@@ -420,17 +420,29 @@ function ItemList({ list, s, set, placeholder }: { list: Rules['pay_items']; s: 
           >
             <Icon.x />
           </button>
+          {i.exempt_options && i.exempt_options.length > 1 && (
+            <div className="item-option">
+              <small>{pick(i.exempt_options_label, lang)}</small>
+              <Seg
+                small
+                label={pick(i.exempt_options_label, lang)}
+                value={Math.min(s.itemOptions[i.id] ?? 0, i.exempt_options.length - 1)}
+                onChange={(v) => set({ itemOptions: { ...s.itemOptions, [i.id]: v } })}
+                options={i.exempt_options.map((o, k) => ({ value: k, label: pick(o.label, lang) }))}
+              />
+            </div>
+          )}
         </div>
       ))}
       {missing.length > 0 && (
         <select
           className="select add-select"
           aria-label={placeholder}
-          value={pick}
+          value={choice}
           onChange={(e) => {
             const id = e.target.value;
             if (id) set({ items: { ...s.items, [id]: 0 } });
-            setPick('');
+            setChoice('');
             requestAnimationFrame(() => document.getElementById(`it-${id}`)?.focus());
           }}
         >
