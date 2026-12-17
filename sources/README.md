@@ -147,10 +147,15 @@ Amounts are in francs CFA of Central Africa (XAF, BEAC).
 | [CLEISS page on contributions in Gabon](text/ga-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | CNSS rates and ceiling since 2026 |
 | [Labour Code, law 022/2021](text/ga-code-travail-2021.md) (Droit-Afrique copy published by the DGI) | 19/11/2021 | 109 | text | SMIG and RMM by decree, 40 h, overtime |
 | [Decree 855/PR/MTE on the SMIG](text/ga-decret-855-2006-smig.md) (copy of Hebdo informations n°528) | 09/11/2006 | 2 | text | SMIG |
+| [Decree 0487/PR/MASI on CNSS contributions](text/ga-decret-0487-2025-cnss.md) (Journal officiel website) | 18/12/2025 | 1 | HTML | CNSS rates, base and ceiling since 1 January 2026 |
+| [Decree 0127/PR/MTEPS/MBCPFPRE on the RMM](text/ga-decret-0127-2010-rmm.md) (Journal officiel website) | 22/04/2010 | 1 | HTML | RMM of 150 000 F and the pay it is compared with |
+| [AfricaPaieRH, Gabon payroll memo](text/ga-africapaierh-memento-2026.md) (guide, secondary) | 13/12/2026 | 1 | HTML | No statutory overtime rate (cross-check) |
+| [Labour Rights Index 2024, Gabon](text/ga-clr-labour-index-2024.md) (legal index, secondary) | 2024 | 1 | HTML | No statutory overtime premium (cross-check) |
+| [PaieGabon, gross to net](text/ga-paiegabon-brut-net-2026.md) (payroll software, secondary) | 02/12/2026 | 1 | HTML | Published payslips compared with the engine |
 
-Not found online on 13 December 2026: the decree on CNSS rates, base and ceiling adopted on 4 December 2025 (reported
-as n°0487/PR/MASI of 18 December 2025), the RMM decree of 2010 (its Journal officiel page answered with a database
-error) and a decree or collective agreement giving overtime rates. The ILO NATLEX copy of the SMIG decree sits behind
+The CNSS decree of 18 December 2025 and the RMM decree of 2010 were read on the Journal officiel website on 17
+December 2026 (it was failing on 13 December). No decree or order giving national overtime rates was found there:
+the Labour Code leaves them to sector agreements, which are not published online. The ILO NATLEX copy of the SMIG decree sits behind
 a bot check: the copy used reproduces the decree as published in Hebdo informations.
 
 ### What was checked, and where
@@ -159,14 +164,16 @@ a bot check: the copy used reproduces the decree as published in Hebdo informati
 |---|---|---|---|---|---|
 | SMIG | 80 000 F a month, from 1 October 2006, general and farm regimes | Decree 855 | art. 2 and 6 | 1 and 2 | verified |
 | Working week | 40 h (6 h 40 a day) | Labour Code; Decree 855 | art. 195; art. 3 | 57; 1 | verified |
-| RMM | owed to any worker whose gross monthly pay is lower; amount by decree | Labour Code | art. 180 | 53 | to_verify (150 000 F per the CLEISS) |
-| Overtime | rates set by collective agreements or regulations | Labour Code | art. 196 and 197 | 58 | to_verify (no rate found) |
+| RMM | 150 000 F, owed to any worker whose gross monthly pay is lower; gross = base plus allowances, without overtime or one-off bonuses | Decree 0127 of 2010; Labour Code | art. 2 and 3; art. 180 | 1; 53 | verified |
+| Overtime | no national rate: set by each sector agreement (forestry +10 % then +30 %, oil and gas +15 % then +30 %, trade 1983) | Labour Code; AfricaPaieRH; Labour Rights Index | art. 196 and 197 | 58; 1; 1 | corroborated (two guides give +25 %/+50 % without a text: not followed) |
 | CNSS base | all pay incl. allowances, bonuses and benefits in kind (valued as in the tax code); excludes expense refunds and social benefits; within a ceiling | Law 037/2023 (Social Security Code) | art. 26 | 9 | verified |
 | CNSS split | family and work-risk branches paid by the employer alone; employee pension share at most half | Law 037/2023 | art. 27 and 28 | 10 | verified |
-| CNSS rates | pension 5 % employee and 11 % employer, family benefits 5 %, work risks 2 %; ceiling 1 500 000 F | CLEISS page; Council of Ministers | page; p. 7 | 1; 7 | to_verify (decree not found) |
+| CNSS rates | pension 5 % employee and 11 % employer, family and maternity 5 %, work risks 2 %; ceiling 1 500 000 F a month | Decree 0487/PR/MASI (CLEISS agrees) | art. 2 and 4 | 1 | verified |
+| CNSS base (decree) | all pay, bonuses and benefits in kind valued under the tax code; no expense refunds or social benefits | Decree 0487/PR/MASI | art. 3 | 1 | verified |
 | CNAMGS | 2 % employee, 4.1 % employer, on pay subject to income tax, ceiling 2 500 000 F; none at or below the SMIG | Decree 578 | art. 2 to 6 | 2 and 3 | verified (OCR checked on the page image) |
 | Taxable pay | wages, allowances, benefits in cash and in kind | CGI | art. 90 | 38 | verified |
 | Exempt bonuses | performance bonuses, gratuities, 13th month: up to 4 000 000 F a year | CGI | art. 91, 11° | 39 | verified |
+| Exempt allowances (not modelled) | transport 2 500 F (two journeys a day) or 5 000 F (four); car 100 000 F; family allowances 20 000 F per child | CGI | art. 91, 1°; art. 91 bis | 39 and 40 | verified, counted in full |
 | Contributions deducted | compulsory pension and health contributions | CGI | art. 92 | 41 | verified |
 | Benefits in kind | housing 15 %, domestic staff 5 %, water and lighting 5 %, food 25 % (120 000 F at most) | CGI | art. 93 | 41 | verified |
 | Work expenses | 20 %, at most 10 000 000 F a year | CGI | art. 94 | 41 and 42 | verified |
@@ -183,10 +190,10 @@ bracket rates above at every bracket boundary.
 
 ### Open questions
 
-Listed in [`rules/ga/2026.json`](../rules/ga/2026.json) (`open_questions`) and on the site: the CNSS rates decree not
-found (CLEISS rates used, a different split in part of the press); the RMM decree not consulted; the CNAMGS base for
+Listed in [`rules/ga/2026.json`](../rules/ga/2026.json) (`open_questions`) and on the site: overtime rates left to
+sector agreements (each reading and its sources named); the CNAMGS base for
 bonuses exempt from income tax; the yearly bonus exemption spread over twelve months; the 13th month as the extra tax
-on the year; widowed taxpayers counted as single; no rounding rule for the tax.
+on the year; widowed taxpayers counted as single; no rounding rule for the tax; monthly versus yearly rounding of the base.
 
 ## Senegal
 

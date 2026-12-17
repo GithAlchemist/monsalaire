@@ -1,8 +1,9 @@
 # monsalaire: where the project stands
 
 Last update: 17 December 2026 (Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; full review of the tool
-under way, prompt in `docs/PROMPT_REVUE_OUTIL.md`: Côte d'Ivoire merged (#13); Senegal on branch `claude/revue-senegal-k7`,
-report `docs/revues/2026-12-17-senegal.md`; Gabon, Benin, Togo and the remaining common parts next). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+under way, prompt in `docs/PROMPT_REVUE_OUTIL.md`: Côte d'Ivoire (#13), Senegal (#14) and common defects (#15, #16)
+merged; Gabon on branch `claude/revue-gabon-k7`, report `docs/revues/2026-12-17-gabon.md`; Benin, Togo and the
+remaining common parts next). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
@@ -251,6 +252,14 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   on a desktop (`.pdf-capture` rules), so it is no longer cut on narrow screens; the category, step and "add a bonus"
   lists are drawn by the page (`src/components/ListPicker.tsx`, same keys as the country picker): no native select
   is left; Gabon's minimum-wage warning no longer counts the "overtime" pay item (base `smig`). 195 tests.
+- Gabon, review (17 December 2026, branch `claude/revue-gabon-k7`, PR to `main`; report `docs/revues/2026-12-17-gabon.md`).
+  journal-officiel.ga answered again: CNSS rates, base and ceiling now `verified` on decree 0487/PR/MASI of 18 December
+  2025 (same values as before), the RMM on decree 0127 of 2010; the RMM warning now leaves out overtime and one-off
+  bonuses, as the decree says (engine: same base as the SMIG check; only Gabon has an RMM). Overtime `corroborated`:
+  no national rate, each sector agreement sets it (Labour Code, AfricaPaieRH, Labour Rights Index; two guides giving
+  +25/+50 % without a text are not followed). CGI art. 91 bis transport amounts in the hint; more CGI exemptions listed
+  as not modelled. PaieGabon's published payslips match to the franc on CNSS, CNAMGS and TCTS; IRPP differs by 58 to
+  67 F because it rounds each month's base, while the CGI (art. 168) rounds the year's. 200 tests.
 - Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
   page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
@@ -275,11 +284,10 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
    agreement; check whether a health contribution (ARCH) applies to private payslips; replace `bj-cgi-2025` by the
    DGI's 2026 edition when api.impots.bj answers. Each January: the new finance law (sgg.gouv.bj, budgetbenin.bj).
-4b2. Gabon: find the CNSS decree of December 2025 (reported as n°0487/PR/MASI of 18 December 2025) and the RMM decree
-   of 2010 (n°0127/PR/MTEPS) on journal-officiel.ga, which returned database errors on 13/12/2026; then move the CNSS
-   block and the RMM warning to `verified` (or correct them). Look for a decree on overtime rates and the main sector
-   collective agreements (seniority, grid). Each January: the finance law (dgi.ga lists its PDFs in
-   `/wp-json/wp/v2/media`).
+4b2. Gabon: done on 17/12/2026 for the CNSS and RMM decrees (journal-officiel.ga has a working search, POST
+   `/recherche` with `smallSearch`). Still open: sector collective agreements (overtime rates, seniority, grids), not
+   online. Each January: the finance law (dgi.ga lists its PDFs in `/wp-json/wp/v2/media`; the 2027 bill was adopted
+   by the Council of Ministers on 18/09/2026).
 4b2b. Senegal: find the IPRES and CSS rate texts (the new Social Security Code leaves them to orders), settle the
    complementary scheme (managers only? whole salary or slice?), the 1970 overtime decree, the transport allowance's
    tax limit, the final text of the 2026 amending finance law; consider modelling the IPM with a rate to choose.

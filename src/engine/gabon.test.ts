@@ -226,7 +226,7 @@ describe('Gabon rules file', () => {
       expect(b.ref.source in rules.sources).toBe(true);
       expect(b.ref.article).toBeTruthy();
       expect(b.ref.page).toBeGreaterThan(0);
-      expect(['verified', 'to_verify']).toContain(b.status);
+      expect(['verified', 'corroborated', 'to_verify']).toContain(b.status);
     }
     const refs = [...rules.checks.map((c) => c.ref), ...(rules.facts ?? []).map((f) => f.ref), ...Object.values(rules.refs), it_.exempt_bonuses!.ref];
     for (const ref of refs) {
@@ -238,9 +238,20 @@ describe('Gabon rules file', () => {
     expect(rules.not_modeled.length).toBe(rules.not_modeled_en!.length);
   });
 
-  it('marks the CNSS rates, not found in a decree, as to be checked', () => {
-    expect(rules.contributions.find((c) => c.id === 'cnss')!.status).toBe('to_verify');
+  it('rests the CNSS and the RMM on their decrees, overtime on cross-checked guides (review of 17 December 2026)', () => {
+    const cnss = rules.contributions.find((c) => c.id === 'cnss')!;
+    expect(cnss.status).toBe('verified');
+    expect(cnss.ref.source).toBe('ga-decret-0487-2025-cnss');
     expect(rules.contributions.find((c) => c.id === 'cnamgs')!.status).toBe('verified');
+    expect(rules.minimum_wage.income_minimum!.status).toBe('verified');
+    expect(rules.minimum_wage.income_minimum!.ref.source).toBe('ga-decret-0127-2010-rmm');
+    expect(rules.overtime.status).toBe('corroborated');
+    // A cross-checked line names at least two other sources.
+    const ot = rules.checks.find((c) => c.status === 'corroborated')!;
+    expect(ot.also!.length).toBeGreaterThanOrEqual(2);
+    // Nothing left "to be checked" in the texts a visitor reads.
+    const all = JSON.stringify([rules.contributions, rules.minimum_wage, rules.texts, rules.checks]);
+    expect(all).not.toMatch(/à vérifier|still to be checked|still need checking/);
   });
 });
 
@@ -250,5 +261,79 @@ describe('Gabon: minimum-wage warning (review of 17 December 2026)', () => {
     expect(slip(70000, { items: { heures_supplementaires: 20000 } }).warnings.some((w) => /80.000/.test(w))).toBe(true);
     // Other bonuses still count, as before.
     expect(slip(70000, { items: { prime_assiduite: 20000 } }).warnings.some((w) => /SMIG/.test(w))).toBe(false);
+  });
+});
+
+describe('Gabon: review of 17 December 2026, payslips worked out by hand', () => {
+  it('low pay at the RMM, 150 000 F, single: no TCTS, no IRPP, net 139 500 F, cost 188 400 F', () => {
+    // CNSS employee: 150 000 x 5 % = 7 500 (decree 0487, art. 2); CNAMGS: 150 000 x 2 % = 3 000
+    // TCTS: 150 000 - 10 500 is below 150 000 -> 0
+    // IRPP: 1 800 000 - 126 000 = 1 674 000; less 20 % = 1 339 200 -> 1 339 000, below 1 500 000 -> 0
+    // Employer: CNSS 27 000 + CNAMGS 6 150 = 33 150; FNH 4 500 + CFP 750 = 5 250; cost 188 400
+    const s = slip(150000);
+    expect(s.employeeContributions).toBe(10500);
+    expect(s.otherTaxes).toBe(0);
+    expect(s.incomeTax).toBe(0);
+    expect(s.netPay).toBe(139500);
+    expect(s.employerCost).toBe(188400);
+    expect(s.warnings).toHaveLength(0);
+  });
+
+  it('matches PaieGabon at 500 000 F to the franc on contributions and TCTS; IRPP 67 F higher (yearly rounding)', () => {
+    // CNSS 25 000; CNAMGS 10 000; TCTS (500 000 - 35 000 - 150 000) x 5 % = 15 750 (PaieGabon: same)
+    // IRPP: 6 000 000 - 420 000 - 189 000 = 5 391 000; less 20 % = 4 312 800 -> 4 312 000 (CGI art. 168, yearly)
+    //   20 % x 4 312 000 - 486 000 = 376 400 a year; 31 366.67 -> 31 367 a month
+    // PaieGabon shows 31 300: it rounds each month's base (359 400 -> 359 000, x 12 = 4 308 000 -> 375 600 a year).
+    // Net: 500 000 - 35 000 - 15 750 - 31 367 = 417 883 (PaieGabon 417 950)
+    const s = slip(500000);
+    expect(s.employeeContributions).toBe(35000);
+    expect(line(s, 'tcts')!.employee).toBe(15750);
+    expect(s.incomeTaxAnnual).toBe(376400);
+    expect(s.incomeTax).toBe(31367);
+    expect(s.netPay).toBe(417883);
+  });
+
+  it('matches PaieGabon at 1 500 000 F on contributions and TCTS; IRPP 58 F higher (yearly rounding)', () => {
+    // CNSS 75 000 (at the ceiling); CNAMGS 30 000; TCTS (1 500 000 - 105 000 - 150 000) x 5 % = 62 250
+    // IRPP: 18 000 000 - 1 260 000 - 747 000 = 15 993 000; less 20 % = 12 794 400 -> 12 794 000
+    //   35 % x 12 794 000 - 1 669 000 = 2 808 900 a year; 234 075 a month (PaieGabon 234 017)
+    // Net: 1 500 000 - 105 000 - 62 250 - 234 075 = 1 098 675 (PaieGabon 1 098 733)
+    const s = slip(1500000);
+    expect(line(s, 'tcts')!.employee).toBe(62250);
+    expect(s.incomeTax).toBe(234075);
+    expect(s.netPay).toBe(1098675);
+  });
+
+  it('housing provided, transport allowance and overtime paid: net to pay 300 651 F, cost 495 736 F', () => {
+    // 300 000 base + 25 000 transport + 31 000 overtime (entered as an item) + 40 000 housing provided, single.
+    // Gross: 356 000 in cash + 40 000 in kind = 396 000
+    // CNSS (all pay, benefits in kind included, decree 0487 art. 3): 396 000 x 5 % = 19 800; employer 18 % = 71 280
+    // CNAMGS (pay subject to IRPP, benefits in kind left out, decree 578 art. 5): 356 000 x 2 % = 7 120; employer 14 596
+    // TCTS: (396 000 - 26 920 - 150 000) x 5 % = 10 954
+    // IRPP: 4 752 000 - 323 040 - 131 448 = 4 297 512; less 20 % = 3 438 009.6 -> 3 438 000
+    //   15 % x 3 438 000 - 306 000 = 209 700 a year; 17 475 a month
+    // Net salary: 396 000 - 26 920 - 10 954 - 17 475 = 340 651; less the housing provided: 300 651 to pay
+    // Employer: 71 280 + 14 596 = 85 876; FNH 396 000 x 3 % = 11 880; CFP 1 980; cost 396 000 + 85 876 + 13 860 = 495 736
+    const s = slip(300000, { items: { prime_transport: 25000, heures_supplementaires: 31000, aen_logement: 40000 } });
+    expect(line(s, 'cnss_pension_employee')!.base).toBe(396000);
+    expect(line(s, 'cnamgs')!.base).toBe(356000);
+    expect(s.employeeContributions).toBe(26920);
+    expect(line(s, 'tcts')!.employee).toBe(10954);
+    expect(s.incomeTax).toBe(17475);
+    expect(s.netPay).toBe(300651);
+    expect(s.employerContributions).toBe(85876);
+    expect(s.employerTaxes).toBe(13860);
+    expect(s.employerCost).toBe(495736);
+    expect(s.warnings).toHaveLength(0);
+  });
+
+  it('compares the RMM with pay without overtime or a one-off bonus (decree 0127 of 2010, art. 3)', () => {
+    const rmm = (s: ReturnType<typeof slip>) => s.warnings.some((w) => w.includes('RMM'));
+    // 140 000 + 20 000 of overtime: 160 000 gross, but 140 000 for the RMM -> flagged
+    expect(rmm(slip(140000, { items: { heures_supplementaires: 20000 } }))).toBe(true);
+    // 140 000 + a 20 000 13th month -> still flagged
+    expect(rmm(slip(140000, { exceptional: 20000 }))).toBe(true);
+    // 140 000 + a 15 000 transport allowance: 155 000 -> not flagged
+    expect(rmm(slip(140000, { items: { prime_transport: 15000 } }))).toBe(false);
   });
 });

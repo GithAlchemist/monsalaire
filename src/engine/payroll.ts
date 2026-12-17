@@ -317,7 +317,10 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     warnings.push(say(rules.minimum_wage.below, { smig: fcfa(smig) }));
   }
   const im = rules.minimum_wage.income_minimum;
-  if (im && base > 0 && grossTotal - exceptional < im.amount) warnings.push(say(im.below, { amount: fcfa(im.amount) }));
+  // Same pay as the SMIG check: base and allowances, without overtime or one-off bonuses (Gabon, decree 0127 of 2010, art. 3).
+  if (im && base > 0 && regularIn(rules.minimum_wage.compare_base) - overtimeTotal < im.amount) {
+    warnings.push(say(im.below, { amount: fcfa(im.amount) }));
+  }
   if (catMin && base > 0 && base < catMin && rules.categories) {
     warnings.push(say(rules.categories.below_minimum, { category: input.category ?? '', min: fcfa(catMin) }));
   }

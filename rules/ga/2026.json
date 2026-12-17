@@ -5,8 +5,8 @@
   "valid_from": "2026-01-01",
   "valid_to": null,
   "status": "in_force",
-  "verified_on": "2026-12-13",
-  "notes": "Private-sector employees under the general regime (CNSS, CNAMGS, IRPP and TCTS on wages, FNH and CFP paid by the employer). Amounts in francs CFA of Central Africa (XAF, BEAC). Every value cites the text in /sources it was checked against; the CNSS rates and ceiling in force since 1 January 2026 rest on the CLEISS publication because the decree that sets them was not found online, so they are marked to_verify.",
+  "verified_on": "2026-12-17",
+  "notes": "Private-sector employees under the general regime (CNSS, CNAMGS, IRPP and TCTS on wages, FNH and CFP paid by the employer). Amounts in francs CFA of Central Africa (XAF, BEAC). Every value cites the text in /sources it was checked against. Reviewed on 17 December 2026: the CNSS rates and ceiling now rest on decree 0487/PR/MASI of 18 December 2025 and the minimum monthly income on decree 0127 of 2010, both read on the Journal officiel website.",
   "minimum_wage": {
     "smig_monthly": 80000,
     "valid_from": "2006-10-01",
@@ -24,15 +24,15 @@
     "income_minimum": {
       "amount": 150000,
       "below": {
-        "fr": "La rémunération du mois est inférieure au revenu minimum mensuel (RMM, {amount}), dû à tout travailleur dont le salaire brut mensuel est plus bas (Code du travail, art. 180). Montant à vérifier : le décret qui le fixe n’a pas pu être consulté.",
-        "en": "This month’s pay is below the minimum monthly income (RMM, {amount}), owed to any worker whose gross monthly pay is lower (Labour Code, art. 180). Amount still to be checked: the decree that sets it could not be consulted."
+        "fr": "La rémunération du mois est inférieure au revenu minimum mensuel (RMM, {amount}), dû à tout travailleur dont le salaire brut mensuel est plus bas (décret n° 0127 du 22 avril 2010, art. 3). Ce brut comprend le salaire de base et ses accessoires, sans les heures supplémentaires ni les primes exceptionnelles.",
+        "en": "This month’s pay is below the minimum monthly income (RMM, {amount}), owed to any worker whose gross monthly pay is lower (Decree 0127 of 22 April 2010, art. 3). That gross pay is the base salary plus allowances, leaving out overtime and one-off bonuses."
       },
       "ref": {
-        "source": "ga-code-travail-2021",
-        "article": "art. 180",
-        "page": 53
+        "source": "ga-decret-0127-2010-rmm",
+        "article": "art. 2, 3",
+        "page": 1
       },
-      "status": "to_verify"
+      "status": "verified"
     }
   },
   "working_time": {
@@ -83,8 +83,8 @@
             "en": "Your future retirement pension"
           },
           "explain": {
-            "fr": "Votre part de la cotisation vieillesse, invalidité et décès, versée à la CNSS : {employee_rate} de toute la rémunération, avantages en nature compris, dans la limite de 1 500 000 F par mois. Taux en vigueur depuis le 1er janvier 2026, à vérifier : le décret qui le fixe n’a pas été trouvé.",
-            "en": "Your share of the old-age, disability and survivors’ contribution, paid to the CNSS (National Social Security Fund): {employee_rate} of all your pay, benefits in kind included, up to 1,500,000 F a month. Rate in force since 1 January 2026, still to be checked: the decree that sets it has not been found."
+            "fr": "Votre part de la cotisation vieillesse, invalidité et décès, versée à la CNSS : {employee_rate} de toute la rémunération, primes et avantages en nature compris, dans la limite de 1 500 000 F par mois (décret n° 0487/PR/MASI du 18 décembre 2025, en vigueur depuis le 1er janvier 2026).",
+            "en": "Your share of the old-age, disability and survivors’ contribution, paid to the CNSS (National Social Security Fund): {employee_rate} of all your pay, bonuses and benefits in kind included, up to 1,500,000 F a month (Decree 0487/PR/MASI of 18 December 2025, in force since 1 January 2026)."
           }
         },
         {
@@ -131,16 +131,16 @@
         }
       ],
       "ref": {
-        "source": "ga-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 2, 4",
         "page": 1
       },
       "ref_base": {
-        "source": "ga-jo-2023-lois-036-037",
-        "article": "Code de sécurité sociale, art. 26",
-        "page": 9
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 3",
+        "page": 1
       },
-      "status": "to_verify"
+      "status": "verified"
     },
     {
       "id": "cnamgs",
@@ -499,15 +499,15 @@
       "en": "{label}. {hours} h."
     },
     "hint": {
-      "fr": "Le Code du travail renvoie les majorations des heures supplémentaires aux conventions collectives et à un décret qui n’a pas été trouvé : ajoutez le montant payé dans « Heures supplémentaires » parmi les primes.",
-      "en": "The Labour Code leaves overtime rates to collective agreements and to a decree that could not be found: add the amount paid as “Overtime” among the bonuses."
+      "fr": "Aucun texte ne fixe de majoration nationale : le Code du travail renvoie aux conventions collectives de branche. Ajoutez le montant payé dans « Heures supplémentaires » parmi les primes.",
+      "en": "No law sets a national overtime rate: the Labour Code leaves it to each sector’s collective agreement. Add the amount paid as “Overtime” among the bonuses."
     },
     "ref": {
       "source": "ga-code-travail-2021",
       "article": "art. 196, 197",
       "page": 58
     },
-    "status": "to_verify"
+    "status": "corroborated"
   },
   "seniority": null,
   "categories": null,
@@ -607,8 +607,8 @@
         "smig"
       ],
       "cash": true,
-      "hint": "Comptée ici en entier ; une petite part peut être exonérée d’IRPP (CGI art. 91 bis)",
-      "hint_en": "Counted in full here; a small part may be exempt from IRPP (tax code art. 91 bis)"
+      "hint": "Comptée ici en entier ; 2 500 F (deux trajets par jour) ou 5 000 F (quatre trajets) peuvent être exonérés d’IRPP (CGI art. 91 bis)",
+      "hint_en": "Counted in full here; 2,500 F (two journeys a day) or 5,000 F (four journeys) may be exempt from IRPP (tax code art. 91 bis)"
     },
     {
       "id": "prime_assiduite",
@@ -765,8 +765,8 @@
       "en": "This is a simulation for a private-sector employee under the general regime (CNSS, CNAMGS, income tax, TCTS and the employer’s levies), based on the laws in force in Gabon, last checked on"
     },
     "disclaimer_limits": {
-      "fr": "Ne sont pas couverts : agents publics, indépendants, stagiaires, indemnités de fin de contrat, majorations d’heures supplémentaires. Les taux CNSS de 2026 restent à vérifier sur le décret ; ils sont signalés.",
-      "en": "Not covered: civil servants, the self-employed, interns, end-of-contract payments and overtime rates. The 2026 CNSS rates still need checking against the decree; they are flagged."
+      "fr": "Ne sont pas couverts : agents publics, indépendants, stagiaires, indemnités de fin de contrat, majorations d’heures supplémentaires (fixées par chaque convention de branche).",
+      "en": "Not covered: civil servants, the self-employed, interns, end-of-contract payments and overtime rates (set by each sector’s collective agreement)."
     },
     "tax_group": {
       "fr": "Impôts sur les salaires",
@@ -797,16 +797,16 @@
       "en": "They fund your pension, family benefits, workplace injury cover and your health insurance. The CNSS is capped at 1,500,000 F a month, the CNAMGS at 2,500,000 F."
     },
     "fact_overtime": {
-      "fr": "heures supplémentaires : majorations fixées par les conventions collectives",
-      "en": "overtime: rates set by collective agreements"
+      "fr": "heures supplémentaires : majorations fixées par chaque convention collective de branche, aucun taux national",
+      "en": "overtime: rates set by each sector’s collective agreement, no national rate"
     },
     "sources_lead": {
-      "fr": "Chaque taux du simulateur vient d’un texte officiel ou de la publication d’un organisme public ; ce qui reste à vérifier est signalé.",
-      "en": "Every rate in the simulator comes from an official text or from a public body’s publication; anything still to be checked is flagged."
+      "fr": "Chaque taux du simulateur vient d’un texte officiel ; ce qui repose sur des guides concordants est marqué « recoupé ».",
+      "en": "Every rate in the simulator comes from an official text; anything that rests on guides that agree is marked “cross-checked”."
     },
     "open_questions_lead": {
-      "fr": "Points à trancher ou à vérifier. Le choix du simulateur est indiqué.",
-      "en": "Points still to settle or check. The simulator’s choice is stated."
+      "fr": "Points que les textes ne tranchent pas. Le choix du simulateur est indiqué, avec ses sources.",
+      "en": "Points the texts leave open. The simulator’s choice is stated, with its sources."
     }
   },
   "refs": {
@@ -843,15 +843,14 @@
         "en": "Minimum monthly income (RMM)"
       },
       "value": {
-        "fr": "150 000 F par mois selon le CLEISS ; le décret n’a pas pu être consulté",
-        "en": "150,000 F a month according to the CLEISS; the decree could not be consulted"
+        "fr": "150 000 F par mois, dus à tout travailleur dont le salaire brut (sans heures supplémentaires ni primes exceptionnelles) est plus bas",
+        "en": "150,000 F a month, owed to any worker whose gross pay (without overtime or one-off bonuses) is lower"
       },
       "ref": {
-        "source": "ga-code-travail-2021",
-        "article": "art. 180",
-        "page": 53
-      },
-      "status": "to_verify"
+        "source": "ga-decret-0127-2010-rmm",
+        "article": "art. 2, 3",
+        "page": 1
+      }
     },
     {
       "what": {
@@ -874,15 +873,27 @@
         "en": "Overtime"
       },
       "value": {
-        "fr": "majorations fixées par les conventions collectives ou un décret, non trouvé",
-        "en": "rates set by collective agreements or a decree, not found"
+        "fr": "aucun taux national : le Code renvoie aux conventions collectives de branche (par exemple +10 % puis +30 % dans l’exploitation forestière)",
+        "en": "no national rate: the Code leaves it to sector collective agreements (for example +10% then +30% in forestry)"
       },
       "ref": {
         "source": "ga-code-travail-2021",
         "article": "art. 196, 197",
         "page": 58
       },
-      "status": "to_verify"
+      "status": "corroborated",
+      "also": [
+        {
+          "source": "ga-africapaierh-memento-2026",
+          "article": "heures supplémentaires",
+          "page": 1
+        },
+        {
+          "source": "ga-clr-labour-index-2024",
+          "article": "overtime compensation",
+          "page": 1
+        }
+      ]
     },
     {
       "what": {
@@ -890,14 +901,21 @@
         "en": "CNSS base"
       },
       "value": {
-        "fr": "toute la rémunération, avantages en nature compris, hors remboursements de frais, dans la limite d’un plafond",
-        "en": "all pay, benefits in kind included, expense refunds excluded, up to a ceiling"
+        "fr": "toute la rémunération, primes et avantages en nature compris (évalués selon le CGI), hors remboursements de frais et prestations sociales, dans la limite du plafond",
+        "en": "all pay, bonuses and benefits in kind included (valued under the tax code), expense refunds and social benefits excluded, up to the ceiling"
       },
       "ref": {
-        "source": "ga-jo-2023-lois-036-037",
-        "article": "Code de sécurité sociale, art. 26",
-        "page": 9
-      }
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 3",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ga-jo-2023-lois-036-037",
+          "article": "Code de sécurité sociale, art. 26",
+          "page": 9
+        }
+      ]
     },
     {
       "what": {
@@ -905,31 +923,26 @@
         "en": "CNSS rates and ceiling"
       },
       "value": {
-        "fr": "5 % salarié ; employeur 11 % pensions, 5 % prestations familiales, 2 % risques professionnels ; plafond 1 500 000 F (publication du CLEISS)",
-        "en": "5% employee; employer 11% pension, 5% family benefits, 2% occupational risks; ceiling 1,500,000 F (as published by the CLEISS)"
+        "fr": "5 % salarié ; employeur 11 % pensions, 5 % prestations familiales, 2 % risques professionnels ; plafond 1 500 000 F par mois depuis le 1er janvier 2026",
+        "en": "5% employee; employer 11% pension, 5% family benefits, 2% occupational risks; ceiling 1,500,000 F a month since 1 January 2026"
       },
       "ref": {
-        "source": "ga-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 2, 4",
         "page": 1
       },
-      "status": "to_verify"
-    },
-    {
-      "what": {
-        "fr": "Décret des taux CNSS",
-        "en": "CNSS rates decree"
-      },
-      "value": {
-        "fr": "adopté en Conseil des ministres le 4 décembre 2025 ; texte non trouvé",
-        "en": "adopted by the Council of Ministers on 4 December 2025; text not found"
-      },
-      "ref": {
-        "source": "ga-conseil-ministres-2025-12-04",
-        "article": "Ministère des Affaires sociales",
-        "page": 7
-      },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "ga-cleiss-cotisations-2026",
+          "article": "taux au 1er janvier 2026",
+          "page": 1
+        },
+        {
+          "source": "ga-conseil-ministres-2025-12-04",
+          "article": "Ministère des Affaires sociales",
+          "page": 7
+        }
+      ]
     },
     {
       "what": {
@@ -1053,12 +1066,12 @@
     },
     {
       "what": {
-        "fr": "Lois de finances 2026",
-        "en": "2026 finance laws"
+        "fr": "Lois de finances 2026 et 2027",
+        "en": "2026 and 2027 finance laws"
       },
       "value": {
-        "fr": "ne modifient ni l’IRPP sur salaires ni la TCTS ; la loi rectificative porte le FNH à 3 %",
-        "en": "change neither the income tax on wages nor the TCTS; the amending law raises the FNH to 3%"
+        "fr": "2026 : ne modifient ni l’IRPP sur salaires ni la TCTS ; la loi rectificative porte le FNH à 3 %. 2027 : projet adopté en Conseil des ministres le 18 septembre 2026, texte non encore publié",
+        "en": "2026: change neither the income tax on wages nor the TCTS; the amending law raises the FNH to 3%. 2027: bill adopted by the Council of Ministers on 18 September 2026, text not yet published"
       },
       "ref": {
         "source": "ga-loi-finances-2026",
@@ -1131,37 +1144,39 @@
   ],
   "not_modeled": [
     "Agents publics, travailleurs indépendants, gens de maison : autres régimes, pas encore couverts.",
-    "Majorations des heures supplémentaires : le Code du travail (art. 196 et 197) les renvoie aux conventions collectives et à un décret qui n’a pas été trouvé. Le montant payé s’ajoute comme une prime.",
+    "Majorations des heures supplémentaires : aucun texte ne fixe de taux national, le Code du travail (art. 196 et 197) les renvoie aux conventions collectives de branche. Le montant payé s’ajoute comme une prime.",
     "Prime d’ancienneté et grille des salaires par catégorie : fixées par les conventions collectives de branche, non trouvées ; l’ancienneté s’ajoute comme une prime.",
-    "Indemnités exonérées sous conditions (CGI art. 91 bis : transport, voiture, représentation, caisse...) et plafond de l’indemnité de logement (art. 93) : comptées en entier dans le simulateur.",
+    "Indemnités exonérées sous conditions (CGI art. 91 bis : transport jusqu’à 2 500 F ou 5 000 F, voiture jusqu’à 100 000 F, représentation, caisse...) et plafond de l’indemnité de logement (art. 93 : 40 % du brut, 250 000 F au plus) : comptées en entier dans le simulateur.",
     "Indemnités de fin de contrat (CGI art. 91 ter) et stagiaires (art. 91, 12°) : pas encore couverts.",
-    "Majoration de la cotisation des risques professionnels pour l’employeur qui néglige la prévention (Code de sécurité sociale, art. 27) : non prise en compte."
+    "Majoration de la cotisation des risques professionnels pour l’employeur qui néglige la prévention (Code de sécurité sociale, art. 27) : non prise en compte.",
+    "Allocations familiales versées par l’employeur (exonérées jusqu’à 20 000 F par enfant et par mois, CGI art. 91, 1°), déduction des remboursements d’achat de la résidence principale (jusqu’à 500 000 F par mois pendant cinq ans, art. 92) et part entière pour un enfant infirme (art. 171) : non pris en compte."
   ],
   "not_modeled_en": [
     "Civil servants, the self-employed and domestic staff: separate schemes, not covered yet.",
-    "Overtime rates: the Labour Code (art. 196 and 197) leaves them to collective agreements and to a decree that could not be found. The amount paid is added as a bonus.",
+    "Overtime rates: no law sets a national rate, the Labour Code (art. 196 and 197) leaves them to sector collective agreements. The amount paid is added as a bonus.",
     "Seniority bonus and pay scale by category: set by sector collective agreements, which were not found; seniority is added as a bonus.",
-    "Allowances exempt under conditions (tax code art. 91 bis: transport, car, entertainment, cash handling...) and the cap on the housing allowance (art. 93): counted in full by the simulator.",
+    "Allowances exempt under conditions (tax code art. 91 bis: transport up to 2,500 F or 5,000 F, car up to 100,000 F, entertainment, cash handling...) and the cap on the housing allowance (art. 93: 40% of gross, 250,000 F at most): counted in full by the simulator.",
     "End-of-contract payments (tax code art. 91 ter) and interns (art. 91, 12°): not covered yet.",
-    "Higher work-risk contribution for employers who neglect prevention (Social Security Code, art. 27): not included."
+    "Higher work-risk contribution for employers who neglect prevention (Social Security Code, art. 27): not included.",
+    "Family allowances paid by the employer (exempt up to 20,000 F per child a month, tax code art. 91, 1°), the deduction for repayments on a main home (up to 500,000 F a month for five years, art. 92) and the full part for a disabled child (art. 171): not included."
   ],
   "open_questions": [
-    "Taux et plafond de la CNSS : un décret adopté en Conseil des ministres le 4 décembre 2025 (cité dans la presse comme le décret n°0487/PR/MASI du 18 décembre 2025) fixe les taux, l’assiette et le plafond depuis le 1er janvier 2026, mais son texte n’a pas été trouvé (le site du Journal officiel ne répondait pas le 13/12/2026). Le simulateur applique les taux publiés par le CLEISS : 5 % salarié ; 11 % pensions, 5 % prestations familiales et 2 % risques professionnels pour l’employeur ; plafond de 1 500 000 F par mois. Une partie de la presse donne une autre répartition des pensions (5 % et 5 %).",
-    "Revenu minimum mensuel (RMM) : le Code du travail (art. 180) le reconnaît à tout travailleur dont le salaire brut est inférieur à son montant. Le décret de 2010 qui le fixe à 150 000 F n’a pas pu être consulté ; le CLEISS le décrit comme un montant net comprenant le SMIG, les primes de logement et de transport. Le simulateur signale seulement une rémunération brute inférieure à 150 000 F.",
+    "Heures supplémentaires : aucun décret ni arrêté fixant une majoration nationale n’a été trouvé au Journal officiel (le décret n° 726 de 1998 ne traite que des dérogations à la durée du travail). AfricaPaieRH et le Labour Rights Index lisent le Code de la même façon : chaque convention de branche fixe ses taux (commerce, 1983 ; exploitation forestière +10 % puis +30 % ; hydrocarbures +15 % puis +30 %). Deux guides (Africarrières en anglais, Monrespro) donnent +25 % puis +50 % sans citer de texte ; ils ne sont pas suivis.",
     "Assiette de la CNAMGS : le décret n°578 (art. 5) vise le salaire et les primes « soumis à l’IRPP ». Le simulateur y compte toutes les primes en argent, y compris celles que l’IRPP exonère jusqu’à 4 000 000 F (art. 91, 11°, ajouté après le décret), et laisse de côté les avantages en nature.",
     "Primes exonérées (CGI art. 91, 11°) : la limite de 4 000 000 F est annuelle. Le simulateur suppose que les primes saisies sont versées chaque mois de l’année et impute le treizième mois sur ce qui reste de la limite.",
     "Treizième mois : le CGI ne dit pas comment la retenue mensuelle traite un versement ponctuel. Le simulateur calcule ce qu’il ajoute à l’impôt de l’année.",
     "Veuf ou veuve : pendant les deux ans qui suivent le décès, le CGI (art. 170) compte les parts comme pour un couple marié ; après, comme pour une personne seule (1,5 part s’il a élevé des enfants, art. 171). Le simulateur applique le cas général d’une personne seule.",
-    "Arrondis : le CGI (art. 168) arrondit le revenu imposable au millier inférieur ; il ne fixe pas d’arrondi pour l’impôt, que le simulateur arrondit au franc."
+    "Arrondis : le CGI (art. 168) arrondit le revenu imposable au millier inférieur ; il ne fixe pas d’arrondi pour l’impôt, que le simulateur arrondit au franc.",
+    "Arrondi de la retenue mensuelle : certains logiciels de paie arrondissent au millier la base de chaque mois avant de l’annualiser, ce qui change l’IRPP de quelques dizaines de francs. Le simulateur suit le CGI (art. 168), qui arrondit le revenu imposable de l’année."
   ],
   "open_questions_en": [
-    "CNSS rates and ceiling: a decree adopted by the Council of Ministers on 4 December 2025 (reported in the press as Decree 0487/PR/MASI of 18 December 2025) sets the rates, base and ceiling from 1 January 2026, but its text could not be found (the Journal officiel site was not answering on 13/12/2026). The simulator applies the rates published by the CLEISS: 5% employee; 11% pension, 5% family benefits and 2% occupational risks for the employer; a ceiling of 1,500,000 F a month. Some press reports give a different pension split (5% and 5%).",
-    "Minimum monthly income (RMM): the Labour Code (art. 180) grants it to any worker whose gross pay is below it. The 2010 decree that sets it at 150,000 F could not be consulted; the CLEISS describes it as a net amount made up of the minimum wage plus housing and transport allowances. The simulator only flags gross pay below 150,000 F.",
+    "Overtime: no decree or order setting a national rate was found in the Journal officiel (Decree 726 of 1998 only covers exceptions to working hours). AfricaPaieRH and the Labour Rights Index read the Code the same way: each sector agreement sets its own rates (trade, 1983; forestry +10% then +30%; oil and gas +15% then +30%). Two guides (Africarrières in English, Monrespro) give +25% then +50% without citing any text; they are not followed.",
     "CNAMGS base: Decree 578 (art. 5) covers the salary and bonuses \"subject to income tax\". The simulator counts every cash bonus, including those the income tax exempts up to 4,000,000 F (art. 91, 11°, added after the decree), and leaves benefits in kind out.",
     "Exempt bonuses (tax code art. 91, 11°): the 4,000,000 F limit is yearly. The simulator assumes the bonuses entered are paid every month of the year and sets the 13th month against what is left of the limit.",
     "13th month: the tax code doesn’t say how monthly withholding treats a one-off payment. The simulator works out what it adds to the year’s tax.",
     "Widowed: for two years after the death, the tax code (art. 170) counts parts as for a married couple; after that, as for a single person (1.5 parts if they raised children, art. 171). The simulator applies the general case of a single person.",
-    "Rounding: the tax code (art. 168) rounds taxable income down to the thousand; it sets no rounding for the tax, which the simulator rounds to the franc."
+    "Rounding: the tax code (art. 168) rounds taxable income down to the thousand; it sets no rounding for the tax, which the simulator rounds to the franc.",
+    "Rounding of monthly withholding: some payroll software rounds each month’s base to the thousand before annualising it, which shifts IRPP by a few dozen francs. The simulator follows the tax code (art. 168), which rounds the year’s taxable income."
   ],
   "sources": {
     "ga-cgi-2025": {
@@ -1217,6 +1232,30 @@
       "title_en": "Decree 855 of 2006 on the minimum wage",
       "publisher": "Présidence de la République",
       "url": "https://monsalaire.aconta.io/textes/ga-decret-855-2006-smig"
+    },
+    "ga-decret-0487-2025-cnss": {
+      "title": "Décret n° 0487 de 2025 sur les cotisations CNSS",
+      "title_en": "Decree 0487 of 2025 on CNSS contributions",
+      "publisher": "Journal officiel",
+      "url": "https://monsalaire.aconta.io/textes/ga-decret-0487-2025-cnss"
+    },
+    "ga-decret-0127-2010-rmm": {
+      "title": "Décret n° 0127 de 2010 sur le revenu minimum mensuel",
+      "title_en": "Decree 0127 of 2010 on the minimum monthly income",
+      "publisher": "Journal officiel",
+      "url": "https://monsalaire.aconta.io/textes/ga-decret-0127-2010-rmm"
+    },
+    "ga-africapaierh-memento-2026": {
+      "title": "AfricaPaieRH : mémento paie Gabon 2026",
+      "title_en": "AfricaPaieRH: Gabon payroll memo 2026",
+      "publisher": "AfricaPaieRH",
+      "url": "https://monsalaire.aconta.io/textes/ga-africapaierh-memento-2026"
+    },
+    "ga-clr-labour-index-2024": {
+      "title": "Labour Rights Index 2024 : Gabon",
+      "title_en": "Labour Rights Index 2024: Gabon",
+      "publisher": "Centre for Labour Research",
+      "url": "https://monsalaire.aconta.io/textes/ga-clr-labour-index-2024"
     }
   }
 }
