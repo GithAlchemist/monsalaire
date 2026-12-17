@@ -343,8 +343,18 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
       }
       const emp = l.employee_rate !== undefined && !scExempt ? round(lineBase * l.employee_rate) : 0;
       const er = erRate !== undefined && !scExempt ? round(lineBase * erRate) : 0;
-      const employee = scExempt ? 0 : emp + (l.employee_flat ?? 0);
-      const employer = scExempt ? 0 : er + (l.employer_flat ?? 0);
+      // Flat amounts, once, or for each person covered by the household (CMU).
+      let empFlat = base > 0 ? (l.employee_flat ?? 0) : 0;
+      let erFlat = base > 0 ? (l.employer_flat ?? 0) : 0;
+      if (l.per_person) {
+        const kids = Math.floor(pos(input.children));
+        const shared = 1 + (spouseWithoutIncome(input) ? 1 : 0) + Math.min(kids, l.per_person.max_children_shared);
+        const alone = Math.max(0, kids - l.per_person.max_children_shared);
+        empFlat = empFlat * shared + (l.per_person.employee_flat_alone ?? empFlat + erFlat) * alone;
+        erFlat = erFlat * shared;
+      }
+      const employee = scExempt ? 0 : emp + empFlat;
+      const employer = scExempt ? 0 : er + erFlat;
       employeeContributions += employee;
       employerContributions += employer;
       const vars = {

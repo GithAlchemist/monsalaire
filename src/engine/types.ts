@@ -82,6 +82,16 @@ export interface ContributionLine {
   ceiling?: number | null;
   /** This line's rate follows the work-risk option chosen by the user (see Rules.work_risk). */
   work_risk?: boolean;
+  /**
+   * The flat amounts are due for each person covered: the employee, a spouse with no income and each child
+   * (Côte d'Ivoire's CMU). The employer shares the cost of at most `max_children_shared` children; for the others the
+   * employee pays both shares.
+   */
+  per_person?: {
+    max_children_shared: number;
+    /** What this line charges the employee for each child beyond `max_children_shared` (default: both shares). */
+    employee_flat_alone?: number;
+  };
   /** What the line pays for, shown on How it works. */
   purpose?: Text;
   explain: Text;
