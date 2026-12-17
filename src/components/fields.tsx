@@ -42,7 +42,7 @@ export function Field({ label, aside, hint, children }: { label: ReactNode; asid
   return (
     <div className="field">
       <div className="f-label">
-        <label htmlFor={id}>{label}</label>
+        <label id={`${id}-label`} htmlFor={id}>{label}</label>
         {aside && <span className="aside">{aside}</span>}
       </div>
       {children(id)}

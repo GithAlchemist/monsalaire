@@ -739,8 +739,7 @@ a {
 .money {
   position: relative;
 }
-.money input,
-.select {
+.money input {
   width: 100%;
   height: 44px;
   border-radius: 8px;
@@ -756,33 +755,13 @@ a {
 .money input::placeholder {
   color: var(--on-forest-3);
 }
-.select {
-  font-family: var(--font-ui);
-  padding: 0 34px 0 12px;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23f4efe2' stroke-opacity='.6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  cursor: pointer;
-}
-.select option,
-.select optgroup {
-  color: #14201a;
-  background: #fff;
-}
-.money input:hover,
-.select:hover {
+.money input:hover {
   border-color: rgba(244, 239, 226, 0.3);
 }
-.money input:focus,
-.select:focus {
+.money input:focus {
   outline: none;
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(233, 183, 48, 0.22);
-}
-.select:disabled {
-  opacity: 0.45;
-  cursor: default;
 }
 .money .unit {
   position: absolute;
@@ -1007,11 +986,6 @@ details.sec[open] > summary .chev {
 .x-btn:hover {
   background: var(--forest-3);
   color: var(--on-forest);
-}
-.add-select {
-  border-style: dashed;
-  color: var(--on-forest-2);
-  height: 40px;
 }
 .note {
   font-size: 12.5px;
@@ -3312,6 +3286,41 @@ body {
 .print-only {
   display: none;
 }
+/* The PDF is always laid out as on a desktop (src/pdf.ts), whatever the width of the screen it is made on. The rules
+   apply to the page itself during the capture: html2canvas renders the page's own layout, a class on its copy alone
+   is not enough (tried on 17 December 2026). */
+.pdf-capture .sheet {
+  width: 820px;
+  max-width: none;
+  padding: 34px 36px calc(28px + var(--zig));
+}
+.pdf-capture .stamp {
+  display: block;
+}
+.pdf-capture .parties {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pdf-capture .parties > div:last-child {
+  grid-column: auto;
+}
+.pdf-capture .slip {
+  font-size: 13.5px;
+}
+.pdf-capture .slip .hide-sm {
+  display: table-cell;
+}
+.pdf-capture .slip td,
+.pdf-capture .slip th {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.pdf-capture .slip td:first-child,
+.pdf-capture .slip th:first-child {
+  padding-left: 0;
+}
+.pdf-capture .slip .line-btn {
+  flex-wrap: nowrap;
+}
 .pdf-capture .sheet .no-print {
   display: none !important;
 }
@@ -3418,7 +3427,11 @@ a.pop-item:hover {
 }
 .picker-value {
   flex: 1;
+  min-width: 0;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .picker-chev {
   display: inline-flex;
@@ -3476,6 +3489,34 @@ a.pop-item:hover {
 .picker-opt .pill {
   background: rgba(244, 239, 226, 0.1);
   color: var(--on-forest-3);
+}
+
+.picker-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.picker-group {
+  padding: 10px 10px 4px;
+  font-size: 12px;
+  color: var(--on-forest-3);
+}
+.picker-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.picker-btn:disabled:hover {
+  border-color: var(--forest-line);
+}
+/* An "add" menu: dashed like the empty rows it creates, a plus instead of the chevron. */
+.picker-action .picker-btn {
+  height: 40px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--on-forest-2);
+}
+.picker-action .picker-chev,
+.picker-action .picker-btn[aria-expanded='true'] .picker-chev {
+  transform: none;
 }
 
 /* A rule backed by several published sources but no official text found: shown like a rule to check, in green. */
