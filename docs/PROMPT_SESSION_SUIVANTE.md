@@ -1,8 +1,8 @@
 # Prompt de la session suivante : monsalaire
 
 Tu reprends **monsalaire** (`~/Codebase/monsalaire`, dépôt public `GithAlchemist/monsalaire`, licence MIT), le
-simulateur de bulletin de paie de Kévin, au Togo, au Bénin et au Gabon, avec le Sénégal en PR (en attente de l'accord
-de Kévin) et la Côte d'Ivoire ensuite. Slogan : « Les salaires en perspective. » / « Salaries in
+simulateur de bulletin de paie de Kévin, au Togo, au Bénin, au Gabon, au Sénégal et en Côte d'Ivoire, avec une page
+d'accueil qui compare les cinq pays. Slogan : « Les salaires en perspective. » / « Salaries in
 perspective. ». Kévin travaille avec deux comptes Claude sur le même Mac et n'est pas sûr de garder l'abonnement perso :
 cette session doit pouvoir être reprise à tout moment, par n'importe lequel des deux.
 
@@ -10,7 +10,21 @@ Lis d'abord, dans cet ordre : `CLAUDE.md`, `docs/STATUS.md` (état, décisions, 
 (chaque règle, son texte, son article et sa page), puis la fiche mémoire
 `~/Codebase/General Manual Memory/projets/monsalaire.md` et la dernière note de session qu'elle cite.
 
-## Où on en est (fin du 04/11/2026)
+## Prochaine session : la revue complète de l'outil
+
+**Prompt prêt à coller : `docs/PROMPT_REVUE_OUTIL.md`**. Revue pays par pays, en commençant par la Côte d'Ivoire,
+puis le Sénégal, le Gabon, le Bénin, le Togo et ce qui est commun. Dernière note de session :
+`docs/sessions/2026-12-16-senegal-cote-divoire.md`.
+
+**Règle de Kévin (16/12/2026)** : ne jamais lui renvoyer de « à vérifier ». Chercher jusqu'à trouver plusieurs
+sources concordantes, les archiver (`"secondary": true`) et les citer (statut `corroborated`, « recoupé ») ; sinon,
+le dire clairement sur le site.
+
+État au 17/12/2026 : Sénégal (#6) et Côte d'Ivoire (#7, complétée par #11) fusionnés et en ligne ; sources
+consultables sur le site (#8) ; accueil comparatif des cinq pays (#9, #10). En session cloud, choisir l'environnement
+`monsalaire` (accès aux sites officiels).
+
+## Où on en est (historique, fin du 04/11/2026)
 
 - Tout est sur `main` et poussé. Pas de déploiement : **ne pas déployer sur Vercel sans que Kévin le demande**
   (`vercel.json` est prêt : toutes les adresses renvoient vers `index.html`).
