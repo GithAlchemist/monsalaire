@@ -4189,7 +4189,7 @@ td.first .cmp-kept {
   }
   /* Swiping the table stops on a whole country column, next to the fixed first column, instead of half a column. */
   .cmp-scroll {
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     scroll-padding-left: 190px;
   }
   .cmp-table thead th:not(.cmp-corner) {
@@ -4275,7 +4275,9 @@ td.first .cmp-kept {
     width: 118px;
     font-size: 12.5px;
   }
+  /* Phones: every swipe lands on a whole column (proximity above, so a trackpad still scrolls freely). */
   .cmp-scroll {
+    scroll-snap-type: x mandatory;
     scroll-padding-left: 118px;
   }
   /* Chevron, colour mark and a long word ("Contributions") must fit in the 118 px first column. */
