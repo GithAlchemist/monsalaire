@@ -48,8 +48,15 @@ export interface PayItemRule {
   explain?: Text;
   /** Part of the monthly amount that is an exempt refund of expenses (no tax, no contribution); only the excess counts in `subject` (Senegal's transport allowance). */
   exempt_monthly?: number;
-  /** Explanation of the exempt part's line, with {amount} for the monthly limit. */
+  /** Explanation of the exempt part's line, with {amount} for the monthly limit and {option} for the chosen limit's label. */
   explain_exempt?: Text;
+  /**
+   * Exempt monthly limits to choose from, the first being the default (Côte d'Ivoire's transport allowance: Abidjan,
+   * Bouaké, elsewhere). When set, it replaces `exempt_monthly`; the choice is in `PayInput.itemOptions`.
+   */
+  exempt_options?: { label: Text; amount: number }[];
+  /** Name of that choice in the controls. */
+  exempt_options_label?: Text;
   status?: Status;
   ref?: Ref;
 }
@@ -491,6 +498,8 @@ export interface PayInput {
   workRiskSurcharge: number;
   /** Index of the option chosen for each employer tax, by tax id (0 by default). */
   employerOptions?: Record<string, number>;
+  /** Index of the exempt limit chosen for each pay item that offers `exempt_options`, by item id (0 by default). */
+  itemOptions?: Record<string, number>;
   /** Month of the payslip (1 to 12), for levies due in given months; 0 = another month. */
   month?: number;
 }

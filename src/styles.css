@@ -916,6 +916,10 @@ details.sec[open] > summary .chev {
 .item-row.two {
   grid-template-columns: minmax(0, 1fr) 96px;
 }
+.item-row .item-option {
+  grid-column: 1 / -1;
+  margin-top: -2px;
+}
 .x-btn {
   width: 28px;
   height: 28px;

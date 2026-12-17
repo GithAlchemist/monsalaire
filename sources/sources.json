@@ -1580,5 +1580,95 @@
     "country": "CI",
     "sha256": "b406155105bb89a20f3a4b541510c7008ce3f1409357d9cbb470fc59dc4bf922",
     "pages": 1
+  },
+  {
+    "id": "ci-educarriere-transport-2020",
+    "country": "CI",
+    "topic": "tax",
+    "secondary": true,
+    "title": "Travailleurs du secteur privé : les primes mensuelles de transport passent de 25 000 F à 30 000 F CFA (arrêté n° 2020-012/MEPS du 30 janvier 2020)",
+    "publisher": "Educarrière (reprise de L'Infodrome)",
+    "date": "2020-02-07",
+    "download_url": "https://news.educarriere.ci/news-31162-travailleurs-du-secteur-prive-les-primes-mensuelles-de-transport-passent-de-25000-f-a-30000-fcfa-ce-que-la-dgi-reserve-aux-entreprises-en-phase-avec-l.html",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://news.educarriere.ci",
+    "method": "html",
+    "download_note": "Press report of the order of the Ministry of Employment and Social Protection n° 2020-012/MEPS of 30 January 2020, whose text was not found online. It gives the same three amounts as the 2023 fiscal annex bill, and the Director General of Taxes' answer that the new amounts would be exempt.",
+    "used_for": [
+      "Transport allowance by town under order 2020-012/MEPS: 30,000 F in the Abidjan autonomous district, 24,000 F in Bouaké, 20,000 F elsewhere (previously 25,000 F)"
+    ],
+    "short_fr": "Educarrière : prime de transport 2020",
+    "use_fr": "Prime de transport par ville",
+    "short_en": "Educarrière: transport allowance 2020",
+    "use_en": "Transport allowance by town",
+    "sha256": "44ac6ff7caf8359fe8394c9c48b70aaf9dce1a4b45e2edf85c7e0d520c2fe63c",
+    "pages": 1
+  },
+  {
+    "id": "ci-lf-2025-annexe-fiscale",
+    "country": "CI",
+    "topic": "tax",
+    "title": "Annexe fiscale à la loi de finances n° 2024-1109 du 18 décembre 2024 portant budget de l'État pour l'année 2025, avec la note de service DGI n° 0071 du 7 janvier 2025 sur son entrée en vigueur",
+    "publisher": "Direction générale des Impôts (texte adopté, publié au Journal officiel n° 21, numéro spécial du 26 décembre 2024)",
+    "date": "2024-12-18",
+    "download_url": "https://socogec.ci/wp-content/uploads/2025/01/ANNEXE-FISCALE-2025.pdf",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://www.dgi.gouv.ci",
+    "method": "text",
+    "download_note": "The DGI's own copy could not be fetched (dgi.gouv.ci served an expired TLS certificate on 16 and 17 December 2026). This copy, posted by the accounting firm Socogec in January 2025, is the DGI booklet itself: it opens with the DGI note of service n° 0071 of 7 January 2025 stating that the annex was published in the Official Journal n° 21 of 26 December 2024 and took effect on 10 January 2025, followed by the adopted text. It replaces the bill (ci-annexe-fiscale-2025) as the source of CGI art. 146.",
+    "used_for": [
+      "Employer contribution on wages (CGI art. 146 as amended by annex art. 16): local staff 2.8 % (national contribution 1.2 %, apprenticeship tax 0.4 %, continuing training tax 1.2 %), expatriate staff 12 % (plus 9.2 % employer contribution proper), on gross pay with no 20 % allowance"
+    ],
+    "short_fr": "Annexe fiscale 2025 (adoptée)",
+    "use_fr": "Contribution employeur 2,8 % et 12 %",
+    "short_en": "2025 fiscal annex (as adopted)",
+    "use_en": "Employer contribution 2.8% and 12%",
+    "sha256": "3456c42fcf4388677d89554008d561bb267da79259f64aa0a0da0fe7685a1eed",
+    "pages": 116
+  },
+  {
+    "id": "ci-lf-2026-annexe-fiscale",
+    "country": "CI",
+    "topic": "tax",
+    "title": "Loi de finances n° 2025-987 du 19 décembre 2025 portant budget de l'État pour l'année 2026, annexe 1 : annexe fiscale",
+    "publisher": "Ministère des Finances et du Budget, publié par la Direction générale du Budget et des Finances (dgbf.ci)",
+    "date": "2025-12-19",
+    "download_url": "https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://www.dgbf.ci",
+    "method": "text",
+    "download_note": "Kept to show what the 2026 finance law changed: none of its measures touches the tax on salaries (CGI art. 116 to 126), the family-charge reduction or the employer contribution (art. 146). The 2027 fiscal annex had only been voted in committee on 13 November 2026 and its text was not online; the press reports no measure on wages.",
+    "used_for": [
+      "Check that the 2026 finance law left the ITS scale, the RICF, the exemptions of art. 116 and the employer contribution of art. 146 unchanged"
+    ],
+    "short_fr": "Annexe fiscale 2026 (loi de finances)",
+    "use_fr": "Aucun changement de l’ITS en 2026",
+    "short_en": "2026 fiscal annex (finance law)",
+    "use_en": "No change to ITS in 2026",
+    "sha256": "389d981c6b7e46f1b42b13450149147a2bd5a81d51c2b06d5d67477b7f814765",
+    "pages": 148
+  },
+  {
+    "id": "ci-decret-2024-898",
+    "country": "CI",
+    "topic": "labour",
+    "title": "Décret n° 2024-898 du 16 octobre 2024 relatif à la durée du travail",
+    "publisher": "Gouvernement de Côte d'Ivoire (texte reproduit par loidici.biz)",
+    "date": "2024-10-16",
+    "download_url": "https://loidici.biz/?p=75129",
+    "downloaded_on": "2026-12-17",
+    "official_page": "https://loidici.biz",
+    "method": "html",
+    "download_note": "No government copy online (the Official Journal site and droit-afrique.com did not answer on 17 December 2026). loidici.biz, a private legal library, reproduces the full text, articles 1 to 37. Article 36 repeals decree 96-203 of 7 March 1996, which payroll guides still cite; the overtime rates are unchanged.",
+    "used_for": [
+      "Working week of 40 hours in non-agricultural businesses (art. 2)",
+      "Minimum overtime rates, unless a collective agreement or an order sets more: +15 % from the 41st to the 46th hour, +50 % beyond, +75 % at night, +75 % on Sundays and public holidays by day, +100 % on Sundays and holidays at night (art. 25); at most 15 overtime hours a week (art. 27)"
+    ],
+    "short_fr": "Décret 2024-898 (durée du travail)",
+    "use_fr": "40 h, heures supplémentaires",
+    "short_en": "Decree 2024-898 (working time)",
+    "use_en": "40 hours, overtime rates",
+    "sha256": "571eba5a719393f24afdf5ef55a88acd2c8f6f6df08c20037a00f4f8fbcf109a",
+    "pages": 1
   }
 ]
