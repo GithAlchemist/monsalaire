@@ -244,8 +244,8 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   of 23 June 2023 (scan in the collection of collective agreements) and order 11719 of 2009. The 2026 amending and 2027
   finance laws, put into force by decree, touch nothing on wages. The IPRES complementary base stays `to_verify`, its
   question names both readings and their sources. Common to every country: payslip labels wrap on phones (no table
-  wider than 320 px any more); numbers such as 173,33 h localised (except in the overtime explanation, frozen by the
-  Togo snapshot: Kévin to decide); the page menu on tablets and phones is now a drawer from the left, half the screen
+  wider than 320 px any more); numbers such as 173,33 h localised (the overtime explanation too, with the Togo snapshot
+  updated for that text only, with Kévin's approval); the page menu on tablets and phones is now a drawer from the left, half the screen
   wide (Kévin, 17 December 2026). 194 tests.
 - Common defects (17 December 2026, branch `claude/defauts-communs-k7`, PR to `main`): the PDF is always laid out as
   on a desktop (`.pdf-capture` rules), so it is no longer cut on narrow screens; the category, step and "add a bonus"
@@ -283,8 +283,8 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 4b2b. Senegal: find the IPRES and CSS rate texts (the new Social Security Code leaves them to orders), settle the
    complementary scheme (managers only? whole salary or slice?), the 1970 overtime decree, the transport allowance's
    tax limit, the final text of the 2026 amending finance law; consider modelling the IPM with a rate to choose.
-4b3. Still open, common to every country: "173.33 h" in the overtime explanation (frozen by the Togo snapshot,
-   Kévin's decision).
+4b3. Done (17 December 2026): "173,33 h" in the French overtime explanation too. Kévin allowed this one update of
+   the Togo snapshot: five explanation texts changed, no amount.
 4c. Done (17 December 2026): every list of the controls is drawn by the page.
 5. Every January: fetch the new finance law and the OTR "Cahier fiscal", check CGI art. 17 to 26 and 72 to 74, add
    `rules/tg/<year>.json` with its `valid_from` if anything changed, and a test.
