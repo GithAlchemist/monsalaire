@@ -1,12 +1,12 @@
 # monsalaire: where the project stands
 
-Last update: 16 December 2026 (Senegal merged and live; Côte d'Ivoire on branch `claude/pays-cote-divoire`, PR to
-`main`, not merged: waiting for Kévin's go-ahead). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+Last update: 17 December 2026 (Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; next: a full review of
+the tool, country by country, starting with Côte d'Ivoire, with the prompt in `docs/PROMPT_REVUE_OUTIL.md`). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
 
-Free, open-source payslip simulator for Togo, Benin, Gabon, Senegal and Côte d'Ivoire (Côte d'Ivoire waits for Kévin's go-ahead), published as "the open-source salary tool by Aconta" on
+Free, open-source payslip simulator for Togo, Benin, Gabon, Senegal and Côte d'Ivoire, with a comparison home page across the five, published as "the open-source salary tool by Aconta" on
 `monsalaire.aconta.io` (not deployed yet). The user types a salary; the payslip (gross, CNSS, AMU, IRPP, net,
 employer cost) updates live, and every line opens its explanation and a link to the article and page of the official
 text. Public repo `GithAlchemist/monsalaire` (MIT), owner Kévin. Long-term goal: compare the net of
@@ -210,7 +210,7 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   subtitle on one line from 700 px. A country selector inside the calculation controls (Kévin; built 13/12/2026).
 - Senegal merged on 16 December 2026 (PR #6, squash `c121bcf`), production deploy checked: `/senegal` answers, the
   Togo, Benin and Gabon pages unchanged.
-- Côte d'Ivoire (16 December 2026, branch `claude/pays-cote-divoire`, PR to `main`, waits for Kévin's yes). Rules
+- Côte d'Ivoire (16 December 2026, branch `claude/pays-cote-divoire`, PR #7, merged). Rules
   `rules/ci/2026.json`, version 2026.1, XOF. No official site could be downloaded from the cloud session (dgi.gouv.ci
   timed out, the proxy refused the rest): 9 pages read in the remote browser and archived as text (`download_note`
   says so). ITS (reform of 13 September 2023, in force 1 January 2024): monthly scale on gross pay, no allowance, no
@@ -223,7 +223,7 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   question. CMU 500 + 500 F (spouse and children not modelled). Employer payroll taxes 2.8 % local / 12 % expatriate
   (PwC alone): `to_verify`. SMIG 75 000 F (Council of Ministers notice of 21 December 2022). Overtime rates, seniority,
   transport allowance (DGI note of April 2026, not consulted) and benefits in kind not modelled. 162 tests.
-- Côte d'Ivoire, second pass (17 December 2026, branch `claude/ci-complement-3soo8v`, PR to `main`): from a session
+- Côte d'Ivoire, second pass (17 December 2026, branch `claude/ci-complement-3soo8v`, PR #11, merged): from a session
   whose network reached cnps.ci, dgbf.ci and cotedivoirepaie.ci, added the ordinance 2023-719 text (settles the
   number), the CNPS's own rates page and its 2023 communiqué PDF, the 2025 and 2023 fiscal annex bills and eight
   guides. ITS and CNPS now `verified`; CMU per person covered (new contribution line field `per_person`, with
@@ -244,18 +244,12 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 1. Have a Togolese labour lawyer or payroll firm settle the reading of CCIT art. 40 (seniority).
 2. Other regimes: civil servants (CRT pension, INAM health), self-employed (21.5 % CNSS), informal economy (19.5 %).
 3. End-of-contract payments (CGI art. 21 and 22), mortgage interest deduction (art. 26-5).
-4a. Côte d'Ivoire, research started on 16 December 2026, nothing built yet. Found and readable: CNPS communiqué of
-   January 2023 (cnps.ci): contribution floor 75 000 F, pension ceiling 3 375 000 F, other branches capped at 75 000 F
-   (the CLEISS still says 70 000 F); SMIG 75 000 F from decree 2022-986 (cited by that communiqué); the 2025 fiscal
-   annex bill on dgbf.ci (art. 16: employer contributions kept at 2.8 % and 12 %, ITS base = gross pay since
-   ordinance 2023-719). Blocking: the ITS scale and the family reduction (RICF) of ordinance 2023-719 are not on a
-   reachable official site: dgi.gouv.ci and sgg.gouv.ci serve an expired TLS certificate, budget.gouv.ci stops at the
-   2023 fiscal annex, the Journal officiel copy on agp.africanlii.org answered 502. Still to find: the ordinance text
-   (JO n° 14 special of 17 October 2023), the CNPS rates decree, the CMU decree (2014-26) and contribution, the 2026
-   fiscal annex, the Labour Code (law 2015-532) and the overtime decree.
-4. Next country: Côte d'Ivoire, following `docs/AJOUTER_UN_PAYS.md` (the engine
-   already has the shapes they need). Then the country comparison with a purchasing-power correction (World Bank PPP
-   conversion factors).
+4. **Full review of the tool, country by country** (Kévin, 17 December 2026), starting with Côte d'Ivoire, then
+   Senegal, Gabon, Benin, Togo, the comparison home and the sources pages: prompt in `docs/PROMPT_REVUE_OUTIL.md`.
+   Côte d'Ivoire still to find: the official CGI 2026 (art. 116 exemptions, art. 146), the Journal officiel text of
+   ordinance 2023-719, the 2015 Labour Code and decree 96-203 (overtime), the CMU decree (2014-26), the
+   interprofessional collective agreement (seniority, grid). Then the country comparison with a purchasing-power
+   correction (World Bank PPP conversion factors).
 4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
    agreement; check whether a health contribution (ARCH) applies to private payslips; replace `bj-cgi-2025` by the
    DGI's 2026 edition when api.impots.bj answers. Each January: the new finance law (sgg.gouv.bj, budgetbenin.bj).
@@ -303,6 +297,7 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 
 ## Where else to look
 
+- Session notes kept in the repository, readable by every session, cloud ones included: `docs/sessions/`.
 - Shared memory on Kévin's Mac (both Claude accounts see it): `~/Codebase/General Manual Memory/projets/monsalaire.md`
   and the session notes it lists; `memoire-auto/ocr-vision-sans-tesseract.md`.
 - `sources/README.md`: every rule, the text, article and page it comes from, and the open questions.
