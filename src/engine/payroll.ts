@@ -193,8 +193,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         hours: num(hours),
         hourly: fcfa(hourlyRate),
         with: withItems ? say(rules.overtime.with_items) : '',
-        // Kept as a raw number: the Togo snapshot records it so ("173.33 h" in French); see docs/STATUS.md.
-        monthly_hours: wt.monthly_hours,
+        monthly_hours: num(wt.monthly_hours),
         pct: Math.round(ot.rate * 100),
       }),
       ref: rules.overtime.ref,
