@@ -37,15 +37,20 @@ function keyFigures(r: Rules): string {
   lines.push(`- Minimum wage (SMIG): ${f(r.minimum_wage.smig_monthly)} a month${r.minimum_wage.smig_hourly ? `, ${r.minimum_wage.smig_hourly} FCFA an hour` : ''}${cite(r.minimum_wage.ref)}.`);
   lines.push(`- Legal working week: ${r.working_time.weekly_hours} hours${cite(r.working_time.ref_hours)}.`);
   for (const sc of r.contributions) {
-    const emp = sc.lines.filter((l) => l.employee_rate).map((l) => `${l.label_en ?? l.label} ${pct(l.employee_rate!)}`);
+    const flat = (l: (typeof sc.lines)[number], v: number | undefined) => (v ? `${l.label_en ?? l.label} ${f(v)} a month${l.per_person ? ' per person covered' : ''}` : '');
+    const emp = [
+      ...sc.lines.filter((l) => l.employee_rate).map((l) => `${l.label_en ?? l.label} ${pct(l.employee_rate!)}`),
+      ...sc.lines.map((l) => flat(l, l.employee_flat)).filter(Boolean),
+    ];
+    const erFlat = sc.lines.map((l) => flat(l, l.employer_flat)).filter(Boolean);
     const er = sc.lines
       .filter((l) => l.employer_rate !== undefined)
       .map((l) => `${l.label_en ?? l.label} ${l.work_risk && r.work_risk?.mode === 'rate' ? `${pct(r.work_risk.options[0].value)} to ${pct(r.work_risk.options[r.work_risk.options.length - 1].value)} depending on the business` : pct(l.employer_rate!)}`);
     const floor = sc.floor === 'minimum_wage' ? ', never below the minimum wage' : '';
     const exempt = sc.exempt_at_or_below === 'minimum_wage' ? ', nothing due on pay at or below the minimum wage' : sc.exempt_at_or_below ? `, nothing due on pay up to ${f(sc.exempt_at_or_below)}` : '';
-    const cap = sc.ceiling === null ? ', no ceiling' : `, up to ${f(sc.ceiling)} a month`;
+    const cap = sc.ceiling === null ? (sc.lines.every((l) => !l.employee_rate && !l.employer_rate) ? '' : ', no ceiling') : `, up to ${f(sc.ceiling)} a month`;
     const above = sc.charged_above !== undefined ? `, due only when pay is above ${f(sc.charged_above)} a month` : '';
-    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${er.join(', ') || 'none'}${floor}${cap}${above}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : sc.status === 'corroborated' ? ' (no official text found online; several independent published sources agree)' : ''}.`);
+    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${[...er, ...erFlat].join(', ') || 'none'}${floor}${cap}${above}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : sc.status === 'corroborated' ? ' (no official text found online; several independent published sources agree)' : ''}.`);
   }
   for (const et of r.employer_taxes)
     lines.push(`- ${et.label_en ?? et.label}: ${et.options.filter((o) => o.rate).map((o) => `${pct(o.rate)} (${o.hint?.en ?? o.label.en})`).join(', ')}, paid by the employer${et.ceiling ? ` on pay up to ${f(et.ceiling)} a month` : ''}${cite(et.ref)}.`);

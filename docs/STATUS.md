@@ -223,6 +223,13 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   question. CMU 500 + 500 F (spouse and children not modelled). Employer payroll taxes 2.8 % local / 12 % expatriate
   (PwC alone): `to_verify`. SMIG 75 000 F (Council of Ministers notice of 21 December 2022). Overtime rates, seniority,
   transport allowance (DGI note of April 2026, not consulted) and benefits in kind not modelled. 162 tests.
+- Côte d'Ivoire, second pass (17 December 2026, branch `claude/ci-complement-3soo8v`, PR to `main`): from a session
+  whose network reached cnps.ci, dgbf.ci and cotedivoirepaie.ci, added the ordinance 2023-719 text (settles the
+  number), the CNPS's own rates page and its 2023 communiqué PDF, the 2025 and 2023 fiscal annex bills and eight
+  guides. ITS and CNPS now `verified`; CMU per person covered (new contribution line field `per_person`, with
+  `employee_flat_alone` for the employee line), overtime rates, 40 h, employer taxes and the transport allowance
+  exempt up to 30 000 F (`exempt_monthly`) `corroborated`; benefits in kind items. Line ids kept, so shared links
+  still work. 172 tests.
 - Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
   page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a

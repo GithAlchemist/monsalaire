@@ -36,7 +36,7 @@
       "article": "SMIG, 40 heures hebdomadaires",
       "page": 1
     },
-    "status": "to_verify"
+    "status": "corroborated"
   },
   "statuses": [
     {
@@ -90,8 +90,8 @@
         }
       ],
       "ref": {
-        "source": "ci-cnps-communique-2023",
-        "article": "plafond de la branche retraite",
+        "source": "ci-cnps-employeur",
+        "article": "Le Taux de cotisation",
         "page": 1
       },
       "ref_base": {
@@ -99,7 +99,7 @@
         "article": "assiette au moins égale au SMIG",
         "page": 1
       },
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "id": "cnps_autres",
@@ -154,16 +154,16 @@
         }
       ],
       "ref": {
-        "source": "ci-cleiss-cotisations-2025",
-        "article": "taux au 1er janvier 2025",
+        "source": "ci-cnps-employeur",
+        "article": "Le Taux de cotisation",
         "page": 1
       },
       "ref_base": {
-        "source": "ci-cnps-communique-2023",
-        "article": "plafond des autres branches",
+        "source": "ci-cnps-plafonds-2023",
+        "article": "communiqué",
         "page": 1
       },
-      "status": "to_verify"
+      "status": "verified"
     },
     {
       "id": "cmu",
@@ -183,8 +183,12 @@
             "en": "Your basic health insurance"
           },
           "explain": {
-            "fr": "La moitié de la cotisation de 1 000 F par mois et par personne, prélevée par la CNPS pour la CNAM. Seule la vôtre est comptée ici, pas celles du conjoint et des enfants.",
-            "en": "Half of the 1,000 F a month contribution per person, collected by the CNPS for the national health insurance fund. Only yours is counted here, not your spouse’s or children’s."
+            "fr": "Votre part de la couverture maladie universelle, collectée par la CNPS : 500 F par mois pour vous, pour un conjoint sans revenus et pour chacun de six enfants au plus ; au-delà de six enfants, vous payez 1 000 F par enfant.",
+            "en": "Your share of universal health cover, collected by the CNPS: 500 F a month for you, for a spouse with no income and for each of up to six children; beyond six children, you pay 1,000 F per child."
+          },
+          "per_person": {
+            "max_children_shared": 6,
+            "employee_flat_alone": 1000
           }
         },
         {
@@ -197,8 +201,12 @@
             "en": "Your basic health insurance"
           },
           "explain": {
-            "fr": "L’autre moitié de la cotisation de 1 000 F, payée par l’employeur.",
-            "en": "The other half of the 1,000 F contribution, paid by the employer."
+            "fr": "La part de l’employeur dans la CMU : 500 F par mois pour vous, un conjoint sans revenus et six enfants au plus. Elle ne réduit pas votre net.",
+            "en": "The employer’s share of the CMU: 500 F a month for you, a spouse with no income and up to six children. It doesn’t reduce your net pay."
+          },
+          "per_person": {
+            "max_children_shared": 6,
+            "employee_flat_alone": 0
           }
         }
       ],
@@ -300,11 +308,11 @@
         "en": "Paid by the employer: {rate} ({option}) of gross taxable pay, benefits in kind included, without the 20% reduction removed by the reform. They don’t reduce your net pay."
       },
       "ref": {
-        "source": "ci-pwc-other-taxes-2026",
-        "article": "Payroll taxes",
-        "page": 1
+        "source": "ci-annexe-fiscale-2025",
+        "article": "art. 16 (CGI art. 146)",
+        "page": 80
       },
-      "status": "to_verify"
+      "status": "corroborated"
     }
   ],
   "income_tax": {
@@ -368,9 +376,9 @@
         }
       ],
       "ref": {
-        "source": "ci-loidici-cgi-its",
-        "article": "art. 120",
-        "page": 1
+        "source": "ci-ordonnance-2023-719",
+        "article": "art. 1 (CGI art. 120)",
+        "page": 2
       }
     },
     "brackets": [
@@ -428,9 +436,9 @@
       "en": "ITS is worked out on the month, on all your gross taxable pay. Family counts through a tax reduction: the brackets apply to the whole pay, then the tax comes down by a fixed amount that depends on your number of parts (1 part single, 2 married, half a part per child, 5 parts at most)."
     },
     "ref": {
-      "source": "ci-loidici-cgi-its",
-      "article": "art. 119 bis",
-      "page": 1
+      "source": "ci-ordonnance-2023-719",
+      "article": "art. 1 (CGI art. 119 bis)",
+      "page": 2
     },
     "ref_deductions": {
       "source": "ci-pwc-deductions-2026",
@@ -442,24 +450,55 @@
       "article": "art. 120, 2°",
       "page": 1
     },
-    "status": "corroborated"
+    "status": "verified"
   },
   "overtime": {
-    "rates": [],
+    "rates": [
+      {
+        "id": "ot_15",
+        "label": "41e à 46e heure de la semaine",
+        "label_en": "41st to 46th hour of the week",
+        "rate": 0.15
+      },
+      {
+        "id": "ot_50",
+        "label": "Au-delà de la 46e heure",
+        "label_en": "Beyond the 46th hour",
+        "rate": 0.5
+      },
+      {
+        "id": "ot_night_75",
+        "label": "Nuit (22 h à 5 h)",
+        "label_en": "Night (10 pm to 5 am)",
+        "rate": 0.75
+      },
+      {
+        "id": "ot_sunday_75",
+        "label": "Dimanche ou jour férié, de jour",
+        "label_en": "Sunday or public holiday, daytime",
+        "rate": 0.75
+      },
+      {
+        "id": "ot_sunday_night_100",
+        "label": "Dimanche ou jour férié, de nuit",
+        "label_en": "Sunday or public holiday, at night",
+        "rate": 1.0
+      }
+    ],
     "explain": {
-      "fr": "{label}. {hours} h.",
-      "en": "{label}. {hours} h."
+      "fr": "{label}. {hours} h au taux horaire de {hourly} (salaire de base divisé par {monthly_hours} h), majoré de {pct} %.",
+      "en": "{label}. {hours} h at an hourly rate of {hourly} (base salary divided by {monthly_hours} h), plus {pct}%."
     },
     "hint": {
-      "fr": "Les majorations des heures supplémentaires n’ont pas été trouvées dans une source citable ici : ajoutez le montant payé dans « Heures supplémentaires » parmi les primes.",
-      "en": "Overtime rates couldn’t be found in a source that can be cited here: add the amount paid as “Overtime” among the bonuses."
+      "fr": "Heures du mois. Taux horaire : salaire de base divisé par {monthly_hours} h.",
+      "en": "Hours this month. Hourly rate: base salary divided by {monthly_hours} h."
     },
     "ref": {
-      "source": "ci-cleiss-cotisations-2025",
-      "article": "SMIG, 40 heures hebdomadaires",
+      "source": "ci-africapaierh-duree-travail",
+      "article": "page",
       "page": 1
     },
-    "status": "to_verify"
+    "status": "corroborated"
   },
   "seniority": null,
   "categories": null,
@@ -488,18 +527,6 @@
         "tax"
       ],
       "cash": true
-    },
-    {
-      "id": "heures_supplementaires",
-      "label": "Heures supplémentaires",
-      "label_en": "Overtime",
-      "subject": [
-        "cnps",
-        "tax"
-      ],
-      "cash": true,
-      "hint": "Montant payé, selon votre convention collective",
-      "hint_en": "Amount paid, under your collective agreement"
     },
     {
       "id": "prime_anciennete",
@@ -534,6 +561,33 @@
       "cash": true
     },
     {
+      "id": "prime_transport",
+      "label": "Prime de transport",
+      "label_en": "Transport allowance",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": true,
+      "exempt_monthly": 30000,
+      "status": "corroborated",
+      "ref": {
+        "source": "ci-annexe-fiscale-2023",
+        "article": "art. 1 (CGI art. 116, 10°)",
+        "page": 15
+      },
+      "hint": "Exonérée jusqu’à 30 000 F par mois (Abidjan) ; le surplus est du salaire",
+      "hint_en": "Exempt up to 30,000 F a month (Abidjan); anything above is pay",
+      "explain_exempt": {
+        "fr": "Prime de transport exonérée d’ITS et de cotisations dans la limite fixée par arrêté : {amount} par mois à Abidjan (24 000 F à Bouaké et 20 000 F ailleurs selon l’annexe fiscale 2023 ; une note de la DGI d’avril 2026 étendrait 30 000 F à tout le pays).",
+        "en": "A transport allowance exempt from ITS and contributions up to the limit set by order: {amount} a month in Abidjan (24,000 F in Bouaké and 20,000 F elsewhere according to the 2023 fiscal annex; a DGI note of April 2026 reportedly extends 30,000 F to the whole country)."
+      },
+      "explain": {
+        "fr": "Part de la prime de transport au-delà de {amount} par mois : traitée comme du salaire, soumise à l’ITS et à la CNPS.",
+        "en": "The part of the transport allowance above {amount} a month: treated as pay, subject to ITS and CNPS."
+      }
+    },
+    {
       "id": "commissions",
       "label": "Commissions sur ventes",
       "label_en": "Sales commissions",
@@ -559,6 +613,42 @@
       "label_en": "Expenses reimbursed",
       "subject": [],
       "cash": true
+    },
+    {
+      "id": "aen_logement",
+      "label": "Logement fourni",
+      "label_en": "Housing provided",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Valeur réelle, au moins le barème de l’administration fiscale",
+      "hint_en": "Actual value, at least the tax administration's scale"
+    },
+    {
+      "id": "aen_vehicule",
+      "label": "Véhicule de fonction",
+      "label_en": "Company car",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Valeur réelle de l’usage privé",
+      "hint_en": "Actual value of private use"
+    },
+    {
+      "id": "aen_nourriture",
+      "label": "Nourriture",
+      "label_en": "Food",
+      "subject": [
+        "cnps",
+        "tax"
+      ],
+      "cash": false,
+      "hint": "Valeur réelle",
+      "hint_en": "Actual value"
     }
   ],
   "pay_items_ref": {
@@ -579,8 +669,8 @@
       "en": "The fixed monthly salary in your contract for a full month’s work. It can’t be lower than the minimum wage (SMIG)."
     },
     "item_benefit": {
-      "fr": "Avantage en nature : il n’est pas versé en argent, mais il compte dans le brut. Il est soumis à l’ITS et aux cotisations pour sa valeur, puis retiré du net à payer.",
-      "en": "Benefit in kind: not paid in cash, but counted in gross pay. It’s subject to ITS and contributions at its value, then deducted from net pay."
+      "fr": "Avantage en nature : il n’est pas versé en argent, mais il compte dans le brut. Il est soumis à l’ITS et à la CNPS pour sa valeur réelle, puis retiré du net à payer.",
+      "en": "Benefit in kind: not paid in cash, but counted in gross pay. It’s subject to ITS and CNPS at its actual value, then deducted from net pay."
     },
     "item_reimbursement": {
       "fr": "Les frais réellement engagés pour le travail et remboursés sur justificatifs ne sont pas du salaire : ni ITS, ni cotisations.",
@@ -643,8 +733,8 @@
       "en": "They fund your pension, family benefits, maternity, workplace injury cover and your health insurance. The pension is capped at 3,375,000 F a month, the other branches at 75,000 F."
     },
     "fact_overtime": {
-      "fr": "heures supplémentaires : majorations non trouvées dans une source citable",
-      "en": "overtime: rates not found in a source that can be cited"
+      "fr": "heures supplémentaires : +15 % de la 41e à la 46e heure, +50 % au-delà, +75 % la nuit",
+      "en": "overtime: +15% from the 41st to the 46th hour, +50% beyond, +75% at night"
     },
     "sources_lead": {
       "fr": "Chaque taux du simulateur vient d’un communiqué officiel ou de plusieurs publications indépendantes qui concordent ; ce qui reste à vérifier est signalé.",
@@ -702,15 +792,32 @@
         "en": "Working week"
       },
       "value": {
-        "fr": "40 h par semaine (CLEISS, seule source trouvée)",
-        "en": "40 h a week (CLEISS, the only source found)"
+        "fr": "40 h par semaine, 173,33 h par mois (CLEISS et trois guides concordants)",
+        "en": "40 h a week, 173.33 h a month (CLEISS and three guides that agree)"
       },
       "ref": {
         "source": "ci-cleiss-cotisations-2025",
         "article": "SMIG, 40 heures hebdomadaires",
         "page": 1
       },
-      "status": "to_verify"
+      "status": "corroborated",
+      "also": [
+        {
+          "source": "ci-africapaierh-duree-travail",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-ivoire-juriste-horaires",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-africarrieres-heures",
+          "article": "page",
+          "page": 1
+        }
+      ]
     },
     {
       "what": {
@@ -736,9 +843,14 @@
           "source": "ci-deel-its-reform-2024",
           "article": "page",
           "page": 1
+        },
+        {
+          "source": "ci-ordonnance-2023-719",
+          "article": "art. 1 (CGI art. 119 bis et 120)",
+          "page": 2
         }
       ],
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "what": {
@@ -759,9 +871,14 @@
           "source": "ci-pwc-deductions-2026",
           "article": "page",
           "page": 1
+        },
+        {
+          "source": "ci-ordonnance-2023-719",
+          "article": "art. 1 (CGI art. 119 bis et 120)",
+          "page": 2
         }
       ],
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "what": {
@@ -782,9 +899,14 @@
           "source": "ci-pwc-deductions-2026",
           "article": "page",
           "page": 1
+        },
+        {
+          "source": "ci-ordonnance-2023-719",
+          "article": "art. 1 (CGI art. 119 bis et 120)",
+          "page": 2
         }
       ],
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "what": {
@@ -833,9 +955,14 @@
           "source": "ci-pwc-other-taxes-2026",
           "article": "page",
           "page": 1
+        },
+        {
+          "source": "ci-cnps-employeur",
+          "article": "Le Taux de cotisation",
+          "page": 1
         }
       ],
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "what": {
@@ -843,8 +970,8 @@
         "en": "CNPS, other branches"
       },
       "value": {
-        "fr": "prestations familiales 5 %, maternité 0,75 %, accidents du travail 2 à 5 %, à la charge de l’employeur ; plafond 75 000 F selon la CNPS, 70 000 F selon le CLEISS et PwC",
-        "en": "family benefits 5%, maternity 0.75%, work accidents 2 to 5%, paid by the employer; ceiling 75,000 F according to the CNPS, 70,000 F according to the CLEISS and PwC"
+        "fr": "employeur seul : prestations familiales 5 %, maternité 0,75 %, accidents du travail 2 à 5 % ; plafond 75 000 F (communiqué de la CNPS de janvier 2023 ; le CLEISS et PwC indiquent encore 70 000 F)",
+        "en": "employer only: family benefits 5%, maternity 0.75%, work accidents 2 to 5%; ceiling 75,000 F (CNPS communiqué of January 2023; the CLEISS and PwC still say 70,000 F)"
       },
       "ref": {
         "source": "ci-cnps-communique-2023",
@@ -861,9 +988,14 @@
           "source": "ci-pwc-other-taxes-2026",
           "article": "page",
           "page": 1
+        },
+        {
+          "source": "ci-cnps-employeur",
+          "article": "Le Taux de cotisation",
+          "page": 1
         }
       ],
-      "status": "to_verify"
+      "status": "verified"
     },
     {
       "what": {
@@ -884,6 +1016,16 @@
           "source": "ci-cleiss-cotisations-2025",
           "article": "page",
           "page": 1
+        },
+        {
+          "source": "ci-africapaierh-cotisations",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-africarrieres-securite-sociale",
+          "article": "page",
+          "page": 1
         }
       ],
       "status": "corroborated"
@@ -898,11 +1040,106 @@
         "en": "2.8% for a local employee, 12% for an expatriate, on gross pay with no reduction (PwC, the only source that can be cited)"
       },
       "ref": {
-        "source": "ci-pwc-other-taxes-2026",
-        "article": "Payroll taxes",
+        "source": "ci-annexe-fiscale-2025",
+        "article": "art. 16 (CGI art. 146)",
+        "page": 80
+      },
+      "status": "corroborated",
+      "also": [
+        {
+          "source": "ci-pwc-other-taxes-2026",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-jate-its",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-africapaierh-cotisations",
+          "article": "page",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "what": {
+        "fr": "Heures supplémentaires",
+        "en": "Overtime"
+      },
+      "value": {
+        "fr": "+15 % de la 41e à la 46e heure, +50 % au-delà, +75 % la nuit, +75 % le dimanche ou un jour férié de jour, +100 % de nuit (décret n° 96-203)",
+        "en": "+15% from the 41st to the 46th hour, +50% beyond, +75% at night, +75% on a Sunday or holiday by day, +100% at night (Decree 96-203)"
+      },
+      "ref": {
+        "source": "ci-africapaierh-duree-travail",
+        "article": "page",
         "page": 1
       },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "ci-uptimise-heures-sup",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-ivoire-juriste-horaires",
+          "article": "page",
+          "page": 1
+        },
+        {
+          "source": "ci-africarrieres-heures",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "Prime de transport",
+        "en": "Transport allowance"
+      },
+      "value": {
+        "fr": "exonérée jusqu’à 30 000 F par mois à Abidjan (24 000 F à Bouaké, 20 000 F ailleurs selon l’arrêté cité par l’annexe 2023)",
+        "en": "exempt up to 30,000 F a month in Abidjan (24,000 F in Bouaké, 20,000 F elsewhere under the order cited in the 2023 annex)"
+      },
+      "ref": {
+        "source": "ci-annexe-fiscale-2023",
+        "article": "art. 1 (CGI art. 116, 10°)",
+        "page": 15
+      },
+      "also": [
+        {
+          "source": "ci-jate-its",
+          "article": "page",
+          "page": 1
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "what": {
+        "fr": "Ordonnance de réforme de l’ITS",
+        "en": "ITS reform ordinance"
+      },
+      "value": {
+        "fr": "n° 2023-719 du 13 septembre 2023 (texte de la présidence)",
+        "en": "no. 2023-719 of 13 September 2023 (Presidency text)"
+      },
+      "ref": {
+        "source": "ci-ordonnance-2023-719",
+        "article": "en-tête",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ci-loidici-ordonnance-2023-719",
+          "article": "page",
+          "page": 1
+        }
+      ]
     }
   ],
   "facts": [
@@ -938,30 +1175,24 @@
     }
   ],
   "not_modeled": [
-    "CMU du conjoint et des enfants : 1 000 F par mois et par personne, la moitié à la charge de l’employeur pour le conjoint et jusqu’à six enfants de moins de 21 ans, le tout à la charge du salarié au-delà (CLEISS, service public). Le simulateur ne compte que la cotisation du salarié lui-même.",
     "Parts particulières de l’ITS : un point entier (au lieu d’une demi-part) par enfant infirme, 1,5 part pour certains contribuables sans enfant à charge (enfants majeurs, enfant décédé, pension d’invalidité, adoption), veuf dont les enfants ne sont pas issus du mariage (compté comme célibataire), abattement de 75 % pour les retraités de plus de 70 ans (CGI art. 120).",
-    "Indemnité de transport : une note de la DGI d’avril 2026 l’exonérerait jusqu’à 30 000 F par mois, mais ce texte n’a pas pu être consulté. Saisissez seulement la part imposable dans « Autre prime imposable ».",
-    "Avantages en nature et leurs évaluations forfaitaires : non intégrés.",
-    "Majorations d’heures supplémentaires, prime d’ancienneté et grille des salaires minimums par catégorie (convention collective interprofessionnelle) : non intégrées ; saisissez les montants payés parmi les primes."
+    "Prime d’ancienneté et grille des salaires minimums par catégorie (convention collective interprofessionnelle) : non intégrées ; l’ancienneté se saisit comme une prime."
   ],
   "not_modeled_en": [
-    "CMU for a spouse and children: 1,000 F a month per person, half paid by the employer for the spouse and up to six children under 21, all paid by the employee beyond that (CLEISS, public service portal). The simulator counts only the employee’s own contribution.",
     "Special ITS parts: a whole part (instead of half) per disabled child, 1.5 parts for some taxpayers with no dependent child (adult children, a child who died, a disability pension, an adoption), a widowed person whose children aren’t from the marriage (counted as single), and a 75% reduction for retirees over 70 (tax code art. 120).",
-    "Transport allowance: a DGI note of April 2026 reportedly exempts it up to 30,000 F a month, but that note couldn’t be consulted. Enter only the taxable part under “Other taxable bonus”.",
-    "Benefits in kind and their flat-rate values: not included.",
-    "Overtime rates, the seniority bonus and the minimum pay grid by category (interprofessional collective agreement): not included; enter the amounts paid among the bonuses."
+    "Seniority bonus and minimum pay scale by category (interprofessional collective agreement): not built in; enter seniority as a bonus."
   ],
   "open_questions": [
     "Plafond des prestations familiales, de la maternité et des accidents du travail : le communiqué de la CNPS de janvier 2023 (décret n° 2022-986) le fixe à 75 000 F par mois, alors que le CLEISS (au 1er janvier 2025) et PwC (revu en septembre 2026) donnent 70 000 F. Le simulateur retient 75 000 F, la valeur de l’organisme qui encaisse les cotisations, et le signale.",
-    "Impôts sur salaires à la charge de l’employeur : 2,8 % pour un salarié local et 12 % pour un expatrié, sur le brut sans l’abattement de 20 %, selon PwC seul ; l’annexe fiscale et le Code général des impôts n’ont pas pu être téléchargés. Le simulateur applique ces taux et les signale.",
-    "Numéro de l’ordonnance qui a réformé l’impôt sur les salaires le 13 septembre 2023 : 2023-719 selon Deloitte, 2023-718 selon PwC, 2023-179 selon Deel. Les montants du barème et de la RICF sont les mêmes partout ; le simulateur cite l’ordonnance par sa date.",
-    "Durée du travail : 40 heures par semaine selon le CLEISS, seule source trouvée ; le Code du travail n’a pas pu être consulté."
+    "Impôts sur salaires à la charge de l’employeur : 2,8 % pour un salarié local et 12 % pour un expatrié, d’après l’article 16 du projet d’annexe fiscale 2025 (publié par la DGBF) et trois guides (PwC, Jate, AfricaPaieRH) ; le texte adopté n’a pas été trouvé en ligne.",
+    "Durée du travail et heures supplémentaires : le Code du travail de 2015 et le décret n° 96-203 n’ont pas pu être téléchargés. Quatre sources sur cinq donnent +15 % de la 41e à la 46e heure et +50 % au-delà ; une place le seuil à la 48e heure. Le simulateur suit la majorité.",
+    "Prime de transport : l’annexe fiscale 2023 renvoie le montant exonéré à un arrêté (30 000 F à Abidjan, 24 000 F à Bouaké, 20 000 F ailleurs) ; un guide cite une note de la DGI d’avril 2026 qui retiendrait 30 000 F partout. Le simulateur applique 30 000 F ; hors d’Abidjan, la limite peut être plus basse."
   ],
   "open_questions_en": [
     "Ceiling for family benefits, maternity and work accidents: the CNPS notice of January 2023 (Decree 2022-986) sets it at 75,000 F a month, while the CLEISS (as of 1 January 2025) and PwC (reviewed in September 2026) give 70,000 F. The simulator uses 75,000 F, the figure from the body that collects the contributions, and flags it.",
-    "Employer payroll taxes: 2.8% for a local employee and 12% for an expatriate, on gross pay without the 20% reduction, according to PwC alone; the budget law annex and the tax code couldn’t be downloaded. The simulator applies these rates and flags them.",
-    "Number of the ordinance that reformed the tax on salaries on 13 September 2023: 2023-719 according to Deloitte, 2023-718 according to PwC, 2023-179 according to Deel. The scale and RICF amounts are the same everywhere; the simulator cites the ordinance by its date.",
-    "Working week: 40 hours according to the CLEISS, the only source found; the Labour Code couldn’t be consulted."
+    "Employer payroll taxes: 2.8% for a local employee and 12% for an expatriate, from article 16 of the 2025 fiscal annex bill (published by the DGBF) and three guides (PwC, Jate, AfricaPaieRH); the adopted text couldn’t be found online.",
+    "Working time and overtime: the 2015 Labour Code and Decree 96-203 couldn't be downloaded. Four sources out of five give +15% from the 41st to the 46th hour and +50% beyond; one puts the threshold at the 48th hour. The simulator follows the majority.",
+    "Transport allowance: the 2023 fiscal annex leaves the exempt amount to an order (30,000 F in Abidjan, 24,000 F in Bouaké, 20,000 F elsewhere); a guide cites a DGI note of April 2026 that would apply 30,000 F everywhere. The simulator applies 30,000 F; outside Abidjan the limit may be lower."
   ],
   "sources": {
     "ci-loidici-cgi-its": {
@@ -1017,6 +1248,90 @@
       "title_en": "Council of Ministers of 21 December 2022",
       "publisher": "Gouvernement de Côte d’Ivoire",
       "url": "https://monsalaire.aconta.io/textes/ci-cm-2022-12-21-smig"
+    },
+    "ci-ordonnance-2023-719": {
+      "title": "Ordonnance n° 2023-719 (réforme de l’ITS)",
+      "title_en": "Ordinance 2023-719 (wage tax reform)",
+      "publisher": "Présidence de la République",
+      "url": "https://monsalaire.aconta.io/textes/ci-ordonnance-2023-719"
+    },
+    "ci-loidici-ordonnance-2023-719": {
+      "title": "Loidici : texte de l’ordonnance 2023-719",
+      "title_en": "Loidici: text of ordinance 2023-719",
+      "publisher": "Loidici.biz",
+      "url": "https://monsalaire.aconta.io/textes/ci-loidici-ordonnance-2023-719"
+    },
+    "ci-cnps-employeur": {
+      "title": "CNPS : taux et assiette des cotisations",
+      "title_en": "CNPS: contribution rates and base",
+      "publisher": "CNPS",
+      "url": "https://monsalaire.aconta.io/textes/ci-cnps-employeur"
+    },
+    "ci-cnps-plafonds-2023": {
+      "title": "CNPS : plancher et plafonds 2023",
+      "title_en": "CNPS: 2023 floor and ceilings",
+      "publisher": "CNPS",
+      "url": "https://monsalaire.aconta.io/textes/ci-cnps-plafonds-2023"
+    },
+    "ci-annexe-fiscale-2025": {
+      "title": "Annexe fiscale 2025 (projet)",
+      "title_en": "2025 fiscal annex (bill)",
+      "publisher": "Ministère des Finances et du Budget",
+      "url": "https://monsalaire.aconta.io/textes/ci-annexe-fiscale-2025"
+    },
+    "ci-annexe-fiscale-2023": {
+      "title": "Annexe fiscale 2023 (projet)",
+      "title_en": "2023 fiscal annex (bill)",
+      "publisher": "Ministère du Budget",
+      "url": "https://monsalaire.aconta.io/textes/ci-annexe-fiscale-2023"
+    },
+    "ci-africapaierh-its": {
+      "title": "AfricaPaieRH : impôt sur salaire",
+      "title_en": "AfricaPaieRH: tax on wages",
+      "publisher": "AfricaPaieRH",
+      "url": "https://monsalaire.aconta.io/textes/ci-africapaierh-its"
+    },
+    "ci-africapaierh-cotisations": {
+      "title": "AfricaPaieRH : cotisations",
+      "title_en": "AfricaPaieRH: contributions",
+      "publisher": "AfricaPaieRH",
+      "url": "https://monsalaire.aconta.io/textes/ci-africapaierh-cotisations"
+    },
+    "ci-africarrieres-securite-sociale": {
+      "title": "Africarrières : sécurité sociale",
+      "title_en": "Africarrières: social security",
+      "publisher": "Africarrières",
+      "url": "https://monsalaire.aconta.io/textes/ci-africarrieres-securite-sociale"
+    },
+    "ci-africapaierh-duree-travail": {
+      "title": "AfricaPaieRH : durée du travail",
+      "title_en": "AfricaPaieRH: working time",
+      "publisher": "AfricaPaieRH",
+      "url": "https://monsalaire.aconta.io/textes/ci-africapaierh-duree-travail"
+    },
+    "ci-uptimise-heures-sup": {
+      "title": "Uptimise : heures supplémentaires",
+      "title_en": "Uptimise: overtime",
+      "publisher": "Uptimise",
+      "url": "https://monsalaire.aconta.io/textes/ci-uptimise-heures-sup"
+    },
+    "ci-ivoire-juriste-horaires": {
+      "title": "Ivoire-Juriste : horaires de travail",
+      "title_en": "Ivoire-Juriste: working hours",
+      "publisher": "Ivoire-Juriste",
+      "url": "https://monsalaire.aconta.io/textes/ci-ivoire-juriste-horaires"
+    },
+    "ci-africarrieres-heures": {
+      "title": "Africarrières : heures et congés",
+      "title_en": "Africarrières: hours and leave",
+      "publisher": "Africarrières",
+      "url": "https://monsalaire.aconta.io/textes/ci-africarrieres-heures"
+    },
+    "ci-jate-its": {
+      "title": "Jate : calcul de l’ITS",
+      "title_en": "Jate: working out the ITS",
+      "publisher": "Jate",
+      "url": "https://monsalaire.aconta.io/textes/ci-jate-its"
     }
   }
 }

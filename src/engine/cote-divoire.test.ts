@@ -42,22 +42,23 @@ describe("Côte d'Ivoire: payslips worked out by hand", () => {
     expect(s.warnings).toHaveLength(0);
   });
 
-  it('570 000 F, married with two children: 3 parts, ITS 73 700 F, net 459 890 F', () => {
+  it('570 000 F, married with two children: 3 parts, ITS 73 700 F, net 458 890 F', () => {
     // ITS: 26 400 + 21 % x 330 000 = 69 300 -> 95 700; RICF for 3 parts: 22 000 -> 73 700
-    // CNPS: 570 000 x 6.3 % = 35 910. Net: 570 000 - 35 910 - 500 - 73 700 = 459 890
+    // CNPS: 570 000 x 6.3 % = 35 910. CMU: 500 F each for the employee and two children = 1 500
+    // Net: 570 000 - 35 910 - 1 500 - 73 700 = 458 890
     const s = slip(570000, { maritalStatus: 'married', children: 2 });
     expect(s.parts).toBe(3);
     expect(s.incomeTax).toBe(73700);
-    expect(s.netPay).toBe(459890);
+    expect(s.netPay).toBe(458890);
   });
 
-  it('1 470 000 F, single parent of two: 2.5 parts, ITS 288 300 F, net 1 088 590 F', () => {
+  it('1 470 000 F, single parent of two: 2.5 parts, ITS 288 300 F, net 1 087 590 F', () => {
     // ITS: 26 400 + 21 % x 560 000 = 117 600 + 24 % x 670 000 = 160 800 -> 304 800; 2.5 parts: 16 500 -> 288 300
-    // CNPS: 1 470 000 x 6.3 % = 92 610. Net: 1 470 000 - 92 610 - 500 - 288 300 = 1 088 590
+    // CNPS: 1 470 000 x 6.3 % = 92 610. CMU for three people: 1 500. Net: 1 470 000 - 92 610 - 1 500 - 288 300 = 1 087 590
     const s = slip(1470000, { maritalStatus: 'single', children: 2 });
     expect(s.parts).toBe(2.5);
     expect(s.incomeTax).toBe(288300);
-    expect(s.netPay).toBe(1088590);
+    expect(s.netPay).toBe(1087590);
   });
 
   it('caps the pension at 3 375 000 F and the other branches at 75 000 F', () => {
@@ -172,17 +173,40 @@ describe("Côte d'Ivoire rules file", () => {
     expect(rules.not_modeled.length).toBe(rules.not_modeled_en!.length);
   });
 
-  it('marks what rests on one publication, or where sources disagree, as to be checked', () => {
-    expect(rules.contributions.find((c) => c.id === 'cnps_retraite')!.status).toBe('corroborated');
-    expect(rules.contributions.find((c) => c.id === 'cnps_autres')!.status).toBe('to_verify');
+  it('marks the CNPS rates (the fund’s own page) and the ITS (the ordinance) as verified, the rest as cross-checked', () => {
+    expect(rules.contributions.find((c) => c.id === 'cnps_retraite')!.status).toBe('verified');
+    expect(rules.contributions.find((c) => c.id === 'cnps_autres')!.status).toBe('verified');
     expect(rules.contributions.find((c) => c.id === 'cmu')!.status).toBe('corroborated');
-    expect(rules.employer_taxes[0].status).toBe('to_verify');
-    expect(rules.working_time.status).toBe('to_verify');
-    expect(rules.income_tax.status).toBe('corroborated');
+    expect(rules.employer_taxes[0].status).toBe('corroborated');
+    expect(rules.working_time.status).toBe('corroborated');
+    expect(rules.overtime.status).toBe('corroborated');
+    expect(rules.income_tax.status).toBe('verified');
     // Every cross-checked rule cites at least two sources.
     for (const c of rules.checks.filter((x) => x.status === 'corroborated')) expect(1 + (c.also?.length ?? 0)).toBeGreaterThanOrEqual(2);
     // The disputed ceiling is an open question naming both readings.
     expect(rules.open_questions[0]).toMatch(/75 000 F/);
     expect(rules.open_questions[0]).toMatch(/70 000 F/);
+  });
+});
+
+describe("Côte d'Ivoire: rules added from the CNPS page, the fiscal annexes and the guides", () => {
+  it('charges the CMU for a spouse with no income and each child, the employee alone beyond six children', () => {
+    // Married, spouse with no income, eight children: shared for 1 + 1 + 6 people; the employee pays 1 000 F for two
+    const s = slip(300000, { maritalStatus: 'married', spouses: 1, children: 8 });
+    expect(line(s, 'cmu_employee')!.employee).toBe(500 * 8 + 1000 * 2);
+    expect(line(s, 'cmu_employer')!.employer).toBe(500 * 8);
+  });
+
+  it('exempts the transport allowance up to 30 000 F and taxes the excess', () => {
+    const s = slip(300000, { items: { prime_transport: 40000 } });
+    expect(s.reimbursements).toBe(30000);
+    expect(s.taxableMonthly).toBe(310000);
+    expect(s.bases.cnps_retraite).toBe(310000);
+  });
+
+  it('pays overtime at +15 % from the 41st to the 46th hour, then +50 %', () => {
+    const s = slip(300000, { overtimeHours: { ot_15: 6, ot_50: 2 } });
+    expect(line(s, 'ot_15')!.employee).toBe(Math.round((300000 / 173.33) * 1.15 * 6));
+    expect(line(s, 'ot_50')!.employee).toBe(Math.round((300000 / 173.33) * 1.5 * 2));
   });
 });

@@ -42,8 +42,11 @@ export function Controls({ s, set, rules, computedBase }: { s: AppState; set: Se
   const perDependant = it.steps.find((st) => st.kind === 'per_dependant');
   const maxDeps = perDependant && perDependant.kind === 'per_dependant' ? perDependant.max : 0;
   const countsParts = it.family.method === 'quotient' || it.family.method === 'reduction';
-  // A married person whose spouse has no income gets more parts (Senegal): asked only where the rules say so.
-  const spouseCounts = (it.family.method === 'quotient' || it.family.method === 'reduction') && it.family.parts.spouse_without_income !== undefined;
+  // A married person whose spouse has no income gets more parts (Senegal): asked only where the rules say so,
+  // ...or where a contribution is due for each person covered (Côte d'Ivoire's CMU).
+  const spouseCounts =
+    ((it.family.method === 'quotient' || it.family.method === 'reduction') && it.family.parts.spouse_without_income !== undefined) ||
+    rules.contributions.some((sc) => sc.lines.some((l) => l.per_person));
   const voluntary = it.steps.find((st) => st.kind === 'voluntary_pension');
   const life = it.steps.find((st) => st.kind === 'life_insurance');
   const mission = rules.allowances.mission;
