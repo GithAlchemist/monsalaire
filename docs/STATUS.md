@@ -1,7 +1,8 @@
 # monsalaire: where the project stands
 
-Last update: 17 December 2026 (Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; next: a full review of
-the tool, country by country, starting with Côte d'Ivoire, with the prompt in `docs/PROMPT_REVUE_OUTIL.md`). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
+Last update: 17 December 2026 (Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; full review of the tool
+under way, prompt in `docs/PROMPT_REVUE_OUTIL.md`: Côte d'Ivoire done on branch `claude/revue-cote-divoire-k7`, PR to
+`main`, report `docs/revues/2026-12-17-cote-divoire.md`; Senegal, Gabon, Benin, Togo and the common parts next). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
 
 ## In one paragraph
@@ -230,6 +231,14 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   `employee_flat_alone` for the employee line), overtime rates, 40 h, employer taxes and the transport allowance
   exempt up to 30 000 F (`exempt_monthly`) `corroborated`; benefits in kind items. Line ids kept, so shared links
   still work. 172 tests.
+- Côte d'Ivoire, review (17 December 2026, branch `claude/revue-cote-divoire-k7`, PR to `main`, not merged; report
+  `docs/revues/2026-12-17-cote-divoire.md`). Employer taxes now on the 2025 fiscal annex as adopted (the DGI's booklet,
+  CGI art. 146) and working time and overtime on decree 2024-898 (which repealed decree 96-203): all `verified`, as is
+  the CMU (public service portal). Transport allowance exempt up to the amount of the town, chosen under the allowance
+  (Abidjan 30 000 F, Bouaké 24 000 F, elsewhere 20 000 F; new general shape `exempt_options` on a pay item, choice in
+  the hash as `io.<item>`). The 70 000 F ceiling of the CNPS website is explained (pre-2023 page). Engine, every
+  country: the minimum-wage warning no longer counts overtime or a one-off payment (Togo snapshot unchanged). 2026
+  fiscal annex checked: nothing on wages; 2027 annex not yet published. 184 tests.
 - Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
   page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
@@ -246,9 +255,10 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 3. End-of-contract payments (CGI art. 21 and 22), mortgage interest deduction (art. 26-5).
 4. **Full review of the tool, country by country** (Kévin, 17 December 2026), starting with Côte d'Ivoire, then
    Senegal, Gabon, Benin, Togo, the comparison home and the sources pages: prompt in `docs/PROMPT_REVUE_OUTIL.md`.
-   Côte d'Ivoire still to find: the official CGI 2026 (art. 116 exemptions, art. 146), the Journal officiel text of
-   ordinance 2023-719, the 2015 Labour Code and decree 96-203 (overtime), the CMU decree (2014-26), the
-   interprofessional collective agreement (seniority, grid). Then the country comparison with a purchasing-power
+   Côte d'Ivoire reviewed (see above). Still to find there: the DGI's CGI edition (dgi.gouv.ci had an expired
+   certificate), order 2020-012/MEPS and the DGI note of 24 April 2026 on the transport allowance, the Journal officiel
+   text of ordinance 2023-719, the CMU decree, the interprofessional collective agreement of 1977 (seniority, grid);
+   in January 2027, the 2027 fiscal annex. Then the country comparison with a purchasing-power
    correction (World Bank PPP conversion factors).
 4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
    agreement; check whether a health contribution (ARCH) applies to private payslips; replace `bj-cgi-2025` by the

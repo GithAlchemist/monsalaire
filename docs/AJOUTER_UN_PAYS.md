@@ -80,6 +80,7 @@ Formes que le moteur sait déjà calculer (testées dans `src/engine/shapes.test
 | Taxe forfaitaire due aussi pour le conjoint sans revenus (TRIMF) | `spouse_without_income: true` sur la taxe de `flat_taxes` |
 | Prime hors cotisations mais imposable, avec sa propre explication (indemnité de transport) | `subject: ["tax"]` et `explain` sur l'élément de paie |
 | Indemnité exonérée jusqu'à un montant mensuel, le surplus étant du salaire (transport au Sénégal) | `exempt_monthly`, `explain_exempt`, `status` et `ref` sur l'élément de paie |
+| Montant exonéré qui dépend d'un lieu (prime de transport de Côte d'Ivoire : Abidjan, Bouaké, ailleurs) | `exempt_options` (le premier est le choix par défaut) et `exempt_options_label` sur l'élément de paie ; `{option}` dans `explain_exempt` |
 | Règle sans texte officiel trouvé mais recoupée par plusieurs sources | `status: "corroborated"` et `also: [refs]` dans `checks` ; sources marquées `"secondary": true` dans `sources.json` |
 | SMIG comparé à une partie seulement de la paie (sans heures sup ni frais) | une base dédiée (`smig`) dans le `subject` des éléments qui comptent, et `minimum_wage.compare_base: "smig"` |
 
@@ -166,3 +167,15 @@ un test dans `shapes.test.ts`, et relancer l'instantané du Togo : il ne doit ja
 4. Revue de code (`code-review` au niveau high) sur le diff, corriger ce qu'elle confirme.
 5. PR vers `main` qui dit explicitement ce qui a été vérifié et ce qui ne l'a pas été. Ne pas fusionner soi-même si
    une session maîtresse s'en charge.
+
+### Ce que la revue de la Côte d'Ivoire a appris (17/12/2026)
+
+- **Un décret cité partout peut être abrogé** : les guides citaient encore le décret 96-203 sur la durée du travail,
+  remplacé par le décret 2024-898 (son art. 36). Chercher « abrogé » et le texte le plus récent avant de citer.
+- **Un projet n'est pas un texte adopté** : chercher le livret de la DGI (note de service d'entrée en vigueur, numéro
+  du Journal officiel) ; des cabinets en publient des copies fidèles quand le site officiel est inaccessible.
+- **Une copie retapée a ses propres coquilles** : comparer le montant mensuel et le montant annuel d'un barème, et
+  chercher une deuxième copie avant de conclure.
+- **Une page officielle peut être périmée** : la page Employeur de la CNPS affichait les plafonds d'avant 2023 ; une
+  valeur qui contredit un communiqué plus récent se date avant de se compter comme une source qui contredit.
+- **Exemples publiés** : relire leurs hypothèses (Jatè ne compte que la CMU du salarié) avant de conclure à un écart.
