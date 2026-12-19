@@ -4762,3 +4762,169 @@ td.first .cmp-kept {
     display: none;
   }
 }
+
+/* ---- The country in the lead (19 December 2026) ----
+   One language for the desktop column and the phone card: a raised panel lit from the top, a hairline frame round
+   which a short arc of light (leaf green into Togolese gold) travels slowly, and a gold medal for the rank.
+   The frame is a conic gradient masked to a ring; still (arc at the top) when motion is reduced. */
+@property --lead-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 60deg;
+}
+@keyframes lead-turn {
+  to {
+    --lead-angle: 420deg;
+  }
+}
+
+/* Desktop: the frame is a box behind the table, the width of one country column, so it runs unbroken from the flag
+   down to the payslip link. The grid box is its own stacking context: the frame paints under the cells' text and
+   under the sticky label column. */
+.cmp-grid {
+  --label-w: 190px;
+  position: relative;
+  z-index: 0;
+  min-width: calc(var(--label-w) + var(--cols, 5) * 140px);
+}
+.cmp-grid .cmp-table {
+  min-width: 0;
+}
+.cmp-table tbody th,
+.cmp-corner {
+  z-index: 2;
+}
+.cmp-lead {
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  bottom: 6px;
+  left: var(--label-w);
+  width: calc((100% - var(--label-w)) / var(--cols, 5));
+  border-radius: 12px;
+  pointer-events: none;
+}
+.cmp-table .first {
+  background: transparent;
+}
+.cmp-table thead th.first {
+  box-shadow: none;
+}
+.cmp-table tbody td.first {
+  border-top-color: color-mix(in srgb, var(--brand) 16%, var(--line));
+}
+
+/* The panel itself: a light from above, a faint wash of green, a soft green shadow that lifts it off the sheet. */
+.cmp-lead,
+.cmp-cards > li.first {
+  background:
+    radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--brand) 15%, transparent), transparent 72%),
+    linear-gradient(color-mix(in srgb, var(--brand) 5%, var(--surface)), color-mix(in srgb, var(--brand) 5%, var(--surface)));
+  box-shadow:
+    0 1px 2px rgba(20, 32, 26, 0.06),
+    0 22px 44px -26px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.cmp-cards > li.first {
+  position: relative;
+  border-radius: 12px;
+}
+
+/* The frame: a quiet green hairline all round, with one bright arc travelling over it. */
+.cmp-lead::before,
+.cmp-cards > li.first::before {
+  --lead-rest: color-mix(in srgb, var(--brand) 32%, transparent);
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--lead-angle),
+    var(--lead-rest) 0deg 205deg,
+    var(--leaf) 255deg,
+    var(--gold) 296deg,
+    color-mix(in srgb, var(--gold) 70%, var(--lead-rest)) 312deg,
+    var(--lead-rest) 352deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: lead-turn 10s linear infinite;
+  pointer-events: none;
+}
+
+/* The rank: a gold medal, struck rather than flat, the same in light and dark (it carries its own light). */
+th.first .cmp-rank,
+.cmp-cards li.first .cmp-rank,
+.cmp-cards > li.first .cmp-rank {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background:
+    radial-gradient(circle at 32% 26%, #fff7d6 0 12%, transparent 46%),
+    linear-gradient(155deg, #ffd65a 0%, #f2b40a 45%, #c98a00 100%);
+  color: #3b2a00;
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 200, 0.55),
+    0 0 0 1.5px color-mix(in srgb, #c98a00 55%, transparent),
+    0 3px 8px -2px rgba(150, 100, 0, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.6);
+}
+
+/* The lead's main figure keeps the brand colour; on the card the panel already says it, so the name stays ink. */
+.cmp-cards > li.first .cmp-kept {
+  color: var(--brand);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cmp-lead,
+  :root:not([data-theme='light']) .cmp-cards > li.first {
+    box-shadow:
+      inset 0 1px 0 rgba(236, 231, 220, 0.07),
+      0 24px 50px -24px color-mix(in srgb, var(--brand) 45%, transparent);
+  }
+}
+:root[data-theme='dark'] .cmp-lead,
+:root[data-theme='dark'] .cmp-cards > li.first {
+  box-shadow:
+    0 0 0 1px rgba(76, 196, 145, 0.06),
+    0 24px 50px -24px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-lead::before,
+  .cmp-cards > li.first::before {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .cmp-lead,
+  .cmp-cards > li.first {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .cmp-lead::before,
+  .cmp-cards > li.first::before {
+    display: none;
+  }
+}
+/* Cards sit 10px apart: a shorter shadow, so the lead's glow does not stain the next card. */
+.cmp-cards > li.first {
+  box-shadow:
+    0 1px 2px rgba(20, 32, 26, 0.06),
+    0 12px 24px -16px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cmp-cards > li.first {
+    box-shadow:
+      inset 0 1px 0 rgba(236, 231, 220, 0.07),
+      0 12px 26px -16px color-mix(in srgb, var(--brand) 50%, transparent);
+  }
+}
+:root[data-theme='dark'] .cmp-cards > li.first {
+  box-shadow:
+    inset 0 1px 0 rgba(236, 231, 220, 0.07),
+    0 12px 26px -16px color-mix(in srgb, var(--brand) 50%, transparent);
+}
