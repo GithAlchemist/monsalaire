@@ -50,7 +50,6 @@ export function measure(name: EventName, detail = ''): void {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, detail }),
       keepalive: true,
-      credentials: 'omit',
     }).catch(() => {});
   } catch {
     /* no fetch: not counted */
