@@ -339,7 +339,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     const scExempt = base > 0 && schemeExempt(sc, b, rules, status);
     for (const l of sc.lines) {
       const ceiling = l.ceiling !== undefined ? l.ceiling : sc.ceiling;
-      const lineBase = chargedBase(sc, b, ceiling);
+      const lineBase = base > 0 && schemeOtherStatus(sc, status) ? 0 : chargedBase(sc, b, ceiling);
       let erRate = l.employer_rate;
       let raised = false;
       if (l.work_risk && wr && erRate !== undefined) {
