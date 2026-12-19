@@ -47,7 +47,7 @@ const ogImage = Astro.props.ogImage ?? `${SITE}/og-${lang}.png`;
 const rss = `${PATHS[lang].articles}/rss.xml`;
 // Installable app: hold back the browser's install offer for the invitation (src/components/InstallPrompt.tsx), which
 // mounts later, and register the service worker (public/sw.js) in production.
-const installScript = `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__msInstall=e;window.dispatchEvent(new Event('ms-installable'))});${
+const installScript = `try{window.__msPreview=new URLSearchParams(location.search).get('install-preview')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__msInstall=e;window.dispatchEvent(new Event('ms-installable'))});${
   import.meta.env.PROD ? "if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});" : ''
 }`;
 

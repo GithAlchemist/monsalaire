@@ -9,6 +9,8 @@ type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{
 declare global {
   interface Window {
     __msInstall?: InstallEvent | null;
+    /** ?install-preview=..., read by the head script before the app rewrites the address. */
+    __msPreview?: string | null;
   }
 }
 
@@ -72,7 +74,7 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
     const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
     // Preview deployments and local runs only: ?install-preview=ios (or android, android-manual, in-app, desktop,
     // desktop-safari) shows that invitation on any device, to check its look.
-    const forced = /\.vercel\.app$|^localhost$/.test(location.hostname) ? (new URLSearchParams(location.search).get('install-preview') as InstallKind | null) : null;
+    const forced = /\.vercel\.app$|^localhost$/.test(location.hostname) ? ((window.__msPreview ?? null) as InstallKind | null) : null;
     const k = forced ?? installKind({ ua: navigator.userAgent, touchPoints: navigator.maxTouchPoints || 0, standalone });
     const snooze = Number(read(localStorage, SNOOZE_KEY));
     const store = forced
