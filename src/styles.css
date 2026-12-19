@@ -4595,7 +4595,7 @@ td.first .cmp-kept {
 .install-actions {
   display: grid;
   gap: 6px;
-  margin-top: 18px;
+  margin-top: 8px;
 }
 .install-go,
 .install-ok {
@@ -4699,6 +4699,52 @@ td.first .cmp-kept {
 .install-card .install-later {
   height: 40px;
   padding: 0 10px;
+}
+.install-nb {
+  white-space: nowrap;
+}
+/* Keep the main button in view when the sheet has to scroll (phones held sideways). */
+.install-actions {
+  position: sticky;
+  bottom: calc(-18px - env(safe-area-inset-bottom));
+  margin-bottom: calc(-18px - env(safe-area-inset-bottom));
+  padding: 10px 0 calc(18px + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+/* Short screens (iPhone SE, phones held sideways): tighter, so the whole sheet fits or nearly. */
+@media (max-height: 720px) {
+  .install-sheet {
+    padding-top: 6px;
+  }
+  .install-grab {
+    margin-bottom: 10px;
+  }
+  .install-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .install-head h2 {
+    font-size: 17px;
+  }
+  .install-lead {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .install-steps {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .install-steps li {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .install-actions {
+    margin-top: 6px;
+  }
+  .install-go,
+  .install-ok {
+    height: 48px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .install-sheet,

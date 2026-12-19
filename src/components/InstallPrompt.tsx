@@ -239,12 +239,19 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
         {steps([
           <>
             {t('Touchez Partager', 'Tap Share')} <Key d={Glyph.share} label={t('Partager', 'Share')} />{' '}
-            {t('dans la barre du navigateur. Sur les iPhone récents, il est dans le menu', 'in the browser bar. On recent iPhones it sits in the')} <Key d={Glyph.more} label="•••" />
-            {t('.', ' menu.')}
+            {t('dans la barre du navigateur. Sur les iPhone récents, il est dans le menu', 'in the browser bar. On recent iPhones it sits in the')}{' '}
+            <span className="install-nb">
+              <Key d={Glyph.more} label="•••" />
+              {t('.', ' menu.')}
+            </span>
           </>,
           <>
-            {t('Choisissez « Sur l’écran d’accueil »', 'Choose “Add to Home Screen”')} <Key d={Glyph.add} label={t('Sur l’écran d’accueil', 'Add to Home Screen')} />
-            {t(', en faisant défiler la liste si besoin.', ', scrolling down the list if needed.')}
+            {t('Choisissez « Sur l’écran d’accueil »', 'Choose “Add to Home Screen”')}{' '}
+            <span className="install-nb">
+              <Key d={Glyph.add} label={t('Sur l’écran d’accueil', 'Add to Home Screen')} />
+              {t(',', ',')}
+            </span>{' '}
+            {t('en faisant défiler la liste si besoin.', 'scrolling down the list if needed.')}
           </>,
           <>{t('Touchez « Ajouter » : monsalaire rejoint vos applications.', 'Tap “Add”: monsalaire joins your apps.')}</>,
         ])}
@@ -266,8 +273,10 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
         <p className="install-lead">{t('Votre simulateur en un geste depuis l’écran d’accueil, en plein écran, comme une vraie application.', 'Your salary simulator one tap away on your home screen, full screen, like any other app.')}</p>
         {steps([
           <>
-            {t('Ouvrez le menu du navigateur', 'Open the browser menu')} <Key d={Glyph.menu} label={t('Menu', 'Menu')} />
-            {t('.', '.')}
+            {t('Ouvrez le menu du navigateur', 'Open the browser menu')}{' '}
+            <span className="install-nb">
+              <Key d={Glyph.menu} label={t('Menu', 'Menu')} />.
+            </span>
           </>,
           <>{t('Choisissez « Installer » ou « Ajouter à l’écran d’accueil ».', 'Choose “Install” or “Add to Home screen”.')}</>,
           <>{t('Confirmez : monsalaire rejoint vos applications.', 'Confirm: monsalaire joins your apps.')}</>,
