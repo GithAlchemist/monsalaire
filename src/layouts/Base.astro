@@ -1,6 +1,7 @@
 ---
 import '../styles.css';
 import InstallPrompt from '../components/InstallPrompt';
+import HelpButton from '../components/HelpButton';
 import { countryOf, DEFAULT_COUNTRY, LIVE } from '../countries';
 import { rulesFor } from '../engine';
 import { PATHS, pathOf, type Lang, type Page } from '../i18n';
@@ -165,6 +166,7 @@ var w=s==='en'||s==='fr'?s:(n.indexOf('fr')===0?'fr':'en');if(w==='en')location.
   </head>
   <body>
     <slot />
+    <HelpButton client:idle lang={lang} />
     <InstallPrompt client:idle lang={lang} />
     <script>
       import '../analytics';

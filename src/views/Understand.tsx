@@ -173,7 +173,7 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
         <thead>
           <tr>
             <th>{t('Cotisation', 'Contribution')}</th>
-            <th>{t('À quoi elle sert', 'What it pays for')}</th>
+            <th className="u-purpose">{t('À quoi elle sert', 'What it pays for')}</th>
             <th className="r">{t('Vous', 'You')}</th>
             <th className="r">{t('Employeur', 'Employer')}</th>
           </tr>
@@ -185,13 +185,14 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
               <tr key={l.id}>
                 <td>
                   <b>{l.label}</b>
+                  {l.purpose && <span className="u-purpose-inline">{l.purpose}</span>}
                   {url && (
                     <a className="mini-cite" href={url} target="_blank" rel="noreferrer">
                       {refLabel(rules, lang, l.ref)}
                     </a>
                   )}
                 </td>
-                <td>{l.purpose ?? ''}</td>
+                <td className="u-purpose">{l.purpose ?? ''}</td>
                 <td className="r num">
                   {l.employee ? fcfa(l.employee) : ''}
                   {l.rate !== undefined && l.employee ? <small>{pct(l.rate)}</small> : null}
@@ -204,7 +205,8 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
             );
           })}
           <tr className="sum">
-            <td colSpan={2}>{t('Total', 'Total')}</td>
+            <td>{t('Total', 'Total')}</td>
+            <td className="u-purpose" />
             <td className="r num">{fcfa(slip.employeeContributions)}</td>
             <td className="r num">{fcfa(slip.employerContributions + slip.employerTaxes)}</td>
           </tr>

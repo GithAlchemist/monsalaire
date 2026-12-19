@@ -7,12 +7,17 @@ import { turnstileOk } from '../../server/turnstile';
 
 export const prerender = false;
 
-/** Contact form: the message is kept in the database and forwarded to monsalaire@aconta.io (reply goes to the sender). */
+/**
+ * Contact form: the message is kept in the database and forwarded to monsalaire@aconta.io (reply goes to the sender).
+ * Bug reports from the floating help button (src/components/HelpButton.tsx) come here too, with kind "bug": no name
+ * asked, the page in the subject.
+ */
 export async function POST(ctx: APIContext) {
   const body = await readBody(ctx);
   if (!body) return json({ error: 'bad_request' }, 400);
   if (str(body.website, 200)) return json({ ok: true });
-  const name = str(body.name, 120);
+  const bug = body.kind === 'bug';
+  const name = str(body.name, 120) || (bug ? 'Signalement de bug' : '');
   const email = normEmail(body.email);
   const message = str(body.message, 5000);
   const lang = langOf(body.lang);
@@ -25,7 +30,8 @@ export async function POST(ctx: APIContext) {
     if (!(await allow(`contact:${ip}`, 5, 60))) return json({ error: 'too_many' }, 429);
     await db().query('insert into messages (name, email, body, lang, ip_hash) values ($1, $2, $3, $4, $5)', [name, email, message, lang, ip]);
     // Past the daily email cap the message is not forwarded, but it is kept in the database (table messages).
-    await sendMail(CONTACT_INBOX, `[monsalaire] Message de ${name}`, `${message}\n\n${name} <${email}> · ${lang}`, email);
+    const subject = bug ? `[monsalaire] Bug signalé · ${str(body.page, 200).replace(/\s+/g, ' ') || '/'}` : `[monsalaire] Message de ${name}`;
+    await sendMail(CONTACT_INBOX, subject, `${message}\n\n${name} <${email}> · ${lang}`, email);
     return json({ ok: true });
   } catch (e) {
     console.error('[monsalaire] contact', e instanceof Error ? e.message : e);
