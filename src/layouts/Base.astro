@@ -1,5 +1,6 @@
 ---
 import '../styles.css';
+import InstallPrompt from '../components/InstallPrompt';
 import { countryOf, DEFAULT_COUNTRY, LIVE } from '../countries';
 import { rulesFor } from '../engine';
 import { PATHS, pathOf, type Lang, type Page } from '../i18n';
@@ -44,6 +45,11 @@ const xDefault = alternates.fr ?? alternates.en;
 const rules = rulesFor(new Date().toISOString().slice(0, 10), country);
 const ogImage = Astro.props.ogImage ?? `${SITE}/og-${lang}.png`;
 const rss = `${PATHS[lang].articles}/rss.xml`;
+// Installable app: hold back the browser's install offer for the invitation (src/components/InstallPrompt.tsx), which
+// mounts later, and register the service worker (public/sw.js) in production.
+const installScript = `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__msInstall=e;window.dispatchEvent(new Event('ms-installable'))});${
+  import.meta.env.PROD ? "if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});" : ''
+}`;
 
 // Structured data: who publishes the site, what the tool is, and when its rules were last checked.
 const graph: Record<string, unknown>[] = [
@@ -114,7 +120,13 @@ var w=s==='en'||s==='fr'?s:(n.indexOf('fr')===0?'fr':'en');if(w==='en')location.
     {xDefault && Object.keys(alternates).length > 1 && <link rel="alternate" hreflang="x-default" href={abs(xDefault)} />}
     <link rel="alternate" type="application/rss+xml" title={lang === 'en' ? 'monsalaire: articles' : 'monsalaire : articles'} href={SITE + rss} />
     <script is:inline set:html={headScript} />
+    <script is:inline set:html={installScript} />
     <meta name="theme-color" content="#073f2a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="monsalaire" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="author" content={article?.author ?? 'Aconta'} />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -153,6 +165,7 @@ var w=s==='en'||s==='fr'?s:(n.indexOf('fr')===0?'fr':'en');if(w==='en')location.
   </head>
   <body>
     <slot />
+    <InstallPrompt client:idle lang={lang} />
     <script>
       import '../analytics';
     </script>
