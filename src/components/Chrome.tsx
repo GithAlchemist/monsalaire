@@ -8,6 +8,7 @@ import { useFmt } from '../format';
 import { useTheme, type Theme } from '../hooks';
 import { Link, PATHS, useRoute, type Lang, type Page } from '../i18n';
 import { acontaLink } from '../seo';
+import { measure } from '../measure';
 import { Icon } from './fields';
 
 export const REPO = 'https://github.com/GithAlchemist/monsalaire';
@@ -81,9 +82,12 @@ function ShareMenu({ share }: { share: ShareInfo }) {
   const link = async () => {
     setOpen(false);
     try {
-      if (touch) await navigator.share({ title: share.title, text: share.text, url: share.url });
-      else {
+      if (touch) {
+        await navigator.share({ title: share.title, text: share.text, url: share.url });
+        measure('share', 'simulator/native');
+      } else {
         await navigator.clipboard.writeText(share.url);
+        measure('share', 'simulator/link');
         flash(t('Lien copié', 'Link copied'));
       }
     } catch {
@@ -96,6 +100,7 @@ function ShareMenu({ share }: { share: ShareInfo }) {
     try {
       const { payslipPdf } = await import('../pdf');
       const r = await payslipPdf({ url: share.url, fileName: share.fileName, title: share.title, lang, linkText: t('Revoir cette simulation sur monsalaire.aconta.io', 'Open this simulation again on monsalaire.aconta.io') });
+      if (r === 'saved') measure('share', 'simulator/pdf');
       flash(r === 'saved' ? t('PDF enregistré', 'PDF saved') : '');
     } catch {
       flash(t('Le PDF n’a pas pu être créé', 'The PDF could not be made'));
@@ -109,7 +114,10 @@ function ShareMenu({ share }: { share: ShareInfo }) {
       </button>
       {open && (
         <div className="share-pop" role="menu">
-          <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(`${share.text} ${share.url}`)}`} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+          <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(`${share.text} ${share.url}`)}`} target="_blank" rel="noopener" onClick={() => {
+              measure('share', 'simulator/whatsapp');
+              setOpen(false);
+            }}>
             <Icon.whatsapp />
             <span>
               <b>{t('Envoyer sur WhatsApp', 'Send on WhatsApp')}</b>

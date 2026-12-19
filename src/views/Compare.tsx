@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Faq } from '../components/Faq';
 import { Field, Icon, MoneyInput, Seg, SplitBar } from '../components/fields';
 import { Flag } from '../components/Flag';
@@ -8,6 +8,7 @@ import { countryOf, LIVE } from '../countries';
 import { useFmt } from '../format';
 import { Link, pathOf, useRoute } from '../i18n';
 import type { Mode } from '../state';
+import { measure, navigationType, openedFromSharedLink } from '../measure';
 
 const today = new Date().toISOString().slice(0, 10);
 const PRESETS = [150000, 250000, 500000, 1000000, 2000000];
@@ -33,6 +34,25 @@ export function Compare() {
 
   useEffect(() => {
     if (ready) window.history.replaceState(null, '', `${window.location.pathname}#${encodeCompare(c)}`);
+  }, [c, ready]);
+
+  // Audience: one "comparison" per page load, once the person has changed the amount or the options and stopped.
+  const loaded = useRef<string | null>(null);
+  const counted = useRef(false);
+  useEffect(() => {
+    if (!ready || counted.current) return;
+    const h = encodeCompare(c);
+    if (loaded.current === null) {
+      loaded.current = h;
+      if (openedFromSharedLink(window.location.hash, document.referrer, window.location.host, navigationType())) measure('shared_link_open', 'compare');
+      return;
+    }
+    if (h === loaded.current) return;
+    const timer = window.setTimeout(() => {
+      counted.current = true;
+      measure('comparison');
+    }, 1500);
+    return () => window.clearTimeout(timer);
   }, [c, ready]);
 
   const rows = useMemo(() => compareCountries(c, today, lang), [c, lang]);
@@ -402,9 +422,12 @@ function CompareShare({ c, rows, ready }: { c: CompareState; rows: CountryResult
   };
   const copy = async () => {
     try {
-      if (touch) await navigator.share({ title: 'monsalaire', text, url });
-      else {
+      if (touch) {
+        await navigator.share({ title: 'monsalaire', text, url });
+        measure('share', 'compare/native');
+      } else {
         await navigator.clipboard.writeText(url);
+        measure('share', 'compare/link');
         flash(t('Lien copié', 'Link copied'));
       }
     } catch {
@@ -413,7 +436,7 @@ function CompareShare({ c, rows, ready }: { c: CompareState; rows: CountryResult
   };
   return (
     <div className="cmp-share-row">
-      <a className="btn wa" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target="_blank" rel="noopener">
+      <a className="btn wa" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target="_blank" rel="noopener" onClick={() => measure('share', 'compare/whatsapp')}>
         <Icon.whatsapp />
         <span>WhatsApp</span>
       </a>

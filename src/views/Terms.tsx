@@ -55,8 +55,8 @@ export function Terms() {
           </li>
           <li>
             {t(
-              'Une mesure d’audience anonyme et sans cookie (Vercel Web Analytics et Speed Insights) compte les pages vues et leur vitesse d’affichage. Elle ne reçoit ni les montants saisis ni la partie de l’adresse qui les contient, et ne permet pas de vous identifier.',
-              'Anonymous, cookie-free analytics (Vercel Web Analytics and Speed Insights) count page views and load times. They never receive the figures you type or the part of the address that contains them, and cannot identify you.',
+              'Une mesure d’audience anonyme et sans cookie (Vercel Web Analytics et Speed Insights) compte les pages vues et leur vitesse d’affichage. Notre propre compteur ajoute 1 au total du jour quand une simulation est faite, partagée ou que l’application est installée, et rien d’autre. Aucun des deux ne reçoit les montants saisis ni la partie de l’adresse qui les contient, et aucun ne permet de vous identifier.',
+              'Anonymous, cookie-free analytics (Vercel Web Analytics and Speed Insights) count page views and load times. Our own counter adds 1 to the day’s total when a simulation is made or shared, or the app is installed, and nothing more. Neither receives the figures you type or the part of the address that contains them, and neither can identify you.',
             )}
           </li>
           <li>
