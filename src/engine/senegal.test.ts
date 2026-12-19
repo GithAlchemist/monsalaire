@@ -7,9 +7,10 @@ const line = (s: ReturnType<typeof slip>, id: string) => s.lines.find((l) => l.i
 
 /*
  * Reference cases worked out by hand from the texts in sources/ (see sources/README.md):
- * - IPRES general scheme: 5.6 % employee, 8.4 % employer, capped at 432 000 F a month; complementary scheme: 2.4 %
- *   and 3.6 % on the part of pay between 432 000 F and 1 296 000 F (Social Security Code 2026 art. 73, 243; rates
- *   and bases from the CLEISS, to be checked against the texts);
+ * - IPRES general scheme: 5.6 % employee, 8.4 % employer, capped at 432 000 F a month; managers' complementary
+ *   scheme (cadres only): 2.4 % and 3.6 % of all pay up to 1 296 000 F, from the first franc (rates, ceilings and
+ *   the worked example of a manager on 450 000 F on the CSS and IPRES portal NDAMLI; Social Security Code 2026
+ *   art. 73, 74, 243);
  * - CSS: family benefits 7 % and work accidents 1 % (1, 3 or 5 %), employer only, capped at 63 000 F, base never
  *   below the SMIG (so 63 000 F in practice);
  * - CFCE: 3 % of gross pay, employer (CGI art. 266, 267);
@@ -59,33 +60,51 @@ describe('Senegal: payslips worked out by hand', () => {
     expect(line(working, 'trimf')!.employee).toBe(400);
   });
 
-  it('high pay, 1 500 000 F, married with one child: complementary pension, IR 429 083 F, net 1 022 989 F', () => {
+  it('high pay, 1 500 000 F, married with one child, manager: complementary pension, IR 429 083 F, net 1 012 621 F', () => {
     // IPRES general: 432 000 x 5.6 % = 24 192, employer x 8.4 % = 36 288
-    // Complementary: (1 296 000 - 432 000) = 864 000 x 2.4 % = 20 736, employer x 3.6 % = 31 104
+    // Managers' scheme: 1 296 000 (ceiling) x 2.4 % = 31 104, employer x 3.6 % = 46 656
     // IR: 18 000 000 - 900 000 = 17 100 000
     //   174 000 + 750 000 + 1 400 000 + 2 035 000 + 40 % x 3 600 000 = 1 440 000 -> 5 799 000
     //   2 parts: 15 % x 5 799 000 = 869 850, at most 650 000 -> 5 149 000 a year, 429 083 a month
     // TRIMF: 12 000 000 and above: 36 000 a year, 3 000 a month (spouse with income: once)
-    // Net: 1 500 000 - 24 192 - 20 736 - 429 083 - 3 000 = 1 022 989
-    const s = slip(1500000, { maritalStatus: 'married', children: 1 });
+    // Net: 1 500 000 - 24 192 - 31 104 - 429 083 - 3 000 = 1 012 621 (the IR does not deduct contributions)
+    const s = slip(1500000, { maritalStatus: 'married', children: 1, status: 'manager' });
     expect(s.parts).toBe(2);
     expect(line(s, 'ipres_rg_employee')!.employee).toBe(24192);
-    expect(line(s, 'ipres_rcc_employee')!.base).toBe(864000);
-    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(20736);
-    expect(line(s, 'ipres_rcc_employer')!.employer).toBe(31104);
+    expect(line(s, 'ipres_rcc_employee')!.base).toBe(1296000);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(31104);
+    expect(line(s, 'ipres_rcc_employer')!.employer).toBe(46656);
     expect(s.incomeTaxAnnual).toBe(5149000);
     expect(s.incomeTax).toBe(429083);
     expect(line(s, 'trimf')!.employee).toBe(3000);
-    expect(s.netPay).toBe(1022989);
+    expect(s.netPay).toBe(1012621);
+    // The same pay for a non-manager: no complementary scheme, 31 104 F more in net pay
+    expect(slip(1500000, { maritalStatus: 'married', children: 1 }).netPay).toBe(1012621 + 31104);
   });
 
-  it('starts the complementary scheme at 432 000 F without a jump in net pay', () => {
-    // 432 001 F: the complementary scheme takes 2.4 % of 1 F, rounded to 0
-    expect(line(slip(432000), 'ipres_rcc_employee')!.employee).toBe(0);
-    expect(line(slip(432001), 'ipres_rcc_employee')!.employee).toBe(0);
-    expect(slip(432000).netPay - slip(432100).netPay).toBeLessThan(0);
-    // 500 000 F: (500 000 - 432 000) x 2.4 % = 1 632
-    expect(line(slip(500000), 'ipres_rcc_employee')!.employee).toBe(1632);
+  it('charges the managers’ scheme on all pay from the first franc, and nothing for other employees', () => {
+    const manager = (b: number, extra: Partial<PayInput> = {}) => slip(b, { status: 'manager', ...extra });
+    // 300 000 F: 300 000 x 2.4 % = 7 200, employer x 3.6 % = 10 800
+    expect(line(manager(300000), 'ipres_rcc_employee')!.employee).toBe(7200);
+    expect(line(manager(300000), 'ipres_rcc_employer')!.employer).toBe(10800);
+    // 2 000 000 F: capped at 1 296 000 F -> 31 104
+    expect(line(manager(2000000), 'ipres_rcc_employee')!.employee).toBe(31104);
+    // Non-managers pay nothing, whatever their pay
+    for (const b of [300000, 500000, 2000000]) {
+      expect(line(slip(b), 'ipres_rcc_employee')!.employee).toBe(0);
+      expect(line(slip(b), 'ipres_rcc_employer')!.employer).toBe(0);
+    }
+  });
+
+  it('matches the worked example of the CSS and IPRES portal for a manager on 450 000 F in building work', () => {
+    // Portal: PF 63 000 x 7 % = 4 410; AT 63 000 x 5 % = 3 150; RCC 450 000 x 3.6 % = 16 200 and x 2.4 % = 10 800.
+    // Its general scheme uses the former ceiling, 360 000 F; the simulator uses today's, 432 000 F.
+    const s = slip(450000, { status: 'manager', workRiskSurcharge: 2 });
+    expect(line(s, 'css_family')!.employer).toBe(4410);
+    expect(line(s, 'css_work_risk')!.employer).toBe(3150);
+    expect(line(s, 'ipres_rcc_employer')!.employer).toBe(16200);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(10800);
+    expect(line(s, 'ipres_rg_employee')!.employee).toBe(24192);
   });
 
   it('charges the CSS on at least the SMIG, within its 63 000 F ceiling', () => {
@@ -180,9 +199,10 @@ describe('Senegal: payslips worked out by hand', () => {
     //   174 000 + 30 % x 1 500 000 = 450 000 -> 624 000; 534 000 without it: 90 000 more this month
     const s = slip(300000, { exceptional: 300000 });
     expect(s.incomeTax).toBe(44500 + 90000);
-    // IPRES on 600 000 this month, capped at 432 000; the complementary scheme takes 2.4 % of the 168 000 above it.
+    // IPRES on 600 000 this month, capped at 432 000; no managers' scheme for a non-manager, 2.4 % of 600 000 for one.
     expect(line(s, 'ipres_rg_employee')!.employee).toBe(24192);
-    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(4032);
+    expect(line(s, 'ipres_rcc_employee')!.employee).toBe(0);
+    expect(line(slip(300000, { exceptional: 300000, status: 'manager' }), 'ipres_rcc_employee')!.employee).toBe(14400);
   });
 
   it('lets the employer pick a work accident rate and a CFCE exemption', () => {
@@ -227,14 +247,18 @@ describe('Senegal: review payslips (17 December 2026)', () => {
     expect(s.netPay).toBe(321525);
   });
 
-  it('above every IPRES ceiling, 2 000 000 F, single: IR 683 250 F, net 1 268 822 F', () => {
-    // IPRES 24 192 + 2.4 % x 864 000 = 20 736 -> 44 928. IR: 24 000 000 - 900 000 = 23 100 000
+  it('above every IPRES ceiling, 2 000 000 F, single: IR 683 250 F, net 1 289 558 F (manager 1 258 454 F)', () => {
+    // IPRES 24 192. IR: 24 000 000 - 900 000 = 23 100 000
     //   174 000 + 750 000 + 1 400 000 + 37 % x 5 500 000 = 2 035 000 + 40 % x 9 600 000 = 3 840 000 -> 8 199 000
-    //   683 250 a month. TRIMF 36 000 a year, 3 000 a month. Net 2 000 000 - 44 928 - 683 250 - 3 000 = 1 268 822
+    //   683 250 a month. TRIMF 36 000 a year, 3 000 a month. Net 2 000 000 - 24 192 - 683 250 - 3 000 = 1 289 558
+    // A manager adds 1 296 000 x 2.4 % = 31 104: contributions 55 296, net 1 258 454
     const s = slip(2000000);
-    expect(s.employeeContributions).toBe(44928);
+    expect(s.employeeContributions).toBe(24192);
     expect(s.incomeTax).toBe(683250);
-    expect(s.netPay).toBe(1268822);
+    expect(s.netPay).toBe(1289558);
+    const m = slip(2000000, { status: 'manager' });
+    expect(m.employeeContributions).toBe(55296);
+    expect(m.netPay).toBe(1258454);
   });
 
   it('single parent of two, 400 000 F: 2 parts, the reduction floor of 200 000 F applies, net 318 767 F', () => {
@@ -248,17 +272,17 @@ describe('Senegal: review payslips (17 December 2026)', () => {
     expect(s.netPay).toBe(318767);
   });
 
-  it('married, spouse with no income, three children, 800 000 F: 3.5 parts, IR 150 675 F, net 613 301 F', () => {
+  it('married, spouse with no income, three children, 800 000 F: 3.5 parts, IR 150 675 F, net 622 133 F', () => {
     // Parts 1.5 + 0.5 + 3 x 0.5 = 3.5 -> 30 %, between 500 000 and 2 030 000
     // IR: 9 600 000 - 900 000 = 8 700 000 -> 174 000 + 750 000 + 1 400 000 + 37 % x 700 000 = 259 000 -> 2 583 000
     //   minus 30 % (774 900) -> 1 808 100 a year, 150 675 a month
-    // IPRES 24 192 + 2.4 % x 368 000 = 8 832 -> 33 024; TRIMF 18 000 x 2 (spouse) = 36 000 a year, 3 000 a month
-    // Net 800 000 - 33 024 - 150 675 - 3 000 = 613 301
+    // IPRES 24 192 (non-manager: no complementary scheme); TRIMF 18 000 x 2 (spouse) = 36 000 a year, 3 000 a month
+    // Net 800 000 - 24 192 - 150 675 - 3 000 = 622 133
     const s = slip(800000, { maritalStatus: 'married', spouses: 1, children: 3 });
     expect(s.parts).toBe(3.5);
     expect(s.incomeTax).toBe(150675);
     expect(line(s, 'trimf')!.employee).toBe(3000);
-    expect(s.netPay).toBe(613301);
+    expect(s.netPay).toBe(622133);
   });
 
   it('transport allowance above 26 000 F, housing provided and overtime on 250 000 F: net 224 124 F', () => {
@@ -285,13 +309,15 @@ describe('Senegal: review payslips (17 December 2026)', () => {
     expect(slip(299999).netPay).toBe(237724);
   });
 
-  it('matches calculmonsalaire.com on IPRES, CSS and CFCE at 150 000, 400 000 and 1 500 000 F (IPM left out)', () => {
-    // Guide: employee IPRES 8 400 / 22 400 / 44 928; employer IPRES 12 600 / 33 600 / 67 392; CSS 4 410 + 630;
-    // CFCE 4 500 / 12 000 / 45 000. The guide adds an IPM of 3 %, which the simulator leaves out (not modelled).
+  it('matches calculmonsalaire.com on IPRES, CSS and CFCE at 150 000 and 400 000 F (IPM left out)', () => {
+    // Guide: employee IPRES 8 400 / 22 400; employer IPRES 12 600 / 33 600; CSS 4 410 + 630; CFCE 4 500 / 12 000.
+    // The guide adds an IPM of 3 %, which the simulator leaves out (not modelled). At 1 500 000 F the guide charges
+    // the complementary scheme on the slice above 432 000 F for everyone, which the CSS and IPRES portal contradicts
+    // (managers only, from the first franc): only its general scheme figure (24 192 F) is compared.
+    expect(line(slip(1500000), 'ipres_rg_employee')!.employee).toBe(24192);
     for (const [gross, ipres, ipresEmployer, cfce] of [
       [150000, 8400, 12600, 4500],
       [400000, 22400, 33600, 12000],
-      [1500000, 44928, 67392, 45000],
     ]) {
       const s = slip(gross);
       expect(s.employeeContributions).toBe(ipres);
@@ -330,8 +356,11 @@ describe('Senegal: nothing from another country shows', () => {
     expect(slip(300000, { maritalStatus: 'married' }).taxSteps.map((x) => x.label)).toContain('Réduction pour charges de famille (1,5 parts)');
   });
 
-  it('explains why the complementary scheme takes nothing below its threshold', () => {
-    expect(line(slip(300000), 'ipres_rcc_employee')!.explain).toMatch(/432.000 F/);
+  it('explains why the managers’ scheme takes nothing from other employees, and names the open question', () => {
+    const e = line(slip(600000), 'ipres_rcc_employee')!.explain;
+    expect(e).toMatch(/cadres/);
+    expect(e).toMatch(/art. 243/);
+    expect(line(slip(600000, {}, 'en'), 'ipres_rcc_employee')!.explain).toMatch(/managers/);
   });
 
   it('finds the base salary for a target net', () => {
@@ -365,9 +394,11 @@ describe('Senegal rules file', () => {
     expect(rules.not_modeled.length).toBe(rules.not_modeled_en!.length);
   });
 
-  it('marks the IPRES and CSS rates, backed by several sources but no text found, as cross-checked, and the disputed complementary base as to be checked', () => {
-    expect(rules.contributions.find((c) => c.id === 'ipres')!.status).toBe('corroborated');
-    expect(rules.contributions.find((c) => c.id === 'css')!.status).toBe('corroborated');
+  it('marks the IPRES and CSS rates, published by the funds themselves, as checked, and the managers’ scheme as to be checked', () => {
+    expect(rules.contributions.find((c) => c.id === 'ipres')!.status).toBe('verified');
+    expect(rules.contributions.find((c) => c.id === 'css')!.status).toBe('verified');
+    expect(rules.contributions.find((c) => c.id === 'ipres')!.ref.source).toBe('sn-ndamli-regime-retraite');
+    expect(rules.contributions.find((c) => c.id === 'ipres_rcc')!.statuses).toEqual(['manager']);
     expect(rules.contributions.find((c) => c.id === 'ipres_rcc')!.status).toBe('to_verify');
     // Every cross-checked rule cites at least three sources.
     for (const c of rules.checks.filter((x) => x.status === 'corroborated')) expect(1 + (c.also?.length ?? 0)).toBeGreaterThanOrEqual(3);

@@ -50,7 +50,8 @@ function keyFigures(r: Rules): string {
     const exempt = sc.exempt_at_or_below === 'minimum_wage' ? ', nothing due on pay at or below the minimum wage' : sc.exempt_at_or_below ? `, nothing due on pay up to ${f(sc.exempt_at_or_below)}` : '';
     const cap = sc.ceiling === null ? (sc.lines.every((l) => !l.employee_rate && !l.employer_rate) ? '' : ', no ceiling') : `, up to ${f(sc.ceiling)} a month`;
     const above = sc.charged_above !== undefined ? `, due only when pay is above ${f(sc.charged_above)} a month` : '';
-    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${[...er, ...erFlat].join(', ') || 'none'}${floor}${cap}${above}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : sc.status === 'corroborated' ? ' (no official text found online; several independent published sources agree)' : ''}.`);
+    const only = sc.statuses ? `, for ${sc.statuses.map((id) => r.statuses.find((st) => st.id === id)?.label.en ?? id).join(', ')} only` : '';
+    lines.push(`- ${sc.label_en ?? sc.label}, employee: ${emp.join(', ') || 'none'}. Employer: ${[...er, ...erFlat].join(', ') || 'none'}${floor}${cap}${above}${only}${exempt}${cite(sc.ref)}${sc.status === 'to_verify' ? ' (still to be checked against the decree)' : sc.status === 'corroborated' ? ' (no official text found online; several independent published sources agree)' : ''}.`);
   }
   for (const et of r.employer_taxes)
     lines.push(`- ${et.label_en ?? et.label}: ${et.options.filter((o) => o.rate).map((o) => `${pct(o.rate)} (${o.hint?.en ?? o.label.en})`).join(', ')}, paid by the employer${et.ceiling ? ` on pay up to ${f(et.ceiling)} a month` : ''}${cite(et.ref)}.`);

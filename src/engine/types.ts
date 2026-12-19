@@ -125,6 +125,10 @@ export interface ContributionScheme {
   charged_above?: number;
   /** Explanation of the lines when the base is not above `charged_above`. */
   explain_not_charged?: Text;
+  /** Worker statuses the scheme applies to; every status when absent (Senegal's IPRES complementary scheme: managers only). */
+  statuses?: WorkerStatus[];
+  /** Explanation of the lines for a status the scheme does not apply to. */
+  explain_other_status?: Text;
   /** Explanation of the lines when the salary is exempt. */
   explain_exempt?: Text;
   ref_exempt?: Ref;
@@ -459,7 +463,7 @@ export interface Rules {
   sources: Record<string, SourceRef>;
 }
 
-export type WorkerStatus = 'employee' | 'apprentice';
+export type WorkerStatus = 'employee' | 'apprentice' | 'manager';
 export type MaritalStatus = 'single' | 'married' | 'widowed' | 'divorced';
 
 export interface PayInput {

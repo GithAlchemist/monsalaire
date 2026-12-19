@@ -1737,5 +1737,100 @@
     "use_en": "40 hours, overtime rates",
     "sha256": "571eba5a719393f24afdf5ef55a88acd2c8f6f6df08c20037a00f4f8fbcf109a",
     "pages": 1
+  },
+  {
+    "id": "ga-decret-0487-2025-cnss",
+    "country": "GA",
+    "topic": "social",
+    "title": "Décret n°0487/PR/MASI du 18 décembre 2025 fixant les taux, l'assiette et le plafond des salaires soumis à cotisations",
+    "publisher": "Journal officiel de la République gabonaise (journal-officiel.ga, ANINF)",
+    "date": "2025-12-18",
+    "official_page": "https://www.journal-officiel.ga/22255-0487-pr-masi-/",
+    "download_url": "https://www.journal-officiel.ga/22255-0487-pr-masi-/",
+    "download_note": "The build environment could not download this page; its text was read in a browser on 19 December 2026 and kept as text (originals/ga-decret-0487-2025-cnss.html holds that text, not the HTML served). The Journal officiel page files the decree under issue n°96 bis of 29 November 2025, a date before its signature; the text itself gives no start date. Press reports and payroll notices give 1 January 2026.",
+    "downloaded_on": "2026-12-19",
+    "method": "html",
+    "used_for": [
+      "CNSS rates: family and maternity benefits 5 %, work accidents 2 %, old-age, disability and death 16 % (11 % employer, 5 % employee) (art. 2)",
+      "Base: all pay, allowances, bonuses, commissions and benefits in kind, excluding expense refunds and social benefits (art. 3)",
+      "Ceiling: 1,500,000 F a month (art. 4); repeals decree 197 of 20 February 1989 (art. 5)"
+    ],
+    "short_fr": "Décret 0487 de 2025 (taux CNSS)",
+    "use_fr": "Taux, assiette et plafond CNSS",
+    "short_en": "Decree 0487 of 2025 (CNSS rates)",
+    "use_en": "CNSS rates, base and ceiling",
+    "sha256": "96c1b76dc15dbe7248db6c0637526fc3bdea8aea44d51a12fd2483e434b9e8c0",
+    "pages": 1
+  },
+  {
+    "id": "ga-decret-0127-2010-rmm",
+    "country": "GA",
+    "topic": "labour",
+    "title": "Décret n°0127/PR/MTEPS/MBCPFPRE du 22 avril 2010 fixant le montant du revenu minimum mensuel en République gabonaise",
+    "publisher": "Journal officiel de la République gabonaise (journal-officiel.ga, ANINF)",
+    "date": "2010-04-22",
+    "official_page": "https://www.journal-officiel.ga/3504-0127-pr-mteps-mbcpfpre-/",
+    "download_url": "https://www.journal-officiel.ga/3504-0127-pr-mteps-mbcpfpre-/",
+    "download_note": "The build environment could not download this page; its text was read in a browser on 19 December 2026 and kept as text (originals/ga-decret-0127-2010-rmm.html holds that text, not the HTML served). Published in Journal officiel n°6 bis of 1 June 2010. No later decree changing the amount was found in the Journal officiel search.",
+    "downloaded_on": "2026-12-19",
+    "method": "html",
+    "used_for": [
+      "Minimum monthly income (RMM): 150,000 F (art. 2)",
+      "Owed to any worker whose gross monthly pay is below it; gross pay is base salary plus allowances, without overtime or one-off bonuses (art. 3)"
+    ],
+    "short_fr": "Décret 0127 de 2010 (RMM)",
+    "use_fr": "Revenu minimum mensuel",
+    "short_en": "Decree 0127 of 2010 (minimum monthly income)",
+    "use_en": "Minimum monthly income",
+    "sha256": "d728ff103a13d2baece5992fcabd27510c76a3682456bce06e8969a50ff76c79",
+    "pages": 1
+  },
+  {
+    "id": "sn-ndamli-regime-retraite",
+    "country": "SN",
+    "topic": "social",
+    "title": "Votre régime retraite : régime général, régime complémentaire cadre, plafonds et taux de cotisations",
+    "publisher": "Caisse de sécurité sociale et Institution de prévoyance retraite du Sénégal (portail commun NDAMLI)",
+    "date": "2026-12-19",
+    "official_page": "https://online.secusociale.sn/cssipreslanding/regime-retraite",
+    "download_url": "https://online.secusociale.sn/cssipreslanding/regime-retraite",
+    "download_note": "The build environment could not download this page; its text was read in a browser on 19 December 2026 and kept as text (originals/sn-ndamli-regime-retraite.html holds that text, not the HTML served). The tab of rates reads 5,4 % for the employee share of the general scheme, a slip: the same page and the employer page give 5,6 % (14 % minus 8,4 %).",
+    "downloaded_on": "2026-12-19",
+    "method": "html",
+    "used_for": [
+      "IPRES general scheme 14 %: 8.4 % employer, 5.6 % employee, ceiling 432,000 F",
+      "Complementary scheme for managers (cadres) only, with the IPRES definition of a manager: 6 % (3.6 % employer, 2.4 % employee), ceiling 1,296,000 F",
+      "CSS family benefits 7 %, work accidents 1, 3 or 5 % by main activity and establishment, ceiling 63,000 F"
+    ],
+    "short_fr": "Portail CSS-IPRES : régime de retraite",
+    "use_fr": "Taux et plafonds IPRES et CSS",
+    "short_en": "CSS-IPRES portal: pension schemes",
+    "use_en": "IPRES and CSS rates and ceilings",
+    "sha256": "899a686653241215b51e4eeebb51c0447bd2a275b5ce798b8462b5a2ff638571",
+    "pages": 1
+  },
+  {
+    "id": "sn-ndamli-declaration",
+    "country": "SN",
+    "topic": "social",
+    "title": "Déclaration nominative des salaires : assiette, plafonds, plancher, taux et cas pratique",
+    "publisher": "Caisse de sécurité sociale et Institution de prévoyance retraite du Sénégal (portail commun NDAMLI)",
+    "date": "2026-12-19",
+    "official_page": "https://online.secusociale.sn/cssipreslanding/declaration",
+    "download_url": "https://online.secusociale.sn/cssipreslanding/declaration",
+    "download_note": "The build environment could not download this page; its text was read in a browser on 19 December 2026 and kept as text (originals/sn-ndamli-declaration.html holds that text, not the HTML served). The worked example still uses the general scheme's former ceiling (360,000 F, raised to 432,000 F in 2022) and the floor shown (57,860 F) is the former SMIG; the method is what the simulator takes from it. Payment details of the page are left out.",
+    "downloaded_on": "2026-12-19",
+    "method": "html",
+    "used_for": [
+      "Base: all pay and benefits in cash and in kind, excluding work expenses, expense refunds and family benefits",
+      "Ceilings: general scheme 432,000 F, managers' scheme 1,296,000 F, family benefits and work accidents 63,000 F; floor 57,860 F",
+      "Worked example: a manager on 450,000 F pays the managers' scheme on all 450,000 F, on top of the general scheme"
+    ],
+    "short_fr": "Portail CSS-IPRES : calcul des cotisations",
+    "use_fr": "Assiette, plafonds, cas pratique cadre",
+    "short_en": "CSS-IPRES portal: working out contributions",
+    "use_en": "Base, ceilings, worked example for a manager",
+    "sha256": "642b5e9e0cfd7575b43f54cb321b38ce76c7ee978c813532f66b805727dc2185",
+    "pages": 1
   }
 ]

@@ -1,12 +1,12 @@
 {
   "country": "SN",
   "currency": "XOF",
-  "version": "2026.1",
+  "version": "2026.2",
   "valid_from": "2026-01-01",
   "valid_to": null,
   "status": "in_force",
-  "verified_on": "2026-12-17",
-  "notes": "Private-sector employees under the general regime (IPRES pensions, CSS family benefits and work accidents, income tax and TRIMF on wages, CFCE paid by the employer). Amounts in francs CFA of West Africa (XOF, BCEAO). The tax rules come from the DGID's January 2025 tax code, checked against the 2025 amending law, the 2026 finance law, the 2026 amending finance law and the 2027 finance law, both put into force by decree (none of them touches wages). The IPRES and CSS rates and ceilings rest on the CLEISS publication because the decrees and orders that set them were not found online, so they are marked corroborated where several sources agree, to_verify where they don't. Health insurance (IPM) is not modelled: each provident institution sets its own rate.",
+  "verified_on": "2026-12-19",
+  "notes": "Private-sector employees under the general regime (IPRES pensions, CSS family benefits and work accidents, income tax and TRIMF on wages, CFCE paid by the employer). Amounts in francs CFA of West Africa (XOF, BCEAO). The tax rules come from the DGID's January 2025 tax code, checked against the 2025 amending law, the 2026 finance law, the 2026 amending finance law and the 2027 finance law, both put into force by decree (none of them touches wages). The IPRES and CSS rates and ceilings come from the funds' own joint portal (NDAMLI, online.secusociale.sn): under the 2026 Social Security Code (art. 74) each fund's board sets its rates within ministerial maxima, so the funds' publication is the official statement of them. The complementary pension scheme applies to managers (cadres) only, on their whole pay up to 1,296,000 F, as the portal's worked example shows; whether the 2026 Code (art. 243) also brings in other employees paid above the general ceiling is still open. Health insurance (IPM) is not modelled: each provident institution sets its own rate.",
   "minimum_wage": {
     "smig_monthly": 64223,
     "smig_hourly": 370.526,
@@ -43,12 +43,23 @@
     {
       "id": "employee",
       "label": {
-        "fr": "Salarié du privé",
-        "en": "Private-sector employee"
+        "fr": "Non cadre",
+        "en": "Non-manager"
       },
       "payslip": {
-        "fr": "Salarié du secteur privé",
-        "en": "Private-sector employee"
+        "fr": "Salarié non cadre du secteur privé",
+        "en": "Private-sector employee (non-manager)"
+      }
+    },
+    {
+      "id": "manager",
+      "label": {
+        "fr": "Cadre",
+        "en": "Manager (cadre)"
+      },
+      "payslip": {
+        "fr": "Cadre du secteur privé",
+        "en": "Private-sector manager (cadre)"
       }
     }
   ],
@@ -71,8 +82,8 @@
             "en": "Your future retirement pension"
           },
           "explain": {
-            "fr": "Votre part de la cotisation au régime général de retraite, versée à l’IPRES : {employee_rate} de la rémunération, dans la limite de 432 000 F par mois. Le texte qui les fixe n’a pas été trouvé en ligne ; ce taux et ce plafond (décidé par le conseil d’administration de l’IPRES en 2022) sont donnés de la même façon par le CLEISS et plusieurs guides de paie.",
-            "en": "Your share of the general pension scheme contribution, paid to the IPRES (the pension fund for private-sector employees): {employee_rate} of your pay, up to 432,000 F a month. The text that sets them couldn’t be found online; this rate and ceiling (set by the IPRES board in 2022) are given in the same way by the CLEISS and several payroll guides."
+            "fr": "Votre part de la cotisation au régime général de retraite, versée à l’IPRES : {employee_rate} de la rémunération, dans la limite de 432 000 F par mois. Taux et plafond publiés par l’IPRES et la CSS sur leur portail commun (NDAMLI), le conseil d’administration de l’IPRES les fixant dans les limites définies par le ministre (Code de la sécurité sociale, art. 74).",
+            "en": "Your share of the general pension scheme contribution, paid to the IPRES (the pension fund for private-sector employees): {employee_rate} of your pay, up to 432,000 F a month. Rate and ceiling as published by the IPRES and the CSS on their joint portal (NDAMLI); the IPRES board sets them within limits set by the minister (Social Security Code, art. 74)."
           }
         },
         {
@@ -91,8 +102,8 @@
         }
       ],
       "ref": {
-        "source": "sn-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "sn-ndamli-regime-retraite",
+        "article": "Régime de retraite : plafond et taux de cotisations",
         "page": 1
       },
       "ref_base": {
@@ -100,53 +111,48 @@
         "article": "art. 73",
         "page": 14
       },
-      "status": "corroborated"
+      "status": "verified"
     },
     {
       "id": "ipres_rcc",
-      "label": "IPRES, régime complémentaire",
-      "label_en": "IPRES, complementary scheme",
+      "label": "IPRES, régime complémentaire cadre",
+      "label_en": "IPRES, managers’ complementary scheme",
       "base": "ipres",
       "floor": null,
       "ceiling": 1296000,
-      "charged_above": 432000,
-      "explain_not_charged": {
-        "fr": "Pas de cotisation au régime complémentaire : il ne concerne que les salaires qui dépassent le plafond du régime général, {threshold} par mois (Code de la sécurité sociale, art. 243), et porte sur la part au-delà.",
-        "en": "No complementary pension contribution: the scheme only covers pay above the general scheme’s ceiling, {threshold} a month (Social Security Code, art. 243), and is charged on the part above it."
-      },
       "lines": [
         {
           "id": "ipres_rcc_employee",
-          "label": "IPRES complémentaire (part salariale)",
-          "label_en": "IPRES complementary (employee share)",
+          "label": "IPRES complémentaire cadre (part salariale)",
+          "label_en": "IPRES managers’ scheme (employee share)",
           "employee_rate": 0.024,
           "purpose": {
             "fr": "Une retraite complémentaire",
             "en": "A top-up pension"
           },
           "explain": {
-            "fr": "Votre part de la retraite complémentaire : {employee_rate} de la part du salaire comprise entre 432 000 F et 1 296 000 F par mois. Les taux sont confirmés par plusieurs sources ; l’assiette ne l’est pas : certains guides la calculent sur tout le salaire jusqu’à 1 296 000 F, et la réservent aux cadres.",
-            "en": "Your share of the complementary pension: {employee_rate} of the part of your pay between 432,000 F and 1,296,000 F a month. Several sources confirm the rates, not the base: some guides charge it on the whole salary up to 1,296,000 F, and only for managers."
+            "fr": "Votre part de la retraite complémentaire des cadres : {employee_rate} de toute la rémunération, dans la limite de 1 296 000 F par mois, dès le premier franc et en plus du régime général. C’est ainsi que le calcule le cas pratique publié par l’IPRES et la CSS (un cadre à 450 000 F cotise sur 450 000 F). Reste ouvert : le Code de 2026 (art. 243) vise les salariés payés au-delà du plafond du régime général, sans parler de cadres.",
+            "en": "Your share of the managers’ complementary pension: {employee_rate} of all your pay, up to 1,296,000 F a month, from the first franc and on top of the general scheme. That’s how the worked example published by the IPRES and the CSS does it (a manager on 450,000 F contributes on 450,000 F). Still open: the 2026 Code (art. 243) refers to employees paid above the general scheme’s ceiling, without mentioning managers."
           }
         },
         {
           "id": "ipres_rcc_employer",
-          "label": "IPRES complémentaire (part patronale)",
-          "label_en": "IPRES complementary (employer share)",
+          "label": "IPRES complémentaire cadre (part patronale)",
+          "label_en": "IPRES managers’ scheme (employer share)",
           "employer_rate": 0.036,
           "purpose": {
             "fr": "Une retraite complémentaire",
             "en": "A top-up pension"
           },
           "explain": {
-            "fr": "La part de l’employeur à la retraite complémentaire, {employer_rate} de la part du salaire comprise entre 432 000 F et 1 296 000 F par mois. Elle ne réduit pas votre net.",
-            "en": "The employer’s share of the complementary pension, {employer_rate} of the part of your pay between 432,000 F and 1,296,000 F a month. It doesn’t reduce your net pay."
+            "fr": "La part de l’employeur à la retraite complémentaire des cadres, {employer_rate} de toute la rémunération dans la limite de 1 296 000 F par mois. Elle ne réduit pas votre net.",
+            "en": "The employer’s share of the managers’ complementary pension, {employer_rate} of all your pay up to 1,296,000 F a month. It doesn’t reduce your net pay."
           }
         }
       ],
       "ref": {
-        "source": "sn-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "sn-ndamli-declaration",
+        "article": "Comment faire le calcul de vos cotisations ? Cas pratique",
         "page": 1
       },
       "ref_base": {
@@ -154,7 +160,14 @@
         "article": "art. 242, 243",
         "page": 35
       },
-      "status": "to_verify"
+      "status": "to_verify",
+      "statuses": [
+        "manager"
+      ],
+      "explain_other_status": {
+        "fr": "Pas de cotisation au régime complémentaire : l’IPRES le réserve aux cadres (portail NDAMLI). Choisissez « Cadre » dans les réglages si c’est votre cas. Point encore ouvert : le Code de la sécurité sociale de 2026 (art. 243) y rattache « les travailleurs dont les salaires dépassent le plafond du régime général », sans parler de cadres.",
+        "en": "No complementary pension contribution: the IPRES keeps this scheme for managers (cadres), according to its NDAMLI portal. Choose “Manager” in the settings if that’s you. Still open: the 2026 Social Security Code (art. 243) brings in “workers whose pay exceeds the general scheme’s ceiling”, without mentioning managers."
+      }
     },
     {
       "id": "css",
@@ -174,8 +187,8 @@
             "en": "Family allowances and maternity"
           },
           "explain": {
-            "fr": "Payée par l’employeur seul (Code de la sécurité sociale, art. 73), {employer_rate} du salaire dans la limite de 63 000 F par mois. Le plafond étant sous le SMIG, au-dessous duquel la base ne peut descendre, elle se calcule en pratique sur 63 000 F. Elle ne réduit pas votre net. Taux et plafond donnés par le CLEISS et plusieurs guides de paie, le texte qui les fixe n’ayant pas été trouvé.",
-            "en": "Paid by the employer alone (Social Security Code, art. 73), {employer_rate} of pay up to 63,000 F a month. As the ceiling is below the minimum wage, under which the base can’t fall, it works out on 63,000 F in practice. It doesn’t reduce your net pay. Rate and ceiling as given by the CLEISS and several payroll guides, as the text that sets them couldn’t be found."
+            "fr": "Payée par l’employeur seul (Code de la sécurité sociale, art. 73), {employer_rate} du salaire dans la limite de 63 000 F par mois. Le plafond étant sous le SMIG, elle se calcule en pratique sur 63 000 F. Elle ne réduit pas votre net. Taux et plafond publiés par la CSS et l’IPRES sur leur portail commun (NDAMLI).",
+            "en": "Paid by the employer alone (Social Security Code, art. 73), {employer_rate} of pay up to 63,000 F a month. As the ceiling is below the minimum wage, it works out on 63,000 F in practice. It doesn’t reduce your net pay. Rate and ceiling as published by the CSS and the IPRES on their joint portal (NDAMLI)."
           }
         },
         {
@@ -195,8 +208,8 @@
         }
       ],
       "ref": {
-        "source": "sn-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "sn-ndamli-regime-retraite",
+        "article": "Régime de retraite : plafond et taux de cotisations",
         "page": 1
       },
       "ref_base": {
@@ -204,7 +217,7 @@
         "article": "art. 73",
         "page": 14
       },
-      "status": "corroborated"
+      "status": "verified"
     }
   ],
   "work_risk": {
@@ -237,12 +250,12 @@
       "en": "Work accident rate"
     },
     "hint": {
-      "fr": "Fixé par la CSS selon les risques de l’activité de l’entreprise : 1 %, 3 % ou 5 % (publication du CLEISS).",
-      "en": "Set by the CSS according to how risky the business is: 1%, 3% or 5% (as published by the CLEISS)."
+      "fr": "Fixé selon les risques de l’activité principale, par établissement : 1 %, 3 % ou 5 % (portail de la CSS et de l’IPRES).",
+      "en": "Set by the main activity’s risks, per establishment: 1%, 3% or 5% (CSS and IPRES portal)."
     },
     "ref": {
-      "source": "sn-cleiss-cotisations-2026",
-      "article": "taux au 1er janvier 2026",
+      "source": "sn-ndamli-regime-retraite",
+      "article": "Régime de retraite : plafond et taux de cotisations",
       "page": 1
     }
   },
@@ -1046,15 +1059,20 @@
         "en": "IPRES, general scheme"
       },
       "value": {
-        "fr": "5,6 % salarié, 8,4 % employeur, plafond 432 000 F par mois (CLEISS et cinq guides concordants)",
-        "en": "5.6% employee, 8.4% employer, ceiling 432,000 F a month (CLEISS and five guides that agree)"
+        "fr": "5,6 % salarié, 8,4 % employeur, plafond 432 000 F par mois (portail de l’IPRES et de la CSS ; CLEISS et cinq guides concordants)",
+        "en": "5.6% employee, 8.4% employer, ceiling 432,000 F a month (IPRES and CSS portal; the CLEISS and five guides agree)"
       },
       "ref": {
-        "source": "sn-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "sn-ndamli-regime-retraite",
+        "article": "Régime de retraite : plafond et taux de cotisations",
         "page": 1
       },
       "also": [
+        {
+          "source": "sn-cleiss-cotisations-2026",
+          "article": "taux au 1er janvier 2026",
+          "page": 1
+        },
         {
           "source": "sn-africapaierh-cotisations",
           "article": "page",
@@ -1080,28 +1098,32 @@
           "article": "page",
           "page": 1
         }
-      ],
-      "status": "corroborated"
+      ]
     },
     {
       "what": {
-        "fr": "IPRES, régime complémentaire",
-        "en": "IPRES, complementary scheme"
+        "fr": "IPRES, régime complémentaire cadre",
+        "en": "IPRES, managers’ complementary scheme"
       },
       "value": {
-        "fr": "2,4 % salarié, 3,6 % employeur. Deux lectures : sur la part du salaire comprise entre 432 000 et 1 296 000 F, pour tout salarié (CLEISS, calculmonsalaire.com, qui cite l’art. 243 du Code de 2026), ce que le simulateur applique ; ou dès le premier franc jusqu’à 1 296 000 F, pour les seuls cadres (AfricaPaieRH, Africarrières)",
-        "en": "2.4% employee, 3.6% employer. Two readings: on the part of pay between 432,000 and 1,296,000 F, for every employee (CLEISS, calculmonsalaire.com, citing art. 243 of the 2026 Code), which the simulator applies; or from the first franc up to 1,296,000 F, for managers only (AfricaPaieRH, Africarrières)"
+        "fr": "2,4 % salarié, 3,6 % employeur, sur toute la rémunération jusqu’à 1 296 000 F, pour les cadres (portail de l’IPRES et de la CSS, cas pratique d’un cadre à 450 000 F). Ouvert : le Code de 2026 (art. 243) rattache au régime les salariés payés au-delà du plafond du régime général, sans parler de cadres ; si l’IPRES l’applique ainsi, un non-cadre au-dessus de 432 000 F cotiserait aussi",
+        "en": "2.4% employee, 3.6% employer, on all pay up to 1,296,000 F, for managers (IPRES and CSS portal, worked example of a manager on 450,000 F). Open: the 2026 Code (art. 243) brings in employees paid above the general scheme’s ceiling, without mentioning managers; if the IPRES applies it that way, a non-manager above 432,000 F would contribute too"
       },
       "ref": {
-        "source": "sn-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "sn-ndamli-declaration",
+        "article": "Comment faire le calcul de vos cotisations ? Cas pratique",
         "page": 1
       },
       "also": [
         {
-          "source": "sn-calculmonsalaire-cotisations",
-          "article": "page",
+          "source": "sn-ndamli-regime-retraite",
+          "article": "Le Régime Complémentaire Cadre",
           "page": 1
+        },
+        {
+          "source": "sn-code-securite-sociale-2026",
+          "article": "art. 243",
+          "page": 35
         },
         {
           "source": "sn-africapaierh-cotisations",
@@ -1114,9 +1136,9 @@
           "page": 1
         },
         {
-          "source": "sn-code-securite-sociale-2026",
-          "article": "art. 243",
-          "page": 35
+          "source": "sn-cleiss-cotisations-2026",
+          "article": "taux au 1er janvier 2026",
+          "page": 1
         }
       ],
       "status": "to_verify"
@@ -1127,15 +1149,25 @@
         "en": "CSS"
       },
       "value": {
-        "fr": "prestations familiales 7 %, accidents du travail 1, 3 ou 5 %, à la charge de l’employeur, plafond 63 000 F par mois, base jamais sous le SMIG (CLEISS et guides de paie)",
-        "en": "family benefits 7%, work accidents 1, 3 or 5%, paid by the employer, ceiling 63,000 F a month, base never below the minimum wage (CLEISS and payroll guides)"
+        "fr": "prestations familiales 7 %, accidents du travail 1, 3 ou 5 %, à la charge de l’employeur, plafond 63 000 F par mois (portail de la CSS et de l’IPRES). Base jamais sous le SMIG dans le simulateur ; le portail affiche un plancher de 57 860 F, l’ancien SMIG, ce qui ne change rien dès que le salaire atteint 63 000 F",
+        "en": "family benefits 7%, work accidents 1, 3 or 5%, paid by the employer, ceiling 63,000 F a month (CSS and IPRES portal). Base never below the minimum wage in the simulator; the portal shows a 57,860 F floor, the former minimum wage, which changes nothing once pay reaches 63,000 F"
       },
       "ref": {
-        "source": "sn-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "sn-ndamli-regime-retraite",
+        "article": "Régime de retraite : plafond et taux de cotisations",
         "page": 1
       },
       "also": [
+        {
+          "source": "sn-ndamli-declaration",
+          "article": "Plafond, plancher",
+          "page": 1
+        },
+        {
+          "source": "sn-cleiss-cotisations-2026",
+          "article": "taux au 1er janvier 2026",
+          "page": 1
+        },
         {
           "source": "sn-africapaierh-cotisations",
           "article": "page",
@@ -1151,8 +1183,7 @@
           "article": "page",
           "page": 1
         }
-      ],
-      "status": "corroborated"
+      ]
     },
     {
       "what": {
@@ -1377,8 +1408,8 @@
     "Special parts of article 175 (a child who has died, disability, adoption): not included."
   ],
   "open_questions": [
-    "Taux et plafonds de l’IPRES et de la CSS : le Code de la sécurité sociale de 2026 (art. 73) renvoie le partage des cotisations à un arrêté, et les taux et plafonds aux textes réglementaires, qui n’ont pas été trouvés en ligne (les sites de l’IPRES et de la CSS ne répondaient pas le 16/12/2026). Les valeurs appliquées sont celles que donnent, toutes de la même façon, le CLEISS au 1er janvier 2026 et cinq guides de paie archivés : IPRES 5,6 % et 8,4 % jusqu’à 432 000 F (plafond fixé par le conseil d’administration de l’IPRES le 25 février 2022) ; CSS 7 % et 1, 3 ou 5 % jusqu’à 63 000 F. Aucune source ne signale de changement avec le nouveau code.",
-    "Régime complémentaire de l’IPRES : le Code de la sécurité sociale de 2026 (art. 243) y fait relever « les travailleurs dont les salaires dépassent le plafond du régime général », sans parler de cadres et sans fixer l’assiette. Deux lectures publiées : sur la seule part du salaire comprise entre 432 000 et 1 296 000 F, pour tout salarié (CLEISS, calculmonsalaire.com) ; ou dès le premier franc jusqu’à 1 296 000 F, pour les seuls cadres (AfricaPaieRH, qui cite le règlement de l’IPRES, et Africarrières). Le simulateur applique la première. Pour un cadre à 500 000 F, la seconde donne 12 000 F de retenue au lieu de 1 632 F.",
+    "Plancher des cotisations : le portail de la CSS et de l’IPRES affiche un plancher de 57 860 F, l’ancien SMIG (le SMIG est de 64 223 F depuis août 2023). Le simulateur prend le SMIG comme plancher de la CSS et n’en applique pas à l’IPRES. Cela ne change rien pour un salaire d’au moins 63 000 F, seulement pour un temps partiel sous le SMIG.",
+    "Régime complémentaire de l’IPRES : le portail de la CSS et de l’IPRES le réserve aux cadres (avec leur définition) et son cas pratique le calcule sur tout le salaire, dès le premier franc, jusqu’à 1 296 000 F ; c’est ce qu’applique le simulateur, en choisissant « Cadre ». Mais le Code de la sécurité sociale de 2026 (art. 243) y fait relever « les travailleurs dont les salaires dépassent le plafond du régime général », sans parler de cadres. Si l’IPRES l’applique ainsi, un non-cadre payé plus de 432 000 F cotiserait aussi. Certains guides (CLEISS, calculmonsalaire.com) le calculent sur la seule part au-delà de 432 000 F pour tout salarié : le portail ne va pas dans ce sens.",
     "Heures supplémentaires : le simulateur applique la convention collective nationale interprofessionnelle de 2019 (art. 49), publiée au Journal officiel en 2021. Le décret de 1970 sur leur rémunération, maintenu par le Code du travail de 2026 (art. 461), n’a pas été trouvé ; certains guides citent d’autres taux pour la nuit (40 % ou 75 %).",
     "Conjoint sans revenus : le CGI (art. 174, 3) accorde une demi-part de plus quand un seul conjoint a des revenus, et la TRIMF (art. 276) est due pour le salarié et son conjoint sans revenus. Le simulateur compte un seul conjoint.",
     "Treizième mois : le CGI impose les salaires de l’année ensemble (art. 165) mais ne dit pas comment la retenue mensuelle traite un versement ponctuel. Le simulateur calcule ce qu’il ajoute à l’impôt de l’année. La TRIMF est calculée sur le salaire régulier.",
@@ -1386,8 +1417,8 @@
     "Lois de finances rectificative 2026 et initiale 2027 : rejetées par l’Assemblée nationale, elles ont été mises en vigueur par décret (n° 2026-2416 du 19 novembre 2026 et n° 2026-2809 du 14 décembre 2026, selon vie-publique.sn et la presse). Le texte en vigueur est celui des projets archivés ; aucune de leurs mesures ne touche aux salaires. Le nouveau Code général des impôts annoncé n’est pas encore adopté."
   ],
   "open_questions_en": [
-    "IPRES and CSS rates and ceilings: the 2026 Social Security Code (art. 73) leaves the split of contributions to a ministerial order, and the rates and ceilings to regulations, none of which could be found online (the IPRES and CSS sites were not answering on 16/12/2026). The values applied are those given, all in the same way, by the CLEISS on 1 January 2026 and five archived payroll guides: IPRES 5.6% and 8.4% up to 432,000 F (ceiling set by the IPRES board on 25 February 2022); CSS 7% and 1, 3 or 5% up to 63,000 F. No source reports a change with the new code.",
-    "IPRES complementary scheme: the 2026 Social Security Code (art. 243) covers “workers whose pay exceeds the general scheme’s ceiling”, without mentioning managers or setting the base. Two published readings: only on the part of pay between 432,000 and 1,296,000 F, for every employee (CLEISS, calculmonsalaire.com); or from the first franc up to 1,296,000 F, for managers only (AfricaPaieRH, citing the IPRES rules, and Africarrières). The simulator applies the first. For a manager on 500,000 F, the second gives a 12,000 F deduction instead of 1,632 F.",
+    "Contribution floor: the CSS and IPRES portal shows a floor of 57,860 F, the former minimum wage (it has been 64,223 F since August 2023). The simulator takes the minimum wage as the CSS floor and applies none to the IPRES. This changes nothing for pay of at least 63,000 F, only for part-time pay below the minimum wage.",
+    "IPRES complementary scheme: the CSS and IPRES portal keeps it for managers (cadres, as it defines them) and its worked example charges it on all pay, from the first franc, up to 1,296,000 F; the simulator does the same when “Manager” is chosen. But the 2026 Social Security Code (art. 243) brings in “workers whose pay exceeds the general scheme’s ceiling”, without mentioning managers. If the IPRES applies it that way, a non-manager paid more than 432,000 F would contribute too. Some guides (CLEISS, calculmonsalaire.com) charge it on the part above 432,000 F only, for every employee: the portal doesn’t bear that out.",
     "Overtime: the simulator applies the 2019 national interprofessional collective agreement (art. 49), published in the Journal officiel in 2021. The 1970 decree on overtime pay, kept in force by the 2026 Labour Code (art. 461), couldn’t be found; some guides give other night rates (40% or 75%).",
     "Spouse with no income: the tax code (art. 174, 3) grants an extra half part when only one spouse has income, and the TRIMF (art. 276) is due for the employee and a spouse with no income. The simulator counts one spouse.",
     "13th month: the tax code taxes the year’s pay together (art. 165) but doesn’t say how monthly withholding treats a one-off payment. The simulator works out what it adds to the year’s tax. The TRIMF is worked out on regular pay.",
@@ -1514,6 +1545,18 @@
       "title_en": "2026 amending finance law (committee report)",
       "publisher": "Assemblée nationale",
       "url": "https://monsalaire.aconta.io/textes/sn-lfr-2026-rapport"
+    },
+    "sn-ndamli-regime-retraite": {
+      "title": "Portail CSS-IPRES : régime de retraite",
+      "title_en": "CSS-IPRES portal: pension schemes",
+      "publisher": "CSS et IPRES",
+      "url": "https://monsalaire.aconta.io/textes/sn-ndamli-regime-retraite"
+    },
+    "sn-ndamli-declaration": {
+      "title": "Portail CSS-IPRES : calcul des cotisations",
+      "title_en": "CSS-IPRES portal: working out contributions",
+      "publisher": "CSS et IPRES",
+      "url": "https://monsalaire.aconta.io/textes/sn-ndamli-declaration"
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "country": "GA",
   "currency": "XAF",
-  "version": "2026.1",
+  "version": "2026.2",
   "valid_from": "2026-01-01",
   "valid_to": null,
   "status": "in_force",
-  "verified_on": "2026-12-13",
-  "notes": "Private-sector employees under the general regime (CNSS, CNAMGS, IRPP and TCTS on wages, FNH and CFP paid by the employer). Amounts in francs CFA of Central Africa (XAF, BEAC). Every value cites the text in /sources it was checked against; the CNSS rates and ceiling in force since 1 January 2026 rest on the CLEISS publication because the decree that sets them was not found online, so they are marked to_verify.",
+  "verified_on": "2026-12-19",
+  "notes": "Private-sector employees under the general regime (CNSS, CNAMGS, IRPP and TCTS on wages, FNH and CFP paid by the employer). Amounts in francs CFA of Central Africa (XAF, BEAC). Every value cites the text in /sources it was checked against. The CNSS rates, base and ceiling in force since 1 January 2026 come from Decree 0487/PR/MASI of 18 December 2025, read in the Journal officiel on 19 December 2026; the minimum monthly income (RMM) from Decree 0127/PR/MTEPS/MBCPFPRE of 22 April 2010. Overtime rates are still not modelled: no general text sets them.",
   "minimum_wage": {
     "smig_monthly": 80000,
     "valid_from": "2006-10-01",
@@ -24,15 +24,15 @@
     "income_minimum": {
       "amount": 150000,
       "below": {
-        "fr": "La rémunération du mois est inférieure au revenu minimum mensuel (RMM, {amount}), dû à tout travailleur dont le salaire brut mensuel est plus bas (Code du travail, art. 180). Montant à vérifier : le décret qui le fixe n’a pas pu être consulté.",
-        "en": "This month’s pay is below the minimum monthly income (RMM, {amount}), owed to any worker whose gross monthly pay is lower (Labour Code, art. 180). Amount still to be checked: the decree that sets it could not be consulted."
+        "fr": "La rémunération du mois, sans les heures supplémentaires ni les primes exceptionnelles, est inférieure au revenu minimum mensuel (RMM, {amount}), dû à tout travailleur dont le salaire brut mensuel est plus bas (décret n°0127/PR/MTEPS/MBCPFPRE du 22 avril 2010, art. 2 et 3 ; Code du travail, art. 180).",
+        "en": "This month’s pay, leaving out overtime and one-off bonuses, is below the minimum monthly income (RMM, {amount}), owed to any worker whose gross monthly pay is lower (Decree 0127/PR/MTEPS/MBCPFPRE of 22 April 2010, art. 2 and 3; Labour Code, art. 180)."
       },
       "ref": {
-        "source": "ga-code-travail-2021",
-        "article": "art. 180",
-        "page": 53
+        "source": "ga-decret-0127-2010-rmm",
+        "article": "art. 2, 3",
+        "page": 1
       },
-      "status": "to_verify"
+      "status": "verified"
     }
   },
   "working_time": {
@@ -83,8 +83,8 @@
             "en": "Your future retirement pension"
           },
           "explain": {
-            "fr": "Votre part de la cotisation vieillesse, invalidité et décès, versée à la CNSS : {employee_rate} de toute la rémunération, avantages en nature compris, dans la limite de 1 500 000 F par mois. Taux en vigueur depuis le 1er janvier 2026, à vérifier : le décret qui le fixe n’a pas été trouvé.",
-            "en": "Your share of the old-age, disability and survivors’ contribution, paid to the CNSS (National Social Security Fund): {employee_rate} of all your pay, benefits in kind included, up to 1,500,000 F a month. Rate in force since 1 January 2026, still to be checked: the decree that sets it has not been found."
+            "fr": "Votre part de la cotisation vieillesse, invalidité et décès, versée à la CNSS : {employee_rate} de toute la rémunération, avantages en nature compris, dans la limite de 1 500 000 F par mois (décret n°0487/PR/MASI du 18 décembre 2025, art. 2 à 4).",
+            "en": "Your share of the old-age, disability and survivors’ contribution, paid to the CNSS (National Social Security Fund): {employee_rate} of all your pay, benefits in kind included, up to 1,500,000 F a month (Decree 0487/PR/MASI of 18 December 2025, art. 2 to 4)."
           }
         },
         {
@@ -111,8 +111,8 @@
             "en": "Family allowances and maternity"
           },
           "explain": {
-            "fr": "Payée par l’employeur seul (Code de sécurité sociale, art. 28), en plus du salaire brut. Elle ne réduit pas votre net.",
-            "en": "Paid by the employer alone (Social Security Code, art. 28), on top of your gross salary. It doesn’t reduce your net pay."
+            "fr": "Payée par l’employeur seul, {employer_rate} dans la limite du plafond (décret n°0487/PR/MASI, art. 2). Elle ne réduit pas votre net.",
+            "en": "Paid by the employer alone, {employer_rate} up to the ceiling (Decree 0487/PR/MASI, art. 2). It doesn’t reduce your net pay."
           }
         },
         {
@@ -131,16 +131,16 @@
         }
       ],
       "ref": {
-        "source": "ga-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 2 et 4",
         "page": 1
       },
       "ref_base": {
-        "source": "ga-jo-2023-lois-036-037",
-        "article": "Code de sécurité sociale, art. 26",
-        "page": 9
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 3",
+        "page": 1
       },
-      "status": "to_verify"
+      "status": "verified"
     },
     {
       "id": "cnamgs",
@@ -843,15 +843,21 @@
         "en": "Minimum monthly income (RMM)"
       },
       "value": {
-        "fr": "150 000 F par mois selon le CLEISS ; le décret n’a pas pu être consulté",
-        "en": "150,000 F a month according to the CLEISS; the decree could not be consulted"
+        "fr": "150 000 F par mois, dû à tout travailleur dont le salaire brut (sans heures supplémentaires ni primes exceptionnelles) est plus bas",
+        "en": "150,000 F a month, owed to any worker whose gross pay (without overtime or one-off bonuses) is lower"
       },
       "ref": {
-        "source": "ga-code-travail-2021",
-        "article": "art. 180",
-        "page": 53
+        "source": "ga-decret-0127-2010-rmm",
+        "article": "art. 2, 3",
+        "page": 1
       },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "ga-code-travail-2021",
+          "article": "art. 180",
+          "page": 53
+        }
+      ]
     },
     {
       "what": {
@@ -874,8 +880,8 @@
         "en": "Overtime"
       },
       "value": {
-        "fr": "majorations fixées par les conventions collectives ou un décret, non trouvé",
-        "en": "rates set by collective agreements or a decree, not found"
+        "fr": "majorations fixées par les conventions collectives ou un décret, non trouvé (Journal officiel interrogé le 19 décembre 2026) ; les guides de paie ne s’accordent pas",
+        "en": "rates set by collective agreements or a decree, not found (Journal officiel searched on 19 December 2026); payroll guides disagree"
       },
       "ref": {
         "source": "ga-code-travail-2021",
@@ -894,10 +900,17 @@
         "en": "all pay, benefits in kind included, expense refunds excluded, up to a ceiling"
       },
       "ref": {
-        "source": "ga-jo-2023-lois-036-037",
-        "article": "Code de sécurité sociale, art. 26",
-        "page": 9
-      }
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 3",
+        "page": 1
+      },
+      "also": [
+        {
+          "source": "ga-jo-2023-lois-036-037",
+          "article": "Code de sécurité sociale, art. 26",
+          "page": 9
+        }
+      ]
     },
     {
       "what": {
@@ -905,15 +918,21 @@
         "en": "CNSS rates and ceiling"
       },
       "value": {
-        "fr": "5 % salarié ; employeur 11 % pensions, 5 % prestations familiales, 2 % risques professionnels ; plafond 1 500 000 F (publication du CLEISS)",
-        "en": "5% employee; employer 11% pension, 5% family benefits, 2% occupational risks; ceiling 1,500,000 F (as published by the CLEISS)"
+        "fr": "5 % salarié ; employeur 11 % pensions, 5 % prestations familiales et maternité, 2 % accidents du travail ; plafond 1 500 000 F par mois",
+        "en": "5% employee; employer 11% pension, 5% family and maternity benefits, 2% work accidents; ceiling 1,500,000 F a month"
       },
       "ref": {
-        "source": "ga-cleiss-cotisations-2026",
-        "article": "taux au 1er janvier 2026",
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 2, 4",
         "page": 1
       },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "ga-cleiss-cotisations-2026",
+          "article": "taux au 1er janvier 2026",
+          "page": 1
+        }
+      ]
     },
     {
       "what": {
@@ -921,15 +940,21 @@
         "en": "CNSS rates decree"
       },
       "value": {
-        "fr": "adopté en Conseil des ministres le 4 décembre 2025 ; texte non trouvé",
-        "en": "adopted by the Council of Ministers on 4 December 2025; text not found"
+        "fr": "décret n°0487/PR/MASI du 18 décembre 2025, au Journal officiel ; il abroge le décret de 1989",
+        "en": "Decree 0487/PR/MASI of 18 December 2025, in the Journal officiel; it repeals the 1989 decree"
       },
       "ref": {
-        "source": "ga-conseil-ministres-2025-12-04",
-        "article": "Ministère des Affaires sociales",
-        "page": 7
+        "source": "ga-decret-0487-2025-cnss",
+        "article": "art. 1 à 5",
+        "page": 1
       },
-      "status": "to_verify"
+      "also": [
+        {
+          "source": "ga-conseil-ministres-2025-12-04",
+          "article": "Ministère des Affaires sociales",
+          "page": 7
+        }
+      ]
     },
     {
       "what": {
@@ -1131,7 +1156,7 @@
   ],
   "not_modeled": [
     "Agents publics, travailleurs indépendants, gens de maison : autres régimes, pas encore couverts.",
-    "Majorations des heures supplémentaires : le Code du travail (art. 196 et 197) les renvoie aux conventions collectives et à un décret qui n’a pas été trouvé. Le montant payé s’ajoute comme une prime.",
+    "Majorations des heures supplémentaires : le Code du travail (art. 196 et 197) les renvoie aux conventions collectives et à un décret, qu’une recherche au Journal officiel (19 décembre 2026) n’a pas trouvé ; les guides de paie donnent des taux différents. Le montant payé s’ajoute comme une prime.",
     "Prime d’ancienneté et grille des salaires par catégorie : fixées par les conventions collectives de branche, non trouvées ; l’ancienneté s’ajoute comme une prime.",
     "Indemnités exonérées sous conditions (CGI art. 91 bis : transport, voiture, représentation, caisse...) et plafond de l’indemnité de logement (art. 93) : comptées en entier dans le simulateur.",
     "Indemnités de fin de contrat (CGI art. 91 ter) et stagiaires (art. 91, 12°) : pas encore couverts.",
@@ -1139,15 +1164,14 @@
   ],
   "not_modeled_en": [
     "Civil servants, the self-employed and domestic staff: separate schemes, not covered yet.",
-    "Overtime rates: the Labour Code (art. 196 and 197) leaves them to collective agreements and to a decree that could not be found. The amount paid is added as a bonus.",
+    "Overtime rates: the Labour Code (art. 196 and 197) leaves them to collective agreements and to a decree, which a search of the Journal officiel (19 December 2026) did not find; payroll guides give different rates. The amount paid is added as a bonus.",
     "Seniority bonus and pay scale by category: set by sector collective agreements, which were not found; seniority is added as a bonus.",
     "Allowances exempt under conditions (tax code art. 91 bis: transport, car, entertainment, cash handling...) and the cap on the housing allowance (art. 93): counted in full by the simulator.",
     "End-of-contract payments (tax code art. 91 ter) and interns (art. 91, 12°): not covered yet.",
     "Higher work-risk contribution for employers who neglect prevention (Social Security Code, art. 27): not included."
   ],
   "open_questions": [
-    "Taux et plafond de la CNSS : un décret adopté en Conseil des ministres le 4 décembre 2025 (cité dans la presse comme le décret n°0487/PR/MASI du 18 décembre 2025) fixe les taux, l’assiette et le plafond depuis le 1er janvier 2026, mais son texte n’a pas été trouvé (le site du Journal officiel ne répondait pas le 13/12/2026). Le simulateur applique les taux publiés par le CLEISS : 5 % salarié ; 11 % pensions, 5 % prestations familiales et 2 % risques professionnels pour l’employeur ; plafond de 1 500 000 F par mois. Une partie de la presse donne une autre répartition des pensions (5 % et 5 %).",
-    "Revenu minimum mensuel (RMM) : le Code du travail (art. 180) le reconnaît à tout travailleur dont le salaire brut est inférieur à son montant. Le décret de 2010 qui le fixe à 150 000 F n’a pas pu être consulté ; le CLEISS le décrit comme un montant net comprenant le SMIG, les primes de logement et de transport. Le simulateur signale seulement une rémunération brute inférieure à 150 000 F.",
+    "Date d’effet du décret CNSS : le décret n°0487/PR/MASI du 18 décembre 2025 ne fixe pas de date d’entrée en vigueur, et le Journal officiel en ligne le classe dans un numéro daté du 29 novembre 2025, avant sa signature. La presse et les notes de paie situent les nouveaux taux au 1er janvier 2026 (appliqués sur la paie de février avec effet rétroactif) : c’est la date retenue.",
     "Assiette de la CNAMGS : le décret n°578 (art. 5) vise le salaire et les primes « soumis à l’IRPP ». Le simulateur y compte toutes les primes en argent, y compris celles que l’IRPP exonère jusqu’à 4 000 000 F (art. 91, 11°, ajouté après le décret), et laisse de côté les avantages en nature.",
     "Primes exonérées (CGI art. 91, 11°) : la limite de 4 000 000 F est annuelle. Le simulateur suppose que les primes saisies sont versées chaque mois de l’année et impute le treizième mois sur ce qui reste de la limite.",
     "Treizième mois : le CGI ne dit pas comment la retenue mensuelle traite un versement ponctuel. Le simulateur calcule ce qu’il ajoute à l’impôt de l’année.",
@@ -1155,8 +1179,7 @@
     "Arrondis : le CGI (art. 168) arrondit le revenu imposable au millier inférieur ; il ne fixe pas d’arrondi pour l’impôt, que le simulateur arrondit au franc."
   ],
   "open_questions_en": [
-    "CNSS rates and ceiling: a decree adopted by the Council of Ministers on 4 December 2025 (reported in the press as Decree 0487/PR/MASI of 18 December 2025) sets the rates, base and ceiling from 1 January 2026, but its text could not be found (the Journal officiel site was not answering on 13/12/2026). The simulator applies the rates published by the CLEISS: 5% employee; 11% pension, 5% family benefits and 2% occupational risks for the employer; a ceiling of 1,500,000 F a month. Some press reports give a different pension split (5% and 5%).",
-    "Minimum monthly income (RMM): the Labour Code (art. 180) grants it to any worker whose gross pay is below it. The 2010 decree that sets it at 150,000 F could not be consulted; the CLEISS describes it as a net amount made up of the minimum wage plus housing and transport allowances. The simulator only flags gross pay below 150,000 F.",
+    "Start date of the CNSS decree: Decree 0487/PR/MASI of 18 December 2025 sets no start date, and the online Journal officiel files it in an issue dated 29 November 2025, before it was signed. The press and payroll notices put the new rates at 1 January 2026 (applied from the February payroll, backdated): that is the date used.",
     "CNAMGS base: Decree 578 (art. 5) covers the salary and bonuses \"subject to income tax\". The simulator counts every cash bonus, including those the income tax exempts up to 4,000,000 F (art. 91, 11°, added after the decree), and leaves benefits in kind out.",
     "Exempt bonuses (tax code art. 91, 11°): the 4,000,000 F limit is yearly. The simulator assumes the bonuses entered are paid every month of the year and sets the 13th month against what is left of the limit.",
     "13th month: the tax code doesn’t say how monthly withholding treats a one-off payment. The simulator works out what it adds to the year’s tax.",
@@ -1217,6 +1240,18 @@
       "title_en": "Decree 855 of 2006 on the minimum wage",
       "publisher": "Présidence de la République",
       "url": "https://monsalaire.aconta.io/textes/ga-decret-855-2006-smig"
+    },
+    "ga-decret-0487-2025-cnss": {
+      "title": "Décret n°0487/PR/MASI du 18 décembre 2025 (taux CNSS)",
+      "title_en": "Decree 0487/PR/MASI of 18 December 2025 (CNSS rates)",
+      "publisher": "Journal officiel",
+      "url": "https://monsalaire.aconta.io/textes/ga-decret-0487-2025-cnss"
+    },
+    "ga-decret-0127-2010-rmm": {
+      "title": "Décret n°0127 du 22 avril 2010 (revenu minimum mensuel)",
+      "title_en": "Decree 0127 of 22 April 2010 (minimum monthly income)",
+      "publisher": "Journal officiel",
+      "url": "https://monsalaire.aconta.io/textes/ga-decret-0127-2010-rmm"
     }
   }
 }

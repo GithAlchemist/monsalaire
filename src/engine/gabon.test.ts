@@ -238,9 +238,37 @@ describe('Gabon rules file', () => {
     expect(rules.not_modeled.length).toBe(rules.not_modeled_en!.length);
   });
 
-  it('marks the CNSS rates, not found in a decree, as to be checked', () => {
-    expect(rules.contributions.find((c) => c.id === 'cnss')!.status).toBe('to_verify');
+  it('marks the CNSS rates and the RMM, now read in the decrees of the Journal officiel, as checked', () => {
+    // Decree 0487/PR/MASI of 18 December 2025 (CNSS) and decree 0127 of 22 April 2010 (RMM).
+    const cnss = rules.contributions.find((c) => c.id === 'cnss')!;
+    expect(cnss.status).toBe('verified');
+    expect(cnss.ref.source).toBe('ga-decret-0487-2025-cnss');
+    expect(cnss.ceiling).toBe(1500000);
     expect(rules.contributions.find((c) => c.id === 'cnamgs')!.status).toBe('verified');
+    expect(rules.minimum_wage.income_minimum!.status).toBe('verified');
+    expect(rules.minimum_wage.income_minimum!.ref.source).toBe('ga-decret-0127-2010-rmm');
+    expect(rules.overtime.status).toBe('to_verify');
+  });
+});
+
+describe('Gabon: minimum monthly income (decree 0127 of 22 April 2010, art. 3)', () => {
+  it('leaves overtime and one-off bonuses out of the gross pay compared with the RMM of 150 000 F', () => {
+    const rmm = (s: ReturnType<typeof slip>) => s.warnings.some((w) => w.includes('RMM'));
+    // 140 000 F plus 20 000 F of overtime: 160 000 F gross, but 140 000 F without overtime, so below the RMM
+    expect(rmm(slip(140000, { items: { heures_supplementaires: 20000 } }))).toBe(true);
+    // 140 000 F plus a one-off payment of 20 000 F: still below
+    expect(rmm(slip(140000, { exceptional: 20000 }))).toBe(true);
+    // 140 000 F plus a 10 000 F housing allowance (an accessory of pay): 150 000 F, not below
+    expect(rmm(slip(140000, { items: { indemnite_logement: 10000 } }))).toBe(false);
+    expect(rmm(slip(150000))).toBe(false);
+    expect(rmm(slip(149999))).toBe(true);
+  });
+
+  it('charges the CNSS of decree 0487 on all pay within 1 500 000 F a month', () => {
+    // 2 000 000 F: 1 500 000 x 5 % = 75 000; employer 11 + 5 + 2 % = 18 % x 1 500 000 = 270 000
+    const s = slip(2000000);
+    expect(line(s, 'cnss_pension_employee')!.employee).toBe(75000);
+    expect(line(s, 'cnss_pension_employer')!.employer + line(s, 'cnss_family')!.employer + line(s, 'cnss_work_risk')!.employer).toBe(270000);
   });
 });
 
