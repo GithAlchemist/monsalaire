@@ -127,6 +127,12 @@ consultables sur le site (#8) ; accueil comparatif des cinq pays (#9, #10). En s
 
 ## Outils et pièges
 
+- Vérifier l'interface avec **WebKit** (moteur de Safari), puis Chromium (`--chromium`), sur les téléphones et
+  tablettes courants (iPhone, Galaxy, iPad, Galaxy Tab), pas seulement Chrome sur ordinateur :
+  `docs/tools/check-layout.cjs` détecte chevauchements et débordements sur l'accueil (lignes de détail ouvertes,
+  tableau glissé au début, au milieu et à la fin, cartes sous 640 px). Kévin a vu sur iPhone ce que Chrome
+  ne montrait pas (17/12/2026).
+
 - Téléchargements de textes, OCR (`sources/tools/ocr.swift`, macOS Vision), Chrome sans écran (captures, découpe du
   logo) : à lancer hors du bac à sable.
 - Captures pour le README : Chrome sans écran avec `--lang=fr-FR` ou `--lang=en-US` (l'accueil suit la langue de

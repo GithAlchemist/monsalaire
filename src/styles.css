@@ -178,9 +178,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--canvas) 86%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  /* Opaque: a see-through header let the text scrolling under it show through the logo and buttons (Safari, phones). */
+  background: var(--canvas);
   border-bottom: 1px solid transparent;
   transition: border-color 200ms var(--ease);
 }
@@ -3911,6 +3910,16 @@ a.d-title:hover {
     padding: 0 4px;
   }
 }
+/* Below 480 px the family choice and the children counter don't fit side by side ("Marié(e)" went under the counter
+   on an iPhone SE): each takes the full width. */
+@media (max-width: 480px) {
+  .cmp-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-controls .seg button {
+    min-width: 0;
+  }
+}
 
 /* position: relative keeps the screen-reader-only labels of the far columns inside the scrolling box; without it they
    are placed against the page and make the whole page scroll sideways on a phone. */
@@ -4141,6 +4150,57 @@ td.first .cmp-kept {
 .cmp-detail li .pill {
   margin-left: 5px;
   font-size: 10.5px;
+}
+/* The label may shrink and wrap inside its column; a long word breaks rather than spilling into the next country. */
+.cmp-detail li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+/* Country columns are 124 to 140 px wide below 1020 px: label, flag and amount each get their own line there, so a
+   label never runs into its amount or into the next column. */
+@media (max-width: 1020px) {
+  .cmp-detail li {
+    display: block;
+  }
+  .cmp-detail li + li {
+    padding-top: 6px;
+    border-top: 1px dotted var(--line);
+  }
+  .cmp-detail li > span:first-child {
+    display: block;
+  }
+  .cmp-detail li .pill {
+    display: table;
+    margin: 3px 0 0;
+  }
+  .cmp-line-amount {
+    display: block;
+    margin-top: 2px;
+    font-weight: 550;
+  }
+  /* Swiping the table stops on a whole country column, next to the fixed first column, instead of half a column. */
+  .cmp-scroll {
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 190px;
+  }
+  .cmp-table thead th:not(.cmp-corner) {
+    scroll-snap-align: start;
+  }
+  .cmp-table tbody th,
+  .cmp-corner {
+    box-shadow: inset -1px 0 0 var(--line);
+  }
+  /* 140 px columns: "Côte d'Ivoire" next to its rank and flag goes onto two lines instead of over the next column. */
+  .cmp-table thead th {
+    white-space: normal;
+  }
+  .cmp-name {
+    white-space: normal;
+    line-height: 1.2;
+    min-width: 0;
+  }
 }
 .cmp-line-amount {
   white-space: nowrap;

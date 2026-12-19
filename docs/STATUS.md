@@ -287,6 +287,15 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   on a desktop (`.pdf-capture` rules), so it is no longer cut on narrow screens; the category, step and "add a bonus"
   lists are drawn by the page (`src/components/ListPicker.tsx`, same keys as the country picker): no native select
   is left; Gabon's minimum-wage warning no longer counts the "overtime" pay item (base `smig`). 195 tests.
+- Home on phones and tablets (17 December 2026, rebased on 19 December after #19 to #24, branch
+  `claude/accueil-mobile-k7`; Kévin: overlapping, unreadable text on an iPhone). The sticky header is opaque (the
+  see-through header showed the scrolling text through the logo); from 641 to 1020 px, where the table shows, detail
+  rows stack label, flag and amount (amounts used to run over the next country), country names wrap ("Côte d'Ivoire"
+  ran over the next rank) and a swipe stops on a whole country column; the family choice and children counter stack
+  below 480 px. Phones below 640 px get the cards of #19, and #24 already wraps the home subtitle, so those parts of the
+  first version were dropped. `docs/tools/check-layout.cjs` passes 90 cases out of 90 in WebKit and Chromium (iPhone SE,
+  16, 16 Pro Max, Galaxy S24, S24 Ultra, A55, 320 px, iPad mini, iPad Air both ways, Galaxy Tab S9, 1440 px; light,
+  dark, both languages); main without this branch failed 28. Rule for UI checks: WebKit first, not only Chrome.
 - Sources (Kévin, 16 December 2026): a visitor never needs GitHub to read a source; citations link to the text's
   page on the site, GitHub links are for the code only.
 - Countries (Kévin, 13 December 2026): order Benin, Gabon, Senegal, Côte d'Ivoire, one session each, merged by a
