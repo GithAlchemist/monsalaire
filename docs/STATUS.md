@@ -53,6 +53,12 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   Terms). The aconta.io catch-all (ImproveMX) forwards it to Kévin's Gmail; one address per product lets him filter. `vercel.json` declares Astro and `dist`.
 - Vercel Web Analytics and Speed Insights injected in production (`src/analytics.ts`), the address hash (the
   user's figures) cut before sending; privacy texts say so.
+- Audience counter (19 December 2026, branch `claude/mesure-audience`): Vercel custom events need the Pro plan (the
+  project is on Hobby), so actions are counted first-party. `src/measure.ts` lists the events (simulation per country,
+  comparison, shared link opened, share by place and channel, install offer, click, choice, installed, app opened);
+  `POST /api/event` adds 1 to `monsalaire.daily_events` (day, name, detail), production only, no identifier or amount.
+  Read the numbers in Supabase (aconta-preview): views `monsalaire.audience_week` and `monsalaire.audience_daily`.
+  Needs `docs/db/004_audience_counter.sql` run once in the SQL editor; until then the endpoint is silent.
 - English rewritten on 4 November 2026 (Kévin: the English read as translated French). British English, natural
   phrasing, English typography: `4%` (no space), `250,000 F`, no space before a colon. `pct` in `src/format.ts` and
   the engine handle the space per language. Rule: write the English as an English writer would, never word for word.

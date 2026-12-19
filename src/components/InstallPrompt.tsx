@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import type { Lang } from '../i18n';
 import { INSTALLED_KEY, SEEN_KEY, SNOOZE_KEY, installKind, isMobileKind, shouldOffer, type InstallKind } from '../install';
+import { measure } from '../measure';
 import { Icon } from './fields';
 
 /** Chrome, Edge and Samsung Internet's install offer, held back by the head script of src/layouts/Base.astro. */
@@ -82,6 +83,7 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
       : { installed: read(localStorage, INSTALLED_KEY) === '1', seenThisVisit: read(sessionStorage, SEEN_KEY) === '1', snoozedAt: snooze > 0 ? snooze : null };
     if (forced) preview.current = true;
     const installed = () => {
+      if (!forced) measure('installed');
       write(localStorage, INSTALLED_KEY, '1');
       done.current = true;
       setOpen(false);
@@ -108,6 +110,7 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
     if (!kind || !due || done.current || (needsOffer && !offer && !preview.current)) return;
     done.current = true;
     write(sessionStorage, SEEN_KEY, '1');
+    if (!preview.current) measure('install_offer', kind);
     setOpen(true);
   }, [kind, due, offer, needsOffer]);
 
@@ -155,23 +158,30 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
   }, [shown, mobile]);
 
   function later() {
+    if (!preview.current) measure('install_answer', 'later');
     if (kind && !isMobileKind(kind)) write(localStorage, SNOOZE_KEY, String(Date.now()));
     setOpen(false);
   }
-  function alreadyInstalled() {
+  function alreadyInstalled(answered = true) {
+    if (answered && !preview.current) measure('install_answer', 'already');
     write(localStorage, INSTALLED_KEY, '1');
     setOpen(false);
   }
   async function install() {
     const event = offer ?? window.__msInstall;
     if (!event) return;
+    if (kind && !preview.current) measure('install_click', kind);
     await event.prompt();
     const { outcome } = await event.userChoice;
+    if (!preview.current) measure('install_choice', outcome);
     // An install offer works once; the browser sends a new one if the person may still install.
     window.__msInstall = null;
     setOffer(null);
-    if (outcome === 'accepted') alreadyInstalled();
-    else later();
+    if (outcome === 'accepted') alreadyInstalled(false);
+    else {
+      if (kind && !isMobileKind(kind)) write(localStorage, SNOOZE_KEY, String(Date.now()));
+      setOpen(false);
+    }
   }
 
   // Pull the sheet down to close it.
@@ -262,7 +272,7 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
         <button type="button" className="install-ok" onClick={later}>
           {t('J’ai compris', 'Got it')}
         </button>
-        <button type="button" className="install-later" onClick={alreadyInstalled}>
+        <button type="button" className="install-later" onClick={() => alreadyInstalled()}>
           {t('Je l’ai déjà installée', 'I have already installed it')}
         </button>
       </>
@@ -288,7 +298,7 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
         <button type="button" className="install-ok" onClick={later}>
           {t('J’ai compris', 'Got it')}
         </button>
-        <button type="button" className="install-later" onClick={alreadyInstalled}>
+        <button type="button" className="install-later" onClick={() => alreadyInstalled()}>
           {t('Je l’ai déjà installée', 'I have already installed it')}
         </button>
       </>

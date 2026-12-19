@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Footer, Header } from './components/Chrome';
 import { baseForTargetNet, computePayslip, rulesFor } from './engine';
 import { makeFmt } from './format';
@@ -11,6 +11,7 @@ import { Sources } from './views/Sources';
 import { Terms } from './views/Terms';
 import { Understand } from './views/Understand';
 import { decode, defaultState, encode, toInput, type AppState } from './state';
+import { measure, measureOncePerSession, navigationType, openedFromSharedLink } from './measure';
 
 const today = new Date().toISOString().slice(0, 10);
 const SIM_KEY = 'monsalaire-simulation';
@@ -49,6 +50,9 @@ function Shell() {
   // Read the shared link or the last simulation before the first paint, so the defaults never overwrite it.
   // On a country page the address decides the country; elsewhere the simulation's country is kept.
   useLayoutEffect(() => {
+    if (page === 'home' && openedFromSharedLink(window.location.hash, document.referrer, window.location.host, navigationType())) measure('shared_link_open', 'simulator');
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (standalone) measureOncePerSession('monsalaire-app-open', 'app_open');
     const init = initialState();
     if (COUNTRY_PAGES.includes(page)) init.country = country;
     else setCountry(init.country);
@@ -72,6 +76,24 @@ function Shell() {
     } catch {
       /* not remembered */
     }
+  }, [s, page, ready]);
+
+  // Audience: one "simulation" per country and page load, once the person has changed the payslip and stopped typing.
+  const loaded = useRef<string | null>(null);
+  const counted = useRef(new Set<string>());
+  useEffect(() => {
+    if (!ready || page !== 'home') return;
+    const h = encode(s);
+    if (loaded.current === null) {
+      loaded.current = h;
+      return;
+    }
+    if (h === loaded.current || counted.current.has(s.country)) return;
+    const timer = window.setTimeout(() => {
+      counted.current.add(s.country);
+      measure('simulation', s.country);
+    }, 1500);
+    return () => window.clearTimeout(timer);
   }, [s, page, ready]);
 
   // A shared link opened in a tab already on the site only changes the hash: read it again.
