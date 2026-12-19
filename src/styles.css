@@ -1974,13 +1974,6 @@ html[lang='en'] .hero.compact h1 {
   font-size: clamp(14px, 100cqi / 62, 16px);
   text-wrap: balance;
 }
-/* The comparison sentence is about 62 times its font size wide, longer than the simulator's: forced onto one line it
-   made the whole page wider than a 768 px tablet. It keeps one line where it fits and wraps, at 14 px at least, where
-   it doesn't. */
-.cmp-hero.hero.compact .hero-sub {
-  font-size: min(16px, max(14px, 100cqi / 63));
-  white-space: normal;
-}
 /* On phones the page goes straight to the tool: no subtitle (Kévin, 4 November 2026). */
 @container (max-width: 700px) {
   .hero.compact .hero-sub {
@@ -4274,23 +4267,6 @@ td.first .cmp-kept {
   .cmp-corner {
     width: 118px;
     font-size: 12.5px;
-  }
-  /* Phones: every swipe lands on a whole column (proximity above, so a trackpad still scrolls freely). */
-  .cmp-scroll {
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 118px;
-  }
-  /* Chevron, colour mark and a long word ("Contributions") must fit in the 118 px first column. */
-  .cmp-exp th button {
-    gap: 4px;
-    margin: -4px -4px;
-    padding: 4px;
-    max-width: calc(100% + 8px);
-  }
-  .cmp-exp th button > :last-child {
-    min-width: 0;
-    hyphens: auto;
-    -webkit-hyphens: auto;
   }
   .cmp-name {
     font-size: 14.5px;
