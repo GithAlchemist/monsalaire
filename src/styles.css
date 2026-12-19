@@ -140,6 +140,17 @@ select {
   font: inherit;
   color: inherit;
 }
+/* iOS Safari (and some Android browsers) zoom the page into a field whose text is under 16 px, and the visitor then
+   has to zoom back out by hand, worse in the installed app. On touch screens fields keep 16 px at least, rather than
+   blocking zoom in the viewport (WCAG 1.4.4); !important beats the field sizes set further down, whatever their
+   specificity. Same rule as Aconta's web app. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
 a {
   color: var(--brand);
   text-decoration-thickness: 1px;
