@@ -32,6 +32,8 @@ function flooding(key: string, now = Date.now()): boolean {
 export async function POST(ctx: APIContext) {
   const body = await readBody(ctx);
   if (!body || !isEvent(body.name, body.detail)) return none(400);
+  // Previews log the event instead (Vercel runtime logs), so the wiring can be checked before production.
+  if (process.env.VERCEL_ENV === 'preview') console.info(`[event] ${body.name} ${body.detail}`);
   if (process.env.VERCEL_ENV !== 'production' || !process.env.MONSALAIRE_DATABASE_URL || !process.env.MONSALAIRE_SECRET) return none();
   if (flooding(ipHash(clientIp(ctx)))) return none(429);
   try {
