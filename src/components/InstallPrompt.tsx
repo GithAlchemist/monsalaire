@@ -64,14 +64,21 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
   const [shown, setShown] = useState(false);
   const [drag, setDrag] = useState(0);
   const done = useRef(false);
+  const preview = useRef(false);
   const start = useRef<number | null>(null);
   const sheet = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    const k = installKind({ ua: navigator.userAgent, touchPoints: navigator.maxTouchPoints || 0, standalone });
+    // Preview deployments and local runs only: ?install-preview=ios (or android, android-manual, in-app, desktop,
+    // desktop-safari) shows that invitation on any device, to check its look.
+    const forced = /\.vercel\.app$|^localhost$/.test(location.hostname) ? (new URLSearchParams(location.search).get('install-preview') as InstallKind | null) : null;
+    const k = forced ?? installKind({ ua: navigator.userAgent, touchPoints: navigator.maxTouchPoints || 0, standalone });
     const snooze = Number(read(localStorage, SNOOZE_KEY));
-    const store = { installed: read(localStorage, INSTALLED_KEY) === '1', seenThisVisit: read(sessionStorage, SEEN_KEY) === '1', snoozedAt: snooze > 0 ? snooze : null };
+    const store = forced
+      ? { installed: false, seenThisVisit: false, snoozedAt: null }
+      : { installed: read(localStorage, INSTALLED_KEY) === '1', seenThisVisit: read(sessionStorage, SEEN_KEY) === '1', snoozedAt: snooze > 0 ? snooze : null };
+    if (forced) preview.current = true;
     const installed = () => {
       write(localStorage, INSTALLED_KEY, '1');
       done.current = true;
@@ -96,7 +103,7 @@ export default function InstallPrompt({ lang }: { lang: Lang }) {
   // app is already installed (or cannot be), and a button that does nothing would be worse than no invitation.
   const needsOffer = kind === 'android' || kind === 'desktop';
   useEffect(() => {
-    if (!kind || !due || done.current || (needsOffer && !offer)) return;
+    if (!kind || !due || done.current || (needsOffer && !offer && !preview.current)) return;
     done.current = true;
     write(sessionStorage, SEEN_KEY, '1');
     setOpen(true);
