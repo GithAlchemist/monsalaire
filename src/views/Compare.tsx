@@ -225,7 +225,10 @@ export function Compare() {
         </ol>
 
         <div className="cmp-scroll">
-          <table className="cmp-table" style={{ ['--cols' as string]: rows.length }}>
+          {/* The table sits in a grid box so the lead column's frame can be drawn behind it (styles: "lead"). */}
+          <div className="cmp-grid" style={{ ['--cols' as string]: rows.length }}>
+          {best && <span className="cmp-lead" aria-hidden="true" />}
+          <table className="cmp-table">
             <caption className="sr-only">
               {net
                 ? t('Brut nécessaire pour toucher ce net, pays par pays', 'Gross needed to take home this net, country by country')
@@ -338,6 +341,7 @@ export function Compare() {
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div className="cmp-after">

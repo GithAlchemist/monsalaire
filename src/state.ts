@@ -101,6 +101,7 @@ export function encode(s: AppState): string {
     p.set('n', String(s.targetNet));
   } else p.set('b', String(s.base));
   if (s.status === 'apprentice') p.set('s', 'apprenti');
+  if (s.status === 'manager') p.set('s', 'cadre');
   put('c', s.spouses);
   put('e', s.children);
   put('p', s.otherDependents);
@@ -138,6 +139,7 @@ export function decode(hash: string): AppState {
   if (p.has('b')) s.base = num('b');
   if (p.has('n')) s.targetNet = num('n');
   if (p.get('s') === 'apprenti') s.status = 'apprentice';
+  if (p.get('s') === 'cadre') s.status = 'manager';
   s.spouses = num('c', 6);
   s.children = num('e', 20);
   s.otherDependents = num('p', 20);

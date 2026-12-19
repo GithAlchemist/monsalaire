@@ -1,6 +1,6 @@
 # monsalaire: where the project stands
 
-Last update: 17 December 2026 (Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; full review of the tool
+Last update: 19 December 2026 (Senegal and Gabon verified against the CSS-IPRES portal and the Gabonese Journal officiel, branch `claude/verif-senegal-gabon`, report `docs/revues/2026-12-19-senegal-gabon.md`; before that, 17 December 2026: Senegal and Côte d'Ivoire merged and live, PR #6, #7 and #11; full review of the tool
 under way, prompt in `docs/PROMPT_REVUE_OUTIL.md`: Côte d'Ivoire merged (#13); Senegal on branch `claude/revue-senegal-k7`,
 report `docs/revues/2026-12-17-senegal.md`; Gabon, Benin, Togo and the remaining common parts next). This file is loaded by `CLAUDE.md`, so any Claude session (any account) starts from
 it. Keep it current at the end of every session.
@@ -213,6 +213,15 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   Add to Dock), again 14 days after "later". Preview deployments show any variant with `?install-preview=ios`
   (android, android-manual, in-app, desktop, desktop-safari).
 
+- 19 December 2026: Senegal and Gabon verified (branch `claude/verif-senegal-gabon`, PR to `main`, waits for Kévin;
+  report `docs/revues/2026-12-19-senegal-gabon.md`). Gabon: CNSS rates, base and ceiling now `verified` on decree
+  0487/PR/MASI of 18 December 2025 and the RMM on decree 0127 of 2010, both read on journal-officiel.ga (which answered
+  again); the RMM warning now leaves out overtime and one-off payments (art. 3). Senegal: IPRES general scheme and CSS
+  `verified` on the funds' own portal (online.secusociale.sn); the complementary scheme is the managers' scheme,
+  charged on all pay up to 1 296 000 F (the portal's worked example), with a new Cadre / Non cadre choice; still
+  `to_verify` because the 2026 Code (art. 243) speaks of pay above the general ceiling. New general engine shape
+  `statuses` on a contribution scheme; status `manager` (`s=cadre` in the hash). 206 tests.
+
 ## Decisions taken with Kévin (do not reopen without asking him)
 
 - Name `monsalaire` (not "Togolet"): the tool will compare countries.
@@ -302,13 +311,12 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
 4b. Benin: find the CNSS rates decree (Social Security Code art. 24) and an official copy of the 2005 collective
    agreement; check whether a health contribution (ARCH) applies to private payslips; replace `bj-cgi-2025` by the
    DGI's 2026 edition when api.impots.bj answers. Each January: the new finance law (sgg.gouv.bj, budgetbenin.bj).
-4b2. Gabon: find the CNSS decree of December 2025 (reported as n°0487/PR/MASI of 18 December 2025) and the RMM decree
-   of 2010 (n°0127/PR/MTEPS) on journal-officiel.ga, which returned database errors on 13/12/2026; then move the CNSS
-   block and the RMM warning to `verified` (or correct them). Look for a decree on overtime rates and the main sector
+4b2. Gabon: CNSS and RMM decrees found and verified (19 December 2026). Look for a decree on overtime rates and the main sector
    collective agreements (seniority, grid). Each January: the finance law (dgi.ga lists its PDFs in
    `/wp-json/wp/v2/media`).
-4b2b. Senegal: find the IPRES and CSS rate texts (the new Social Security Code leaves them to orders), settle the
-   complementary scheme (managers only? whole salary or slice?), the 1970 overtime decree, the transport allowance's
+4b2b. Senegal: IPRES and CSS verified on the funds' portal (19 December 2026). Ask the IPRES whether the 2026 Code
+   (art. 243) extends the complementary scheme to non-managers above 432 000 F; check the contribution floor (portal
+   shows 57 860 F, the former SMIG); the 1970 overtime decree, the transport allowance's
    tax limit, the final text of the 2026 amending finance law; consider modelling the IPM with a rate to choose.
 4b3. Done (17 December 2026): "173,33 h" in the French overtime explanation too. Kévin allowed this one update of
    the Togo snapshot: five explanation texts changed, no amount.
