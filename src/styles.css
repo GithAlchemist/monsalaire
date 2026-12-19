@@ -4655,7 +4655,7 @@ td.first .cmp-kept {
   right: 20px;
   bottom: 20px;
   z-index: 90;
-  width: 360px;
+  width: min(360px, calc(100vw - 40px));
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 18px;
