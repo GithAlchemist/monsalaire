@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Controls } from '../components/Controls';
-import { Icon } from '../components/fields';
+import { Faq } from '../components/Faq';
+import { Icon, SplitBar } from '../components/fields';
 import { AccountOffer } from '../components/Account';
 import { Amount, Payslip } from '../components/Payslip';
-import { categoryMinimum, fill, pick, type Payslip as Slip, type Rules } from '../engine';
+import { categoryMinimum, computePayslip, fill, pick, type Payslip as Slip, type Rules } from '../engine';
 import { useFmt } from '../format';
 import { useTweened } from '../hooks';
 import { Link, useRoute } from '../i18n';
-import type { AppState } from '../state';
+import { toInput, type AppState } from '../state';
 
 export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppState; set: (p: Partial<AppState>) => void; rules: Rules; slip: Slip; computedBase: number; shareUrl: string }) {
   const { t, lang } = useRoute();
@@ -74,6 +75,9 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
                   ? t(`${pct(slip.netSalary / slip.grossTotal, 1)} du brut, ${period === 'year' ? 'sur douze mois' : 'ce mois-ci'}`, `${pct(slip.netSalary / slip.grossTotal, 1)} of gross, ${period === 'year' ? 'over twelve months': 'this month'}`)
                   : t('Saisissez un salaire', 'Enter a salary')}
               </div>
+              {slip.grossTotal > 0 && (
+                <SplitBar className="k-bar" gross={slip.grossTotal} contributions={slip.employeeContributions} taxes={slip.incomeTax + slip.otherTaxes} />
+              )}
             </div>
             <div>
               <div className="k-label">{t('Brut', 'Gross')}</div>
@@ -118,6 +122,8 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
             month={rules.income_tax.levies.some((l) => l.month === s.month) ? s.month : 0}
           />
 
+          <WhatIf s={s} set={set} rules={rules} slip={slip} />
+
           <Link to="understand" className="next-link">
             <span>
               <strong>{t('Comprendre ce calcul', 'How this is calculated')}</strong>
@@ -129,6 +135,8 @@ export function Home({ s, set, rules, slip, computedBase, shareUrl }: { s: AppSt
           <AccountOffer />
         </div>
       </div>
+
+      <Faq country={rules.country} />
 
       <a className={`dock${dockHidden ? ' hidden' : ''}`} href="#resultat" aria-label={t('Voir le bulletin', 'See the payslip')}>
         <span>
@@ -174,5 +182,41 @@ function Disclaimer({ rules }: { rules: Rules }) {
         </ul>
       </div>
     </details>
+  );
+}
+
+/**
+ * "Et si…": a few changes worked out with the same engine and rules, each showing what it does to net pay this month.
+ * A tap applies it. Only in the gross-to-net direction (in the other one the base is worked out, not typed), and only
+ * the changes that move the net.
+ */
+function WhatIf({ s, set, rules, slip }: { s: AppState; set: (p: Partial<AppState>) => void; rules: Rules; slip: Slip }) {
+  const { t, lang } = useRoute();
+  const { fcfa } = useFmt();
+  if (s.mode !== 'gross' || s.base <= 0) return null;
+  const netWith = (patch: Partial<AppState>) => computePayslip(toInput({ ...s, ...patch }), rules, lang).netPay;
+  const raise = Math.round((s.base * 1.1) / 1000) * 1000;
+  const options: { key: string; label: string; patch: Partial<AppState> }[] = [
+    { key: 'raise', label: t(`Une hausse de 10 % : base de ${fcfa(raise)}`, `A 10% rise: base of ${fcfa(raise)}`), patch: { base: raise } },
+  ];
+  if (s.spouses === 0)
+    options.push({ key: 'spouse', label: t('Marié(e), conjoint sans revenu', 'Married, spouse with no income'), patch: { maritalStatus: 'married', spouses: 1 } });
+  if (s.children < 6) options.push({ key: 'child', label: t('Un enfant à charge de plus', 'One more dependent child'), patch: { children: s.children + 1 } });
+  const rows = options.map((o) => ({ ...o, gain: netWith(o.patch) - slip.netPay })).filter((o) => Math.round(o.gain) >= 1);
+  if (rows.length === 0) return null;
+  return (
+    <section className="whatif" aria-labelledby="whatif-title">
+      <h2 id="whatif-title">{t('Et si…', 'What if…')}</h2>
+      <div className="whatif-list">
+        {rows.map((o) => (
+          <button key={o.key} type="button" onClick={() => set(o.patch)}>
+            <span>{o.label}</span>
+            <strong>
+              +{fcfa(o.gain)} <small>{t('net par mois', 'net a month')}</small>
+            </strong>
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }

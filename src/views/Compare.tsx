@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { Field, Icon, MoneyInput, Seg } from '../components/fields';
+import { Faq } from '../components/Faq';
+import { Field, Icon, MoneyInput, Seg, SplitBar } from '../components/fields';
 import { Flag } from '../components/Flag';
 import { Amount } from '../components/Payslip';
 import { compareCountries, decodeCompare, defaultCompare, encodeCompare, simHash, type CompareState, type CountryResult, type DetailLine, type Family } from '../compare';
@@ -19,7 +20,7 @@ const MAX_CHILDREN = 6;
  */
 export function Compare() {
   const { t, lang } = useRoute();
-  const { pct } = useFmt();
+  const { pct, fcfa } = useFmt();
   const [c, setC] = useState<CompareState>(defaultCompare);
   const [ready, setReady] = useState(false);
   const set = (patch: Partial<CompareState>) => setC((prev) => ({ ...prev, ...patch }));
@@ -37,7 +38,6 @@ export function Compare() {
   const rows = useMemo(() => compareCountries(c, today, lang), [c, lang]);
   const net = c.mode === 'net';
   const anyToVerify = rows.some((r) => r.toVerify);
-  const spread = rows.length > 1 ? rows[0].kept - rows[rows.length - 1].kept : 0;
 
   const [moreOpen, setMoreOpen] = useState(false);
   const [open, setOpen] = useState<Record<Detail, boolean>>({ contributions: false, taxes: false, employer: false });
@@ -144,7 +144,67 @@ export function Compare() {
           </div>
         </section>
 
-        <div className="cmp-scroll" aria-live="polite">
+        <div className="cmp-answer">
+          <p aria-live="polite">{answer(rows, c, fcfa, t, lang)}</p>
+          <CompareShare c={c} rows={rows} ready={ready} />
+        </div>
+
+        <ol className="cmp-cards" aria-label={t('Classement des pays', 'Countries ranked')}>
+          {rows.map((r, i) => (
+            <li key={r.code} className={cls(r)}>
+              <div className="cc-head">
+                <span className="cmp-rank" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <Flag code={r.code} />
+                <span className="cmp-name">{countryOf(r.code).name[lang]}</span>
+                {r.toVerify && <span className="pill verify">{t('à vérifier', 'to verify')}</span>}
+              </div>
+              <div className="cc-main">
+                <span>
+                  <strong className="cmp-kept">{pct(r.kept, 1)}</strong>
+                  <small>{t('du brut gardé', 'of gross kept')}</small>
+                </span>
+                <span className="cc-net">
+                  <Money v={net ? r.gross : r.net} />
+                  <small>{net ? t('brut nécessaire', 'gross needed') : t('net à payer', 'net pay')}</small>
+                </span>
+              </div>
+              <SplitBar className="cmp-bar" gross={r.gross} contributions={r.contributions} taxes={r.taxes} />
+              <dl className="cc-facts">
+                <div>
+                  <dt>
+                    <i className="cmp-swatch b-contrib" aria-hidden="true" />
+                    {t('Cotisations', 'Contributions')}
+                  </dt>
+                  <dd>{fcfa(r.contributions)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <i className="cmp-swatch b-tax" aria-hidden="true" />
+                    {t('Impôts', 'Tax')}
+                  </dt>
+                  <dd>{fcfa(r.taxes)}</dd>
+                </div>
+                <div>
+                  <dt>{t('Coût employeur', 'Employer cost')}</dt>
+                  <dd>{fcfa(r.employerCost)}</dd>
+                </div>
+              </dl>
+              {r.warnings.length > 0 && (
+                <p className="cmp-warn">
+                  <Icon.alert /> <span>{r.warnings[0]}</span>
+                </p>
+              )}
+              <a className="cmp-go" href={`${pathOf(lang, 'home', r.code)}#${simHash(r)}`}>
+                {t('Voir la fiche de paie', 'See the payslip')}
+                <span className="sr-only"> {countryOf(r.code).name[lang]}</span> <Icon.arrow />
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <div className="cmp-scroll">
           <table className="cmp-table" style={{ ['--cols' as string]: rows.length }}>
             <caption className="sr-only">
               {net
@@ -153,14 +213,7 @@ export function Compare() {
             </caption>
             <thead>
               <tr>
-                <td className="cmp-corner">
-                  {spread > 0.0005 && c.amount > 0 && (
-                    <>
-                      {t('Écart du 1er au dernier', 'Gap, first to last')}
-                      <strong>{t(`${pct(spread, 1)} du brut`, `${pct(spread, 1)} of gross`)}</strong>
-                    </>
-                  )}
-                </td>
+                <td className="cmp-corner" />
                 {rows.map((r, i) => (
                   <th key={r.code} scope="col" className={cls(r)}>
                     <span className="cmp-country">
@@ -181,7 +234,7 @@ export function Compare() {
                 {rows.map((r) => (
                   <td key={r.code} className={cls(r)}>
                     <strong className="cmp-kept">{pct(r.kept, 1)}</strong>
-                    <Bar r={r} />
+                    <SplitBar className="cmp-bar" gross={r.gross} contributions={r.contributions} taxes={r.taxes} />
                   </td>
                 ))}
               </tr>
@@ -298,8 +351,77 @@ export function Compare() {
             <Icon.arrow />
           </Link>
         </div>
+
+        <Faq />
       </div>
     </>
+  );
+}
+
+/**
+ * The comparison in one sentence, above the figures: where the most of this gross is kept, and by how much more than
+ * the last country. In the net-to-gross direction: where the least gross is needed. Nothing when there is no gap.
+ */
+function answer(rows: CountryResult[], c: CompareState, fcfa: (n: number) => string, t: (fr: string, en: string) => string, lang: 'fr' | 'en'): string {
+  if (rows.length < 2 || c.amount <= 0) return '';
+  const best = rows[0];
+  const last = rows[rows.length - 1];
+  const at = (r: CountryResult) => countryOf(r.code).in[lang];
+  if (c.mode === 'net') {
+    const gap = last.gross - best.gross;
+    if (gap < 1) return '';
+    return t(
+      `Pour toucher ${fcfa(c.amount)} net, c’est ${at(best)} qu’il faut le moins de brut : ${fcfa(best.gross)}, soit ${fcfa(gap)} de moins qu’${at(last)}.`,
+      `To take home ${fcfa(c.amount)} net, the least gross is needed ${at(best)}: ${fcfa(best.gross)}, ${fcfa(gap)} less than ${at(last)}.`,
+    );
+  }
+  const gap = best.net - last.net;
+  if (gap < 1) return '';
+  return t(
+    `À ${fcfa(c.amount)} brut, c’est ${at(best)} que vous gardez le plus : ${fcfa(best.net)} net, soit ${fcfa(gap)} de plus qu’${at(last)}.`,
+    `On ${fcfa(c.amount)} gross, you keep the most ${at(best)}: ${fcfa(best.net)} net, ${fcfa(gap)} more than ${at(last)}.`,
+  );
+}
+
+/** Share the comparison: WhatsApp first (how a salary figure travels here), then the link itself. */
+function CompareShare({ c, rows, ready }: { c: CompareState; rows: CountryResult[]; ready: boolean }) {
+  const { t, lang } = useRoute();
+  const { fcfa } = useFmt();
+  const [note, setNote] = useState('');
+  if (!ready || rows.length === 0 || c.amount <= 0) return null;
+  const url = `${window.location.origin}${window.location.pathname}#${encodeCompare(c)}`;
+  const list = rows.map((r) => `${countryOf(r.code).name[lang]} ${fcfa(c.mode === 'net' ? r.gross : r.net)}`).join(', ');
+  const text =
+    c.mode === 'net'
+      ? t(`Pour toucher ${fcfa(c.amount)} net, voici le brut qu’il faut : ${list}.`, `To take home ${fcfa(c.amount)} net, here is the gross you need: ${list}.`)
+      : t(`Avec ${fcfa(c.amount)} brut, voici le net dans ${rows.length} pays : ${list}.`, `On ${fcfa(c.amount)} gross, here is net pay in ${rows.length} countries: ${list}.`);
+  const touch = !!navigator.share && window.matchMedia('(pointer: coarse)').matches;
+  const flash = (m: string) => {
+    setNote(m);
+    setTimeout(() => setNote(''), 2000);
+  };
+  const copy = async () => {
+    try {
+      if (touch) await navigator.share({ title: 'monsalaire', text, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        flash(t('Lien copié', 'Link copied'));
+      }
+    } catch {
+      /* share sheet closed or clipboard blocked */
+    }
+  };
+  return (
+    <div className="cmp-share-row">
+      <a className="btn wa" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target="_blank" rel="noopener">
+        <Icon.whatsapp />
+        <span>WhatsApp</span>
+      </a>
+      <button type="button" className="btn" onClick={copy}>
+        {touch ? <Icon.share /> : <Icon.link />}
+        <span>{note || (touch ? t('Partager', 'Share') : t('Copier le lien', 'Copy link'))}</span>
+      </button>
+    </div>
   );
 }
 
@@ -311,26 +433,6 @@ function Money({ v }: { v: number }) {
       <Amount value={v} />
       <small>F</small>
     </span>
-  );
-}
-
-function Bar({ r }: { r: CountryResult }) {
-  const { t } = useRoute();
-  const { pct } = useFmt();
-  const share = (n: number) => (r.gross > 0 ? Math.max(0, Math.min(1, n / r.gross)) : 0);
-  return (
-    <div
-      className="cmp-bar"
-      role="img"
-      aria-label={t(
-        `Net ${pct(share(r.gross - r.contributions - r.taxes), 1)}, cotisations ${pct(share(r.contributions), 1)}, impôts ${pct(share(r.taxes), 1)} du brut`,
-        `Net ${pct(share(r.gross - r.contributions - r.taxes), 1)}, contributions ${pct(share(r.contributions), 1)}, tax ${pct(share(r.taxes), 1)} of gross`,
-      )}
-    >
-      <i className="b-net" style={{ width: `${share(r.gross - r.contributions - r.taxes) * 100}%` }} />
-      <i className="b-contrib" style={{ width: `${share(r.contributions) * 100}%` }} />
-      <i className="b-tax" style={{ width: `${share(r.taxes) * 100}%` }} />
-    </div>
   );
 }
 

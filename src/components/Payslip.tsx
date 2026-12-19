@@ -12,7 +12,8 @@ export function Amount({ value, className }: { value: number; className?: string
   return <span className={className}>{money(v)}</span>;
 }
 
-const dot = <span className="dim">·</span>;
+/** An empty cell stays empty: a dot in every unused cell made the payslip harder to scan (audit of 19 December 2026). */
+const dot = null;
 
 function Row({ l, rules, employer, open, onToggle }: { l: PayLine; rules: Rules; employer: boolean; open: boolean; onToggle: () => void }) {
   const { lang } = useRoute();

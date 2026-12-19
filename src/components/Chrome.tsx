@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AccountButton } from './Account';
-import { COUNTRIES } from '../countries';
+import { COUNTRIES, countryOf, LIVE } from '../countries';
+import { RULESETS } from '../engine';
 import type { Rules } from '../engine';
 import { useFmt } from '../format';
 import { useTheme, type Theme } from '../hooks';
@@ -108,6 +109,13 @@ function ShareMenu({ share }: { share: ShareInfo }) {
       </button>
       {open && (
         <div className="share-pop" role="menu">
+          <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(`${share.text} ${share.url}`)}`} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+            <Icon.whatsapp />
+            <span>
+              <b>{t('Envoyer sur WhatsApp', 'Send on WhatsApp')}</b>
+              <small>{t('Le net et le lien vers la simulation', 'The net pay and the link to the simulation')}</small>
+            </span>
+          </a>
           <button type="button" role="menuitem" onClick={link}>
             <Icon.link />
             <span>
@@ -283,8 +291,11 @@ export function Header({ share }: { share?: ShareInfo }) {
   );
 }
 
-export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'> }) {
-  const { t, lang } = useRoute();
+/** When each live country's rules were last checked against its texts: one date per country, not Togo's for all. */
+const VERIFIED: Record<string, string> = Object.fromEntries(RULESETS.map((r) => [r.country, r.verified_on]));
+
+export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'> & { country?: string } }) {
+  const { t, lang, page } = useRoute();
   const rss = `${PATHS[lang].articles}/rss.xml`;
   const { date } = useFmt();
   return (
@@ -301,7 +312,9 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
             </div>
             <div className="f-brand-side">
               <p className="f-meta">
-                {t('Règles', 'Rules')} {rules.version} · {t('vérifiées le', 'checked on')} {date(rules.verified_on)}
+                {page === 'compare' || !rules.country
+                  ? t(`${LIVE.length} pays, règles vérifiées pays par pays`, `${LIVE.length} countries, rules checked country by country`)
+                  : `${t('Règles', 'Rules')} ${countryOf(rules.country).name[lang]} ${rules.version} · ${t('vérifiées le', 'checked on')} ${date(rules.verified_on)}`}
               </p>
               <div className="f-actions">
                 <LangSwitch />
@@ -350,8 +363,12 @@ export function Footer({ rules }: { rules: Pick<Rules, 'version' | 'verified_on'
                   <li key={c.code}>
                     <Link to="home" country={c.code}>
                       {lang === 'en' ? c.name.en : c.name.fr}
-                    </Link>{' '}
-                    <span className="pill on">{t('en ligne', 'live')}</span>
+                    </Link>
+                    {VERIFIED[c.code] && (
+                      <small className="f-verified">
+                        {t('vérifié le', 'checked on')} {date(VERIFIED[c.code])}
+                      </small>
+                    )}
                   </li>
                 ) : (
                   <li key={c.code}>
