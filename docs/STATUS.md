@@ -197,6 +197,15 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   dot. Footer: each country shows the date its rules were checked; the meta line names the country (or says the
   rules are checked country by country on the comparison and articles). Kevin App conventions not checked
   (unreachable from the cloud session).
+- 19 December 2026: installable as an app (PWA, branch `claude/install-web-app`). `public/manifest.webmanifest`,
+  maskable icons, `public/sw.js` (network first, pages already opened readable offline, never `/api/` or `/_vercel/`).
+  Invitation `src/components/InstallPrompt.tsx` (rules in `src/install.ts`, tested), mounted on every page by
+  `Base.astro`, whose head script holds back the browser's install offer. Phones: a sheet from the bottom at every
+  visit (once per session) until installed: one-click button on Android when the browser offers it (none on Android
+  Chrome without the offer, which usually means already installed), Share steps on iPhone and iPad, menu steps on
+  Firefox Android, open-in-browser steps in social apps' browsers. Computers: a corner card (Chromium, or Safari's
+  Add to Dock), again 14 days after "later". Preview deployments show any variant with `?install-preview=ios`
+  (android, android-manual, in-app, desktop, desktop-safari).
 
 ## Decisions taken with Kévin (do not reopen without asking him)
 

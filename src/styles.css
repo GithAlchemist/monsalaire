@@ -4452,3 +4452,313 @@ td.first .cmp-kept {
     display: none;
   }
 }
+
+/* Install invitation (src/components/InstallPrompt.tsx): a sheet from the bottom of the screen on phones and tablets,
+   a small card in the corner on computers. Above the page menu drawer. */
+.install-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+.install-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 20, 14, 0.5);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+.install-wrap.in .install-scrim {
+  opacity: 1;
+}
+.install-sheet {
+  position: absolute;
+  inset: auto 0 0 0;
+  max-width: 560px;
+  margin: 0 auto;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 8px 20px calc(18px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -18px 50px -20px rgba(8, 20, 14, 0.45);
+  transform: translateY(105%);
+  transition: transform 320ms var(--ease);
+}
+.install-wrap.in .install-sheet {
+  transform: none;
+}
+.install-pull {
+  touch-action: none;
+  padding-bottom: 2px;
+}
+.install-grab {
+  display: block;
+  width: 40px;
+  height: 5px;
+  margin: 2px auto 14px;
+  border-radius: 999px;
+  background: var(--line-2);
+}
+.install-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.install-icon {
+  width: 52px;
+  height: 52px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.install-head h2 {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.install-head p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.install-x {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -8px 0 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.install-x:hover {
+  background: var(--canvas-2);
+  color: var(--ink);
+}
+.install-lead {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.install-steps {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.install-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--canvas);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.install-n {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--on-forest);
+  font-size: 13px;
+  font-weight: 700;
+}
+.install-key {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  margin: 0 2px;
+  vertical-align: -7px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: #0a84ff;
+}
+.install-actions {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.install-go,
+.install-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 54px;
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  background: var(--forest);
+  color: var(--on-forest);
+  font-family: var(--font-brand);
+  font-size: 17px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms var(--ease), transform 150ms var(--ease);
+}
+.install-go {
+  box-shadow: 0 10px 24px -10px rgba(7, 63, 42, 0.7);
+  animation: install-pulse 2.2s var(--ease) 1s 2;
+}
+.install-go:hover,
+.install-ok:hover {
+  background: var(--forest-3);
+}
+.install-go:active,
+.install-ok:active {
+  transform: scale(0.98);
+}
+@keyframes install-pulse {
+  50% {
+    transform: scale(1.03);
+  }
+}
+.install-fine {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.install-later {
+  height: 42px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.install-later:hover {
+  color: var(--ink);
+}
+.install-card {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: min(360px, calc(100vw - 40px));
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px -24px rgba(8, 20, 14, 0.45);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+}
+.install-card.in {
+  opacity: 1;
+  transform: none;
+}
+.install-card .install-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.install-card .install-head h2 {
+  font-size: 16px;
+}
+.install-card .install-lead {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.install-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.install-card .install-go,
+.install-card .install-ok {
+  width: auto;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  animation: none;
+}
+.install-card .install-later {
+  height: 40px;
+  padding: 0 10px;
+}
+.install-nb {
+  white-space: nowrap;
+}
+/* Keep the main button in view when the sheet has to scroll (phones held sideways). */
+.install-actions {
+  position: sticky;
+  bottom: calc(-18px - env(safe-area-inset-bottom));
+  margin-bottom: calc(-18px - env(safe-area-inset-bottom));
+  padding: 10px 0 calc(18px + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+/* Short screens (iPhone SE, phones held sideways): tighter, so the whole sheet fits or nearly. */
+@media (max-height: 720px) {
+  .install-sheet {
+    padding-top: 6px;
+  }
+  .install-grab {
+    margin-bottom: 10px;
+  }
+  .install-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .install-head h2 {
+    font-size: 17px;
+  }
+  .install-lead {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .install-steps {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .install-steps li {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .install-actions {
+    margin-top: 6px;
+  }
+  .install-go,
+  .install-ok {
+    height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-sheet,
+  .install-scrim,
+  .install-card {
+    transition: none;
+  }
+  .install-go {
+    animation: none;
+  }
+}
+@media print {
+  .install-wrap,
+  .install-card {
+    display: none;
+  }
+}
