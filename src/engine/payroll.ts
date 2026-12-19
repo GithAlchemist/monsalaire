@@ -1,6 +1,6 @@
 import { partsOf, periodTax, progressiveTax, roundBase, roundTax, type PeriodTax, type PeriodTaxInput } from './tax';
 import { fill, formats, pick } from './text';
-import type { ContributionScheme, Lang, PayInput, PayLine, Payslip, Rules, TaxStepView } from './types';
+import type { ContributionScheme, Lang, PayInput, PayLine, Payslip, Rules, TaxStepView, WorkerStatus } from './types';
 
 const round = (n: number) => Math.round(n);
 /** A number of tax parts as written in each language: 2,5 in French, 2.5 in English. */
@@ -82,12 +82,15 @@ function schemeBase(scheme: ContributionScheme, value: number, hasBase: boolean,
 }
 
 /** True when a scheme charges nothing on this base (Gabon's CNAMGS at or below the SMIG). */
-function schemeExempt(scheme: ContributionScheme, b: number, rules: Rules): boolean {
-  if (schemeNotCharged(scheme, b)) return true;
+function schemeExempt(scheme: ContributionScheme, b: number, rules: Rules, status: WorkerStatus): boolean {
+  if (schemeOtherStatus(scheme, status) || schemeNotCharged(scheme, b)) return true;
   const t = scheme.exempt_at_or_below;
   if (t === undefined) return false;
   return b <= (t === 'minimum_wage' ? rules.minimum_wage.smig_monthly : t);
 }
+
+/** True when a scheme is limited to some worker statuses and this worker has another one (Senegal's managers' scheme). */
+const schemeOtherStatus = (scheme: ContributionScheme, status: WorkerStatus) => scheme.statuses !== undefined && !scheme.statuses.includes(status);
 
 /** True when a scheme only charged above an amount (Senegal's IPRES complementary scheme) does not apply to this base. */
 const schemeNotCharged = (scheme: ContributionScheme, b: number) => scheme.charged_above !== undefined && b <= scheme.charged_above;
@@ -102,8 +105,8 @@ const plainScheme = (sc: ContributionScheme) => sc.ceiling === null && sc.exempt
  * Employee contributions of a scheme on a base, as withheld: each line's rate on the base within its ceiling.
  * Lines sharing a ceiling are summed before rounding, so an uncapped scheme gives round(base × total employee rate).
  */
-function employeeContribution(sc: ContributionScheme, b: number, rules: Rules): number {
-  if (schemeExempt(sc, b, rules)) return 0;
+function employeeContribution(sc: ContributionScheme, b: number, rules: Rules, status: WorkerStatus): number {
+  if (schemeExempt(sc, b, rules, status)) return 0;
   const groups = new Map<number | null, number>();
   for (const l of sc.lines) {
     if (!l.employee_rate) continue;
@@ -317,7 +320,7 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     warnings.push(say(rules.minimum_wage.below, { smig: fcfa(smig) }));
   }
   const im = rules.minimum_wage.income_minimum;
-  if (im && base > 0 && grossTotal - exceptional < im.amount) warnings.push(say(im.below, { amount: fcfa(im.amount) }));
+  if (im && base > 0 && regularIn(rules.minimum_wage.compare_base) - overtimeTotal < im.amount) warnings.push(say(im.below, { amount: fcfa(im.amount) }));
   if (catMin && base > 0 && base < catMin && rules.categories) {
     warnings.push(say(rules.categories.below_minimum, { category: input.category ?? '', min: fcfa(catMin) }));
   }
@@ -333,10 +336,10 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
     const b = schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules);
     bases[sc.id] = b;
     employeeRate[sc.id] = sc.lines.reduce((s, l) => s + (l.employee_rate ?? 0), 0);
-    const scExempt = base > 0 && schemeExempt(sc, b, rules);
+    const scExempt = base > 0 && schemeExempt(sc, b, rules, status);
     for (const l of sc.lines) {
       const ceiling = l.ceiling !== undefined ? l.ceiling : sc.ceiling;
-      const lineBase = chargedBase(sc, b, ceiling);
+      const lineBase = base > 0 && schemeOtherStatus(sc, status) ? 0 : chargedBase(sc, b, ceiling);
       let erRate = l.employer_rate;
       let raised = false;
       if (l.work_risk && wr && erRate !== undefined) {
@@ -378,7 +381,9 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
         employee,
         employer,
         explain:
-          scExempt && schemeNotCharged(sc, b) && sc.explain_not_charged
+          scExempt && schemeOtherStatus(sc, status) && sc.explain_other_status
+            ? say(sc.explain_other_status)
+            : scExempt && schemeNotCharged(sc, b) && sc.explain_not_charged
             ? say(sc.explain_not_charged, { threshold: fcfa(sc.charged_above ?? 0) })
             : scExempt && sc.explain_exempt
               ? say(sc.explain_exempt, { smig: fcfa(rules.minimum_wage.smig_monthly) })
@@ -435,11 +440,11 @@ export function computePayslip(input: PayInput, rules: Rules, lang: Lang = 'fr')
   const marital = input.maritalStatus ?? 'single';
 
   /** Employee contributions of the regular month in a scheme, as withheld (floor, ceilings, exemption, rounding). */
-  const regularContribution = (sc: ContributionScheme) => employeeContribution(sc, schemeBase(sc, regularIn(sc.base), base > 0, rules), rules);
+  const regularContribution = (sc: ContributionScheme) => employeeContribution(sc, schemeBase(sc, regularIn(sc.base), base > 0, rules), rules, status);
   /** What the one-off payment adds to a scheme's employee contributions (within its ceilings). */
   const exceptionalContribution = (sc: ContributionScheme) => {
     if (plainScheme(sc)) return round(exceptional * employeeRate[sc.id]);
-    return employeeContribution(sc, schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules), rules) - regularContribution(sc);
+    return employeeContribution(sc, schemeBase(sc, regularIn(sc.base) + exceptional, base > 0, rules), rules, status) - regularContribution(sc);
   };
   const contributions: Record<string, number> = {};
   for (const sc of rules.contributions) contributions[sc.id] = regularContribution(sc) * months;

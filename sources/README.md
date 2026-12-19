@@ -147,10 +147,12 @@ Amounts are in francs CFA of Central Africa (XAF, BEAC).
 | [CLEISS page on contributions in Gabon](text/ga-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | CNSS rates and ceiling since 2026 |
 | [Labour Code, law 022/2021](text/ga-code-travail-2021.md) (Droit-Afrique copy published by the DGI) | 19/11/2021 | 109 | text | SMIG and RMM by decree, 40 h, overtime |
 | [Decree 855/PR/MTE on the SMIG](text/ga-decret-855-2006-smig.md) (copy of Hebdo informations n°528) | 09/11/2006 | 2 | text | SMIG |
+| [Decree 0487/PR/MASI on CNSS rates, base and ceiling](text/ga-decret-0487-2025-cnss.md) (journal-officiel.ga, text read in a browser) | 18/12/2025 | 1 | text | CNSS rates, base, ceiling since 2026 |
+| [Decree 0127/PR/MTEPS/MBCPFPRE on the minimum monthly income](text/ga-decret-0127-2010-rmm.md) (journal-officiel.ga, Journal officiel n°6 bis of 1 June 2010, text read in a browser) | 22/04/2010 | 1 | text | RMM 150 000 F and the pay it is compared with |
 
-Not found online on 13 December 2026: the decree on CNSS rates, base and ceiling adopted on 4 December 2025 (reported
-as n°0487/PR/MASI of 18 December 2025), the RMM decree of 2010 (its Journal officiel page answered with a database
-error) and a decree or collective agreement giving overtime rates. The ILO NATLEX copy of the SMIG decree sits behind
+Found in the Journal officiel on 19 December 2026 (the site answered again): decree 0487/PR/MASI of 18 December 2025
+on CNSS rates and decree 0127 of 2010 on the RMM. No later SMIG decree than 2006 shows in its search. Still not found:
+a decree or collective agreement giving overtime rates (payroll guides disagree). The ILO NATLEX copy of the SMIG decree sits behind
 a bot check: the copy used reproduces the decree as published in Hebdo informations.
 
 ### What was checked, and where
@@ -159,11 +161,11 @@ a bot check: the copy used reproduces the decree as published in Hebdo informati
 |---|---|---|---|---|---|
 | SMIG | 80 000 F a month, from 1 October 2006, general and farm regimes | Decree 855 | art. 2 and 6 | 1 and 2 | verified |
 | Working week | 40 h (6 h 40 a day) | Labour Code; Decree 855 | art. 195; art. 3 | 57; 1 | verified |
-| RMM | owed to any worker whose gross monthly pay is lower; amount by decree | Labour Code | art. 180 | 53 | to_verify (150 000 F per the CLEISS) |
+| RMM | 150 000 F, owed to any worker whose gross monthly pay is lower; gross pay is base plus allowances, without overtime or one-off bonuses | Decree 0127 of 2010; Labour Code | art. 2, 3; art. 180 | 1; 53 | verified |
 | Overtime | rates set by collective agreements or regulations | Labour Code | art. 196 and 197 | 58 | to_verify (no rate found) |
-| CNSS base | all pay incl. allowances, bonuses and benefits in kind (valued as in the tax code); excludes expense refunds and social benefits; within a ceiling | Law 037/2023 (Social Security Code) | art. 26 | 9 | verified |
+| CNSS base | all pay incl. allowances, bonuses and benefits in kind (valued as in the tax code); excludes expense refunds and social benefits; within a ceiling | Decree 0487; Law 037/2023 (Social Security Code) | art. 3; art. 26 | 1; 9 | verified |
 | CNSS split | family and work-risk branches paid by the employer alone; employee pension share at most half | Law 037/2023 | art. 27 and 28 | 10 | verified |
-| CNSS rates | pension 5 % employee and 11 % employer, family benefits 5 %, work risks 2 %; ceiling 1 500 000 F | CLEISS page; Council of Ministers | page; p. 7 | 1; 7 | to_verify (decree not found) |
+| CNSS rates | pension 5 % employee and 11 % employer, family and maternity benefits 5 %, work risks 2 %; ceiling 1 500 000 F a month; repeals the 1989 decree | Decree 0487 (CLEISS page agrees) | art. 2, 4, 5 | 1 | verified |
 | CNAMGS | 2 % employee, 4.1 % employer, on pay subject to income tax, ceiling 2 500 000 F; none at or below the SMIG | Decree 578 | art. 2 to 6 | 2 and 3 | verified (OCR checked on the page image) |
 | Taxable pay | wages, allowances, benefits in cash and in kind | CGI | art. 90 | 38 | verified |
 | Exempt bonuses | performance bonuses, gratuities, 13th month: up to 4 000 000 F a year | CGI | art. 91, 11° | 39 | verified |
@@ -183,8 +185,8 @@ bracket rates above at every bracket boundary.
 
 ### Open questions
 
-Listed in [`rules/ga/2026.json`](../rules/ga/2026.json) (`open_questions`) and on the site: the CNSS rates decree not
-found (CLEISS rates used, a different split in part of the press); the RMM decree not consulted; the CNAMGS base for
+Listed in [`rules/ga/2026.json`](../rules/ga/2026.json) (`open_questions`) and on the site: the CNSS decree's start
+date (none in the text; 1 January 2026 per the press and payroll notices); the CNAMGS base for
 bonuses exempt from income tax; the yearly bonus exemption spread over twelve months; the 13th month as the extra tax
 on the year; widowed taxpayers counted as single; no rounding rule for the tax.
 
@@ -206,14 +208,16 @@ both codes keep the earlier regulations in force until they are replaced.
 | [Social Security Code, law 2026-19](text/sn-code-securite-sociale-2026.md) (Journal officiel n° 7932) | 18/09/2026 | 46 | text | Contribution base and split, complementary pension, IPM |
 | [Decree 2023-1710 on the SMIG](text/sn-decret-2023-1710-smig.md) (Journal officiel n° 7653) | 19/08/2023 | 14 | text | SMIG |
 | [CLEISS page on contributions in Senegal](text/sn-cleiss-cotisations-2026.md) (French public body, HTML kept as served) | 01/01/2026 | 1 | HTML | IPRES, CSS and IPM rates and ceilings |
+| [CSS and IPRES portal: pension schemes](text/sn-ndamli-regime-retraite.md) and [working out contributions](text/sn-ndamli-declaration.md) (NDAMLI, online.secusociale.sn, text read in a browser) | 19/12/2026 | 1 each | text | IPRES and CSS rates and ceilings; managers' scheme and its worked example |
 | [National interprofessional collective agreement of 2019](text/sn-ccni-2019.md) (Journal officiel n° 7414, with the notice of extension) | 10/04/2021 | 30 | text | Overtime, seniority, transport allowance |
 | [2016 transport allowance extension order](text/sn-dgtss-prime-transport-2016.md) (Directorate of Labour, dgtss.gouv.sn, scan) | 13/04/2016 | 2 | OCR | Transport allowance 20 800 F from May 2016 |
 | [Joint committee decision n° 792 of 23 June 2023](text/sn-decision-792-2023.md) (Ministry of Labour, DGTSS; scan reproduced in the collection of collective agreements, volume 3, pages 371 and 372) | 23/06/2023 | 2 | OCR | Transport allowance 26 000 F from 1 July 2023 (art. 2, 3); category wages +10, +8, +5 % (art. 1) |
 | [2026 amending finance law, committee report on bill n° 40/2026](text/sn-lfr-2026-rapport.md) (put into force by decree 2026-2416) and [2027 finance bill](text/sn-plf-2027.md) (put into force by decree 2026-2809), vie-publique.sn | 10/2026 | 26; 113 | text | Check: neither touches the income tax on wages, the TRIMF or the CFCE |
 | Secondary sources, to cross-check rules no official text was found for: [Senego](text/sn-senego-prime-transport-2023.md) and [Sud Quotidien](text/sn-sud-quotidien-salaires-2023.md) (press, 2023), [AfricaPaieRH](text/sn-africapaierh-cotisations.md), [Africarrières](text/sn-africarrieres-securite-sociale.md), [calculmonsalaire.com](text/sn-calculmonsalaire-cotisations.md), [VIF Workforce](text/sn-vifworkforce-cotisations.md), [WageIndicator](text/sn-wageindicator-securite-sociale.md) (payroll guides) | 2023 to 2026 | 1 each | HTML | Transport allowance 26 000 F; IPRES and CSS rates |
 
-Not found online on 16 December 2026: the texts that set the IPRES and CSS rates and ceilings (the ipres.sn and
-secusociale.sn names did not resolve), the 1970 decree on overtime pay, the decree that put the 2026 amending finance
+Found on 19 December 2026: the funds' own joint portal (NDAMLI, online.secusociale.sn), which publishes the IPRES and
+CSS rates and ceilings. Under the 2026 Social Security Code (art. 74) each fund's board sets its rates within maxima
+set by the minister, so the funds' publication is the official statement of them. Not found online on 16 December 2026: the 1970 decree on overtime pay, the decree that put the 2026 amending finance
 law in force (only the bill was found), and the IPM rates (each institution sets its own). The ISSA country profile
 sits behind a bot check.
 
@@ -228,9 +232,9 @@ sits behind a bot check.
 | Transport allowance | owed to every worker, set by a joint committee and extended by order; 26 000 F from 1 July 2023 (20 800 F from 2016); a refund of expenses (order 11719 of 2009), so neither taxed nor subject to contributions up to that amount | Decision n° 792; CGI (order 11719); agreement art. 56 | art. 2, 3 | 1; 78; 14 | verified |
 | Contribution base | all pay within the regulatory ceilings; family benefits and work accidents paid by the employer alone; employee share of the other branches at most half | Social Security Code 2026 | art. 73 | 14 and 15 | verified |
 | Complementary pension | for workers whose pay is above the general scheme's ceiling | Social Security Code 2026 | art. 242, 243 | 35 | verified |
-| IPRES rates | general 5.6 % and 8.4 %, ceiling 432 000 F (IPRES board decision of 25 February 2022) | CLEISS page and five payroll guides | page | 1 | corroborated (text not found) |
-| IPRES complementary | 2.4 % and 3.6 %, on the part between 432 000 and 1 296 000 F (CLEISS, calculmonsalaire.com); AfricaPaieRH and VIF Workforce charge it on the whole salary, for managers only | CLEISS page and four guides | page | 1 | to_verify (base disputed) |
-| CSS rates | family benefits 7 %, work accidents 1, 3 or 5 %, ceiling 63 000 F, base never below the SMIG | CLEISS page and three guides | page | 1 | corroborated (text not found) |
+| IPRES rates | general 5.6 % and 8.4 %, ceiling 432 000 F | CSS and IPRES portal (CLEISS and five payroll guides agree) | pension schemes | 1 | verified |
+| IPRES complementary | managers (cadres) only, 2.4 % and 3.6 % of all pay up to 1 296 000 F, from the first franc (worked example of a manager on 450 000 F); the CLEISS and calculmonsalaire.com charge the slice above 432 000 F for everyone | CSS and IPRES portal | worked example | 1 | to_verify (the 2026 Code, art. 243, speaks of pay above the general ceiling, not of managers) |
+| CSS rates | family benefits 7 %, work accidents 1, 3 or 5 % by main activity and establishment, ceiling 63 000 F; the portal's floor of 57 860 F is the former SMIG (the simulator floors the CSS base at today's SMIG) | CSS and IPRES portal | pension schemes; working out contributions | 1 | verified |
 | IPM | compulsory through a provident institution; 2 to 7.5 % each side, ceiling 250 000 F, per the CLEISS | Social Security Code 2026; CLEISS | art. 267, 268 | 38; 1 | not modelled |
 | Taxable pay | wages, allowances, bonuses, benefits in cash and in kind | CGI | art. 164, 165 | 76 | verified |
 | Benefits in kind | flat monthly values: housing per room, domestic staff, utilities, car | CGI (order 012914 of 31/07/2013) | art. 166 | 76 | verified |
@@ -252,10 +256,11 @@ The 2026 finance law is a scan read by tesseract: only its list of articles was 
 independent published sources (archived here, marked secondary) give the same value; the site shows "recoupé" /
 "cross-checked" and cites them all. `to_verify`: the sources found disagree or are too few.
 
-Listed in [`rules/sn/2026.json`](../rules/sn/2026.json) (`open_questions`) and on the site: IPRES and CSS rates and
-ceilings taken from the CLEISS and payroll guides; who pays the complementary pension and on what part of the salary;
+Listed in [`rules/sn/2026.json`](../rules/sn/2026.json) (`open_questions`) and on the site: the contribution floor
+shown by the funds (the former SMIG); whether the managers' complementary pension also reaches non-managers paid above
+the general ceiling under the 2026 Code;
 the 1970 overtime decree not found; one spouse counted; the 13th month as the extra tax on the year; no rounding rule for the tax; the 2026 amending
-finance law and the 2027 finance law, rejected by the Assembly and put into force by decree, known as the bills annexed to those decrees (no measure on wages). Review of 17 December 2026: `docs/revues/2026-12-17-senegal.md`.
+finance law and the 2027 finance law, rejected by the Assembly and put into force by decree, known as the bills annexed to those decrees (no measure on wages). Reviews: `docs/revues/2026-12-17-senegal.md`, `docs/revues/2026-12-19-senegal-gabon.md`.
 
 ## Côte d'Ivoire
 
