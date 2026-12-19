@@ -193,11 +193,11 @@ function Contributions({ slip, rules }: { slip: Payslip; rules: Rules }) {
                 </td>
                 <td>{l.purpose ?? ''}</td>
                 <td className="r num">
-                  {l.employee ? fcfa(l.employee) : '·'}
+                  {l.employee ? fcfa(l.employee) : ''}
                   {l.rate !== undefined && l.employee ? <small>{pct(l.rate)}</small> : null}
                 </td>
                 <td className="r num">
-                  {l.employer ? fcfa(l.employer) : '·'}
+                  {l.employer ? fcfa(l.employer) : ''}
                   {l.employerRate !== undefined && l.employer ? <small>{pct(l.employerRate)}</small> : null}
                 </td>
               </tr>
@@ -238,8 +238,8 @@ function Brackets({ slip, monthly, perPart }: { slip: Payslip; monthly: boolean;
           <tr key={b.from} className={b.taxed ? '' : 'off'}>
             <td className="num">{b.to === null ? `${t('plus de', 'over')} ${money(b.from)}` : `${money(b.from)} ${t('à', 'to')} ${money(b.to)}`}</td>
             <td className="r num">{pct(b.rate, 0)}</td>
-            <td className="r num">{b.taxed ? money(b.taxed) : '·'}</td>
-            <td className="r num">{b.tax ? money(b.tax) : '·'}</td>
+            <td className="r num">{b.taxed ? money(b.taxed) : ''}</td>
+            <td className="r num">{b.tax ? money(b.tax) : ''}</td>
           </tr>
         ))}
         {perPart && (

@@ -186,6 +186,18 @@ a similar income across countries (Benin, Senegal, Côte d'Ivoire...), corrected
   incorrect rule" and "Suggest a country" go to the contact form. GitHub stays only where it is about the code: the
   header icon, the footer "Open source" column, a one-line note for developers under Legal texts, and the Terms.
 
+- Front-end audit (19 December 2026, Kévin chose all eight adjustments; branch `claude/audit-front-ux`): score 79 %
+  against PayFit, AfroTools and macalculatriceenligne. Home: one answer sentence above the figures (where the most of
+  the gross is kept and by how much more than the last country; least gross needed in net-to-gross), replacing the
+  "gap, first to last" corner; WhatsApp and copy/share buttons beside it; on phones (640 px and below) the table gives
+  way to one card per country in rank order. Simulator: a net / contributions / tax bar under the net, an "Et si…"
+  block (10 % rise, married, one more child, each with its net gain, a tap applies it; gross-to-net only, only the
+  changes that move the net), WhatsApp in the Share menu. Both pages end with five common questions
+  (`src/components/Faq.tsx`) written as FAQPage JSON-LD. Empty payslip and How it works cells are blank instead of a
+  dot. Footer: each country shows the date its rules were checked; the meta line names the country (or says the
+  rules are checked country by country on the comparison and articles). Kevin App conventions not checked
+  (unreachable from the cloud session).
+
 ## Decisions taken with Kévin (do not reopen without asking him)
 
 - Name `monsalaire` (not "Togolet"): the tool will compare countries.
