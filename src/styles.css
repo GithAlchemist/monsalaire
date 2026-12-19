@@ -4499,6 +4499,284 @@ td.first .cmp-kept {
   }
 }
 
+/* ---- Floating help button (src/components/HelpButton.tsx, 19 December 2026) ----
+   A round forest-green button, bottom right of every page; it opens a small menu (a card above it on a computer,
+   a sheet from the bottom on a phone): report a bug, write to us, and the assistant to come. It sits above the
+   phone's net dock when that dock shows, and steps aside while the install invitation is up. */
+.help {
+  --help-gap: max(16px, env(safe-area-inset-bottom));
+}
+.help-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: var(--help-gap);
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, var(--forest-3), var(--forest) 70%);
+  color: var(--on-forest);
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 239, 226, 0.12),
+    0 10px 24px -10px rgba(8, 20, 14, 0.6),
+    0 2px 6px rgba(8, 20, 14, 0.18);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), bottom 250ms var(--ease), opacity 200ms var(--ease);
+}
+.help-fab:hover {
+  transform: translateY(-2px);
+}
+.help-fab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+:root[data-theme='dark'] .help-fab {
+  box-shadow: inset 0 0 0 1px rgba(76, 196, 145, 0.35), 0 10px 26px -10px rgba(0, 0, 0, 0.8);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .help-fab {
+    box-shadow: inset 0 0 0 1px rgba(76, 196, 145, 0.35), 0 10px 26px -10px rgba(0, 0, 0, 0.8);
+  }
+}
+/* Simulator pages on phones and tablets: the net dock runs along the bottom; the button rides above it. */
+@media (max-width: 1020px) {
+  body:has(.dock:not(.hidden)) .help {
+    --help-gap: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
+  }
+}
+/* While the install invitation (corner card or sheet) is up, the button steps aside. */
+body:has(.install-card, .install-wrap) .help-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.help-scrim {
+  display: none;
+}
+.help-panel {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(var(--help-gap) + 64px);
+  z-index: 36;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--help-gap) - 96px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px -24px rgba(8, 20, 14, 0.45), 0 2px 8px rgba(8, 20, 14, 0.08);
+  transform-origin: bottom right;
+  animation: help-in 200ms var(--ease);
+}
+.help-panel[hidden] {
+  display: none;
+}
+@keyframes help-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.help-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.help-head strong {
+  flex: 1;
+  font-family: var(--font-brand);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.help-x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.help-x:hover {
+  background: var(--canvas-2);
+  color: var(--ink);
+}
+.help-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.help-menu a,
+.help-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.help-menu a:hover,
+.help-menu button:not(:disabled):hover,
+.help-menu a:focus-visible,
+.help-menu button:focus-visible {
+  background: var(--canvas-2);
+  color: var(--ink);
+}
+.help-menu button:disabled {
+  cursor: default;
+}
+.help-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.help-ico.bug {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+.help-ico.spark {
+  background: var(--canvas-2);
+  color: var(--ink-3);
+}
+.help-txt {
+  flex: 1;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.help-txt b {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.help-menu button:disabled .help-txt b {
+  color: var(--ink-2);
+}
+.help-txt small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.help-soon {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--canvas-2);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.help-form {
+  display: grid;
+  gap: 12px;
+}
+.help-form .help-head {
+  margin-bottom: 0;
+}
+.help-form .acct-field input,
+.help-form .acct-field textarea {
+  font-size: 16px; /* 16 px or more: iOS does not zoom into the field */
+  resize: vertical;
+}
+.help-note {
+  margin: -4px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.help-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.help-gh {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.help-gh:hover {
+  color: var(--ink);
+}
+.help-sent p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Phones: the menu is a sheet from the bottom, over a dimmed page. */
+@media (max-width: 640px) {
+  .help.open .help-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 36;
+    background: rgba(8, 20, 14, 0.42);
+    animation: help-fade 200ms var(--ease);
+  }
+  .help-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 37;
+    width: auto;
+    max-height: 88dvh;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    transform-origin: bottom center;
+    animation: help-up 240ms var(--ease);
+  }
+  .help.open .help-fab {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@keyframes help-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes help-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-panel,
+  .help.open .help-scrim {
+    animation: none;
+  }
+  .help-fab {
+    transition: none;
+  }
+}
+@media print {
+  .help {
+    display: none;
+  }
+}
+
 /* Install invitation (src/components/InstallPrompt.tsx): a sheet from the bottom of the screen on phones and tablets,
    a small card in the corner on computers. Above the page menu drawer. */
 .install-wrap {
@@ -4805,284 +5083,6 @@ td.first .cmp-kept {
 @media print {
   .install-wrap,
   .install-card {
-    display: none;
-  }
-}
-
-/* ---- Floating help button (src/components/HelpButton.tsx, 19 December 2026) ----
-   A round forest-green button, bottom right of every page; it opens a small menu (a card above it on a computer,
-   a sheet from the bottom on a phone): report a bug, write to us, and the assistant to come. It sits above the
-   phone's net dock when that dock shows, and steps aside while the install invitation is up. */
-.help {
-  --help-gap: max(16px, env(safe-area-inset-bottom));
-}
-.help-fab {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: var(--help-gap);
-  z-index: 35;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 0;
-  border-radius: 999px;
-  background: radial-gradient(circle at 30% 25%, var(--forest-3), var(--forest) 70%);
-  color: var(--on-forest);
-  cursor: pointer;
-  box-shadow:
-    inset 0 0 0 1px rgba(244, 239, 226, 0.12),
-    0 10px 24px -10px rgba(8, 20, 14, 0.6),
-    0 2px 6px rgba(8, 20, 14, 0.18);
-  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), bottom 250ms var(--ease), opacity 200ms var(--ease);
-}
-.help-fab:hover {
-  transform: translateY(-2px);
-}
-.help-fab:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-:root[data-theme='dark'] .help-fab {
-  box-shadow: inset 0 0 0 1px rgba(76, 196, 145, 0.35), 0 10px 26px -10px rgba(0, 0, 0, 0.8);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .help-fab {
-    box-shadow: inset 0 0 0 1px rgba(76, 196, 145, 0.35), 0 10px 26px -10px rgba(0, 0, 0, 0.8);
-  }
-}
-/* Simulator pages on phones and tablets: the net dock runs along the bottom; the button rides above it. */
-@media (max-width: 1020px) {
-  body:has(.dock:not(.hidden)) .help {
-    --help-gap: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
-  }
-}
-/* While the install invitation (corner card or sheet) is up, the button steps aside. */
-body:has(.install-card, .install-wrap) .help-fab {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.help-scrim {
-  display: none;
-}
-.help-panel {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(var(--help-gap) + 64px);
-  z-index: 36;
-  width: min(360px, calc(100vw - 32px));
-  max-height: calc(100dvh - var(--help-gap) - 96px);
-  overflow-y: auto;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 24px 60px -24px rgba(8, 20, 14, 0.45), 0 2px 8px rgba(8, 20, 14, 0.08);
-  transform-origin: bottom right;
-  animation: help-in 200ms var(--ease);
-}
-.help-panel[hidden] {
-  display: none;
-}
-@keyframes help-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-}
-.help-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
-}
-.help-head strong {
-  flex: 1;
-  font-family: var(--font-brand);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.help-x {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.help-x:hover {
-  background: var(--canvas-2);
-  color: var(--ink);
-}
-.help-menu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-}
-.help-menu a,
-.help-menu button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 10px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--ink-3);
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-.help-menu a:hover,
-.help-menu button:not(:disabled):hover,
-.help-menu a:focus-visible,
-.help-menu button:focus-visible {
-  background: var(--canvas-2);
-  color: var(--ink);
-}
-.help-menu button:disabled {
-  cursor: default;
-}
-.help-ico {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--brand-soft);
-  color: var(--brand);
-}
-.help-ico.bug {
-  background: var(--gold-soft);
-  color: var(--gold-ink);
-}
-.help-ico.spark {
-  background: var(--canvas-2);
-  color: var(--ink-3);
-}
-.help-txt {
-  flex: 1;
-  display: grid;
-  gap: 1px;
-  min-width: 0;
-}
-.help-txt b {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.help-menu button:disabled .help-txt b {
-  color: var(--ink-2);
-}
-.help-txt small {
-  font-size: 12.5px;
-  color: var(--ink-3);
-}
-.help-soon {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--canvas-2);
-  color: var(--ink-3);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-.help-form {
-  display: grid;
-  gap: 12px;
-}
-.help-form .help-head {
-  margin-bottom: 0;
-}
-.help-form .acct-field input,
-.help-form .acct-field textarea {
-  font-size: 16px; /* 16 px or more: iOS does not zoom into the field */
-  resize: vertical;
-}
-.help-note {
-  margin: -4px 0 0;
-  font-size: 12px;
-  color: var(--ink-3);
-}
-.help-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.help-gh {
-  font-size: 13px;
-  color: var(--ink-3);
-}
-.help-gh:hover {
-  color: var(--ink);
-}
-.help-sent p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-2);
-}
-
-/* Phones: the menu is a sheet from the bottom, over a dimmed page. */
-@media (max-width: 640px) {
-  .help.open .help-scrim {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 36;
-    background: rgba(8, 20, 14, 0.42);
-    animation: help-fade 200ms var(--ease);
-  }
-  .help-panel {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 37;
-    width: auto;
-    max-height: 88dvh;
-    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-    border: 0;
-    border-radius: 18px 18px 0 0;
-    transform-origin: bottom center;
-    animation: help-up 240ms var(--ease);
-  }
-  .help.open .help-fab {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-@keyframes help-up {
-  from {
-    transform: translateY(100%);
-  }
-}
-@keyframes help-fade {
-  from {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .help-panel,
-  .help.open .help-scrim {
-    animation: none;
-  }
-  .help-fab {
-    transition: none;
-  }
-}
-@media print {
-  .help {
     display: none;
   }
 }
